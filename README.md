@@ -19,6 +19,10 @@ Three games ship with it:
   the ground your survey says is rich, and follow a vanished mining camp's trail up Alder Creek
   to what is under the mountain. See [games/gold-fever/README.md](games/gold-fever/README.md).
 
+## Play online
+
+**https://chrisrobison.github.io/gx/**: all four games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
+
 ## Running
 
 Any static file server works:
