@@ -29,6 +29,17 @@ Four games ship with it:
 
 **https://chrisrobison.github.io/gx/**: all games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [Snowbound](https://chrisrobison.github.io/gx/#snowbound), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
 
+<table>
+  <tr>
+    <td><a href="https://chrisrobison.github.io/gx/#trillion-grains"><img src="docs/screenshots/trillion-grains.jpeg" alt="One Trillion Grains: a desert oasis with a glass shop and a kiln" width="100%"></a><br><sub><b>One Trillion Grains</b></sub></td>
+    <td><a href="https://chrisrobison.github.io/gx/#orbital-janitor"><img src="docs/screenshots/orbital-janitor.jpeg" alt="Orbital Janitor: a space station in a debris field" width="100%"></a><br><sub><b>Orbital Janitor</b></sub></td>
+  </tr>
+  <tr>
+    <td><a href="https://chrisrobison.github.io/gx/#gold-fever"><img src="docs/screenshots/gold-fever.jpeg" alt="Gold Fever: a Sierra Nevada river valley" width="100%"></a><br><sub><b>Gold Fever: The Mother Lode</b></sub></td>
+    <td><a href="https://chrisrobison.github.io/gx/#snowbound"><img src="docs/screenshots/snowbound.jpeg" alt="Snowbound: a snowed-in mountain town" width="100%"></a><br><sub><b>Snowbound: The Long Winter</b></sub></td>
+  </tr>
+</table>
+
 ## Running
 
 Any static file server works:
