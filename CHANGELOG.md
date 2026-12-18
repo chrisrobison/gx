@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Games: added Snowbound: The Long Winter, a snow-clearing game with its own town, winter and
+  UI extensions, balance simulation and tests (`games/snowbound/`, `#snowbound`).
+- Engine: heightfield world, strata, particle and renderer updates, and economy simulator
+  changes to support Snowbound. See `docs/ENGINE-CHANGES.md`.
+- Docs: updated architecture, authoring, balance and schema docs; README and launcher list the
+  new game.
+
 ## 1.0.0
 
 First release.
