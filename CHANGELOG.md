@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - Games: added Snowbound: The Long Winter, a snow-clearing game with its own town, winter and
   UI extensions, balance simulation and tests (`games/snowbound/`, `#snowbound`).
