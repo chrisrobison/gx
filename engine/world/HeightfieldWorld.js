@@ -262,6 +262,38 @@ export class HeightfieldWorld {
     this.touch(k.i0, k.i1, k.j0, k.j1);
     return { [this.resource]: q };
   }
+  // Add material on top of many vertices at once (falling snow, ash, silt): `amountAt(idx, x, z)`
+  // gives the amount per vertex. Layered worlds only. Edge vertices are skipped (they are not
+  // part of the playable world), and a full stack takes nothing, so the return value is exactly
+  // what entered the world. One dirty region covers the whole touched area.
+  accrete(resource, amountAt, placed = null) {
+    const st = this.strata; if (!st) return 0;
+    const m = st.index.get(resource); if (m === undefined) return 0;
+    const { N, CELL, HALF } = this; let put = 0, i0 = N, i1 = -1, j0 = N, j1 = -1;
+    for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) {
+      const idx = j * N + i, q = amountAt(idx, -HALF + i * CELL, -HALF + j * CELL);
+      if (!(q > 0)) continue;
+      const a = st.cover(idx, m, q); if (!(a > 0)) continue;
+      put += a; this.sand[idx] += a; this.chunks[this.chunkOf(idx)] += a; if (placed) placed(idx, a);
+      if (i < i0) i0 = i; if (i > i1) i1 = i; if (j < j0) j0 = j; if (j > j1) j1 = j;
+    }
+    st.remaining[m] += put;
+    if (i1 >= 0) this.touch(i0, i1, j0, j1);
+    return put;
+  }
+  // Put material on one vertex (a thrown shovelful, a plow's bank). Layered worlds only; returns
+  // what was placed (a full stack takes nothing).
+  depositAt(idx, resources) {
+    const st = this.strata; if (!st || this.isEdge(idx)) return {};
+    const done = {};
+    for (const [r, q] of Object.entries(resources)) {
+      const m = st.index.get(r); if (m === undefined || !(q > 0)) continue;
+      const a = st.cover(idx, m, q); if (!(a > 0)) continue;
+      st.remaining[m] += a; this.sand[idx] += a; this.chunks[this.chunkOf(idx)] += a; done[r] = a;
+    }
+    const i = idx % this.N, j = (idx / this.N) | 0; this.touch(i, i, j, j);
+    return done;
+  }
   getRemainingResources() {
     if (this.strata) { const o = {}; this.strata.materials.forEach((r, i) => { o[r] = Math.max(0, this.strata.remaining[i]); }); return o; }
     const a = new Accumulator(); for (let i = 0; i < this.NV; i++) if (!this.isEdge(i)) a.add(this.sand[i]); return { [this.resource]: a.value };
@@ -377,7 +409,11 @@ export class HeightfieldWorld {
 
   // ---- persistence: sparse diff against the deterministic initial world ----
   serialize() {
-    if (this.strata) { const g = this.strata.serialize(); return { kind: 'heightfield', size: this.N, K: this.K, strata: { slots: g.slots, materials: g.materials, ix: b64(new Uint32Array(g.ix).buffer), am: b64(new Float64Array(g.am).buffer), mt: b64(new Uint8Array(g.mt).buffer) } }; }
+    if (this.strata) {
+      const g = this.strata.serialize();
+      if (g.dense) return { kind: 'heightfield', size: this.N, K: this.K, strata: { slots: g.slots, materials: g.materials, dense: true, am: b64(new Float64Array(g.am).buffer), mt: b64(new Uint8Array(g.mt).buffer) } };
+      return { kind: 'heightfield', size: this.N, K: this.K, strata: { slots: g.slots, materials: g.materials, ix: b64(new Uint32Array(g.ix).buffer), am: b64(new Float64Array(g.am).buffer), mt: b64(new Uint8Array(g.mt).buffer) } };
+    }
     const idx = [], val = [];
     for (let i = 0; i < this.NV; i++) { const d = this.sand0[i] - this.sand[i]; if (d !== 0) { idx.push(i); val.push(d); } }
     return { kind: 'heightfield', size: this.N, K: this.K, indices: b64(new Uint32Array(idx).buffer), removed: b64(new Float64Array(val).buffer) };

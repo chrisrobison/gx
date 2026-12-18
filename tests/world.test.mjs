@@ -101,3 +101,43 @@ test('debris influx keeps the orbit supplied without touching the designated sur
   const save = e.serialize(), e2 = await engine('orbital-janitor'); e2.restore(save);
   assert.equal(e2.world.entities.filter(x => x.influx).length, fresh.length);
 });
+
+test('layered worlds: accrete, depositAt, convert (below and above), compaction and dense saves', async () => {
+  const e = await engine('snowbound'), w = e.world, st = w.strata, M = r => st.index.get(r);
+  const sum = () => { let s = 0; for (let i = 0; i < w.NV; i++) if (!w.isEdge(i)) s += w.sand[i]; return s; };
+  const rem = () => Object.values(w.getRemainingResources()).reduce((a, b) => a + b, 0);
+  // accrete: a little everywhere, reported per vertex, conserved in sand and in the material totals
+  const s0 = sum(), r0 = rem(); let seen = 0;
+  const put = w.accrete('fresh-snow', () => 0.5, (idx, a) => { seen += a; });
+  assert.ok(put > 0 && Math.abs(put - seen) < 1e-6);
+  assert.ok(Math.abs(sum() - s0 - put) < 1e-6 * put && Math.abs(rem() - r0 - put) < 1e-6 * put);
+  // depositAt: one vertex only
+  const idx = w.vertexAt(-150, 60), before = w.sand[idx], d = w.depositAt(idx, { 'packed-snow': 7 });
+  assert.equal(d['packed-snow'], 7); assert.equal(w.sand[idx], before + 7); assert.equal(st.top(idx).resource, 'packed-snow');
+  // convert below: the converted part goes under what is left; above: on top
+  const j = w.vertexAt(-150, 66); st.take(j, 1e9, () => 9, null, {}); w.sand[j] = 0;
+  w.depositAt(j, { 'packed-snow': 10 }); w.depositAt(j, { 'fresh-snow': 20 });
+  const m0 = w.sand[j];
+  assert.equal(st.convert(j, M('fresh-snow'), M('packed-snow'), 5), 5);
+  let col = st.column(j).map(l => l.resource); assert.equal(col[0], 'fresh-snow'); assert.equal(col[1], 'packed-snow');
+  st.take(j, 15, () => 9, null, {}); w.sand[j] -= 15;
+  assert.equal(st.top(j).resource, 'packed-snow');
+  assert.equal(st.convert(j, M('packed-snow'), M('road-ice'), 3, true), 3);
+  assert.equal(st.top(j).resource, 'road-ice'); assert.ok(Math.abs(st.top(j).amount - 3) < 1e-9);
+  assert.ok(Math.abs(w.sand[j] - (m0 - 15)) < 1e-9, 'conversion keeps the mass');
+  // compaction squeezes out slivers so a full stack takes snow again
+  const k = w.vertexAt(-150, 72), L = st.L, b = k * L;
+  for (let s = 0; s < L; s++) { st.amt[b + s] = s % 2 ? 1e-12 : 3; st.mat[b + s] = 1 + (s % 2 ? M('packed-snow') : M('fresh-snow')); }
+  assert.ok(st.cover(k, M('firn'), 2) === 2, 'a stack full of slivers takes new material');
+  // dense saves (most slots changed) round-trip exactly
+  w.accrete('fresh-snow', () => 0.2);
+  const sparse = JSON.parse(JSON.stringify(w.serialize())); assert.ok(!sparse.strata.dense && sparse.strata.ix);
+  const keep = st.amt0; st.amt0 = st.amt0.map(v => v + 1);        // pretend every slot changed
+  const s = JSON.parse(JSON.stringify(w.serialize())); st.amt0 = keep;
+  assert.ok(s.strata.dense && !s.strata.ix, 'a mostly changed world saves densely');
+  const e3 = await engine('snowbound'); e3.world.restore(sparse);
+  for (let i = 0; i < w.NV; i += 41) assert.deepEqual(e3.world.strata.column(i), st.column(i));
+  const e2 = await engine('snowbound'); e2.world.restore(s);
+  for (let i = 0; i < w.NV; i += 37) assert.deepEqual(e2.world.strata.column(i), st.column(i));
+  assert.ok(Math.abs(e2.world.sand[j] - w.sand[j]) < 1e-9);
+});

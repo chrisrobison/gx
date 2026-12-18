@@ -1,0 +1,2253 @@
+{
+ "id": "snowbound",
+ "version": "1.0.0",
+ "title": "Snowbound: The Long Winter",
+ "tagline": "A shovel, a bucket and a contract to keep Main Street open. It has been snowing in Harrow since 1958.",
+ "description": "A first-person snow-clearing game in a mountain town that is losing its long fight with winter.",
+ "seed": 1958,
+ "extensions": [
+  "./extensions/town.js",
+  "./extensions/winter.js",
+  "./extensions/ui.js",
+  "./extensions/assets.js"
+ ],
+ "definitions": {
+  "resources": "./resources.json",
+  "technology": "./technology.json",
+  "recipes": "./recipes.json",
+  "discoveries": "./discoveries.json",
+  "narrative": "./narrative.json",
+  "objectives": "./objectives.json",
+  "automation": "./automation.json"
+ },
+ "economy": {
+  "currency": "dollars",
+  "symbol": "$",
+  "startingBalance": 0
+ },
+ "simulator": {
+  "gateways": true,
+  "automationFloor": 0.2
+ },
+ "systems": {
+  "weather": {
+   "tick": 1,
+   "material": "fresh-snow",
+   "calmPhases": 2,
+   "averageRate": 0.36,
+   "growth": {
+    "perHour": 1.0,
+    "max": 2.4
+   },
+   "quietFlag": "engine-quieted",
+   "quietFactor": 0.45,
+   "ice": {
+    "max": 0.03
+   },
+   "phases": {
+    "clear": {
+     "label": "Clear",
+     "rate": 0,
+     "dur": [
+      70,
+      130
+     ]
+    },
+    "flurries": {
+     "label": "Flurries",
+     "rate": 0.15,
+     "dur": [
+      80,
+      140
+     ]
+    },
+    "snow": {
+     "label": "Snow",
+     "rate": 0.4,
+     "dur": [
+      90,
+      160
+     ]
+    },
+    "heavy": {
+     "label": "Heavy snow",
+     "rate": 0.75,
+     "dur": [
+      80,
+      140
+     ]
+    },
+    "storm": {
+     "label": "Storm",
+     "rate": 1.3,
+     "dur": [
+      70,
+      120
+     ],
+     "wind": 1
+    },
+    "thaw": {
+     "label": "Thaw",
+     "rate": 0,
+     "dur": [
+      40,
+      70
+     ],
+     "thaw": true
+    }
+   },
+   "pattern": [
+    "clear",
+    "flurries",
+    "snow",
+    "clear",
+    "flurries",
+    "snow",
+    "heavy",
+    "clear",
+    "flurries",
+    "snow",
+    "thaw",
+    "clear",
+    "snow",
+    "heavy",
+    "storm",
+    "clear",
+    "flurries",
+    "heavy",
+    "thaw"
+   ]
+  },
+  "contracts": {
+   "clearDepth": 0.06,
+   "openFraction": 0.85,
+   "salt": {
+    "cost": 0.06,
+    "factor": 0.35
+   },
+   "pack": {
+    "threshold": 0.12,
+    "rate": 0.0006
+   },
+   "stormPhases": [
+    "heavy",
+    "storm"
+   ],
+   "contracts": [
+    {
+     "id": "main-street",
+     "road": "main-street",
+     "name": "Main Street",
+     "rate": 0.09,
+     "bonus": 5,
+     "description": "The council's first contract: keep Main Street open.",
+     "town": true,
+     "start": true
+    },
+    {
+     "id": "school-lane",
+     "road": "school-lane",
+     "name": "School Lane",
+     "rate": 0.13,
+     "bonus": 9,
+     "description": "Get the kids to school.",
+     "town": true,
+     "tech": "contracts-school-lane"
+    },
+    {
+     "id": "clinic-drive",
+     "road": "clinic-drive",
+     "name": "Clinic Drive",
+     "rate": 0.16,
+     "bonus": 14,
+     "description": "An ambulance has to get through, always.",
+     "town": true,
+     "tech": "contracts-clinic-drive"
+    },
+    {
+     "id": "reservoir-road",
+     "road": "reservoir-road",
+     "name": "Reservoir Road",
+     "rate": 0.22,
+     "bonus": 22,
+     "description": "The icehouse and the waterworks. Packed snow under the powder.",
+     "town": true,
+     "tech": "contracts-reservoir-road"
+    },
+    {
+     "id": "depot-road",
+     "road": "depot-road",
+     "name": "Depot Road",
+     "rate": 0.29,
+     "bonus": 36,
+     "description": "Freight comes in by rail, when the road to the depot is open. Icy.",
+     "town": true,
+     "tech": "contracts-depot-road"
+    },
+    {
+     "id": "ski-road",
+     "road": "ski-road",
+     "name": "Ski Hill Road",
+     "rate": 0.4,
+     "bonus": 63,
+     "description": "The lodge pays well to keep its customers coming.",
+     "town": true,
+     "tech": "contracts-ski-road"
+    },
+    {
+     "id": "ridge-road",
+     "road": "ridge-road",
+     "name": "Ridge Road",
+     "rate": 0.54,
+     "bonus": 270,
+     "description": "The old road up to the weather station. Nobody has driven it since 1958.",
+     "town": false,
+     "tech": "contracts-ridge-road"
+    },
+    {
+     "id": "pass-road",
+     "road": "pass-road",
+     "name": "Harrow Pass",
+     "rate": 0.72,
+     "bonus": 1080,
+     "description": "The road over the pass. Firn and ice under the powder; the state has given up on it.",
+     "town": false,
+     "tech": "contracts-pass-road"
+    }
+   ]
+  }
+ },
+ "world": {
+  "adapter": "heightfield",
+  "generator": "harrow-valley",
+  "size": 129,
+  "cell": 3.5,
+  "edgeMargin": 4,
+  "materials": [
+   "fresh-snow",
+   "packed-snow",
+   "road-ice",
+   "lake-ice",
+   "firn"
+  ],
+  "layers": 5,
+  "amountPerMeter": 400,
+  "compactLayers": true,
+  "params": {
+   "town": {
+    "roads": [
+     {
+      "id": "main-street",
+      "name": "Main Street",
+      "pts": [
+       [
+        -46,
+        120
+       ],
+       [
+        -10,
+        120
+       ],
+       [
+        20,
+        120
+       ],
+       [
+        52,
+        120
+       ]
+      ],
+      "width": 9,
+      "snow": [
+       [
+        "fresh-snow",
+        0.1
+       ]
+      ]
+     },
+     {
+      "id": "school-lane",
+      "name": "School Lane",
+      "pts": [
+       [
+        -40,
+        116
+       ],
+       [
+        -40,
+        62
+       ]
+      ],
+      "width": 7,
+      "snow": [
+       [
+        "fresh-snow",
+        0.14
+       ]
+      ]
+     },
+     {
+      "id": "clinic-drive",
+      "name": "Clinic Drive",
+      "pts": [
+       [
+        22,
+        124
+       ],
+       [
+        22,
+        174
+       ]
+      ],
+      "width": 7,
+      "snow": [
+       [
+        "fresh-snow",
+        0.16
+       ]
+      ]
+     },
+     {
+      "id": "reservoir-road",
+      "name": "Reservoir Road",
+      "pts": [
+       [
+        -46,
+        120
+       ],
+       [
+        -104,
+        120
+       ],
+       [
+        -114,
+        92
+       ],
+       [
+        -118,
+        66
+       ]
+      ],
+      "width": 7,
+      "snow": [
+       [
+        "fresh-snow",
+        0.24
+       ],
+       [
+        "packed-snow",
+        0.12
+       ]
+      ]
+     },
+     {
+      "id": "depot-road",
+      "name": "Depot Road",
+      "pts": [
+       [
+        62,
+        124
+       ],
+       [
+        84,
+        148
+       ],
+       [
+        104,
+        164
+       ]
+      ],
+      "width": 8,
+      "snow": [
+       [
+        "fresh-snow",
+        0.2
+       ],
+       [
+        "packed-snow",
+        0.16
+       ],
+       [
+        "road-ice",
+        0.03
+       ]
+      ]
+     },
+     {
+      "id": "ski-road",
+      "name": "Ski Hill Road",
+      "pts": [
+       [
+        52,
+        120
+       ],
+       [
+        104,
+        120
+       ],
+       [
+        134,
+        113
+       ],
+       [
+        160,
+        106
+       ]
+      ],
+      "width": 8,
+      "snow": [
+       [
+        "fresh-snow",
+        0.25
+       ],
+       [
+        "packed-snow",
+        0.2
+       ]
+      ]
+     },
+     {
+      "id": "ridge-road",
+      "name": "Ridge Road",
+      "pts": [
+       [
+        -40,
+        62
+       ],
+       [
+        -58,
+        30
+       ],
+       [
+        -84,
+        -12
+       ],
+       [
+        -106,
+        -56
+       ],
+       [
+        -122,
+        -92
+       ]
+      ],
+      "width": 6,
+      "snow": [
+       [
+        "fresh-snow",
+        0.4
+       ],
+       [
+        "packed-snow",
+        0.45
+       ]
+      ]
+     },
+     {
+      "id": "pass-road",
+      "name": "Harrow Pass",
+      "pts": [
+       [
+        30,
+        116
+       ],
+       [
+        30,
+        60
+       ],
+       [
+        22,
+        0
+       ],
+       [
+        28,
+        -70
+       ],
+       [
+        34,
+        -140
+       ],
+       [
+        40,
+        -194
+       ]
+      ],
+      "width": 8,
+      "snow": [
+       [
+        "fresh-snow",
+        0.45
+       ],
+       [
+        "packed-snow",
+        0.55
+       ],
+       [
+        "firn",
+        0.4
+       ],
+       [
+        "road-ice",
+        0.05
+       ]
+      ]
+     }
+    ],
+    "rail": {
+     "pts": [
+      [
+       104,
+       172
+      ],
+      [
+       124,
+       110
+      ],
+      [
+       132,
+       40
+      ],
+      [
+       128,
+       -20
+      ]
+     ],
+     "width": 6,
+     "snow": [
+      [
+       "fresh-snow",
+       0.4
+      ],
+      [
+       "packed-snow",
+       1.2
+      ]
+     ]
+    },
+    "sites": {
+     "car": [
+      -33,
+      133
+     ],
+     "station": [
+      -124,
+      -98
+     ],
+     "rotary": [
+      128,
+      -14
+     ],
+     "ring": [
+      -150,
+      30
+     ],
+     "summit": [
+      40,
+      -204
+     ],
+     "spawn": [
+      -14,
+      122
+     ]
+    },
+    "lake": {
+     "x": -150,
+     "z": 30,
+     "r": 34,
+     "ice": 0.6
+    },
+    "ski": {
+     "x": 172,
+     "z": 96,
+     "r": 70
+    },
+    "benches": [
+     {
+      "x": -124,
+      "z": -100,
+      "r": 12
+     },
+     {
+      "x": 40,
+      "z": -206,
+      "r": 16
+     },
+     {
+      "x": 170,
+      "z": 98,
+      "r": 12
+     }
+    ],
+    "lots": [
+     {
+      "x": -6,
+      "z": 98,
+      "w": 15.0,
+      "d": 12.0
+     },
+     {
+      "x": 14,
+      "z": 100,
+      "w": 12.0,
+      "d": 10.0
+     },
+     {
+      "x": -86,
+      "z": 106,
+      "w": 9.0,
+      "d": 8.0
+     },
+     {
+      "x": -68,
+      "z": 105,
+      "w": 10.0,
+      "d": 9.0
+     },
+     {
+      "x": -24,
+      "z": 106,
+      "w": 9.5,
+      "d": 8.5
+     },
+     {
+      "x": 48,
+      "z": 106,
+      "w": 8.0,
+      "d": 8.0
+     },
+     {
+      "x": 66,
+      "z": 106,
+      "w": 9.0,
+      "d": 8.0
+     },
+     {
+      "x": 86,
+      "z": 105,
+      "w": 10.0,
+      "d": 9.0
+     },
+     {
+      "x": -84,
+      "z": 142,
+      "w": 10.0,
+      "d": 16.0
+     },
+     {
+      "x": -62,
+      "z": 134,
+      "w": 8.0,
+      "d": 8.0
+     },
+     {
+      "x": -48,
+      "z": 134,
+      "w": 9.0,
+      "d": 8.0
+     },
+     {
+      "x": -28,
+      "z": 134,
+      "w": 9.5,
+      "d": 8.5
+     },
+     {
+      "x": -8,
+      "z": 135,
+      "w": 10.0,
+      "d": 9.0
+     },
+     {
+      "x": 6,
+      "z": 134,
+      "w": 9.0,
+      "d": 8.0
+     },
+     {
+      "x": 46,
+      "z": 144,
+      "w": 18.0,
+      "d": 14.0
+     },
+     {
+      "x": 58,
+      "z": 166,
+      "w": 9.0,
+      "d": 9.0
+     },
+     {
+      "x": -22,
+      "z": 156,
+      "w": 7.0,
+      "d": 7.0
+     },
+     {
+      "x": -40,
+      "z": 50,
+      "w": 14.0,
+      "d": 10.0
+     },
+     {
+      "x": 22,
+      "z": 184,
+      "w": 12.0,
+      "d": 10.0
+     },
+     {
+      "x": 96,
+      "z": 180,
+      "w": 16.0,
+      "d": 9.0
+     },
+     {
+      "x": -112,
+      "z": 50,
+      "w": 16.0,
+      "d": 9.0
+     },
+     {
+      "x": 172,
+      "z": 98,
+      "w": 12.0,
+      "d": 14.0
+     },
+     {
+      "x": 34,
+      "z": 132,
+      "w": 6.0,
+      "d": 5.0
+     },
+     {
+      "x": 96,
+      "z": 94,
+      "w": 12.0,
+      "d": 12.0
+     },
+     {
+      "x": 74,
+      "z": 188,
+      "w": 14.0,
+      "d": 11.0
+     }
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "box": [
+     -12.5,
+     93.0,
+     0.5,
+     103.0
+    ]
+   },
+   {
+    "box": [
+     9.0,
+     96.0,
+     19.0,
+     104.0
+    ]
+   },
+   {
+    "box": [
+     -89.5,
+     103.0,
+     -82.5,
+     109.0
+    ]
+   },
+   {
+    "box": [
+     -72.0,
+     101.5,
+     -64.0,
+     108.5
+    ]
+   },
+   {
+    "box": [
+     -27.75,
+     102.75,
+     -20.25,
+     109.25
+    ]
+   },
+   {
+    "box": [
+     45.0,
+     103.0,
+     51.0,
+     109.0
+    ]
+   },
+   {
+    "box": [
+     62.5,
+     103.0,
+     69.5,
+     109.0
+    ]
+   },
+   {
+    "box": [
+     82.0,
+     101.5,
+     90.0,
+     108.5
+    ]
+   },
+   {
+    "box": [
+     -88.0,
+     135.0,
+     -80.0,
+     149.0
+    ]
+   },
+   {
+    "box": [
+     -65.0,
+     131.0,
+     -59.0,
+     137.0
+    ]
+   },
+   {
+    "box": [
+     -51.5,
+     131.0,
+     -44.5,
+     137.0
+    ]
+   },
+   {
+    "box": [
+     -31.75,
+     130.75,
+     -24.25,
+     137.25
+    ]
+   },
+   {
+    "box": [
+     -12.0,
+     131.5,
+     -4.0,
+     138.5
+    ]
+   },
+   {
+    "box": [
+     2.5,
+     131.0,
+     9.5,
+     137.0
+    ]
+   },
+   {
+    "box": [
+     38.0,
+     138.0,
+     54.0,
+     150.0
+    ]
+   },
+   {
+    "box": [
+     54.5,
+     162.5,
+     61.5,
+     169.5
+    ]
+   },
+   {
+    "box": [
+     -24.5,
+     153.5,
+     -19.5,
+     158.5
+    ]
+   },
+   {
+    "box": [
+     -46.0,
+     46.0,
+     -34.0,
+     54.0
+    ]
+   },
+   {
+    "box": [
+     17.0,
+     180.0,
+     27.0,
+     188.0
+    ]
+   },
+   {
+    "box": [
+     89.0,
+     176.5,
+     103.0,
+     183.5
+    ]
+   },
+   {
+    "box": [
+     -119.0,
+     46.5,
+     -105.0,
+     53.5
+    ]
+   },
+   {
+    "box": [
+     167.0,
+     92.0,
+     177.0,
+     104.0
+    ]
+   },
+   {
+    "box": [
+     32.0,
+     130.5,
+     36.0,
+     133.5
+    ]
+   },
+   {
+    "box": [
+     91.0,
+     89.0,
+     101.0,
+     99.0
+    ]
+   },
+   {
+    "box": [
+     68.0,
+     183.5,
+     80.0,
+     192.5
+    ]
+   }
+  ]
+ },
+ "player": {
+  "controller": "ground",
+  "spawn": [
+   -14,
+   0,
+   122
+  ],
+  "yaw": 1.5,
+  "pitch": -0.5,
+  "stats": {
+   "capacity": 20,
+   "extractionAmount": 5,
+   "extractionInterval": 0.45,
+   "extractionRadius": 0.7,
+   "reach": 4,
+   "movementSpeed": 5,
+   "scanRange": 30,
+   "eyeHeight": 1.65,
+   "packPower": 0,
+   "icePower": 0,
+   "throwDistance": 2.2,
+   "forecast": 0,
+   "radarRange": 0,
+   "saltDuration": 150,
+   "saltCost": 1,
+   "contractPay": 1,
+   "melterLines": 0,
+   "collectibleSlots": 6
+  },
+  "inventory": {
+   "rules": [
+    {
+     "type": "mass",
+     "stat": "capacity"
+    }
+   ]
+  },
+  "startingTech": [
+   "extraction-snow-shovel",
+   "transport-bucket",
+   "forecast-sky"
+  ]
+ },
+ "stats": {
+  "capacity": {
+   "label": "Carry",
+   "unit": "kg"
+  },
+  "extractionAmount": {
+   "label": "Per scoop",
+   "unit": "kg"
+  },
+  "extractionInterval": {
+   "label": "Scoop time",
+   "unit": "s"
+  },
+  "extractionRadius": {
+   "label": "Blade width",
+   "unit": "m"
+  },
+  "movementSpeed": {
+   "label": "Speed",
+   "unit": "m/s"
+  },
+  "reach": {
+   "label": "Reach",
+   "unit": "m"
+  },
+  "throwDistance": {
+   "label": "Throws snow",
+   "unit": "m"
+  },
+  "packPower": {
+   "label": "Cuts packed snow"
+  },
+  "icePower": {
+   "label": "Cuts ice"
+  },
+  "forecast": {
+   "label": "Forecast"
+  },
+  "radarRange": {
+   "label": "Radar range",
+   "unit": "m"
+  },
+  "saltDuration": {
+   "label": "Salt lasts",
+   "unit": "s"
+  },
+  "saltCost": {
+   "label": "Salt price"
+  },
+  "contractPay": {
+   "label": "Contract rates"
+  },
+  "melterLines": {
+   "label": "Extra melters"
+  },
+  "agentSpeed": {
+   "label": "Machine speed"
+  },
+  "agentCapacity": {
+   "label": "Machine load"
+  },
+  "agentYield": {
+   "label": "Machine bite"
+  },
+  "agentRate": {
+   "label": "Machine pace"
+  },
+  "sellPrice": {
+   "label": "Price paid"
+  }
+ },
+ "presentation": {
+  "environment": "snow",
+  "sun": [
+   0.35,
+   0.42,
+   0.84
+  ],
+  "sunColor": [
+   1,
+   0.95,
+   0.88
+  ],
+  "ambientSky": [
+   0.66,
+   0.74,
+   0.88
+  ],
+  "ambientGround": [
+   0.82,
+   0.84,
+   0.9
+  ],
+  "fog": [
+   0.82,
+   0.86,
+   0.92
+  ],
+  "fogDensity": 0.0034,
+  "far": 2200,
+  "fov": 72,
+  "sky": {
+   "type": "gradient",
+   "zenith": [
+    0.48,
+    0.6,
+    0.78
+   ],
+   "clouds": true
+  },
+  "titleCamera": {
+   "center": [
+    -10,
+    6,
+    120
+   ],
+   "radius": 80,
+   "height": 34,
+   "speed": 0.03,
+   "look": [
+    0,
+    0,
+    100
+   ],
+   "pitch": -0.3
+  },
+  "terrain": {
+   "grassCenter": [
+    9999,
+    9999
+   ],
+   "grassRadius": 0,
+   "sand": [
+    0.95,
+    0.97,
+    1
+   ],
+   "rock": [
+    0.5,
+    0.5,
+    0.53
+   ],
+   "rock2": [
+    0.42,
+    0.43,
+    0.46
+   ],
+   "grass": [
+    0.95,
+    0.97,
+    1
+   ],
+   "outerRing": true,
+   "outerMaterial": "fresh-snow",
+   "ripple": 0.018,
+   "cracks": 0.05,
+   "coverDepth": 0.1,
+   "materials": {
+    "fresh-snow": [
+     0.95,
+     0.97,
+     1
+    ],
+    "packed-snow": [
+     0.84,
+     0.87,
+     0.93
+    ],
+    "road-ice": [
+     0.62,
+     0.74,
+     0.84
+    ],
+    "lake-ice": [
+     0.56,
+     0.74,
+     0.86
+    ],
+    "firn": [
+     0.8,
+     0.84,
+     0.9
+    ]
+   }
+  },
+  "map": {
+   "background": "#eef3f8"
+  },
+  "glints": {
+   "collectible": [
+    1,
+    0.6,
+    0.5
+   ],
+   "rare": [
+    1,
+    0.85,
+    0.4
+   ],
+   "artifact": [
+    0.6,
+    0.9,
+    1
+   ]
+  },
+  "particles": {
+   "sand": [
+    0.97,
+    0.98,
+    1
+   ],
+   "treasure": [
+    1,
+    0.85,
+    0.4
+   ]
+  },
+  "markers": {
+   "structure": "#203048",
+   "artifact": "#2a6a8a"
+  },
+  "decorDistance": 360,
+  "emitters": [
+   {
+    "kind": "smoke",
+    "position": [
+     -11,
+     13,
+     95
+    ],
+    "interval": 0.4,
+    "spread": 0.3,
+    "size": 0.6,
+    "alpha": 0.25
+   },
+   {
+    "kind": "smoke",
+    "position": [
+     60.5,
+     7.5,
+     165
+    ],
+    "interval": 0.15,
+    "spread": 0.6,
+    "size": 1.4,
+    "alpha": 0.35,
+    "color": [
+     0.92,
+     0.94,
+     0.98
+    ]
+   },
+   {
+    "kind": "mist",
+    "site": "summit",
+    "offset": [
+     0,
+     4,
+     0
+    ],
+    "spread": 14,
+    "height": 6,
+    "rate": 0.7,
+    "size": 1.4,
+    "alpha": 0.3,
+    "color": [
+     0.85,
+     0.95,
+     1
+    ],
+    "when": {
+     "discovery": "summit-engine",
+     "state": "exposed"
+    }
+   }
+  ]
+ },
+ "buildings": [
+  {
+   "asset": "town-hall",
+   "position": [
+    -6,
+    0,
+    98
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "mercantile",
+   "position": [
+    14,
+    0,
+    100
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "house-a",
+   "position": [
+    -86,
+    0,
+    106
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "house-b",
+   "position": [
+    -68,
+    0,
+    105
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "house-d",
+   "position": [
+    -24,
+    0,
+    106
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "house-c",
+   "position": [
+    48,
+    0,
+    106
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "house-a",
+   "position": [
+    66,
+    0,
+    106
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "house-b",
+   "position": [
+    86,
+    0,
+    105
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "church",
+   "position": [
+    -84,
+    0,
+    142
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ]
+  },
+  {
+   "asset": "house-c",
+   "position": [
+    -62,
+    0,
+    134
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ]
+  },
+  {
+   "asset": "house-a",
+   "position": [
+    -48,
+    0,
+    134
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ]
+  },
+  {
+   "asset": "house-d",
+   "position": [
+    -28,
+    0,
+    134
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ]
+  },
+  {
+   "asset": "house-b",
+   "position": [
+    -8,
+    0,
+    135
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ]
+  },
+  {
+   "asset": "house-a",
+   "position": [
+    6,
+    0,
+    134
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ]
+  },
+  {
+   "asset": "garage",
+   "position": [
+    46,
+    0,
+    144
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ]
+  },
+  {
+   "asset": "melter",
+   "position": [
+    58,
+    0,
+    166
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "water-tower",
+   "position": [
+    -22,
+    0,
+    156
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "school",
+   "position": [
+    -40,
+    0,
+    50
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "clinic",
+   "position": [
+    22,
+    0,
+    184
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ]
+  },
+  {
+   "asset": "depot-station",
+   "position": [
+    96,
+    0,
+    180
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ]
+  },
+  {
+   "asset": "icehouse",
+   "position": [
+    -112,
+    0,
+    50
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    1.5708,
+    0
+   ]
+  },
+  {
+   "asset": "ski-lodge",
+   "position": [
+    172,
+    0,
+    98
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    -1.5708,
+    0
+   ]
+  },
+  {
+   "asset": "fuel-pump",
+   "position": [
+    34,
+    0,
+    132
+   ],
+   "onBedrock": true,
+   "when": {
+    "tech": "crews-plow-crew"
+   }
+  },
+  {
+   "asset": "salt-shed",
+   "position": [
+    96,
+    0,
+    94
+   ],
+   "onBedrock": true,
+   "when": {
+    "tech": "salt-salt-shed"
+   }
+  },
+  {
+   "asset": "plow-shed",
+   "position": [
+    74,
+    0,
+    188
+   ],
+   "onBedrock": true,
+   "rotation": [
+    0,
+    3.1416,
+    0
+   ],
+   "when": {
+    "agents": "plow-crew",
+    "gte": 1
+   }
+  },
+  {
+   "asset": "snow-gauge",
+   "position": [
+    -2,
+    0,
+    110
+   ],
+   "onBedrock": true
+  },
+  {
+   "asset": "ski-lift",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "asset": "buried-car",
+   "discovery": "buried-car",
+   "onBedrock": true
+  },
+  {
+   "asset": "weather-station",
+   "discovery": "weather-station",
+   "onBedrock": true
+  },
+  {
+   "asset": "rotary-plow",
+   "discovery": "rotary-plow",
+   "onBedrock": true,
+   "rotation": [
+    0,
+    0.1,
+    0
+   ]
+  },
+  {
+   "asset": "stone-ring",
+   "discovery": "stone-ring",
+   "onBedrock": true
+  },
+  {
+   "asset": "ring-glow",
+   "discovery": "stone-ring",
+   "onBedrock": true,
+   "when": {
+    "discovery": "stone-ring",
+    "state": "understood"
+   },
+   "emissive": [
+    0.4,
+    0.8,
+    1
+   ],
+   "pulse": {
+    "speed": 0.7
+   },
+   "alpha": 0.7
+  },
+  {
+   "asset": "summit-engine",
+   "discovery": "summit-engine",
+   "onBedrock": true,
+   "when": {
+    "discovery": "summit-engine",
+    "state": "exposed"
+   }
+  },
+  {
+   "asset": "engine-glow",
+   "discovery": "summit-engine",
+   "onBedrock": true,
+   "when": {
+    "discovery": "summit-engine",
+    "state": "investigated"
+   },
+   "emissive": [
+    0.5,
+    0.85,
+    1
+   ],
+   "pulse": {
+    "speed": 1.1
+   },
+   "alpha": 0.6
+  },
+  {
+   "asset": "ida-cache",
+   "discovery": "ida-cache",
+   "onBedrock": true
+  }
+ ],
+ "ui": {
+  "theme": {
+   "accent": "#b8322a",
+   "accentDark": "#7c1f19",
+   "panel": "rgba(18,28,44,.78)",
+   "ink": "#f4f7fb",
+   "card": "#f3f6fa",
+   "cardInk": "#1c2a3c",
+   "gold": "#ffcf5a",
+   "glass": "#bfe0f4",
+   "soft": "#dfe8f1",
+   "line": "#b9c8d8",
+   "good": "#2f8a5a",
+   "font": "Source Sans 3",
+   "display": "Oswald",
+   "fontsUrl": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@500;700;800;900&display=swap",
+   "titleGradient": "linear-gradient(180deg,rgba(220,235,250,0) 30%,rgba(16,26,42,.7))",
+   "titleShadow": "0 3px 0 #7c1f19,0 10px 30px rgba(10,20,40,.5)",
+   "titleColor": "#ffffff",
+   "titleAccent": "#ffcf5a"
+  },
+  "title": {
+   "heading": [
+    "Snowbound",
+    "The Long Winter"
+   ],
+   "button": "Grab a shovel",
+   "continue": "Back to work"
+  },
+  "pauseText": "The snow keeps falling while you are away.",
+  "terms": {
+   "extract": "shovel",
+   "full": "{carry} full! Take it to the ski hill or the melter, tip it out (G), or press F to throw snow instead",
+   "aim": "Aim at the snow in front of you",
+   "empty": "Nothing left to shovel here",
+   "blocked": "Too hard for your blade",
+   "storage": "In the yard",
+   "journal": "Notebook",
+   "shop": "Garage",
+   "returnHome": "Garage",
+   "perAction": "per scoop",
+   "cargo": "Load",
+   "touchPrimary": "SHOVEL",
+   "upgradesTab": "Garage",
+   "researchTab": "Town hall",
+   "processingTab": "Yard",
+   "marketTab": "Mercantile",
+   "walletLabel": "Cash",
+   "menu": "Menu",
+   "revealed": "Something is under the snow",
+   "revealedSub": "Dig it out.",
+   "glint": "Something in the snow. Shovel right on top of it!",
+   "outOfRange": "Too far from the garage",
+   "floaterUnit": " kg",
+   "storageEmpty": "Nothing in the yard yet."
+  },
+  "hud": {
+   "carrySlot": "carry",
+   "toolSlot": "tool",
+   "rideSlot": "carry",
+   "goal": "economic-victory",
+   "home": "garage",
+   "homeLabel": "Garage",
+   "homeArrowDistance": 40,
+   "siteLabelRange": 80,
+   "storage": [
+    {
+     "resource": "meltwater",
+     "label": "Meltwater"
+    },
+    {
+     "resource": "groomed-snow",
+     "label": "Ski snow"
+    },
+    {
+     "resource": "ice-blocks",
+     "label": "Ice blocks"
+    }
+   ],
+   "labels": [
+    {
+     "facility": "garage",
+     "text": "Garage",
+     "height": 7.5
+    },
+    {
+     "facility": "town-hall",
+     "text": "Town hall",
+     "height": 14
+    },
+    {
+     "facility": "mercantile",
+     "text": "Mercantile",
+     "height": 8
+    },
+    {
+     "facility": "melter",
+     "text": "Snow melter",
+     "height": 6
+    },
+    {
+     "facility": "ski-hill",
+     "text": "Ski hill",
+     "height": 11
+    },
+    {
+     "facility": "icehouse",
+     "text": "Icehouse",
+     "height": 7
+    }
+   ]
+  },
+  "tabs": [
+   "upgrades",
+   "research",
+   "contracts",
+   "weather",
+   "processing",
+   "market",
+   "journal",
+   "goals",
+   "settings"
+  ],
+  "itemStats": {
+   "tool": [
+    "extractionAmount",
+    "throwDistance",
+    "packPower",
+    "icePower"
+   ],
+   "carry": [
+    "capacity",
+    "movementSpeed"
+   ],
+   "forecast": [
+    "forecast",
+    "radarRange"
+   ]
+  },
+  "glyphs": {
+   "five-dots": "M12 4a1.6 1.6 0 1 0 0.01 0M19.6 9.5a1.6 1.6 0 1 0 0.01 0M16.7 18.5a1.6 1.6 0 1 0 0.01 0M7.3 18.5a1.6 1.6 0 1 0 0.01 0M4.4 9.5a1.6 1.6 0 1 0 0.01 0",
+   "car": "M3 15h18v-3l-3-4H7l-3 4zM7 15a2 2 0 1 0 0.01 0M17 15a2 2 0 1 0 0.01 0",
+   "gauge": "M12 4a8 8 0 1 0 0.01 0M12 12l4-4M12 6v1M6 12h1M17 12h1",
+   "train": "M5 18V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v11M5 13h14M8 18l-2 3M16 18l2 3M9 8h6",
+   "ledger": "M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM8 8h8M8 11h8M8 14h5",
+   "eye": "M3 12c3-5 15-5 18 0c-3 5-15 5-18 0zM12 9.5a2.5 2.5 0 1 0 0.01 0"
+  },
+  "tutorial": [
+   {
+    "when": {
+     "not": {
+      "counter": "snow:cleared",
+      "gte": 10
+     }
+    },
+    "text": "Look at the snow on Main Street and hold the mouse button to shovel it. Your shovel throws it off the road.",
+    "textTouch": "Look at the snow on Main Street and hold SHOVEL. Your shovel throws it off the road."
+   },
+   {
+    "when": {
+     "not": {
+      "counter": "contracts:earned",
+      "gte": 4
+     }
+    },
+    "text": "The council pays for every kilo you move off Main Street. Keep going: the Main Street bar on the left shows how clear it is."
+   },
+   {
+    "when": {
+     "not": {
+      "tech": "extraction-wide-pusher"
+     }
+    },
+    "text": "Walk to the Garage (east along Main Street) and press E to buy the wide pusher",
+    "textTouch": "Walk to the Garage (east along Main Street) and tap USE to buy the wide pusher"
+   },
+   {
+    "when": {
+     "not": {
+      "counter": "open:main-street",
+      "gte": 1
+     }
+    },
+    "text": "Open Main Street: get it 85% clear and the council pays a bonus every minute it stays open. The map shows roads red, yellow or green."
+   },
+   {
+    "when": {
+     "not": {
+      "tech": "contracts-school-lane"
+     }
+    },
+    "text": "Sign another road at the Town hall (E): more roads, more pay"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "counter": "ice:formed",
+       "gte": 1
+      },
+      {
+       "not": {
+        "tech": "extraction-steel-scoop"
+       }
+      }
+     ]
+    },
+    "text": "Ice! A plastic shovel will not touch it. Buy the steel scoop and chipper at the garage."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "flag": "ability:salt"
+      },
+      {
+       "not": {
+        "counter": "salt:spread",
+        "gte": 1
+       }
+      }
+     ]
+    },
+    "text": "Press T on a road to salt it before the next storm: less snow sticks and none of it packs or freezes",
+    "textTouch": "Tap SALT on a road before the next storm"
+   },
+   {
+    "when": {
+     "not": {
+      "tech": "forecast-barometer"
+     }
+    },
+    "text": "A barometer at the garage tells you when the next storm is coming"
+   }
+  ]
+ },
+ "audio": {
+  "sounds": {
+   "shovel": [
+    {
+     "burst": 1800,
+     "q": 0.9,
+     "dur": 0.14,
+     "gain": 0.2,
+     "jitter": 400
+    },
+    {
+     "burst": 4200,
+     "q": 1.5,
+     "dur": 0.08,
+     "gain": 0.05,
+     "delay": 0.05
+    }
+   ],
+   "chip": [
+    {
+     "tone": 2400,
+     "dur": 0.06,
+     "wave": "triangle",
+     "gain": 0.07,
+     "to": 1900
+    },
+    {
+     "burst": 2800,
+     "q": 1.4,
+     "dur": 0.12,
+     "gain": 0.18,
+     "delay": 0.02
+    }
+   ],
+   "blower": [
+    {
+     "burst": 900,
+     "q": 0.7,
+     "dur": 0.28,
+     "gain": 0.2,
+     "to": 2200
+    },
+    {
+     "burst": 3500,
+     "q": 1,
+     "dur": 0.2,
+     "gain": 0.06,
+     "delay": 0.05
+    }
+   ],
+   "plow": [
+    {
+     "burst": 380,
+     "q": 0.8,
+     "dur": 0.4,
+     "gain": 0.26,
+     "filter": "lowpass",
+     "to": 900
+    },
+    {
+     "burst": 1800,
+     "q": 0.8,
+     "dur": 0.3,
+     "gain": 0.08,
+     "delay": 0.08
+    }
+   ],
+   "rotary": [
+    {
+     "burst": 600,
+     "q": 0.6,
+     "dur": 0.45,
+     "gain": 0.28,
+     "to": 2600
+    },
+    {
+     "tone": 70,
+     "dur": 0.4,
+     "wave": "sawtooth",
+     "gain": 0.04
+    }
+   ],
+   "step": [
+    {
+     "burst": 1400,
+     "jitter": 400,
+     "q": 1.2,
+     "dur": 0.09,
+     "gain": 0.06,
+     "filter": "bandpass"
+    },
+    {
+     "burst": 3600,
+     "q": 2,
+     "dur": 0.04,
+     "gain": 0.025,
+     "delay": 0.03
+    }
+   ],
+   "deposit": [
+    {
+     "burst": 900,
+     "q": 0.5,
+     "dur": 0.7,
+     "gain": 0.2,
+     "filter": "bandpass",
+     "to": 2400
+    }
+   ],
+   "salt": [
+    {
+     "burst": 5200,
+     "q": 0.8,
+     "dur": 0.7,
+     "gain": 0.08,
+     "filter": "highpass"
+    },
+    {
+     "burst": 2600,
+     "q": 1.2,
+     "dur": 0.5,
+     "gain": 0.05,
+     "delay": 0.1
+    }
+   ],
+   "sell": [
+    {
+     "burst": 5200,
+     "q": 3,
+     "dur": 0.08,
+     "gain": 0.08,
+     "filter": "highpass"
+    },
+    {
+     "tone": 1760,
+     "dur": 0.12,
+     "wave": "triangle",
+     "gain": 0.08,
+     "delay": 0.06
+    },
+    {
+     "tone": 2637,
+     "dur": 0.45,
+     "wave": "triangle",
+     "gain": 0.1,
+     "delay": 0.14
+    }
+   ],
+   "buy": [
+    {
+     "tone": 392,
+     "dur": 0.18,
+     "wave": "triangle",
+     "gain": 0.13
+    },
+    {
+     "tone": 494,
+     "dur": 0.18,
+     "wave": "triangle",
+     "gain": 0.13,
+     "delay": 0.08
+    },
+    {
+     "tone": 587,
+     "dur": 0.3,
+     "wave": "triangle",
+     "gain": 0.13,
+     "delay": 0.16
+    }
+   ],
+   "find": [
+    {
+     "tone": 784,
+     "dur": 0.2,
+     "wave": "triangle",
+     "gain": 0.12
+    },
+    {
+     "tone": 1175,
+     "dur": 0.3,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.08
+    }
+   ],
+   "find-rare": [
+    {
+     "tone": 587,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.13
+    },
+    {
+     "tone": 784,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.13,
+     "delay": 0.09
+    },
+    {
+     "tone": 1175,
+     "dur": 0.5,
+     "wave": "triangle",
+     "gain": 0.13,
+     "delay": 0.18
+    }
+   ],
+   "full": [
+    {
+     "tone": 196,
+     "dur": 0.18,
+     "wave": "square",
+     "gain": 0.05,
+     "to": 140
+    }
+   ],
+   "dump": [
+    {
+     "burst": 700,
+     "q": 0.6,
+     "dur": 0.5,
+     "gain": 0.2,
+     "filter": "lowpass",
+     "to": 250
+    }
+   ],
+   "machine": [
+    {
+     "burst": 160,
+     "q": 0.7,
+     "dur": 0.3,
+     "gain": 0.1,
+     "filter": "lowpass"
+    }
+   ],
+   "discovery": [
+    {
+     "tone": 262,
+     "dur": 0.5,
+     "wave": "triangle",
+     "gain": 0.11
+    },
+    {
+     "tone": 311,
+     "dur": 0.5,
+     "wave": "triangle",
+     "gain": 0.11,
+     "delay": 0.14
+    },
+    {
+     "tone": 392,
+     "dur": 0.5,
+     "wave": "triangle",
+     "gain": 0.11,
+     "delay": 0.28
+    },
+    {
+     "tone": 466,
+     "dur": 0.9,
+     "wave": "triangle",
+     "gain": 0.1,
+     "delay": 0.42
+    }
+   ],
+   "journal": [
+    {
+     "burst": 4000,
+     "q": 0.6,
+     "dur": 0.25,
+     "gain": 0.05,
+     "to": 2000
+    },
+    {
+     "tone": 880,
+     "dur": 0.3,
+     "wave": "sine",
+     "gain": 0.05,
+     "delay": 0.15
+    }
+   ],
+   "beep": [
+    {
+     "tone": 1900,
+     "dur": 0.05,
+     "wave": "sine",
+     "gain": 0.05
+    }
+   ]
+  },
+  "loops": {
+   "wind": {
+    "noise": "lowpass",
+    "f": 480,
+    "q": 0.5
+   },
+   "gale": {
+    "noise": "bandpass",
+    "f": 900,
+    "q": 0.8
+   },
+   "motor": {
+    "osc": "sawtooth",
+    "f": 70,
+    "lowpass": 480
+   },
+   "engine": {
+    "osc": "sawtooth",
+    "f": 55,
+    "lowpass": 320
+   },
+   "diesel": {
+    "osc": "sawtooth",
+    "f": 44,
+    "lowpass": 260
+   },
+   "drill": {
+    "osc": "square",
+    "f": 92,
+    "lowpass": 700
+   },
+   "hum": {
+    "osc": "sine",
+    "f": 120,
+    "lowpass": 1600
+   }
+  },
+  "ambient": "wind"
+ },
+ "controls": [
+  [
+   "W A S D",
+   "walk"
+  ],
+  [
+   "Mouse",
+   "look"
+  ],
+  [
+   "Hold click",
+   "shovel"
+  ],
+  [
+   "F",
+   "throw / load"
+  ],
+  [
+   "T",
+   "salt the road"
+  ],
+  [
+   "G",
+   "tip out your load"
+  ],
+  [
+   "E",
+   "garage / town hall"
+  ],
+  [
+   "J",
+   "notebook"
+  ],
+  [
+   "Shift",
+   "run"
+  ],
+  [
+   "M",
+   "mute"
+  ]
+ ]
+}

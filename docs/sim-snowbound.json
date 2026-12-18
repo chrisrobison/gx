@@ -1,0 +1,8296 @@
+[
+ {
+  "game": "snowbound",
+  "title": "Snowbound: The Long Winter",
+  "strategy": "cheapest",
+  "description": "Buy the cheapest available upgrade whenever it is affordable.",
+  "seed": 1958,
+  "simulated": 16366,
+  "wallMs": 14606,
+  "completed": true,
+  "completionTime": 16341.28668564257,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 111,
+    "id": "transport-sled",
+    "name": "Sled",
+    "level": 1
+   },
+   {
+    "t": 111,
+    "id": "extraction-wide-pusher",
+    "name": "Wide pusher",
+    "level": 1
+   },
+   {
+    "t": 207,
+    "id": "contracts-school-lane",
+    "name": "Contract: School Lane",
+    "level": 1
+   },
+   {
+    "t": 207,
+    "id": "forecast-barometer",
+    "name": "Barometer",
+    "level": 1
+   },
+   {
+    "t": 488,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 1
+   },
+   {
+    "t": 586,
+    "id": "salt-salt-bags",
+    "name": "Rock salt",
+    "level": 1
+   },
+   {
+    "t": 914,
+    "id": "transport-toboggan",
+    "name": "Toboggan",
+    "level": 1
+   },
+   {
+    "t": 1284,
+    "id": "extraction-steel-scoop",
+    "name": "Steel scoop and chipper",
+    "level": 1
+   },
+   {
+    "t": 1284,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 2
+   },
+   {
+    "t": 1476,
+    "id": "contracts-clinic-drive",
+    "name": "Contract: Clinic Drive",
+    "level": 1
+   },
+   {
+    "t": 1706,
+    "id": "town-snowshoes",
+    "name": "Snowshoes and crampons",
+    "level": 1
+   },
+   {
+    "t": 1706,
+    "id": "contracts-gazette",
+    "name": "An advert in the Gazette",
+    "level": 1
+   },
+   {
+    "t": 1892,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 3
+   },
+   {
+    "t": 1985,
+    "id": "forecast-weather-radio",
+    "name": "Weather radio",
+    "level": 1
+   },
+   {
+    "t": 2362,
+    "id": "contracts-reservoir-road",
+    "name": "Contract: Reservoir Road",
+    "level": 1
+   },
+   {
+    "t": 2853,
+    "id": "extraction-snowblower",
+    "name": "Snowblower",
+    "level": 1
+   },
+   {
+    "t": 2970,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 1
+   },
+   {
+    "t": 2970,
+    "id": "salt-spreader",
+    "name": "Walk-behind spreader",
+    "level": 1
+   },
+   {
+    "t": 3248,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 4
+   },
+   {
+    "t": 3248,
+    "id": "forecast-ida-notes",
+    "name": "Ida's notes",
+    "level": 1
+   },
+   {
+    "t": 3491,
+    "id": "contracts-depot-road",
+    "name": "Contract: Depot Road",
+    "level": 1
+   },
+   {
+    "t": 3719,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 2
+   },
+   {
+    "t": 3719,
+    "id": "crews-night-shift",
+    "name": "Night shift",
+    "level": 1
+   },
+   {
+    "t": 3815,
+    "id": "science-barograph",
+    "name": "Read Ida's barograph",
+    "level": 1
+   },
+   {
+    "t": 4067,
+    "id": "transport-atv-trailer",
+    "name": "Quad and trailer",
+    "level": 1
+   },
+   {
+    "t": 4378,
+    "id": "contracts-ski-road",
+    "name": "Contract: Ski Hill Road",
+    "level": 1
+   },
+   {
+    "t": 4565,
+    "id": "extraction-atv-plow",
+    "name": "Quad with a plow blade",
+    "level": 1
+   },
+   {
+    "t": 4665,
+    "id": "salt-salt-shed",
+    "name": "Salt shed",
+    "level": 1
+   },
+   {
+    "t": 4830,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 1
+   },
+   {
+    "t": 4897,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 3
+   },
+   {
+    "t": 5219,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 2
+   },
+   {
+    "t": 5469,
+    "id": "transport-pickup-bed",
+    "name": "Pickup truck",
+    "level": 1
+   },
+   {
+    "t": 5931,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 1
+   },
+   {
+    "t": 6656,
+    "id": "contracts-ridge-road",
+    "name": "Contract: Ridge Road",
+    "level": 1
+   },
+   {
+    "t": 6744,
+    "id": "extraction-pickup-plow",
+    "name": "Pickup with a plow",
+    "level": 1
+   },
+   {
+    "t": 6744,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 1
+   },
+   {
+    "t": 6744,
+    "id": "crews-melter-line",
+    "name": "Second melter",
+    "level": 1
+   },
+   {
+    "t": 6842,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 2
+   },
+   {
+    "t": 6842,
+    "id": "crews-chains",
+    "name": "Chains on every truck",
+    "level": 1
+   },
+   {
+    "t": 6842,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 3
+   },
+   {
+    "t": 6842,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 4
+   },
+   {
+    "t": 7241,
+    "id": "forecast-doppler-radar",
+    "name": "Doppler radar",
+    "level": 1
+   },
+   {
+    "t": 7625,
+    "id": "science-ice-cores",
+    "name": "Ice cores",
+    "level": 1
+   },
+   {
+    "t": 8272,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 2
+   },
+   {
+    "t": 8726,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 4
+   },
+   {
+    "t": 9525,
+    "id": "extraction-motor-grader",
+    "name": "Motor grader",
+    "level": 1
+   },
+   {
+    "t": 9912,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 1
+   },
+   {
+    "t": 10616,
+    "id": "crews-grader",
+    "name": "Grader crew",
+    "level": 1
+   },
+   {
+    "t": 11209,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 2
+   },
+   {
+    "t": 12177,
+    "id": "transport-dump-truck",
+    "name": "Dump truck",
+    "level": 1
+   },
+   {
+    "t": 12950,
+    "id": "crews-heated-garage",
+    "name": "Heated garage",
+    "level": 1
+   },
+   {
+    "t": 13803,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 3
+   },
+   {
+    "t": 14832,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 5
+   },
+   {
+    "t": 15655,
+    "id": "contracts-pass-road",
+    "name": "Contract: Harrow Pass",
+    "level": 1
+   },
+   {
+    "t": 15767,
+    "id": "crews-grader",
+    "name": "Grader crew",
+    "level": 2
+   },
+   {
+    "t": 15767,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 3
+   },
+   {
+    "t": 15767,
+    "id": "science-cold-physics",
+    "name": "Cold physics",
+    "level": 1
+   },
+   {
+    "t": 15767,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 6
+   },
+   {
+    "t": 15767,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 4
+   },
+   {
+    "t": 15767,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 5
+   },
+   {
+    "t": 15858,
+    "id": "crews-grader",
+    "name": "Grader crew",
+    "level": 3
+   },
+   {
+    "t": 15858,
+    "id": "extraction-rotary-truck",
+    "name": "Rotary blower truck",
+    "level": 1
+   },
+   {
+    "t": 15858,
+    "id": "crews-rotary",
+    "name": "Rotary crew",
+    "level": 1
+   },
+   {
+    "t": 15945,
+    "id": "transport-snow-hauler",
+    "name": "Autonomous snow hauler",
+    "level": 1
+   },
+   {
+    "t": 15945,
+    "id": "crews-rotary",
+    "name": "Rotary crew",
+    "level": 2
+   },
+   {
+    "t": 16084,
+    "id": "crews-grader",
+    "name": "Grader crew",
+    "level": 4
+   }
+  ],
+  "firstBought": {
+   "transport-sled": 111.28269765549182,
+   "extraction-wide-pusher": 111.28269765549182,
+   "contracts-school-lane": 206.7994567611685,
+   "forecast-barometer": 206.7994567611685,
+   "crews-kids": 488.49906406835447,
+   "salt-salt-bags": 586.4197217547795,
+   "transport-toboggan": 914.2950930825589,
+   "extraction-steel-scoop": 1284.423795616157,
+   "contracts-clinic-drive": 1476.069117460983,
+   "town-snowshoes": 1706.264508841472,
+   "contracts-gazette": 1706.264508841472,
+   "forecast-weather-radio": 1985.024561274346,
+   "contracts-reservoir-road": 2362.331823634401,
+   "extraction-snowblower": 2852.6980201224446,
+   "contracts-better-terms": 2969.7980755891135,
+   "salt-spreader": 2969.7980755891135,
+   "forecast-ida-notes": 3248.0322313013958,
+   "contracts-depot-road": 3490.7547603520625,
+   "crews-night-shift": 3718.946525211035,
+   "science-barograph": 3815.455393262308,
+   "transport-atv-trailer": 4066.7901612713495,
+   "contracts-ski-road": 4378.108774680836,
+   "extraction-atv-plow": 4564.679934682709,
+   "salt-salt-shed": 4665.47414462966,
+   "crews-plow-crew": 4830.357261725408,
+   "transport-pickup-bed": 5469.316309017848,
+   "salt-sander-truck": 5931.172625727171,
+   "contracts-ridge-road": 6656.093960272606,
+   "extraction-pickup-plow": 6743.831964367137,
+   "crews-loader": 6743.831964367137,
+   "crews-melter-line": 6743.831964367137,
+   "crews-chains": 6842.2944216301275,
+   "forecast-doppler-radar": 7241.008516798004,
+   "science-ice-cores": 7625.153759529626,
+   "extraction-motor-grader": 9525.132704347658,
+   "crews-ice-crew": 9912.336382769294,
+   "crews-grader": 10615.837436247451,
+   "transport-dump-truck": 12176.556679802967,
+   "crews-heated-garage": 12950.04105826848,
+   "contracts-pass-road": 15654.831354450325,
+   "science-cold-physics": 15766.974940493285,
+   "extraction-rotary-truck": 15857.935787525334,
+   "crews-rotary": 15857.935787525334,
+   "transport-snow-hauler": 15944.740896640791
+  },
+  "milestones": [
+   {
+    "t": 17,
+    "kind": "objective",
+    "id": "goal-first-clear",
+    "title": "First shovelful"
+   },
+   {
+    "t": 20,
+    "kind": "objective",
+    "id": "goal-first-pay",
+    "title": "Paid by the kilo"
+   },
+   {
+    "t": 112,
+    "kind": "objective",
+    "id": "goal-first-tool",
+    "title": "A bigger blade"
+   },
+   {
+    "t": 207,
+    "kind": "objective",
+    "id": "goal-second-road",
+    "title": "A second road"
+   },
+   {
+    "t": 489,
+    "kind": "objective",
+    "id": "goal-kids",
+    "title": "Help"
+   },
+   {
+    "t": 1285,
+    "kind": "objective",
+    "id": "goal-steel",
+    "title": "Packed snow and ice"
+   },
+   {
+    "t": 1380,
+    "kind": "objective",
+    "id": "goal-salt",
+    "title": "Salt the road"
+   },
+   {
+    "t": 1557,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "exposed"
+   },
+   {
+    "t": 1561,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "investigated"
+   },
+   {
+    "t": 1561,
+    "kind": "objective",
+    "id": "goal-car",
+    "title": "The car on Main Street"
+   },
+   {
+    "t": 2151,
+    "kind": "objective",
+    "id": "goal-main-open",
+    "title": "Main Street is open"
+   },
+   {
+    "t": 2853,
+    "kind": "objective",
+    "id": "goal-blower",
+    "title": "Two-stage"
+   },
+   {
+    "t": 3048,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "exposed"
+   },
+   {
+    "t": 3050,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "investigated"
+   },
+   {
+    "t": 3051,
+    "kind": "objective",
+    "id": "goal-station",
+    "title": "Up the ridge"
+   },
+   {
+    "t": 3816,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "understood"
+   },
+   {
+    "t": 4088,
+    "kind": "objective",
+    "id": "goal-depot",
+    "title": "Freight is moving"
+   },
+   {
+    "t": 4305,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "exposed"
+   },
+   {
+    "t": 4308,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "investigated"
+   },
+   {
+    "t": 4308,
+    "kind": "objective",
+    "id": "goal-rotary",
+    "title": "Rotary No. 7"
+   },
+   {
+    "t": 4691,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "exposed"
+   },
+   {
+    "t": 4695,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "investigated"
+   },
+   {
+    "t": 4696,
+    "kind": "objective",
+    "id": "goal-ring",
+    "title": "Under the ice"
+   },
+   {
+    "t": 4831,
+    "kind": "objective",
+    "id": "goal-plow-crew",
+    "title": "A plow crew"
+   },
+   {
+    "t": 5546,
+    "kind": "victory",
+    "id": "civic-victory",
+    "title": "Harrow stays open"
+   },
+   {
+    "t": 7626,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "understood"
+   },
+   {
+    "t": 15655,
+    "kind": "objective",
+    "id": "goal-pass-signed",
+    "title": "The pass"
+   },
+   {
+    "t": 15677,
+    "kind": "victory",
+    "id": "economic-victory",
+    "title": "Ostrowski & Co."
+   },
+   {
+    "t": 16011,
+    "kind": "objective",
+    "id": "optional-all-open",
+    "title": "Every road"
+   },
+   {
+    "t": 16071,
+    "kind": "victory",
+    "id": "pass-victory",
+    "title": "The pass is open"
+   },
+   {
+    "t": 16328,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "exposed"
+   },
+   {
+    "t": 16333,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "investigated"
+   },
+   {
+    "t": 16333,
+    "kind": "objective",
+    "id": "goal-summit",
+    "title": "The top of the pass"
+   },
+   {
+    "t": 16335,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "exposed"
+   },
+   {
+    "t": 16340,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "investigated"
+   },
+   {
+    "t": 16340,
+    "kind": "mystery",
+    "id": "ida",
+    "title": "Where did Ida Vance go?"
+   },
+   {
+    "t": 16340,
+    "kind": "objective",
+    "id": "optional-papers",
+    "title": "Ida's papers"
+   },
+   {
+    "t": 16341,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "understood"
+   },
+   {
+    "t": 16341,
+    "kind": "mystery",
+    "id": "the-long-winter",
+    "title": "The long winter"
+   },
+   {
+    "t": 16341,
+    "kind": "victory",
+    "id": "narrative-victory",
+    "title": "The long winter"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 3.367272842971781,
+    "incomePerMin": 18.060206375438874,
+    "extractedPerMin": 233.43948660713232,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.011066567021570828,
+    "techs": 4
+   },
+   {
+    "t": 600,
+    "balance": 6.803139634683897,
+    "incomePerMin": 22.668955507957104,
+    "extractedPerMin": 225.77601347816068,
+    "agents": 2,
+    "agentShare": 0.5490549092694166,
+    "metric": -0.029665887396307156,
+    "techs": 6
+   },
+   {
+    "t": 901,
+    "balance": 83.97573427337743,
+    "incomePerMin": 15.428504205796454,
+    "extractedPerMin": 180.2511014424421,
+    "agents": 2,
+    "agentShare": 1.5179797818432252,
+    "metric": -0.05842511342406409,
+    "techs": 6
+   },
+   {
+    "t": 1201,
+    "balance": 140.3317274805998,
+    "incomePerMin": 25.25807289490941,
+    "extractedPerMin": 105.961550732232,
+    "agents": 2,
+    "agentShare": 1.6753512931596497,
+    "metric": -0.07358280658545024,
+    "techs": 7
+   },
+   {
+    "t": 1501,
+    "balance": 84.73579227290227,
+    "incomePerMin": 53.90662800314128,
+    "extractedPerMin": 594.9556766113103,
+    "agents": 4,
+    "agentShare": 1.5459847845268166,
+    "metric": -0.12421271188217697,
+    "techs": 10
+   },
+   {
+    "t": 1801,
+    "balance": 167.8579794406539,
+    "incomePerMin": 84.6231426891072,
+    "extractedPerMin": 240.9447729883334,
+    "agents": 4,
+    "agentShare": 2.0369012626661114,
+    "metric": -0.15705686460528678,
+    "techs": 12
+   },
+   {
+    "t": 2101,
+    "balance": 202.46674308575342,
+    "incomePerMin": 119.65091740055018,
+    "extractedPerMin": 516.4041237032145,
+    "agents": 6,
+    "agentShare": 2.1946944950174947,
+    "metric": -0.1872578719007285,
+    "techs": 14
+   },
+   {
+    "t": 2401,
+    "balance": 130.3796142488615,
+    "incomePerMin": 66.64232141152043,
+    "extractedPerMin": 127.40234151081802,
+    "agents": 6,
+    "agentShare": 2.4411310158070534,
+    "metric": -0.2188805103861764,
+    "techs": 15
+   },
+   {
+    "t": 2701,
+    "balance": 261.64953710379274,
+    "incomePerMin": 26.24955617089336,
+    "extractedPerMin": 191.89725766148467,
+    "agents": 6,
+    "agentShare": 2.455806403277573,
+    "metric": -0.2758233103345289,
+    "techs": 15
+   },
+   {
+    "t": 3002,
+    "balance": 298.7699427420662,
+    "incomePerMin": 277.0380517554988,
+    "extractedPerMin": 993.272107222238,
+    "agents": 6,
+    "agentShare": 2.155632847802984,
+    "metric": -0.2985754349837393,
+    "techs": 18
+   },
+   {
+    "t": 3302,
+    "balance": 545.2799596494996,
+    "incomePerMin": 335.99118349266166,
+    "extractedPerMin": 1306.7211690941442,
+    "agents": 8,
+    "agentShare": 1.944454476099935,
+    "metric": -0.3231785108964573,
+    "techs": 20
+   },
+   {
+    "t": 3602,
+    "balance": 1329.2079597812733,
+    "incomePerMin": 336.4104373497073,
+    "extractedPerMin": 1582.2355015185763,
+    "agents": 8,
+    "agentShare": 1.7351166093938053,
+    "metric": -0.3974711551783827,
+    "techs": 21
+   },
+   {
+    "t": 3903,
+    "balance": 1732.071467847878,
+    "incomePerMin": 968.3763029527028,
+    "extractedPerMin": 2410.6497674498264,
+    "agents": 8,
+    "agentShare": 1.4897178558194946,
+    "metric": -0.4375564600216624,
+    "techs": 24
+   },
+   {
+    "t": 4203,
+    "balance": 1577.2546532700808,
+    "incomePerMin": 328.8029591147588,
+    "extractedPerMin": 1363.0045385772742,
+    "agents": 8,
+    "agentShare": 1.5126512316414613,
+    "metric": -0.4691543191677574,
+    "techs": 25
+   },
+   {
+    "t": 4503,
+    "balance": 1641.4149002126057,
+    "incomePerMin": 453.23306999803,
+    "extractedPerMin": 1482.1899796735058,
+    "agents": 8,
+    "agentShare": 1.5052671262685455,
+    "metric": -0.5045520645590258,
+    "techs": 26
+   },
+   {
+    "t": 4803,
+    "balance": 5517.212021530578,
+    "incomePerMin": 1874.945853320368,
+    "extractedPerMin": 3703.578133590376,
+    "agents": 8,
+    "agentShare": 1.292268467304585,
+    "metric": -0.5533664413181834,
+    "techs": 28
+   },
+   {
+    "t": 5103,
+    "balance": 5624.926828822187,
+    "incomePerMin": 1742.7572919128654,
+    "extractedPerMin": 2347.063353505627,
+    "agents": 9,
+    "agentShare": 1.4395357829177717,
+    "metric": -0.5867269603502754,
+    "techs": 30
+   },
+   {
+    "t": 5403,
+    "balance": 6438.345321732062,
+    "incomePerMin": 1441.0943054974828,
+    "extractedPerMin": 1228.3275065938951,
+    "agents": 10,
+    "agentShare": 1.7061037603071287,
+    "metric": -0.7398485374349353,
+    "techs": 31
+   },
+   {
+    "t": 5704,
+    "balance": 3604.330606003614,
+    "incomePerMin": 832.6823486357264,
+    "extractedPerMin": 1592.3939086095816,
+    "agents": 10,
+    "agentShare": 1.720171894249972,
+    "metric": -0.8141689537622259,
+    "techs": 32
+   },
+   {
+    "t": 6004,
+    "balance": 1422.0739237068776,
+    "incomePerMin": 563.2791944497453,
+    "extractedPerMin": 365.1208590350588,
+    "agents": 11,
+    "agentShare": 1.7978536083443852,
+    "metric": -0.8555320591413111,
+    "techs": 33
+   },
+   {
+    "t": 6304,
+    "balance": 3655.2041471367747,
+    "incomePerMin": 448.24831010478204,
+    "extractedPerMin": 474.3812340055036,
+    "agents": 11,
+    "agentShare": 1.818923158645101,
+    "metric": -0.9046176395557359,
+    "techs": 33
+   },
+   {
+    "t": 6605,
+    "balance": 7064.024193521757,
+    "incomePerMin": 682.6514047818871,
+    "extractedPerMin": 1376.6634150170719,
+    "agents": 11,
+    "agentShare": 1.8180457596390496,
+    "metric": -1.013826056281831,
+    "techs": 33
+   },
+   {
+    "t": 6905,
+    "balance": 7153.026669913466,
+    "incomePerMin": 15216.719222442975,
+    "extractedPerMin": 12014.35800920571,
+    "agents": 14,
+    "agentShare": 1.7821670093809256,
+    "metric": -1.0679887585082084,
+    "techs": 41
+   },
+   {
+    "t": 7205,
+    "balance": 16383.006123077643,
+    "incomePerMin": 1847.888415085817,
+    "extractedPerMin": 13250.256395839757,
+    "agents": 14,
+    "agentShare": 1.6153482807061932,
+    "metric": -1.1662200717730915,
+    "techs": 41
+   },
+   {
+    "t": 7505,
+    "balance": 11188.701401228986,
+    "incomePerMin": 1962.1264950622224,
+    "extractedPerMin": 13942.200680532836,
+    "agents": 14,
+    "agentShare": 1.4963491561477542,
+    "metric": -1.244564618137308,
+    "techs": 42
+   },
+   {
+    "t": 7806,
+    "balance": 5245.331827634324,
+    "incomePerMin": 1809.254813224954,
+    "extractedPerMin": 11601.197731314145,
+    "agents": 14,
+    "agentShare": 1.439642101275262,
+    "metric": -1.3380969632251434,
+    "techs": 43
+   },
+   {
+    "t": 8106,
+    "balance": 13222.255588346732,
+    "incomePerMin": 1596.395839838274,
+    "extractedPerMin": 10183.983520958005,
+    "agents": 14,
+    "agentShare": 1.4062642503496596,
+    "metric": -1.3928759970381424,
+    "techs": 43
+   },
+   {
+    "t": 8407,
+    "balance": 8337.489177638394,
+    "incomePerMin": 2081.485706210047,
+    "extractedPerMin": 13495.915167755846,
+    "agents": 15,
+    "agentShare": 1.3855500405439585,
+    "metric": -1.525218207780986,
+    "techs": 44
+   },
+   {
+    "t": 8707,
+    "balance": 16347.361270946898,
+    "incomePerMin": 1602.965979946234,
+    "extractedPerMin": 18365.782333648505,
+    "agents": 15,
+    "agentShare": 1.3318828150007722,
+    "metric": -1.5624304208457795,
+    "techs": 44
+   },
+   {
+    "t": 9007,
+    "balance": 8535.946985982959,
+    "incomePerMin": 1715.7647013676317,
+    "extractedPerMin": 16288.664554490084,
+    "agents": 16,
+    "agentShare": 1.304557036004261,
+    "metric": -1.6309823488544786,
+    "techs": 45
+   },
+   {
+    "t": 9307,
+    "balance": 20392.755431361227,
+    "incomePerMin": 2368.52507530261,
+    "extractedPerMin": 15252.78665512409,
+    "agents": 16,
+    "agentShare": 1.3020231293705937,
+    "metric": -1.7787294293378157,
+    "techs": 45
+   },
+   {
+    "t": 9608,
+    "balance": 4725.02448745792,
+    "incomePerMin": 1868.0419245820474,
+    "extractedPerMin": 15858.78679921071,
+    "agents": 16,
+    "agentShare": 1.2909646900394987,
+    "metric": -1.8697468701330857,
+    "techs": 46
+   },
+   {
+    "t": 9908,
+    "balance": 12935.912395774218,
+    "incomePerMin": 1644.4471476065346,
+    "extractedPerMin": 13599.342992044407,
+    "agents": 16,
+    "agentShare": 1.279510940052642,
+    "metric": -1.9211783586734694,
+    "techs": 46
+   },
+   {
+    "t": 10208,
+    "balance": 8056.53513189578,
+    "incomePerMin": 1423.6628577505387,
+    "extractedPerMin": 13040.6605530807,
+    "agents": 17,
+    "agentShare": 1.2557703734050965,
+    "metric": -1.9666188817074768,
+    "techs": 47
+   },
+   {
+    "t": 10508,
+    "balance": 17968.62055526109,
+    "incomePerMin": 1983.5014868428786,
+    "extractedPerMin": 14424.128881476754,
+    "agents": 17,
+    "agentShare": 1.2471696323454555,
+    "metric": -2.0480288481895736,
+    "techs": 47
+   },
+   {
+    "t": 10809,
+    "balance": 5572.812677688132,
+    "incomePerMin": 1520.5751747324782,
+    "extractedPerMin": 14511.042137822511,
+    "agents": 18,
+    "agentShare": 1.2375887942586625,
+    "metric": -2.0879510329160413,
+    "techs": 48
+   },
+   {
+    "t": 11109,
+    "balance": 17056.384093648958,
+    "incomePerMin": 2298.294919952196,
+    "extractedPerMin": 12148.041795427447,
+    "agents": 18,
+    "agentShare": 1.2445189542133492,
+    "metric": -2.272557652469382,
+    "techs": 48
+   },
+   {
+    "t": 11409,
+    "balance": 6639.45060198416,
+    "incomePerMin": 2239.6726558958176,
+    "extractedPerMin": 13905.498880495294,
+    "agents": 19,
+    "agentShare": 1.2485777769815856,
+    "metric": -2.4118810984199874,
+    "techs": 49
+   },
+   {
+    "t": 11709,
+    "balance": 14924.966540794127,
+    "incomePerMin": 1655.7693378025895,
+    "extractedPerMin": 14308.564873323987,
+    "agents": 19,
+    "agentShare": 1.2371853503805545,
+    "metric": -2.4536032059594657,
+    "techs": 49
+   },
+   {
+    "t": 12009,
+    "balance": 22377.852124005287,
+    "incomePerMin": 1491.3429567803955,
+    "extractedPerMin": 14690.830942480374,
+    "agents": 19,
+    "agentShare": 1.2284654976472247,
+    "metric": -2.4895344247864974,
+    "techs": 49
+   },
+   {
+    "t": 12310,
+    "balance": 9037.68401825715,
+    "incomePerMin": 2332.360116904574,
+    "extractedPerMin": 14215.50081593638,
+    "agents": 19,
+    "agentShare": 1.238166817108311,
+    "metric": -2.647547283304892,
+    "techs": 50
+   },
+   {
+    "t": 12610,
+    "balance": 16535.23583888802,
+    "incomePerMin": 1497.0883787429054,
+    "extractedPerMin": 12705.94425032572,
+    "agents": 19,
+    "agentShare": 1.2312461596530822,
+    "metric": -2.6909954359846244,
+    "techs": 50
+   },
+   {
+    "t": 12911,
+    "balance": 24530.49578405094,
+    "incomePerMin": 1600.5022570056276,
+    "extractedPerMin": 14291.230806235206,
+    "agents": 19,
+    "agentShare": 1.2223685130647348,
+    "metric": -2.7516032105599963,
+    "techs": 50
+   },
+   {
+    "t": 13211,
+    "balance": 10026.307076354717,
+    "incomePerMin": 2097.9134582834017,
+    "extractedPerMin": 15697.224075566133,
+    "agents": 19,
+    "agentShare": 1.21440637458592,
+    "metric": -2.8558206222746674,
+    "techs": 51
+   },
+   {
+    "t": 13511,
+    "balance": 20395.487489631094,
+    "incomePerMin": 2075.240904154196,
+    "extractedPerMin": 14109.87502939224,
+    "agents": 19,
+    "agentShare": 1.2212151982175081,
+    "metric": -2.969979615714281,
+    "techs": 51
+   },
+   {
+    "t": 13811,
+    "balance": 1058.5962836726685,
+    "incomePerMin": 1337.84579776062,
+    "extractedPerMin": 17464.74099413887,
+    "agents": 20,
+    "agentShare": 1.20682226813952,
+    "metric": -3.002628388672343,
+    "techs": 52
+   },
+   {
+    "t": 14112,
+    "balance": 7762.454389296295,
+    "incomePerMin": 1339.111685230619,
+    "extractedPerMin": 20799.194673036476,
+    "agents": 20,
+    "agentShare": 1.193523475205629,
+    "metric": -3.021075426800823,
+    "techs": 52
+   },
+   {
+    "t": 14412,
+    "balance": 16945.51074700281,
+    "incomePerMin": 1838.8879518719455,
+    "extractedPerMin": 19792.437448633445,
+    "agents": 20,
+    "agentShare": 1.1901437984247165,
+    "metric": -3.0752880797297806,
+    "techs": 52
+   },
+   {
+    "t": 14712,
+    "balance": 23711.748308485094,
+    "incomePerMin": 1354.7046870939632,
+    "extractedPerMin": 24190.584124100318,
+    "agents": 20,
+    "agentShare": 1.1735217595347818,
+    "metric": -3.091586420470037,
+    "techs": 52
+   },
+   {
+    "t": 15012,
+    "balance": 12453.154208148973,
+    "incomePerMin": 2991.1272282538816,
+    "extractedPerMin": 19583.209529065138,
+    "agents": 21,
+    "agentShare": 1.183320333263056,
+    "metric": -3.3521393928055794,
+    "techs": 53
+   },
+   {
+    "t": 15312,
+    "balance": 21727.028142373932,
+    "incomePerMin": 1857.4255445306683,
+    "extractedPerMin": 17623.82779739484,
+    "agents": 21,
+    "agentShare": 1.1820439543036374,
+    "metric": -3.4358135896143107,
+    "techs": 53
+   },
+   {
+    "t": 15613,
+    "balance": 28834.483104006595,
+    "incomePerMin": 1420.2068746755167,
+    "extractedPerMin": 21540.253784231125,
+    "agents": 21,
+    "agentShare": 1.1695000479533515,
+    "metric": -3.449351645733919,
+    "techs": 53
+   },
+   {
+    "t": 15913,
+    "balance": 171727.81477464223,
+    "incomePerMin": 115564.1655949014,
+    "extractedPerMin": 27944.172787592284,
+    "agents": 27,
+    "agentShare": 1.3147210186367966,
+    "metric": -3.487766517840467,
+    "techs": 63
+   },
+   {
+    "t": 16213,
+    "balance": 29047.223704058848,
+    "incomePerMin": 19836.528712483818,
+    "extractedPerMin": 29174.728629238096,
+    "agents": 29,
+    "agentShare": 1.3247062994798513,
+    "metric": -3.579504821595606,
+    "techs": 66
+   },
+   {
+    "t": 16366,
+    "balance": 42810.4181352323,
+    "incomePerMin": 5401.9403560775745,
+    "extractedPerMin": 49050.279643672104,
+    "agents": 29,
+    "agentShare": 1.2927382843071034,
+    "metric": -3.6024286068634286,
+    "techs": 66
+   }
+  ],
+  "revenue": {
+   "contracts": 1047896.8981350252,
+   "finds": 104,
+   "sales": 37576
+  },
+  "expenditure": {
+   "tech": 1042359.3600000001,
+   "salt": 407.12000000000074
+  },
+  "totals": {
+   "earned": 1085576.8981347177,
+   "spent": 1042766.4799999988,
+   "balance": 42810.4181352323,
+   "extracted": 2840636.972991866,
+   "agents": 29,
+   "worldMetric": -3.6024286068634286
+  },
+  "facilities": {
+   "garage": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 16366,
+    "starved": 0
+   },
+   "town-hall": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 16366,
+    "starved": 0
+   },
+   "melter": {
+    "batches": 9395,
+    "busy": 9385,
+    "idle": 6981,
+    "starved": 0
+   },
+   "ski-hill": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 16366,
+    "starved": 0
+   },
+   "icehouse": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 16366,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 11209.27455641127,
+    "to": 12176.556679802967,
+    "id": "transport-dump-truck",
+    "waited": 967.2821233916966,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "16m 7s saving for Dump truck (short of dollars)"
+   },
+   {
+    "from": 12950.04105826848,
+    "to": 13802.975807358811,
+    "id": "crews-loader",
+    "waited": 852.934749090331,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "14m 12s saving for Loader and dump truck (short of dollars)"
+   },
+   {
+    "from": 14832.297747238983,
+    "to": 15654.831354450325,
+    "id": "contracts-pass-road",
+    "waited": 822.5336072113423,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "13m 42s saving for Contract: Harrow Pass (short of dollars)"
+   },
+   {
+    "from": 8725.914621984632,
+    "to": 9525.132704347658,
+    "id": "extraction-motor-grader",
+    "waited": 799.218082363026,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "13m 19s saving for Motor grader (short of dollars)"
+   },
+   {
+    "from": 12176.556679802967,
+    "to": 12950.04105826848,
+    "id": "crews-heated-garage",
+    "waited": 773.4843784655131,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "12m 53s saving for Heated garage (short of dollars)"
+   },
+   {
+    "from": 5931.172625727171,
+    "to": 6656.093960272606,
+    "id": "contracts-ridge-road",
+    "waited": 724.9213345454345,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "12m 4s saving for Contract: Ridge Road (short of dollars)"
+   },
+   {
+    "from": 9912.336382769294,
+    "to": 10615.837436247451,
+    "id": "crews-grader",
+    "waited": 703.5010534781577,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "11m 43s saving for Grader crew (short of dollars)"
+   },
+   {
+    "from": 14143.527581134298,
+    "to": 14832.297747238983,
+    "id": "crews-plow-crew",
+    "waited": 688.7701661046849,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "11m 28s saving for Plow crew (short of dollars)"
+   },
+   {
+    "from": 7625.153759529626,
+    "to": 8272.031269131512,
+    "id": "crews-loader",
+    "waited": 646.8775096018862,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "10m 46s saving for Loader and dump truck (short of dollars)"
+   },
+   {
+    "from": 10615.837436247451,
+    "to": 11209.27455641127,
+    "id": "crews-ice-crew",
+    "waited": 593.4371201638187,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "9m 53s saving for Ice-cutting crew (short of dollars)"
+   },
+   {
+    "from": 2362.331823634401,
+    "to": 2852.6980201224446,
+    "id": "extraction-snowblower",
+    "waited": 490.36619648804344,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "8m 10s saving for Snowblower (short of dollars)"
+   },
+   {
+    "from": 5469.316309017848,
+    "to": 5931.172625727171,
+    "id": "salt-sander-truck",
+    "waited": 461.85631670932344,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "7m 41s saving for Sander truck (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "extraction-autonomous-rotary",
+    "name": "Autonomous rotary",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "crews-fleet",
+    "name": "Autonomous fleet",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "science-quiet-engine",
+    "name": "Quiet the engine",
+    "status": "available",
+    "why": "not reached in time"
+   }
+  ],
+  "notes": [],
+  "systems": {
+   "contracts": {
+    "contracts": [
+     {
+      "id": "main-street",
+      "active": true,
+      "paid": 11824,
+      "cleared": 55731,
+      "openMinutes": 192
+     },
+     {
+      "id": "school-lane",
+      "active": true,
+      "paid": 8938,
+      "cleared": 21314,
+      "openMinutes": 180
+     },
+     {
+      "id": "clinic-drive",
+      "active": true,
+      "paid": 11825,
+      "cleared": 18608,
+      "openMinutes": 198
+     },
+     {
+      "id": "reservoir-road",
+      "active": true,
+      "paid": 29543,
+      "cleared": 50108,
+      "openMinutes": 184
+     },
+     {
+      "id": "depot-road",
+      "active": true,
+      "paid": 33136,
+      "cleared": 31926,
+      "openMinutes": 195
+     },
+     {
+      "id": "ski-road",
+      "active": true,
+      "paid": 66324,
+      "cleared": 51323,
+      "openMinutes": 189
+     },
+     {
+      "id": "ridge-road",
+      "active": true,
+      "paid": 219307,
+      "cleared": 108586,
+      "openMinutes": 158
+     },
+     {
+      "id": "pass-road",
+      "active": true,
+      "paid": 666999,
+      "cleared": 359080,
+      "openMinutes": 6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "game": "snowbound",
+  "title": "Snowbound: The Long Winter",
+  "strategy": "productivity",
+  "description": "Save for whichever upgrade raises estimated income the most.",
+  "seed": 1958,
+  "simulated": 12129,
+  "wallMs": 8642,
+  "completed": true,
+  "completionTime": 12117.148025531762,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 111,
+    "id": "extraction-wide-pusher",
+    "name": "Wide pusher",
+    "level": 1
+   },
+   {
+    "t": 111,
+    "id": "contracts-school-lane",
+    "name": "Contract: School Lane",
+    "level": 1
+   },
+   {
+    "t": 488,
+    "id": "contracts-clinic-drive",
+    "name": "Contract: Clinic Drive",
+    "level": 1
+   },
+   {
+    "t": 919,
+    "id": "transport-sled",
+    "name": "Sled",
+    "level": 1
+   },
+   {
+    "t": 1715,
+    "id": "forecast-barometer",
+    "name": "Barometer",
+    "level": 1
+   },
+   {
+    "t": 3235,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 1
+   },
+   {
+    "t": 3431,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 1
+   },
+   {
+    "t": 4612,
+    "id": "salt-salt-bags",
+    "name": "Rock salt",
+    "level": 1
+   },
+   {
+    "t": 4942,
+    "id": "transport-toboggan",
+    "name": "Toboggan",
+    "level": 1
+   },
+   {
+    "t": 5188,
+    "id": "extraction-steel-scoop",
+    "name": "Steel scoop and chipper",
+    "level": 1
+   },
+   {
+    "t": 5384,
+    "id": "contracts-depot-road",
+    "name": "Contract: Depot Road",
+    "level": 1
+   },
+   {
+    "t": 5837,
+    "id": "town-snowshoes",
+    "name": "Snowshoes and crampons",
+    "level": 1
+   },
+   {
+    "t": 5837,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 2
+   },
+   {
+    "t": 6037,
+    "id": "contracts-ski-road",
+    "name": "Contract: Ski Hill Road",
+    "level": 1
+   },
+   {
+    "t": 6212,
+    "id": "contracts-reservoir-road",
+    "name": "Contract: Reservoir Road",
+    "level": 1
+   },
+   {
+    "t": 6424,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 2
+   },
+   {
+    "t": 6533,
+    "id": "forecast-weather-radio",
+    "name": "Weather radio",
+    "level": 1
+   },
+   {
+    "t": 6706,
+    "id": "forecast-ida-notes",
+    "name": "Ida's notes",
+    "level": 1
+   },
+   {
+    "t": 6915,
+    "id": "contracts-gazette",
+    "name": "An advert in the Gazette",
+    "level": 1
+   },
+   {
+    "t": 7018,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 3
+   },
+   {
+    "t": 7289,
+    "id": "extraction-snowblower",
+    "name": "Snowblower",
+    "level": 1
+   },
+   {
+    "t": 7289,
+    "id": "salt-spreader",
+    "name": "Walk-behind spreader",
+    "level": 1
+   },
+   {
+    "t": 7389,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 4
+   },
+   {
+    "t": 7872,
+    "id": "crews-night-shift",
+    "name": "Night shift",
+    "level": 1
+   },
+   {
+    "t": 7981,
+    "id": "transport-atv-trailer",
+    "name": "Quad and trailer",
+    "level": 1
+   },
+   {
+    "t": 8105,
+    "id": "science-barograph",
+    "name": "Read Ida's barograph",
+    "level": 1
+   },
+   {
+    "t": 8203,
+    "id": "forecast-doppler-radar",
+    "name": "Doppler radar",
+    "level": 1
+   },
+   {
+    "t": 8301,
+    "id": "extraction-atv-plow",
+    "name": "Quad with a plow blade",
+    "level": 1
+   },
+   {
+    "t": 8706,
+    "id": "contracts-ridge-road",
+    "name": "Contract: Ridge Road",
+    "level": 1
+   },
+   {
+    "t": 9121,
+    "id": "science-ice-cores",
+    "name": "Ice cores",
+    "level": 1
+   },
+   {
+    "t": 9231,
+    "id": "extraction-pickup-plow",
+    "name": "Pickup with a plow",
+    "level": 1
+   },
+   {
+    "t": 9463,
+    "id": "salt-salt-shed",
+    "name": "Salt shed",
+    "level": 1
+   },
+   {
+    "t": 9582,
+    "id": "contracts-pass-road",
+    "name": "Contract: Harrow Pass",
+    "level": 1
+   },
+   {
+    "t": 9582,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 3
+   },
+   {
+    "t": 9692,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 4
+   },
+   {
+    "t": 9971,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 1
+   },
+   {
+    "t": 10062,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 5
+   },
+   {
+    "t": 10062,
+    "id": "transport-pickup-bed",
+    "name": "Pickup truck",
+    "level": 1
+   },
+   {
+    "t": 10154,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 1
+   },
+   {
+    "t": 10154,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 2
+   },
+   {
+    "t": 10255,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 3
+   },
+   {
+    "t": 10357,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 4
+   },
+   {
+    "t": 10447,
+    "id": "transport-dump-truck",
+    "name": "Dump truck",
+    "level": 1
+   },
+   {
+    "t": 10447,
+    "id": "extraction-motor-grader",
+    "name": "Motor grader",
+    "level": 1
+   },
+   {
+    "t": 10549,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 1
+   },
+   {
+    "t": 10653,
+    "id": "extraction-rotary-truck",
+    "name": "Rotary blower truck",
+    "level": 1
+   },
+   {
+    "t": 10749,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 2
+   },
+   {
+    "t": 10749,
+    "id": "crews-melter-line",
+    "name": "Second melter",
+    "level": 1
+   },
+   {
+    "t": 10861,
+    "id": "science-cold-physics",
+    "name": "Cold physics",
+    "level": 1
+   },
+   {
+    "t": 10861,
+    "id": "transport-snow-hauler",
+    "name": "Autonomous snow hauler",
+    "level": 1
+   },
+   {
+    "t": 10952,
+    "id": "crews-chains",
+    "name": "Chains on every truck",
+    "level": 1
+   },
+   {
+    "t": 11102,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 1
+   },
+   {
+    "t": 11102,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 2
+   },
+   {
+    "t": 11102,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 3
+   },
+   {
+    "t": 11102,
+    "id": "science-quiet-engine",
+    "name": "Quiet the engine",
+    "level": 1
+   },
+   {
+    "t": 11380,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 4
+   },
+   {
+    "t": 11562,
+    "id": "extraction-autonomous-rotary",
+    "name": "Autonomous rotary",
+    "level": 1
+   },
+   {
+    "t": 11683,
+    "id": "crews-heated-garage",
+    "name": "Heated garage",
+    "level": 1
+   },
+   {
+    "t": 11791,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 2
+   }
+  ],
+  "firstBought": {
+   "extraction-wide-pusher": 111.28269765549182,
+   "contracts-school-lane": 111.28269765549182,
+   "contracts-clinic-drive": 488.49906406835447,
+   "transport-sled": 918.7006881411222,
+   "forecast-barometer": 1714.626568609,
+   "crews-kids": 3235.1626607931,
+   "contracts-better-terms": 3431.011357234297,
+   "salt-salt-bags": 4611.855208973791,
+   "transport-toboggan": 4942.000206187182,
+   "extraction-steel-scoop": 5187.651690458776,
+   "contracts-depot-road": 5383.6372262625855,
+   "town-snowshoes": 5837.318737961372,
+   "contracts-ski-road": 6037.273782438939,
+   "contracts-reservoir-road": 6211.695397814669,
+   "forecast-weather-radio": 6533.273264155118,
+   "forecast-ida-notes": 6706.160239429446,
+   "contracts-gazette": 6915.36009748512,
+   "extraction-snowblower": 7288.754510547173,
+   "salt-spreader": 7288.754510547173,
+   "crews-night-shift": 7872.484646939439,
+   "transport-atv-trailer": 7981.240184601789,
+   "science-barograph": 8104.808479941755,
+   "forecast-doppler-radar": 8202.855372395261,
+   "extraction-atv-plow": 8301.218791614076,
+   "contracts-ridge-road": 8706.280752907498,
+   "science-ice-cores": 9120.572800264054,
+   "extraction-pickup-plow": 9230.962237619773,
+   "salt-salt-shed": 9462.956426347595,
+   "contracts-pass-road": 9582.35651349804,
+   "crews-plow-crew": 9971.427117257155,
+   "transport-pickup-bed": 10061.87154119065,
+   "crews-loader": 10154.452504891064,
+   "transport-dump-truck": 10447.207148053012,
+   "extraction-motor-grader": 10447.207148053012,
+   "salt-sander-truck": 10548.965506884892,
+   "extraction-rotary-truck": 10653.08850905131,
+   "crews-melter-line": 10748.526169507059,
+   "science-cold-physics": 10861.077097195808,
+   "transport-snow-hauler": 10861.077097195808,
+   "crews-chains": 10952.269527426091,
+   "crews-ice-crew": 11101.839002809087,
+   "science-quiet-engine": 11101.839002809087,
+   "extraction-autonomous-rotary": 11561.69356214895,
+   "crews-heated-garage": 11683.122561152742
+  },
+  "milestones": [
+   {
+    "t": 17,
+    "kind": "objective",
+    "id": "goal-first-clear",
+    "title": "First shovelful"
+   },
+   {
+    "t": 20,
+    "kind": "objective",
+    "id": "goal-first-pay",
+    "title": "Paid by the kilo"
+   },
+   {
+    "t": 112,
+    "kind": "objective",
+    "id": "goal-first-tool",
+    "title": "A bigger blade"
+   },
+   {
+    "t": 112,
+    "kind": "objective",
+    "id": "goal-second-road",
+    "title": "A second road"
+   },
+   {
+    "t": 3236,
+    "kind": "objective",
+    "id": "goal-kids",
+    "title": "Help"
+   },
+   {
+    "t": 5188,
+    "kind": "objective",
+    "id": "goal-salt",
+    "title": "Salt the road"
+   },
+   {
+    "t": 5188,
+    "kind": "objective",
+    "id": "goal-steel",
+    "title": "Packed snow and ice"
+   },
+   {
+    "t": 5589,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "exposed"
+   },
+   {
+    "t": 5592,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "investigated"
+   },
+   {
+    "t": 5593,
+    "kind": "objective",
+    "id": "goal-car",
+    "title": "The car on Main Street"
+   },
+   {
+    "t": 7289,
+    "kind": "objective",
+    "id": "goal-blower",
+    "title": "Two-stage"
+   },
+   {
+    "t": 8058,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "exposed"
+   },
+   {
+    "t": 8060,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "investigated"
+   },
+   {
+    "t": 8061,
+    "kind": "objective",
+    "id": "goal-station",
+    "title": "Up the ridge"
+   },
+   {
+    "t": 8105,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "understood"
+   },
+   {
+    "t": 8823,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "exposed"
+   },
+   {
+    "t": 8827,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "investigated"
+   },
+   {
+    "t": 8827,
+    "kind": "objective",
+    "id": "goal-rotary",
+    "title": "Rotary No. 7"
+   },
+   {
+    "t": 8855,
+    "kind": "objective",
+    "id": "goal-depot",
+    "title": "Freight is moving"
+   },
+   {
+    "t": 8866,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "exposed"
+   },
+   {
+    "t": 8870,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "investigated"
+   },
+   {
+    "t": 8870,
+    "kind": "objective",
+    "id": "goal-ring",
+    "title": "Under the ice"
+   },
+   {
+    "t": 9121,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "understood"
+   },
+   {
+    "t": 9583,
+    "kind": "objective",
+    "id": "goal-pass-signed",
+    "title": "The pass"
+   },
+   {
+    "t": 9972,
+    "kind": "objective",
+    "id": "goal-plow-crew",
+    "title": "A plow crew"
+   },
+   {
+    "t": 10676,
+    "kind": "victory",
+    "id": "economic-victory",
+    "title": "Ostrowski & Co."
+   },
+   {
+    "t": 10908,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "exposed"
+   },
+   {
+    "t": 10913,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "investigated"
+   },
+   {
+    "t": 10913,
+    "kind": "objective",
+    "id": "goal-summit",
+    "title": "The top of the pass"
+   },
+   {
+    "t": 10915,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "exposed"
+   },
+   {
+    "t": 10977,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "investigated"
+   },
+   {
+    "t": 10977,
+    "kind": "mystery",
+    "id": "ida",
+    "title": "Where did Ida Vance go?"
+   },
+   {
+    "t": 10977,
+    "kind": "objective",
+    "id": "optional-papers",
+    "title": "Ida's papers"
+   },
+   {
+    "t": 10978,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "understood"
+   },
+   {
+    "t": 10978,
+    "kind": "mystery",
+    "id": "the-long-winter",
+    "title": "The long winter"
+   },
+   {
+    "t": 10978,
+    "kind": "victory",
+    "id": "narrative-victory",
+    "title": "The long winter"
+   },
+   {
+    "t": 11102,
+    "kind": "objective",
+    "id": "optional-quiet",
+    "title": "Spring"
+   },
+   {
+    "t": 11532,
+    "kind": "victory",
+    "id": "pass-victory",
+    "title": "The pass is open"
+   },
+   {
+    "t": 11659,
+    "kind": "objective",
+    "id": "goal-main-open",
+    "title": "Main Street is open"
+   },
+   {
+    "t": 11707,
+    "kind": "objective",
+    "id": "optional-all-open",
+    "title": "Every road"
+   },
+   {
+    "t": 12117,
+    "kind": "victory",
+    "id": "civic-victory",
+    "title": "Harrow stays open"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 48.36727284297178,
+    "incomePerMin": 18.060206375438874,
+    "extractedPerMin": 233.43948660713232,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.011066567021569718,
+    "techs": 2
+   },
+   {
+    "t": 600,
+    "balance": 12.190459147427271,
+    "incomePerMin": 16.751175042941654,
+    "extractedPerMin": 226.54680951558709,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.029665887910140798,
+    "techs": 3
+   },
+   {
+    "t": 901,
+    "balance": 149.03545209105883,
+    "incomePerMin": 27.34772719419861,
+    "extractedPerMin": 344.86127873344924,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.05843061590484111,
+    "techs": 3
+   },
+   {
+    "t": 1201,
+    "balance": 172.42509980656243,
+    "incomePerMin": 6.669566317385814,
+    "extractedPerMin": 96.70383026975036,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.07362321560842,
+    "techs": 4
+   },
+   {
+    "t": 1501,
+    "balance": 270.956636986428,
+    "incomePerMin": 19.682081059488862,
+    "extractedPerMin": 212.198652032275,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.1244093810171798,
+    "techs": 4
+   },
+   {
+    "t": 1802,
+    "balance": 313.91457778324656,
+    "incomePerMin": 15.571317384275968,
+    "extractedPerMin": 262.62307382955555,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.15727076395375383,
+    "techs": 5
+   },
+   {
+    "t": 2102,
+    "balance": 360.6374864491108,
+    "incomePerMin": 9.33428524308989,
+    "extractedPerMin": 307.17923644685425,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.1875850852364329,
+    "techs": 5
+   },
+   {
+    "t": 2403,
+    "balance": 364.5276235132775,
+    "incomePerMin": 0.7769770063514275,
+    "extractedPerMin": 68.87857956026147,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.2192504044114818,
+    "techs": 5
+   },
+   {
+    "t": 2703,
+    "balance": 374.42471779428774,
+    "incomePerMin": 1.9788418285841636,
+    "extractedPerMin": 82.59979918075062,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.2765167030709128,
+    "techs": 5
+   },
+   {
+    "t": 3003,
+    "balance": 390.0469191293124,
+    "incomePerMin": 3.121437520836852,
+    "extractedPerMin": 98.69609546362152,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.2988897265268631,
+    "techs": 5
+   },
+   {
+    "t": 3303,
+    "balance": 415.53562453993567,
+    "incomePerMin": 15.093354973704997,
+    "extractedPerMin": 318.6366547766583,
+    "agents": 2,
+    "agentShare": 0.07629683672368602,
+    "metric": -0.3237428957431734,
+    "techs": 6
+   },
+   {
+    "t": 3603,
+    "balance": 119.06145459028478,
+    "incomePerMin": 30.676314024261874,
+    "extractedPerMin": 316.0859238540943,
+    "agents": 2,
+    "agentShare": 0.355704025606641,
+    "metric": -0.39759578169891086,
+    "techs": 7
+   },
+   {
+    "t": 3903,
+    "balance": 254.8614239641655,
+    "incomePerMin": 27.15628907113358,
+    "extractedPerMin": 248.08892751045582,
+    "agents": 2,
+    "agentShare": 0.5277419373911288,
+    "metric": -0.4376287372633585,
+    "techs": 7
+   },
+   {
+    "t": 4204,
+    "balance": 355.27788056904745,
+    "incomePerMin": 20.072302312658003,
+    "extractedPerMin": 273.26844876542657,
+    "agents": 2,
+    "agentShare": 0.665645998777636,
+    "metric": -0.4694128397331325,
+    "techs": 7
+   },
+   {
+    "t": 4504,
+    "balance": 433.8693745218583,
+    "incomePerMin": 15.717053032253434,
+    "extractedPerMin": 111.47707142925404,
+    "agents": 2,
+    "agentShare": 0.8324433117744049,
+    "metric": -0.5051604766777544,
+    "techs": 7
+   },
+   {
+    "t": 4804,
+    "balance": 490.04587736462094,
+    "incomePerMin": 23.22892517019044,
+    "extractedPerMin": 312.4053079770936,
+    "agents": 2,
+    "agentShare": 0.8889662320516145,
+    "metric": -0.5539275359854801,
+    "techs": 8
+   },
+   {
+    "t": 5104,
+    "balance": 713.7956228718087,
+    "incomePerMin": 58.66264628165047,
+    "extractedPerMin": 418.1529355910491,
+    "agents": 2,
+    "agentShare": 0.941090159467951,
+    "metric": -0.5889674910145233,
+    "techs": 9
+   },
+   {
+    "t": 5405,
+    "balance": 42.884558223937645,
+    "incomePerMin": 64.81220521300159,
+    "extractedPerMin": 604.7846210471102,
+    "agents": 2,
+    "agentShare": 0.9500745154982223,
+    "metric": -0.7408770358412204,
+    "techs": 11
+   },
+   {
+    "t": 5705,
+    "balance": 416.86778851647205,
+    "incomePerMin": 74.77368182040951,
+    "extractedPerMin": 556.6290499849042,
+    "agents": 2,
+    "agentShare": 0.9837390970372251,
+    "metric": -0.815268024359167,
+    "techs": 11
+   },
+   {
+    "t": 6005,
+    "balance": 2187.792324528084,
+    "incomePerMin": 400.0149072851162,
+    "extractedPerMin": 777.2696728606181,
+    "agents": 4,
+    "agentShare": 1.0724788577853233,
+    "metric": -0.8564835799981831,
+    "techs": 13
+   },
+   {
+    "t": 6305,
+    "balance": 921.8253409889304,
+    "incomePerMin": 267.26637459404475,
+    "extractedPerMin": 479.3825738850864,
+    "agents": 4,
+    "agentShare": 1.2562326090114426,
+    "metric": -0.9062376760016382,
+    "techs": 15
+   },
+   {
+    "t": 6605,
+    "balance": 917.6454429855761,
+    "incomePerMin": 350.9686426492988,
+    "extractedPerMin": 537.3008945327044,
+    "agents": 4,
+    "agentShare": 1.3804485737808059,
+    "metric": -1.0170930926786608,
+    "techs": 17
+   },
+   {
+    "t": 6906,
+    "balance": 1768.361148795112,
+    "incomePerMin": 349.6420968137666,
+    "extractedPerMin": 599.1414179701288,
+    "agents": 4,
+    "agentShare": 1.4701224895659604,
+    "metric": -1.0767933889897154,
+    "techs": 18
+   },
+   {
+    "t": 7206,
+    "balance": 3177.7579340953334,
+    "incomePerMin": 374.6365272401984,
+    "extractedPerMin": 431.4853664431078,
+    "agents": 6,
+    "agentShare": 1.6415618982074625,
+    "metric": -1.1867461473754908,
+    "techs": 20
+   },
+   {
+    "t": 7506,
+    "balance": 8534.849903832685,
+    "incomePerMin": 1357.2770664304853,
+    "extractedPerMin": 1986.290725751473,
+    "agents": 8,
+    "agentShare": 1.5681279241906665,
+    "metric": -1.2747250008732642,
+    "techs": 23
+   },
+   {
+    "t": 7806,
+    "balance": 12105.120369829705,
+    "incomePerMin": 713.7219729509532,
+    "extractedPerMin": 1499.3023212423082,
+    "agents": 8,
+    "agentShare": 1.6317103266447759,
+    "metric": -1.3780663430580162,
+    "techs": 23
+   },
+   {
+    "t": 8107,
+    "balance": 12559.697126178402,
+    "incomePerMin": 1049.3449450142625,
+    "extractedPerMin": 1881.1846967676668,
+    "agents": 8,
+    "agentShare": 1.6670866564759943,
+    "metric": -1.4412832904710138,
+    "techs": 26
+   },
+   {
+    "t": 8407,
+    "balance": 2989.8011220245694,
+    "incomePerMin": 1585.4631261149175,
+    "extractedPerMin": 3183.7509307426935,
+    "agents": 8,
+    "agentShare": 1.509447962237575,
+    "metric": -1.585765974878527,
+    "techs": 28
+   },
+   {
+    "t": 8707,
+    "balance": 563.9664660798722,
+    "incomePerMin": 914.0258297419749,
+    "extractedPerMin": 4257.904007540935,
+    "agents": 8,
+    "agentShare": 1.3164564175231834,
+    "metric": -1.636828243990915,
+    "techs": 29
+   },
+   {
+    "t": 9008,
+    "balance": 13289.183839760346,
+    "incomePerMin": 2543.743372939918,
+    "extractedPerMin": 3372.5618180242845,
+    "agents": 8,
+    "agentShare": 1.2707206064520886,
+    "metric": -1.7185108055388176,
+    "techs": 29
+   },
+   {
+    "t": 9308,
+    "balance": 16156.048481135485,
+    "incomePerMin": 5372.034289849829,
+    "extractedPerMin": 6562.364747293725,
+    "agents": 8,
+    "agentShare": 1.1137798151493812,
+    "metric": -1.8778990113009288,
+    "techs": 31
+   },
+   {
+    "t": 9608,
+    "balance": 3744.21116059828,
+    "incomePerMin": 5034.7558788220385,
+    "extractedPerMin": 7120.184839390288,
+    "agents": 8,
+    "agentShare": 0.9973456572304354,
+    "metric": -1.981570353353212,
+    "techs": 34
+   },
+   {
+    "t": 9908,
+    "balance": 26934.94112368126,
+    "incomePerMin": 7583.555416154303,
+    "extractedPerMin": 6128.997593769121,
+    "agents": 8,
+    "agentShare": 0.9412970485275453,
+    "metric": -2.0429744361290516,
+    "techs": 35
+   },
+   {
+    "t": 10208,
+    "balance": 31677.84356963211,
+    "incomePerMin": 17435.19211571057,
+    "extractedPerMin": 8714.981605836727,
+    "agents": 11,
+    "agentShare": 1.0991425925617064,
+    "metric": -2.094164136183643,
+    "techs": 40
+   },
+   {
+    "t": 10508,
+    "balance": 27988.95107517371,
+    "incomePerMin": 23294.08011918276,
+    "extractedPerMin": 43804.16565857219,
+    "agents": 13,
+    "agentShare": 1.1579490622831217,
+    "metric": -2.1567883609858267,
+    "techs": 44
+   },
+   {
+    "t": 10809,
+    "balance": 152154.71361301737,
+    "incomePerMin": 40267.72016122262,
+    "extractedPerMin": 51120.58084695179,
+    "agents": 15,
+    "agentShare": 1.134408412963578,
+    "metric": -2.179700270481294,
+    "techs": 48
+   },
+   {
+    "t": 11109,
+    "balance": 90455.13367712933,
+    "incomePerMin": 20079.463412800746,
+    "extractedPerMin": 49163.18053773298,
+    "agents": 18,
+    "agentShare": 1.12203310875142,
+    "metric": -2.338724538595898,
+    "techs": 55
+   },
+   {
+    "t": 11410,
+    "balance": 138295.97593635347,
+    "incomePerMin": 12834.575219511233,
+    "extractedPerMin": 45862.76042637701,
+    "agents": 19,
+    "agentShare": 1.119885991196758,
+    "metric": -2.33255663442348,
+    "techs": 56
+   },
+   {
+    "t": 11710,
+    "balance": 12858.96997329647,
+    "incomePerMin": 19892.79499886619,
+    "extractedPerMin": 38577.74536902548,
+    "agents": 19,
+    "agentShare": 1.1722061113989786,
+    "metric": -2.3147593459946707,
+    "techs": 58
+   },
+   {
+    "t": 12010,
+    "balance": 18280.918139403886,
+    "incomePerMin": 5399.623618526622,
+    "extractedPerMin": 41990.819175660596,
+    "agents": 20,
+    "agentShare": 1.1200268047044617,
+    "metric": -2.2931259282632035,
+    "techs": 59
+   },
+   {
+    "t": 12129,
+    "balance": 27146.71467423692,
+    "incomePerMin": 4485.7054575107695,
+    "extractedPerMin": 42865.72404586233,
+    "agents": 20,
+    "agentShare": 1.0955545346638793,
+    "metric": -2.287564506856989,
+    "techs": 59
+   }
+  ],
+  "revenue": {
+   "contracts": 836757.8346742818,
+   "finds": 91,
+   "sales": 10618.5
+  },
+  "expenditure": {
+   "tech": 820201.9199999999,
+   "salt": 118.6999999999999
+  },
+  "totals": {
+   "earned": 847467.3346742819,
+   "spent": 820320.619999999,
+   "balance": 27146.71467423692,
+   "extracted": 1702266.1231246127,
+   "agents": 20,
+   "worldMetric": -2.287564506856989
+  },
+  "facilities": {
+   "garage": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12129,
+    "starved": 0
+   },
+   "town-hall": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12129,
+    "starved": 0
+   },
+   "melter": {
+    "batches": 2591,
+    "busy": 1952,
+    "idle": 10177,
+    "starved": 0
+   },
+   "ski-hill": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12129,
+    "starved": 0
+   },
+   "icehouse": {
+    "batches": 35,
+    "busy": 35,
+    "idle": 12094,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 2539.748328806655,
+    "to": 3431.011357234297,
+    "id": "contracts-better-terms",
+    "waited": 891.263028427642,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "14m 51s saving for Better terms (short of dollars)"
+   },
+   {
+    "from": 7381.240184601789,
+    "to": 8202.855372395261,
+    "id": "forecast-doppler-radar",
+    "waited": 821.6151877934717,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "13m 41s saving for Doppler radar (short of dollars)"
+   },
+   {
+    "from": 4146.559836738352,
+    "to": 4942.000206187182,
+    "id": "contracts-better-terms",
+    "waited": 795.4403694488301,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "13m 15s saving for Better terms (short of dollars)"
+   },
+   {
+    "from": 10861.077097195808,
+    "to": 11561.69356214895,
+    "id": "extraction-autonomous-rotary",
+    "waited": 700.616464953142,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "11m 40s saving for Autonomous rotary (short of dollars)"
+   },
+   {
+    "from": 5383.6372262625855,
+    "to": 6037.273782438939,
+    "id": "contracts-ski-road",
+    "waited": 653.6365561763532,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "10m 53s saving for Contract: Ski Hill Road (short of dollars)"
+   },
+   {
+    "from": 8301.218791614076,
+    "to": 8706.280752907498,
+    "id": "contracts-ridge-road",
+    "waited": 405.0619612934224,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 45s saving for Contract: Ridge Road (short of dollars)"
+   },
+   {
+    "from": 111.28269765549182,
+    "to": 488.49906406835447,
+    "id": "contracts-clinic-drive",
+    "waited": 377.21636641286267,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 17s saving for Contract: Clinic Drive (short of dollars)"
+   },
+   {
+    "from": 9691.683253625615,
+    "to": 10061.87154119065,
+    "id": "contracts-better-terms",
+    "waited": 370.18828756503535,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 10s saving for Better terms (short of dollars)"
+   },
+   {
+    "from": 9230.962237619773,
+    "to": 9582.35651349804,
+    "id": "contracts-pass-road",
+    "waited": 351.39427587826685,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 51s saving for Contract: Harrow Pass (short of dollars)"
+   },
+   {
+    "from": 11791.496644304774,
+    "to": 12129.02495801507,
+    "id": "crews-ice-crew",
+    "waited": 337.52831371029606,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 37s saving for Ice-cutting crew (short of dollars)"
+   },
+   {
+    "from": 4942.000206187182,
+    "to": 5187.651690458776,
+    "id": "transport-atv-trailer",
+    "waited": 245.6514842715942,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 5s saving for Quad and trailer (short of dollars)"
+   },
+   {
+    "from": 8904.844880902492,
+    "to": 9120.572800264054,
+    "id": "science-ice-cores",
+    "waited": 215.72791936156136,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 35s saving for Ice cores (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "crews-grader",
+    "name": "Grader crew",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "crews-rotary",
+    "name": "Rotary crew",
+    "status": "locked",
+    "why": "Grader crew"
+   },
+   {
+    "id": "crews-fleet",
+    "name": "Autonomous fleet",
+    "status": "locked",
+    "why": "Rotary crew"
+   }
+  ],
+  "notes": [],
+  "systems": {
+   "contracts": {
+    "contracts": [
+     {
+      "id": "main-street",
+      "active": true,
+      "paid": 15165,
+      "cleared": 69507,
+      "openMinutes": 8
+     },
+     {
+      "id": "school-lane",
+      "active": true,
+      "paid": 8778,
+      "cleared": 24713,
+      "openMinutes": 9
+     },
+     {
+      "id": "clinic-drive",
+      "active": true,
+      "paid": 7588,
+      "cleared": 21741,
+      "openMinutes": 7
+     },
+     {
+      "id": "reservoir-road",
+      "active": true,
+      "paid": 35812,
+      "cleared": 58376,
+      "openMinutes": 11
+     },
+     {
+      "id": "depot-road",
+      "active": true,
+      "paid": 19637,
+      "cleared": 36485,
+      "openMinutes": 10
+     },
+     {
+      "id": "ski-road",
+      "active": true,
+      "paid": 41163,
+      "cleared": 55118,
+      "openMinutes": 10
+     },
+     {
+      "id": "ridge-road",
+      "active": true,
+      "paid": 123773,
+      "cleared": 111837,
+      "openMinutes": 9
+     },
+     {
+      "id": "pass-road",
+      "active": true,
+      "paid": 584842,
+      "cleared": 286695,
+      "openMinutes": 11
+     }
+    ]
+   }
+  }
+ },
+ {
+  "game": "snowbound",
+  "title": "Snowbound: The Long Winter",
+  "strategy": "roi",
+  "description": "Save for the best income gain per credit spent.",
+  "seed": 1958,
+  "simulated": 11405,
+  "wallMs": 7887,
+  "completed": true,
+  "completionTime": 11402.795538771326,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 111,
+    "id": "transport-sled",
+    "name": "Sled",
+    "level": 1
+   },
+   {
+    "t": 111,
+    "id": "extraction-wide-pusher",
+    "name": "Wide pusher",
+    "level": 1
+   },
+   {
+    "t": 207,
+    "id": "contracts-school-lane",
+    "name": "Contract: School Lane",
+    "level": 1
+   },
+   {
+    "t": 488,
+    "id": "contracts-clinic-drive",
+    "name": "Contract: Clinic Drive",
+    "level": 1
+   },
+   {
+    "t": 919,
+    "id": "transport-toboggan",
+    "name": "Toboggan",
+    "level": 1
+   },
+   {
+    "t": 1277,
+    "id": "extraction-steel-scoop",
+    "name": "Steel scoop and chipper",
+    "level": 1
+   },
+   {
+    "t": 1985,
+    "id": "forecast-barometer",
+    "name": "Barometer",
+    "level": 1
+   },
+   {
+    "t": 2466,
+    "id": "contracts-reservoir-road",
+    "name": "Contract: Reservoir Road",
+    "level": 1
+   },
+   {
+    "t": 2652,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 1
+   },
+   {
+    "t": 2914,
+    "id": "salt-salt-bags",
+    "name": "Rock salt",
+    "level": 1
+   },
+   {
+    "t": 3223,
+    "id": "contracts-depot-road",
+    "name": "Contract: Depot Road",
+    "level": 1
+   },
+   {
+    "t": 3344,
+    "id": "contracts-gazette",
+    "name": "An advert in the Gazette",
+    "level": 1
+   },
+   {
+    "t": 3441,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 1
+   },
+   {
+    "t": 3833,
+    "id": "town-snowshoes",
+    "name": "Snowshoes and crampons",
+    "level": 1
+   },
+   {
+    "t": 3833,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 2
+   },
+   {
+    "t": 4032,
+    "id": "contracts-ski-road",
+    "name": "Contract: Ski Hill Road",
+    "level": 1
+   },
+   {
+    "t": 4418,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 2
+   },
+   {
+    "t": 4778,
+    "id": "science-barograph",
+    "name": "Read Ida's barograph",
+    "level": 1
+   },
+   {
+    "t": 4778,
+    "id": "forecast-weather-radio",
+    "name": "Weather radio",
+    "level": 1
+   },
+   {
+    "t": 4878,
+    "id": "forecast-ida-notes",
+    "name": "Ida's notes",
+    "level": 1
+   },
+   {
+    "t": 5221,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 3
+   },
+   {
+    "t": 5429,
+    "id": "extraction-snowblower",
+    "name": "Snowblower",
+    "level": 1
+   },
+   {
+    "t": 5429,
+    "id": "salt-spreader",
+    "name": "Walk-behind spreader",
+    "level": 1
+   },
+   {
+    "t": 5688,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 4
+   },
+   {
+    "t": 6170,
+    "id": "crews-night-shift",
+    "name": "Night shift",
+    "level": 1
+   },
+   {
+    "t": 6372,
+    "id": "transport-atv-trailer",
+    "name": "Quad and trailer",
+    "level": 1
+   },
+   {
+    "t": 6581,
+    "id": "forecast-doppler-radar",
+    "name": "Doppler radar",
+    "level": 1
+   },
+   {
+    "t": 7551,
+    "id": "science-ice-cores",
+    "name": "Ice cores",
+    "level": 1
+   },
+   {
+    "t": 7746,
+    "id": "extraction-atv-plow",
+    "name": "Quad with a plow blade",
+    "level": 1
+   },
+   {
+    "t": 8264,
+    "id": "contracts-ridge-road",
+    "name": "Contract: Ridge Road",
+    "level": 1
+   },
+   {
+    "t": 8573,
+    "id": "extraction-pickup-plow",
+    "name": "Pickup with a plow",
+    "level": 1
+   },
+   {
+    "t": 8791,
+    "id": "contracts-pass-road",
+    "name": "Contract: Harrow Pass",
+    "level": 1
+   },
+   {
+    "t": 8909,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 3
+   },
+   {
+    "t": 9089,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 4
+   },
+   {
+    "t": 9277,
+    "id": "salt-salt-shed",
+    "name": "Salt shed",
+    "level": 1
+   },
+   {
+    "t": 9377,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 1
+   },
+   {
+    "t": 9377,
+    "id": "transport-pickup-bed",
+    "name": "Pickup truck",
+    "level": 1
+   },
+   {
+    "t": 9377,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 1
+   },
+   {
+    "t": 9377,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 2
+   },
+   {
+    "t": 9568,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 5
+   },
+   {
+    "t": 9669,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 3
+   },
+   {
+    "t": 9669,
+    "id": "crews-chains",
+    "name": "Chains on every truck",
+    "level": 1
+   },
+   {
+    "t": 9669,
+    "id": "transport-dump-truck",
+    "name": "Dump truck",
+    "level": 1
+   },
+   {
+    "t": 9858,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 4
+   },
+   {
+    "t": 9960,
+    "id": "crews-heated-garage",
+    "name": "Heated garage",
+    "level": 1
+   },
+   {
+    "t": 9960,
+    "id": "extraction-motor-grader",
+    "name": "Motor grader",
+    "level": 1
+   },
+   {
+    "t": 10055,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 1
+   },
+   {
+    "t": 10146,
+    "id": "extraction-rotary-truck",
+    "name": "Rotary blower truck",
+    "level": 1
+   },
+   {
+    "t": 10243,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 2
+   },
+   {
+    "t": 10243,
+    "id": "crews-melter-line",
+    "name": "Second melter",
+    "level": 1
+   },
+   {
+    "t": 10333,
+    "id": "transport-snow-hauler",
+    "name": "Autonomous snow hauler",
+    "level": 1
+   },
+   {
+    "t": 10682,
+    "id": "science-cold-physics",
+    "name": "Cold physics",
+    "level": 1
+   },
+   {
+    "t": 10788,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 1
+   },
+   {
+    "t": 10788,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 2
+   },
+   {
+    "t": 10788,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 3
+   },
+   {
+    "t": 10952,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 4
+   },
+   {
+    "t": 11080,
+    "id": "science-quiet-engine",
+    "name": "Quiet the engine",
+    "level": 1
+   },
+   {
+    "t": 11189,
+    "id": "crews-grader",
+    "name": "Grader crew",
+    "level": 1
+   }
+  ],
+  "firstBought": {
+   "transport-sled": 111.28269765549182,
+   "extraction-wide-pusher": 111.28269765549182,
+   "contracts-school-lane": 206.7994567611685,
+   "contracts-clinic-drive": 488.49906406835447,
+   "transport-toboggan": 918.7006881411222,
+   "extraction-steel-scoop": 1277.2557457035623,
+   "forecast-barometer": 1984.72391496986,
+   "contracts-reservoir-road": 2466.1314214462514,
+   "crews-kids": 2652.4432960674885,
+   "salt-salt-bags": 2914.2692998599664,
+   "contracts-depot-road": 3222.7888141321105,
+   "contracts-gazette": 3343.726096383941,
+   "contracts-better-terms": 3441.4698539228393,
+   "town-snowshoes": 3833.145824822777,
+   "contracts-ski-road": 4031.697795217729,
+   "science-barograph": 4778.246620189832,
+   "forecast-weather-radio": 4778.246620189832,
+   "forecast-ida-notes": 4877.668535267618,
+   "extraction-snowblower": 5428.55122688255,
+   "salt-spreader": 5428.55122688255,
+   "crews-night-shift": 6169.645409066811,
+   "transport-atv-trailer": 6372.371684329225,
+   "forecast-doppler-radar": 6580.631710793185,
+   "science-ice-cores": 7551.177712852295,
+   "extraction-atv-plow": 7745.694722994508,
+   "contracts-ridge-road": 8263.947736075323,
+   "extraction-pickup-plow": 8573.186683663362,
+   "contracts-pass-road": 8790.884569022712,
+   "salt-salt-shed": 9276.556003734535,
+   "crews-plow-crew": 9377.288228373674,
+   "transport-pickup-bed": 9377.288228373674,
+   "crews-loader": 9377.288228373674,
+   "crews-chains": 9669.010031125676,
+   "transport-dump-truck": 9669.010031125676,
+   "crews-heated-garage": 9959.64997934852,
+   "extraction-motor-grader": 9959.64997934852,
+   "salt-sander-truck": 10055.314727154993,
+   "extraction-rotary-truck": 10146.214686252875,
+   "crews-melter-line": 10243.207415703464,
+   "transport-snow-hauler": 10333.480333951218,
+   "science-cold-physics": 10681.733807384591,
+   "crews-ice-crew": 10788.261514587317,
+   "science-quiet-engine": 11079.684658059661,
+   "crews-grader": 11189.296527281156
+  },
+  "milestones": [
+   {
+    "t": 17,
+    "kind": "objective",
+    "id": "goal-first-clear",
+    "title": "First shovelful"
+   },
+   {
+    "t": 20,
+    "kind": "objective",
+    "id": "goal-first-pay",
+    "title": "Paid by the kilo"
+   },
+   {
+    "t": 112,
+    "kind": "objective",
+    "id": "goal-first-tool",
+    "title": "A bigger blade"
+   },
+   {
+    "t": 207,
+    "kind": "objective",
+    "id": "goal-second-road",
+    "title": "A second road"
+   },
+   {
+    "t": 1278,
+    "kind": "objective",
+    "id": "goal-steel",
+    "title": "Packed snow and ice"
+   },
+   {
+    "t": 1550,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "exposed"
+   },
+   {
+    "t": 1554,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "investigated"
+   },
+   {
+    "t": 1555,
+    "kind": "objective",
+    "id": "goal-car",
+    "title": "The car on Main Street"
+   },
+   {
+    "t": 2653,
+    "kind": "objective",
+    "id": "goal-kids",
+    "title": "Help"
+   },
+   {
+    "t": 3344,
+    "kind": "objective",
+    "id": "goal-salt",
+    "title": "Salt the road"
+   },
+   {
+    "t": 4589,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "exposed"
+   },
+   {
+    "t": 4593,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "investigated"
+   },
+   {
+    "t": 4593,
+    "kind": "objective",
+    "id": "goal-station",
+    "title": "Up the ridge"
+   },
+   {
+    "t": 4779,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "understood"
+   },
+   {
+    "t": 5429,
+    "kind": "objective",
+    "id": "goal-blower",
+    "title": "Two-stage"
+   },
+   {
+    "t": 6399,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "exposed"
+   },
+   {
+    "t": 6402,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "investigated"
+   },
+   {
+    "t": 6402,
+    "kind": "objective",
+    "id": "goal-rotary",
+    "title": "Rotary No. 7"
+   },
+   {
+    "t": 6442,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "exposed"
+   },
+   {
+    "t": 6445,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "investigated"
+   },
+   {
+    "t": 6445,
+    "kind": "objective",
+    "id": "goal-ring",
+    "title": "Under the ice"
+   },
+   {
+    "t": 7148,
+    "kind": "objective",
+    "id": "goal-depot",
+    "title": "Freight is moving"
+   },
+   {
+    "t": 7552,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "understood"
+   },
+   {
+    "t": 8791,
+    "kind": "objective",
+    "id": "goal-pass-signed",
+    "title": "The pass"
+   },
+   {
+    "t": 9378,
+    "kind": "objective",
+    "id": "goal-plow-crew",
+    "title": "A plow crew"
+   },
+   {
+    "t": 10054,
+    "kind": "victory",
+    "id": "economic-victory",
+    "title": "Ostrowski & Co."
+   },
+   {
+    "t": 10786,
+    "kind": "victory",
+    "id": "pass-victory",
+    "title": "The pass is open"
+   },
+   {
+    "t": 10908,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "exposed"
+   },
+   {
+    "t": 10912,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "investigated"
+   },
+   {
+    "t": 10913,
+    "kind": "objective",
+    "id": "goal-summit",
+    "title": "The top of the pass"
+   },
+   {
+    "t": 10915,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "exposed"
+   },
+   {
+    "t": 10976,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "investigated"
+   },
+   {
+    "t": 10977,
+    "kind": "mystery",
+    "id": "ida",
+    "title": "Where did Ida Vance go?"
+   },
+   {
+    "t": 10977,
+    "kind": "objective",
+    "id": "optional-papers",
+    "title": "Ida's papers"
+   },
+   {
+    "t": 10977,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "understood"
+   },
+   {
+    "t": 10978,
+    "kind": "mystery",
+    "id": "the-long-winter",
+    "title": "The long winter"
+   },
+   {
+    "t": 10978,
+    "kind": "victory",
+    "id": "narrative-victory",
+    "title": "The long winter"
+   },
+   {
+    "t": 11080,
+    "kind": "objective",
+    "id": "optional-quiet",
+    "title": "Spring"
+   },
+   {
+    "t": 11194,
+    "kind": "objective",
+    "id": "goal-main-open",
+    "title": "Main Street is open"
+   },
+   {
+    "t": 11194,
+    "kind": "objective",
+    "id": "optional-all-open",
+    "title": "Every road"
+   },
+   {
+    "t": 11403,
+    "kind": "victory",
+    "id": "civic-victory",
+    "title": "Harrow stays open"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 38.36727284297179,
+    "incomePerMin": 18.060206375438874,
+    "extractedPerMin": 233.43948660713232,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.011066567021570828,
+    "techs": 3
+   },
+   {
+    "t": 600,
+    "balance": 2.322896278280018,
+    "incomePerMin": 16.777641199370517,
+    "extractedPerMin": 226.54680951558709,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.02966588791014213,
+    "techs": 4
+   },
+   {
+    "t": 901,
+    "balance": 139.1678892219116,
+    "incomePerMin": 27.34772719419861,
+    "extractedPerMin": 344.86127873344924,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.058430615904842664,
+    "techs": 4
+   },
+   {
+    "t": 1201,
+    "balance": 104.93414171652448,
+    "incomePerMin": 7.148749823083809,
+    "extractedPerMin": 107.57633736447696,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.07364623230629386,
+    "techs": 5
+   },
+   {
+    "t": 1501,
+    "balance": 263.393567617567,
+    "incomePerMin": 49.61058223889803,
+    "extractedPerMin": 587.0074405621947,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.12403711993512556,
+    "techs": 6
+   },
+   {
+    "t": 1802,
+    "balance": 271.928638515182,
+    "incomePerMin": 1.7053076383068495,
+    "extractedPerMin": 234.53167443474368,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.15725066698122947,
+    "techs": 6
+   },
+   {
+    "t": 2102,
+    "balance": 272.8401680240284,
+    "incomePerMin": 7.180161336554654,
+    "extractedPerMin": 235.22550593981114,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.18756070130372438,
+    "techs": 7
+   },
+   {
+    "t": 2402,
+    "balance": 422.83052313946314,
+    "incomePerMin": 29.953767941131204,
+    "extractedPerMin": 369.9165697035855,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.21929335666243865,
+    "techs": 7
+   },
+   {
+    "t": 2702,
+    "balance": 128.79693711078534,
+    "incomePerMin": 31.191275355694234,
+    "extractedPerMin": 355.1771411625754,
+    "agents": 2,
+    "agentShare": 0.0011124260568426095,
+    "metric": -0.27628934897160295,
+    "techs": 9
+   },
+   {
+    "t": 3003,
+    "balance": 754.2239337326214,
+    "incomePerMin": 136.90745860257536,
+    "extractedPerMin": 560.871027331498,
+    "agents": 2,
+    "agentShare": 0.24093322915956986,
+    "metric": -0.29888560430699584,
+    "techs": 10
+   },
+   {
+    "t": 3303,
+    "balance": 262.9062955176537,
+    "incomePerMin": 81.61604009589814,
+    "extractedPerMin": 383.4342062125763,
+    "agents": 2,
+    "agentShare": 0.40917409484918904,
+    "metric": -0.32385313098127244,
+    "techs": 11
+   },
+   {
+    "t": 3603,
+    "balance": 639.5763310639488,
+    "incomePerMin": 209.84742136613391,
+    "extractedPerMin": 551.993198331394,
+    "agents": 2,
+    "agentShare": 0.44019158827959654,
+    "metric": -0.3975334419091945,
+    "techs": 13
+   },
+   {
+    "t": 3903,
+    "balance": 1705.270577558953,
+    "incomePerMin": 259.60849488970166,
+    "extractedPerMin": 580.6963137372798,
+    "agents": 4,
+    "agentShare": 0.547540336815105,
+    "metric": -0.43738464017788514,
+    "techs": 15
+   },
+   {
+    "t": 4203,
+    "balance": 186.32296662090175,
+    "incomePerMin": 136.11319311951445,
+    "extractedPerMin": 489.25031628700015,
+    "agents": 4,
+    "agentShare": 0.7310281527913665,
+    "metric": -0.4691224338915716,
+    "techs": 16
+   },
+   {
+    "t": 4504,
+    "balance": 1086.8619527506219,
+    "incomePerMin": 468.14400950136036,
+    "extractedPerMin": 747.5739283772147,
+    "agents": 4,
+    "agentShare": 0.8727220256297853,
+    "metric": -0.504865487263293,
+    "techs": 17
+   },
+   {
+    "t": 4804,
+    "balance": 614.6673354650839,
+    "incomePerMin": 269.39563859196903,
+    "extractedPerMin": 369.37316507470433,
+    "agents": 4,
+    "agentShare": 0.977671165998242,
+    "metric": -0.553488831437452,
+    "techs": 19
+   },
+   {
+    "t": 5104,
+    "balance": 1436.5223235371645,
+    "incomePerMin": 344.06336193572776,
+    "extractedPerMin": 724.1525170776239,
+    "agents": 4,
+    "agentShare": 1.046008269561669,
+    "metric": -0.5882532001363963,
+    "techs": 20
+   },
+   {
+    "t": 5405,
+    "balance": 4260.010897621485,
+    "incomePerMin": 613.2898848431233,
+    "extractedPerMin": 776.8250241755297,
+    "agents": 6,
+    "agentShare": 1.1561389496419305,
+    "metric": -0.7404627670410464,
+    "techs": 21
+   },
+   {
+    "t": 5705,
+    "balance": 5733.550121549601,
+    "incomePerMin": 580.5902793882606,
+    "extractedPerMin": 1606.3466874478333,
+    "agents": 8,
+    "agentShare": 1.1586473670208832,
+    "metric": -0.8146393411060102,
+    "techs": 24
+   },
+   {
+    "t": 6005,
+    "balance": 10688.704512337414,
+    "incomePerMin": 989.8523818742094,
+    "extractedPerMin": 2085.517029697141,
+    "agents": 8,
+    "agentShare": 1.1122497813288668,
+    "metric": -0.8559224161504935,
+    "techs": 24
+   },
+   {
+    "t": 6305,
+    "balance": 13524.502721496297,
+    "incomePerMin": 867.6440429996862,
+    "extractedPerMin": 1507.171108281273,
+    "agents": 8,
+    "agentShare": 1.2232551205524222,
+    "metric": -0.9059895309084736,
+    "techs": 25
+   },
+   {
+    "t": 6605,
+    "balance": 1072.0403013696682,
+    "incomePerMin": 870.03094328443,
+    "extractedPerMin": 1871.968645231014,
+    "agents": 8,
+    "agentShare": 1.2673829763284674,
+    "metric": -1.016593286159297,
+    "techs": 27
+   },
+   {
+    "t": 6906,
+    "balance": 5342.438655822496,
+    "incomePerMin": 853.0087033105609,
+    "extractedPerMin": 3070.272553113251,
+    "agents": 8,
+    "agentShare": 1.1331279363724163,
+    "metric": -1.0761469192220732,
+    "techs": 27
+   },
+   {
+    "t": 7206,
+    "balance": 10444.752495389574,
+    "incomePerMin": 1021.428019684103,
+    "extractedPerMin": 2843.686105563039,
+    "agents": 8,
+    "agentShare": 1.1088387538281594,
+    "metric": -1.1852231483541056,
+    "techs": 27
+   },
+   {
+    "t": 7506,
+    "balance": 14953.875211502378,
+    "incomePerMin": 901.7723690938911,
+    "extractedPerMin": 2866.857770543587,
+    "agents": 8,
+    "agentShare": 1.1112972895957571,
+    "metric": -1.2731433924921602,
+    "techs": 27
+   },
+   {
+    "t": 7806,
+    "balance": 2153.839568607127,
+    "incomePerMin": 939.1112136544091,
+    "extractedPerMin": 2706.5715526327476,
+    "agents": 8,
+    "agentShare": 1.1145965704980534,
+    "metric": -1.3753970979696772,
+    "techs": 29
+   },
+   {
+    "t": 8106,
+    "balance": 5530.803250651156,
+    "incomePerMin": 675.8023238183935,
+    "extractedPerMin": 3221.4091014464652,
+    "agents": 8,
+    "agentShare": 1.1057747755990495,
+    "metric": -1.438263397414497,
+    "techs": 29
+   },
+   {
+    "t": 8407,
+    "balance": 5469.918868563575,
+    "incomePerMin": 1386.3904652731053,
+    "extractedPerMin": 5044.132015233157,
+    "agents": 8,
+    "agentShare": 1.0373491694265788,
+    "metric": -1.5819768717206943,
+    "techs": 30
+   },
+   {
+    "t": 8707,
+    "balance": 22745.74134112751,
+    "incomePerMin": 5249.452546451469,
+    "extractedPerMin": 6712.69589162956,
+    "agents": 8,
+    "agentShare": 0.9496381088726582,
+    "metric": -1.633185727787883,
+    "techs": 31
+   },
+   {
+    "t": 9007,
+    "balance": 17941.928343351974,
+    "incomePerMin": 5961.553917003043,
+    "extractedPerMin": 7442.11603687342,
+    "agents": 8,
+    "agentShare": 0.8799990163135919,
+    "metric": -1.7143787640371562,
+    "techs": 33
+   },
+   {
+    "t": 9307,
+    "balance": 35194.97894987371,
+    "incomePerMin": 6994.681545997099,
+    "extractedPerMin": 5015.910534813158,
+    "agents": 8,
+    "agentShare": 0.8577968399679774,
+    "metric": -1.8740609051746815,
+    "techs": 35
+   },
+   {
+    "t": 9608,
+    "balance": 39381.81420288456,
+    "incomePerMin": 17313.12173656202,
+    "extractedPerMin": 25051.242656248887,
+    "agents": 11,
+    "agentShare": 0.9971820017048151,
+    "metric": -1.9620579233922424,
+    "techs": 40
+   },
+   {
+    "t": 9908,
+    "balance": 45660.734866023646,
+    "incomePerMin": 22291.52647869645,
+    "extractedPerMin": 37978.26629182784,
+    "agents": 13,
+    "agentShare": 1.0965904682147627,
+    "metric": -1.9977955745010703,
+    "techs": 44
+   },
+   {
+    "t": 10208,
+    "balance": 63587.512991926276,
+    "incomePerMin": 26569.62362108608,
+    "extractedPerMin": 47758.369261943975,
+    "agents": 14,
+    "agentShare": 1.160731851735107,
+    "metric": -2.019247095536183,
+    "techs": 48
+   },
+   {
+    "t": 10509,
+    "balance": 71351.28498821986,
+    "incomePerMin": 20006.096415904452,
+    "extractedPerMin": 45741.99971573987,
+    "agents": 15,
+    "agentShare": 1.1912787263037925,
+    "metric": -2.0811167861328568,
+    "techs": 51
+   },
+   {
+    "t": 10809,
+    "balance": 91348.37791689267,
+    "incomePerMin": 18439.25996971646,
+    "extractedPerMin": 39390.14662740902,
+    "agents": 18,
+    "agentShare": 1.1976965215847049,
+    "metric": -2.1076804367837108,
+    "techs": 55
+   },
+   {
+    "t": 11109,
+    "balance": 153099.19898466565,
+    "incomePerMin": 15616.698125986928,
+    "extractedPerMin": 42352.8793440538,
+    "agents": 19,
+    "agentShare": 1.1847329027587603,
+    "metric": -2.249202368566052,
+    "techs": 57
+   },
+   {
+    "t": 11405,
+    "balance": 175414.62450380257,
+    "incomePerMin": 8579.282050049034,
+    "extractedPerMin": 32946.84566996758,
+    "agents": 20,
+    "agentShare": 1.1840554577230626,
+    "metric": -2.247726436358492,
+    "techs": 58
+   }
+  ],
+  "revenue": {
+   "contracts": 783239.4245038168,
+   "finds": 137,
+   "sales": 10783
+  },
+  "expenditure": {
+   "tech": 618601.9199999999,
+   "salt": 142.8799999999999
+  },
+  "totals": {
+   "earned": 794159.4245038162,
+   "spent": 618744.7999999991,
+   "balance": 175414.62450380257,
+   "extracted": 1624608.108525196,
+   "agents": 20,
+   "worldMetric": -2.247726436358492
+  },
+  "facilities": {
+   "garage": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 11405,
+    "starved": 0
+   },
+   "town-hall": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 11405,
+    "starved": 0
+   },
+   "melter": {
+    "batches": 2664,
+    "busy": 2004,
+    "idle": 9401,
+    "starved": 0
+   },
+   "ski-hill": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 11405,
+    "starved": 0
+   },
+   "icehouse": {
+    "batches": 18,
+    "busy": 18,
+    "idle": 11387,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 6580.631710793185,
+    "to": 7551.177712852295,
+    "id": "science-ice-cores",
+    "waited": 970.5460020591099,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "16m 10s saving for Ice cores (short of dollars)"
+   },
+   {
+    "from": 1663.630639456535,
+    "to": 2466.1314214462514,
+    "id": "contracts-reservoir-road",
+    "waited": 802.5007819897164,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "13m 22s saving for Contract: Reservoir Road (short of dollars)"
+   },
+   {
+    "from": 10681.733807384591,
+    "to": 11405.137959428803,
+    "id": "extraction-autonomous-rotary",
+    "waited": 723.4041520442115,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "12m 3s saving for Autonomous rotary (short of dollars)"
+   },
+   {
+    "from": 5880.320209973257,
+    "to": 6580.631710793185,
+    "id": "forecast-doppler-radar",
+    "waited": 700.3115008199284,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "11m 40s saving for Doppler radar (short of dollars)"
+   },
+   {
+    "from": 3441.4698539228393,
+    "to": 4031.697795217729,
+    "id": "contracts-ski-road",
+    "waited": 590.2279412948897,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "9m 50s saving for Contract: Ski Hill Road (short of dollars)"
+   },
+   {
+    "from": 2652.4432960674885,
+    "to": 3222.7888141321105,
+    "id": "contracts-depot-road",
+    "waited": 570.345518064622,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "9m 30s saving for Contract: Depot Road (short of dollars)"
+   },
+   {
+    "from": 7745.694722994508,
+    "to": 8263.947736075323,
+    "id": "contracts-ridge-road",
+    "waited": 518.2530130808145,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "8m 38s saving for Contract: Ridge Road (short of dollars)"
+   },
+   {
+    "from": 488.49906406835447,
+    "to": 918.7006881411222,
+    "id": "transport-toboggan",
+    "waited": 430.20162407276774,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "7m 10s saving for Toboggan (short of dollars)"
+   },
+   {
+    "from": 4031.697795217729,
+    "to": 4418.3689185312005,
+    "id": "contracts-better-terms",
+    "waited": 386.6711233134715,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 26s saving for Better terms (short of dollars)"
+   },
+   {
+    "from": 918.7006881411222,
+    "to": 1277.2557457035623,
+    "id": "extraction-steel-scoop",
+    "waited": 358.5550575624401,
+    "bought": true,
+    "short": [],
+    "text": "5m 58s saving for Steel scoop and chipper"
+   },
+   {
+    "from": 10333.480333951218,
+    "to": 10681.733807384591,
+    "id": "extraction-autonomous-rotary",
+    "waited": 348.2534734333731,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 48s saving for Autonomous rotary (short of dollars)"
+   },
+   {
+    "from": 8263.947736075323,
+    "to": 8573.186683663362,
+    "id": "extraction-pickup-plow",
+    "waited": 309.2389475880391,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 9s saving for Pickup with a plow (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "extraction-autonomous-rotary",
+    "name": "Autonomous rotary",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "crews-rotary",
+    "name": "Rotary crew",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "crews-fleet",
+    "name": "Autonomous fleet",
+    "status": "locked",
+    "why": "Rotary crew"
+   }
+  ],
+  "notes": [],
+  "systems": {
+   "contracts": {
+    "contracts": [
+     {
+      "id": "main-street",
+      "active": true,
+      "paid": 11985,
+      "cleared": 63401,
+      "openMinutes": 4
+     },
+     {
+      "id": "school-lane",
+      "active": true,
+      "paid": 7270,
+      "cleared": 23620,
+      "openMinutes": 4
+     },
+     {
+      "id": "clinic-drive",
+      "active": true,
+      "paid": 7316,
+      "cleared": 20447,
+      "openMinutes": 22
+     },
+     {
+      "id": "reservoir-road",
+      "active": true,
+      "paid": 21945,
+      "cleared": 55405,
+      "openMinutes": 7
+     },
+     {
+      "id": "depot-road",
+      "active": true,
+      "paid": 18784,
+      "cleared": 33316,
+      "openMinutes": 13
+     },
+     {
+      "id": "ski-road",
+      "active": true,
+      "paid": 42292,
+      "cleared": 50731,
+      "openMinutes": 24
+     },
+     {
+      "id": "ridge-road",
+      "active": true,
+      "paid": 131519,
+      "cleared": 111552,
+      "openMinutes": 5
+     },
+     {
+      "id": "pass-road",
+      "active": true,
+      "paid": 542127,
+      "cleared": 269147,
+      "openMinutes": 11
+     }
+    ]
+   }
+  }
+ },
+ {
+  "game": "snowbound",
+  "title": "Snowbound: The Long Winter",
+  "strategy": "balanced",
+  "description": "Best return on investment, plus cheap research and discovery tools along the way.",
+  "seed": 1958,
+  "simulated": 9830,
+  "wallMs": 7365,
+  "completed": true,
+  "completionTime": 9819.836164277585,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 111,
+    "id": "transport-sled",
+    "name": "Sled",
+    "level": 1
+   },
+   {
+    "t": 111,
+    "id": "extraction-wide-pusher",
+    "name": "Wide pusher",
+    "level": 1
+   },
+   {
+    "t": 207,
+    "id": "contracts-school-lane",
+    "name": "Contract: School Lane",
+    "level": 1
+   },
+   {
+    "t": 207,
+    "id": "forecast-barometer",
+    "name": "Barometer",
+    "level": 1
+   },
+   {
+    "t": 488,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 1
+   },
+   {
+    "t": 586,
+    "id": "salt-salt-bags",
+    "name": "Rock salt",
+    "level": 1
+   },
+   {
+    "t": 1012,
+    "id": "extraction-steel-scoop",
+    "name": "Steel scoop and chipper",
+    "level": 1
+   },
+   {
+    "t": 1342,
+    "id": "contracts-clinic-drive",
+    "name": "Contract: Clinic Drive",
+    "level": 1
+   },
+   {
+    "t": 1630,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 2
+   },
+   {
+    "t": 1918,
+    "id": "contracts-reservoir-road",
+    "name": "Contract: Reservoir Road",
+    "level": 1
+   },
+   {
+    "t": 2016,
+    "id": "contracts-gazette",
+    "name": "An advert in the Gazette",
+    "level": 1
+   },
+   {
+    "t": 2149,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 3
+   },
+   {
+    "t": 2149,
+    "id": "transport-toboggan",
+    "name": "Toboggan",
+    "level": 1
+   },
+   {
+    "t": 2453,
+    "id": "extraction-snowblower",
+    "name": "Snowblower",
+    "level": 1
+   },
+   {
+    "t": 2583,
+    "id": "contracts-depot-road",
+    "name": "Contract: Depot Road",
+    "level": 1
+   },
+   {
+    "t": 2706,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 1
+   },
+   {
+    "t": 2990,
+    "id": "science-barograph",
+    "name": "Read Ida's barograph",
+    "level": 1
+   },
+   {
+    "t": 2990,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 4
+   },
+   {
+    "t": 3090,
+    "id": "salt-spreader",
+    "name": "Walk-behind spreader",
+    "level": 1
+   },
+   {
+    "t": 3090,
+    "id": "forecast-weather-radio",
+    "name": "Weather radio",
+    "level": 1
+   },
+   {
+    "t": 3198,
+    "id": "town-snowshoes",
+    "name": "Snowshoes and crampons",
+    "level": 1
+   },
+   {
+    "t": 3423,
+    "id": "contracts-ski-road",
+    "name": "Contract: Ski Hill Road",
+    "level": 1
+   },
+   {
+    "t": 3528,
+    "id": "forecast-ida-notes",
+    "name": "Ida's notes",
+    "level": 1
+   },
+   {
+    "t": 3528,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 2
+   },
+   {
+    "t": 4479,
+    "id": "crews-night-shift",
+    "name": "Night shift",
+    "level": 1
+   },
+   {
+    "t": 4748,
+    "id": "transport-atv-trailer",
+    "name": "Quad and trailer",
+    "level": 1
+   },
+   {
+    "t": 4996,
+    "id": "forecast-doppler-radar",
+    "name": "Doppler radar",
+    "level": 1
+   },
+   {
+    "t": 6458,
+    "id": "science-ice-cores",
+    "name": "Ice cores",
+    "level": 1
+   },
+   {
+    "t": 6804,
+    "id": "extraction-atv-plow",
+    "name": "Quad with a plow blade",
+    "level": 1
+   },
+   {
+    "t": 7433,
+    "id": "contracts-ridge-road",
+    "name": "Contract: Ridge Road",
+    "level": 1
+   },
+   {
+    "t": 7701,
+    "id": "extraction-pickup-plow",
+    "name": "Pickup with a plow",
+    "level": 1
+   },
+   {
+    "t": 7804,
+    "id": "salt-salt-shed",
+    "name": "Salt shed",
+    "level": 1
+   },
+   {
+    "t": 8040,
+    "id": "contracts-pass-road",
+    "name": "Contract: Harrow Pass",
+    "level": 1
+   },
+   {
+    "t": 8040,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 3
+   },
+   {
+    "t": 8153,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 1
+   },
+   {
+    "t": 8153,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 2
+   },
+   {
+    "t": 8244,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 3
+   },
+   {
+    "t": 8244,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 4
+   },
+   {
+    "t": 8244,
+    "id": "transport-pickup-bed",
+    "name": "Pickup truck",
+    "level": 1
+   },
+   {
+    "t": 8338,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 1
+   },
+   {
+    "t": 8338,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 1
+   },
+   {
+    "t": 8338,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 2
+   },
+   {
+    "t": 8338,
+    "id": "crews-melter-line",
+    "name": "Second melter",
+    "level": 1
+   },
+   {
+    "t": 8338,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 2
+   },
+   {
+    "t": 8425,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 3
+   },
+   {
+    "t": 8530,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 5
+   },
+   {
+    "t": 8530,
+    "id": "crews-chains",
+    "name": "Chains on every truck",
+    "level": 1
+   },
+   {
+    "t": 8530,
+    "id": "transport-dump-truck",
+    "name": "Dump truck",
+    "level": 1
+   },
+   {
+    "t": 8617,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 4
+   },
+   {
+    "t": 8617,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 4
+   },
+   {
+    "t": 8704,
+    "id": "crews-heated-garage",
+    "name": "Heated garage",
+    "level": 1
+   },
+   {
+    "t": 8704,
+    "id": "extraction-motor-grader",
+    "name": "Motor grader",
+    "level": 1
+   },
+   {
+    "t": 8793,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 1
+   },
+   {
+    "t": 8871,
+    "id": "extraction-rotary-truck",
+    "name": "Rotary blower truck",
+    "level": 1
+   },
+   {
+    "t": 8967,
+    "id": "crews-grader",
+    "name": "Grader crew",
+    "level": 1
+   },
+   {
+    "t": 9338,
+    "id": "science-cold-physics",
+    "name": "Cold physics",
+    "level": 1
+   },
+   {
+    "t": 9619,
+    "id": "transport-snow-hauler",
+    "name": "Autonomous snow hauler",
+    "level": 1
+   },
+   {
+    "t": 9779,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 2
+   },
+   {
+    "t": 9779,
+    "id": "science-quiet-engine",
+    "name": "Quiet the engine",
+    "level": 1
+   }
+  ],
+  "firstBought": {
+   "transport-sled": 111.28269765549182,
+   "extraction-wide-pusher": 111.28269765549182,
+   "contracts-school-lane": 206.7994567611685,
+   "forecast-barometer": 206.7994567611685,
+   "crews-kids": 488.49906406835447,
+   "salt-salt-bags": 586.4197217547795,
+   "extraction-steel-scoop": 1012.2160813633446,
+   "contracts-clinic-drive": 1342.477412070832,
+   "contracts-reservoir-road": 1918.2270549041461,
+   "contracts-gazette": 2015.9705227784143,
+   "transport-toboggan": 2148.760843524418,
+   "extraction-snowblower": 2453.2141425221,
+   "contracts-depot-road": 2582.7189196187687,
+   "contracts-better-terms": 2706.236507747095,
+   "science-barograph": 2989.5143982246427,
+   "salt-spreader": 3089.682604447589,
+   "forecast-weather-radio": 3089.682604447589,
+   "town-snowshoes": 3197.949665765184,
+   "contracts-ski-road": 3423.39521512029,
+   "forecast-ida-notes": 3528.293104177514,
+   "crews-night-shift": 4478.911510649446,
+   "transport-atv-trailer": 4747.944500352327,
+   "forecast-doppler-radar": 4995.653878038205,
+   "science-ice-cores": 6457.743226734282,
+   "extraction-atv-plow": 6803.740179642083,
+   "contracts-ridge-road": 7432.922190822582,
+   "extraction-pickup-plow": 7700.701531697344,
+   "salt-salt-shed": 7803.811535680861,
+   "contracts-pass-road": 8039.514835962844,
+   "crews-plow-crew": 8153.435144411214,
+   "transport-pickup-bed": 8243.668635179629,
+   "crews-loader": 8338.016142580558,
+   "salt-sander-truck": 8338.016142580558,
+   "crews-melter-line": 8338.016142580558,
+   "crews-chains": 8530.280940117109,
+   "transport-dump-truck": 8530.280940117109,
+   "crews-heated-garage": 8704.490377637294,
+   "extraction-motor-grader": 8704.490377637294,
+   "crews-ice-crew": 8792.934659132825,
+   "extraction-rotary-truck": 8871.00353812029,
+   "crews-grader": 8966.56285007391,
+   "science-cold-physics": 9337.735681288781,
+   "transport-snow-hauler": 9618.947139135338,
+   "science-quiet-engine": 9778.725171119404
+  },
+  "milestones": [
+   {
+    "t": 17,
+    "kind": "objective",
+    "id": "goal-first-clear",
+    "title": "First shovelful"
+   },
+   {
+    "t": 20,
+    "kind": "objective",
+    "id": "goal-first-pay",
+    "title": "Paid by the kilo"
+   },
+   {
+    "t": 112,
+    "kind": "objective",
+    "id": "goal-first-tool",
+    "title": "A bigger blade"
+   },
+   {
+    "t": 207,
+    "kind": "objective",
+    "id": "goal-second-road",
+    "title": "A second road"
+   },
+   {
+    "t": 489,
+    "kind": "objective",
+    "id": "goal-kids",
+    "title": "Help"
+   },
+   {
+    "t": 1013,
+    "kind": "objective",
+    "id": "goal-steel",
+    "title": "Packed snow and ice"
+   },
+   {
+    "t": 1187,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "exposed"
+   },
+   {
+    "t": 1191,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "investigated"
+   },
+   {
+    "t": 1191,
+    "kind": "objective",
+    "id": "goal-car",
+    "title": "The car on Main Street"
+   },
+   {
+    "t": 1343,
+    "kind": "objective",
+    "id": "goal-salt",
+    "title": "Salt the road"
+   },
+   {
+    "t": 2454,
+    "kind": "objective",
+    "id": "goal-blower",
+    "title": "Two-stage"
+   },
+   {
+    "t": 2801,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "exposed"
+   },
+   {
+    "t": 2803,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "investigated"
+   },
+   {
+    "t": 2804,
+    "kind": "objective",
+    "id": "goal-station",
+    "title": "Up the ridge"
+   },
+   {
+    "t": 2990,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "understood"
+   },
+   {
+    "t": 3380,
+    "kind": "objective",
+    "id": "goal-depot",
+    "title": "Freight is moving"
+   },
+   {
+    "t": 3721,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "exposed"
+   },
+   {
+    "t": 3723,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "investigated"
+   },
+   {
+    "t": 3724,
+    "kind": "objective",
+    "id": "goal-rotary",
+    "title": "Rotary No. 7"
+   },
+   {
+    "t": 4197,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "exposed"
+   },
+   {
+    "t": 4199,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "investigated"
+   },
+   {
+    "t": 4200,
+    "kind": "objective",
+    "id": "goal-ring",
+    "title": "Under the ice"
+   },
+   {
+    "t": 6458,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "understood"
+   },
+   {
+    "t": 8040,
+    "kind": "objective",
+    "id": "goal-pass-signed",
+    "title": "The pass"
+   },
+   {
+    "t": 8154,
+    "kind": "objective",
+    "id": "goal-plow-crew",
+    "title": "A plow crew"
+   },
+   {
+    "t": 8687,
+    "kind": "victory",
+    "id": "economic-victory",
+    "title": "Ostrowski & Co."
+   },
+   {
+    "t": 9382,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "exposed"
+   },
+   {
+    "t": 9386,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "investigated"
+   },
+   {
+    "t": 9387,
+    "kind": "objective",
+    "id": "goal-summit",
+    "title": "The top of the pass"
+   },
+   {
+    "t": 9389,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "exposed"
+   },
+   {
+    "t": 9611,
+    "kind": "victory",
+    "id": "pass-victory",
+    "title": "The pass is open"
+   },
+   {
+    "t": 9621,
+    "kind": "objective",
+    "id": "goal-main-open",
+    "title": "Main Street is open"
+   },
+   {
+    "t": 9621,
+    "kind": "objective",
+    "id": "optional-all-open",
+    "title": "Every road"
+   },
+   {
+    "t": 9643,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "investigated"
+   },
+   {
+    "t": 9644,
+    "kind": "mystery",
+    "id": "ida",
+    "title": "Where did Ida Vance go?"
+   },
+   {
+    "t": 9644,
+    "kind": "objective",
+    "id": "optional-papers",
+    "title": "Ida's papers"
+   },
+   {
+    "t": 9644,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "understood"
+   },
+   {
+    "t": 9645,
+    "kind": "mystery",
+    "id": "the-long-winter",
+    "title": "The long winter"
+   },
+   {
+    "t": 9645,
+    "kind": "victory",
+    "id": "narrative-victory",
+    "title": "The long winter"
+   },
+   {
+    "t": 9779,
+    "kind": "objective",
+    "id": "optional-quiet",
+    "title": "Spring"
+   },
+   {
+    "t": 9820,
+    "kind": "victory",
+    "id": "civic-victory",
+    "title": "Harrow stays open"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 3.367272842971781,
+    "incomePerMin": 18.060206375438874,
+    "extractedPerMin": 233.43948660713232,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.011066567021570828,
+    "techs": 4
+   },
+   {
+    "t": 600,
+    "balance": 6.803139634683897,
+    "incomePerMin": 22.668955507957104,
+    "extractedPerMin": 225.77601347816068,
+    "agents": 2,
+    "agentShare": 0.5490549092694166,
+    "metric": -0.029665887396307156,
+    "techs": 6
+   },
+   {
+    "t": 901,
+    "balance": 83.97573427337743,
+    "incomePerMin": 15.428504205796454,
+    "extractedPerMin": 180.2511014424421,
+    "agents": 2,
+    "agentShare": 1.5179797818432252,
+    "metric": -0.05842511342406409,
+    "techs": 6
+   },
+   {
+    "t": 1201,
+    "balance": 96.56893203413827,
+    "incomePerMin": 20.499667374439937,
+    "extractedPerMin": 391.78821111209413,
+    "agents": 2,
+    "agentShare": 1.2858152363983966,
+    "metric": -0.07364810352405105,
+    "techs": 7
+   },
+   {
+    "t": 1501,
+    "balance": 76.4287730261181,
+    "incomePerMin": 21.058418369874353,
+    "extractedPerMin": 29.876156708950116,
+    "agents": 2,
+    "agentShare": 1.8807635142570984,
+    "metric": -0.12428509304619673,
+    "techs": 8
+   },
+   {
+    "t": 1801,
+    "balance": 269.17133988212123,
+    "incomePerMin": 60.498784607853835,
+    "extractedPerMin": 264.260876342665,
+    "agents": 4,
+    "agentShare": 2.0880889489410728,
+    "metric": -0.1574541935072593,
+    "techs": 9
+   },
+   {
+    "t": 2102,
+    "balance": 328.92010645888354,
+    "incomePerMin": 135.80144293800674,
+    "extractedPerMin": 615.468522782782,
+    "agents": 4,
+    "agentShare": 1.9146430690579437,
+    "metric": -0.18792790345265087,
+    "techs": 11
+   },
+   {
+    "t": 2402,
+    "balance": 589.3991046151142,
+    "incomePerMin": 114.40381006716963,
+    "extractedPerMin": 369.30305161418846,
+    "agents": 6,
+    "agentShare": 2.234084525890067,
+    "metric": -0.2195030295451783,
+    "techs": 13
+   },
+   {
+    "t": 2702,
+    "balance": 597.4441712558336,
+    "incomePerMin": 271.1695084149794,
+    "extractedPerMin": 1394.5397640262897,
+    "agents": 6,
+    "agentShare": 1.5785490080903182,
+    "metric": -0.2768596180906979,
+    "techs": 15
+   },
+   {
+    "t": 3003,
+    "balance": 360.67261896700046,
+    "incomePerMin": 448.71004870984575,
+    "extractedPerMin": 1174.9116774429312,
+    "agents": 8,
+    "agentShare": 1.6078852960051029,
+    "metric": -0.2993222102643258,
+    "techs": 18
+   },
+   {
+    "t": 3303,
+    "balance": 2036.1881073864763,
+    "incomePerMin": 512.3162976285445,
+    "extractedPerMin": 2216.595818402245,
+    "agents": 8,
+    "agentShare": 1.4241867959094638,
+    "metric": -0.32426166744473406,
+    "techs": 21
+   },
+   {
+    "t": 3603,
+    "balance": 2843.1166084540173,
+    "incomePerMin": 1069.193329030808,
+    "extractedPerMin": 1907.0397478017514,
+    "agents": 8,
+    "agentShare": 1.280488959611563,
+    "metric": -0.39841515318480525,
+    "techs": 24
+   },
+   {
+    "t": 3903,
+    "balance": 5415.455209479508,
+    "incomePerMin": 513.9579406462591,
+    "extractedPerMin": 1318.6920286904121,
+    "agents": 8,
+    "agentShare": 1.334848633654296,
+    "metric": -0.43851802520297634,
+    "techs": 24
+   },
+   {
+    "t": 4204,
+    "balance": 9902.35700956546,
+    "incomePerMin": 896.6802759792422,
+    "extractedPerMin": 1750.6331913543752,
+    "agents": 8,
+    "agentShare": 1.3011303553390106,
+    "metric": -0.47034412056542685,
+    "techs": 24
+   },
+   {
+    "t": 4504,
+    "balance": 12031.461940765244,
+    "incomePerMin": 725.8960192863569,
+    "extractedPerMin": 1250.4044678173957,
+    "agents": 8,
+    "agentShare": 1.3159440821695332,
+    "metric": -0.5056660083918458,
+    "techs": 25
+   },
+   {
+    "t": 4804,
+    "balance": 13370.902832982403,
+    "incomePerMin": 627.3639569374571,
+    "extractedPerMin": 1632.3013891749247,
+    "agents": 8,
+    "agentShare": 1.2977854740693064,
+    "metric": -0.5539370097992871,
+    "techs": 26
+   },
+   {
+    "t": 5104,
+    "balance": 1682.8147004238908,
+    "incomePerMin": 662.526661892781,
+    "extractedPerMin": 2364.5353432964353,
+    "agents": 8,
+    "agentShare": 1.2511109266267681,
+    "metric": -0.5885323596333969,
+    "techs": 27
+   },
+   {
+    "t": 5405,
+    "balance": 5322.577770101109,
+    "incomePerMin": 727.609932581944,
+    "extractedPerMin": 2021.3142056220465,
+    "agents": 8,
+    "agentShare": 1.2599044428972466,
+    "metric": -0.7403914493712451,
+    "techs": 27
+   },
+   {
+    "t": 5705,
+    "balance": 8792.406869549293,
+    "incomePerMin": 693.6228059169896,
+    "extractedPerMin": 1974.4902277100305,
+    "agents": 8,
+    "agentShare": 1.2522291289907832,
+    "metric": -0.8144903304404603,
+    "techs": 27
+   },
+   {
+    "t": 6005,
+    "balance": 11578.95587431855,
+    "incomePerMin": 557.0870505144815,
+    "extractedPerMin": 1884.3141162993593,
+    "agents": 8,
+    "agentShare": 1.24595617940986,
+    "metric": -0.8559522748504966,
+    "techs": 27
+   },
+   {
+    "t": 6305,
+    "balance": 14172.299659320797,
+    "incomePerMin": 519.797622823449,
+    "extractedPerMin": 1726.0622985500513,
+    "agents": 8,
+    "agentShare": 1.2653939489050743,
+    "metric": -0.9053788892526906,
+    "techs": 27
+   },
+   {
+    "t": 6605,
+    "balance": 1930.7639218227673,
+    "incomePerMin": 551.4875587875704,
+    "extractedPerMin": 1667.1725500365553,
+    "agents": 8,
+    "agentShare": 1.2728295307089124,
+    "metric": -1.0159327881648639,
+    "techs": 28
+   },
+   {
+    "t": 6906,
+    "balance": 1718.8831633844704,
+    "incomePerMin": 457.68745426969,
+    "extractedPerMin": 1364.0939897683895,
+    "agents": 8,
+    "agentShare": 1.2805586841039516,
+    "metric": -1.0755276667847071,
+    "techs": 29
+   },
+   {
+    "t": 7206,
+    "balance": 4774.31440806306,
+    "incomePerMin": 612.1878159241758,
+    "extractedPerMin": 1042.6433540906742,
+    "agents": 8,
+    "agentShare": 1.3088733639641794,
+    "metric": -1.1842833761659368,
+    "techs": 29
+   },
+   {
+    "t": 7506,
+    "balance": 1890.9603672228825,
+    "incomePerMin": 824.5622878347598,
+    "extractedPerMin": 2122.6021840289272,
+    "agents": 8,
+    "agentShare": 1.307607788191774,
+    "metric": -1.2722077154226907,
+    "techs": 30
+   },
+   {
+    "t": 7806,
+    "balance": 12874.518039299925,
+    "incomePerMin": 4593.911918392303,
+    "extractedPerMin": 6439.562565673267,
+    "agents": 8,
+    "agentShare": 1.165424188330306,
+    "metric": -1.374747665910979,
+    "techs": 32
+   },
+   {
+    "t": 8106,
+    "balance": 12783.958645781917,
+    "incomePerMin": 6903.165259896026,
+    "extractedPerMin": 8855.585823787624,
+    "agents": 8,
+    "agentShare": 1.012955338589675,
+    "metric": -1.4377524240806223,
+    "techs": 34
+   },
+   {
+    "t": 8406,
+    "balance": 44347.67289549541,
+    "incomePerMin": 23846.10426303898,
+    "extractedPerMin": 9289.987245425806,
+    "agents": 15,
+    "agentShare": 1.308896311724099,
+    "metric": -1.576119669181605,
+    "techs": 44
+   },
+   {
+    "t": 8707,
+    "balance": 8281.374958488926,
+    "incomePerMin": 36519.7707613226,
+    "extractedPerMin": 37944.94952738256,
+    "agents": 18,
+    "agentShare": 1.5059041573779721,
+    "metric": -1.5991310864044794,
+    "techs": 52
+   },
+   {
+    "t": 9007,
+    "balance": 20766.901860330516,
+    "incomePerMin": 20882.215904625944,
+    "extractedPerMin": 53112.52361922682,
+    "agents": 20,
+    "agentShare": 1.455251190251712,
+    "metric": -1.645843959623721,
+    "techs": 55
+   },
+   {
+    "t": 9307,
+    "balance": 94091.35068571528,
+    "incomePerMin": 14645.694347003793,
+    "extractedPerMin": 44959.72929890549,
+    "agents": 20,
+    "agentShare": 1.3914324932957598,
+    "metric": -1.7741264108590253,
+    "techs": 55
+   },
+   {
+    "t": 9607,
+    "balance": 84894.40203622033,
+    "incomePerMin": 6165.332597825363,
+    "extractedPerMin": 41724.68910402435,
+    "agents": 20,
+    "agentShare": 1.3213680965074994,
+    "metric": -1.852405466936652,
+    "techs": 56
+   },
+   {
+    "t": 9830,
+    "balance": 10834.462457485413,
+    "incomePerMin": 7428.193876307924,
+    "extractedPerMin": 34578.76638045269,
+    "agents": 21,
+    "agentShare": 1.3044956618427335,
+    "metric": -1.8579743385531016,
+    "techs": 59
+   }
+  ],
+  "revenue": {
+   "contracts": 642897.8324575056,
+   "finds": 113,
+   "sales": 8155.5
+  },
+  "expenditure": {
+   "tech": 640201.9199999999,
+   "salt": 129.9499999999999
+  },
+  "totals": {
+   "earned": 651166.3324575095,
+   "spent": 640331.8699999994,
+   "balance": 10834.462457485413,
+   "extracted": 1296352.718010211,
+   "agents": 21,
+   "worldMetric": -1.8579743385531016
+  },
+  "facilities": {
+   "garage": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 9830,
+    "starved": 0
+   },
+   "town-hall": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 9830,
+    "starved": 0
+   },
+   "melter": {
+    "batches": 2009,
+    "busy": 1466,
+    "idle": 8364,
+    "starved": 0
+   },
+   "ski-hill": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 9830,
+    "starved": 0
+   },
+   "icehouse": {
+    "batches": 17,
+    "busy": 17,
+    "idle": 9812,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 5680.314750666221,
+    "to": 6457.743226734282,
+    "id": "science-ice-cores",
+    "waited": 777.4284760680612,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "12m 57s saving for Ice cores (short of dollars)"
+   },
+   {
+    "from": 4236.52277017623,
+    "to": 4995.653878038205,
+    "id": "forecast-doppler-radar",
+    "waited": 759.1311078619756,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "12m 39s saving for Doppler radar (short of dollars)"
+   },
+   {
+    "from": 6803.740179642083,
+    "to": 7432.922190822582,
+    "id": "contracts-ridge-road",
+    "waited": 629.1820111804991,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "10m 29s saving for Contract: Ridge Road (short of dollars)"
+   },
+   {
+    "from": 586.4197217547795,
+    "to": 1012.2160813633446,
+    "id": "extraction-steel-scoop",
+    "waited": 425.7963596085651,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "7m 5s saving for Steel scoop and chipper (short of dollars)"
+   },
+   {
+    "from": 8966.56285007391,
+    "to": 9337.735681288781,
+    "id": "transport-snow-hauler",
+    "waited": 371.1728312148716,
+    "bought": false,
+    "short": [],
+    "text": "6m 11s saving for Autonomous snow hauler"
+   },
+   {
+    "from": 6457.743226734282,
+    "to": 6803.740179642083,
+    "id": "extraction-atv-plow",
+    "waited": 345.99695290780073,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 45s saving for Quad with a plow blade (short of dollars)"
+   },
+   {
+    "from": 3089.682604447589,
+    "to": 3423.39521512029,
+    "id": "contracts-ski-road",
+    "waited": 333.712610672701,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 33s saving for Contract: Ski Hill Road (short of dollars)"
+   },
+   {
+    "from": 1012.2160813633446,
+    "to": 1342.477412070832,
+    "id": "contracts-clinic-drive",
+    "waited": 330.26133070748745,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 30s saving for Contract: Clinic Drive (short of dollars)"
+   },
+   {
+    "from": 2148.760843524418,
+    "to": 2453.2141425221,
+    "id": "extraction-snowblower",
+    "waited": 304.45329899768194,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 4s saving for Snowblower (short of dollars)"
+   },
+   {
+    "from": 1630.0350854585158,
+    "to": 1918.2270549041461,
+    "id": "contracts-reservoir-road",
+    "waited": 288.1919694456303,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 48s saving for Contract: Reservoir Road (short of dollars)"
+   },
+   {
+    "from": 9337.735681288781,
+    "to": 9618.947139135338,
+    "id": "transport-snow-hauler",
+    "waited": 281.2114578465571,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 41s saving for Autonomous snow hauler (short of dollars)"
+   },
+   {
+    "from": 7432.922190822582,
+    "to": 7700.701531697344,
+    "id": "extraction-pickup-plow",
+    "waited": 267.77934087476206,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 27s saving for Pickup with a plow (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "extraction-autonomous-rotary",
+    "name": "Autonomous rotary",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "crews-rotary",
+    "name": "Rotary crew",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "crews-fleet",
+    "name": "Autonomous fleet",
+    "status": "locked",
+    "why": "Rotary crew"
+   }
+  ],
+  "notes": [],
+  "systems": {
+   "contracts": {
+    "contracts": [
+     {
+      "id": "main-street",
+      "active": true,
+      "paid": 8467,
+      "cleared": 49083,
+      "openMinutes": 3
+     },
+     {
+      "id": "school-lane",
+      "active": true,
+      "paid": 4614,
+      "cleared": 18758,
+      "openMinutes": 10
+     },
+     {
+      "id": "clinic-drive",
+      "active": true,
+      "paid": 5326,
+      "cleared": 15808,
+      "openMinutes": 16
+     },
+     {
+      "id": "reservoir-road",
+      "active": true,
+      "paid": 17418,
+      "cleared": 44751,
+      "openMinutes": 10
+     },
+     {
+      "id": "depot-road",
+      "active": true,
+      "paid": 16446,
+      "cleared": 26651,
+      "openMinutes": 51
+     },
+     {
+      "id": "ski-road",
+      "active": true,
+      "paid": 35328,
+      "cleared": 40152,
+      "openMinutes": 59
+     },
+     {
+      "id": "ridge-road",
+      "active": true,
+      "paid": 105912,
+      "cleared": 91928,
+      "openMinutes": 13
+     },
+     {
+      "id": "pass-road",
+      "active": true,
+      "paid": 449387,
+      "cleared": 244457,
+      "openMinutes": 5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "game": "snowbound",
+  "title": "Snowbound: The Long Winter",
+  "strategy": "automation-first",
+  "description": "Machines and machine upgrades first, then best return.",
+  "seed": 1958,
+  "simulated": 12166,
+  "wallMs": 11021,
+  "completed": true,
+  "completionTime": 12116.60331879873,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 111,
+    "id": "transport-sled",
+    "name": "Sled",
+    "level": 1
+   },
+   {
+    "t": 111,
+    "id": "extraction-wide-pusher",
+    "name": "Wide pusher",
+    "level": 1
+   },
+   {
+    "t": 207,
+    "id": "contracts-school-lane",
+    "name": "Contract: School Lane",
+    "level": 1
+   },
+   {
+    "t": 488,
+    "id": "contracts-clinic-drive",
+    "name": "Contract: Clinic Drive",
+    "level": 1
+   },
+   {
+    "t": 919,
+    "id": "transport-toboggan",
+    "name": "Toboggan",
+    "level": 1
+   },
+   {
+    "t": 1277,
+    "id": "extraction-steel-scoop",
+    "name": "Steel scoop and chipper",
+    "level": 1
+   },
+   {
+    "t": 1985,
+    "id": "forecast-barometer",
+    "name": "Barometer",
+    "level": 1
+   },
+   {
+    "t": 2466,
+    "id": "contracts-reservoir-road",
+    "name": "Contract: Reservoir Road",
+    "level": 1
+   },
+   {
+    "t": 2652,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 1
+   },
+   {
+    "t": 2914,
+    "id": "salt-salt-bags",
+    "name": "Rock salt",
+    "level": 1
+   },
+   {
+    "t": 3223,
+    "id": "contracts-depot-road",
+    "name": "Contract: Depot Road",
+    "level": 1
+   },
+   {
+    "t": 3344,
+    "id": "contracts-gazette",
+    "name": "An advert in the Gazette",
+    "level": 1
+   },
+   {
+    "t": 3441,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 1
+   },
+   {
+    "t": 3833,
+    "id": "town-snowshoes",
+    "name": "Snowshoes and crampons",
+    "level": 1
+   },
+   {
+    "t": 3833,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 2
+   },
+   {
+    "t": 4032,
+    "id": "contracts-ski-road",
+    "name": "Contract: Ski Hill Road",
+    "level": 1
+   },
+   {
+    "t": 4418,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 2
+   },
+   {
+    "t": 4778,
+    "id": "science-barograph",
+    "name": "Read Ida's barograph",
+    "level": 1
+   },
+   {
+    "t": 4778,
+    "id": "forecast-weather-radio",
+    "name": "Weather radio",
+    "level": 1
+   },
+   {
+    "t": 4878,
+    "id": "forecast-ida-notes",
+    "name": "Ida's notes",
+    "level": 1
+   },
+   {
+    "t": 5221,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 3
+   },
+   {
+    "t": 5429,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 4
+   },
+   {
+    "t": 5429,
+    "id": "extraction-snowblower",
+    "name": "Snowblower",
+    "level": 1
+   },
+   {
+    "t": 5580,
+    "id": "salt-spreader",
+    "name": "Walk-behind spreader",
+    "level": 1
+   },
+   {
+    "t": 6170,
+    "id": "crews-night-shift",
+    "name": "Night shift",
+    "level": 1
+   },
+   {
+    "t": 6374,
+    "id": "transport-atv-trailer",
+    "name": "Quad and trailer",
+    "level": 1
+   },
+   {
+    "t": 6582,
+    "id": "forecast-doppler-radar",
+    "name": "Doppler radar",
+    "level": 1
+   },
+   {
+    "t": 7554,
+    "id": "science-ice-cores",
+    "name": "Ice cores",
+    "level": 1
+   },
+   {
+    "t": 7736,
+    "id": "extraction-atv-plow",
+    "name": "Quad with a plow blade",
+    "level": 1
+   },
+   {
+    "t": 8226,
+    "id": "contracts-ridge-road",
+    "name": "Contract: Ridge Road",
+    "level": 1
+   },
+   {
+    "t": 8534,
+    "id": "extraction-pickup-plow",
+    "name": "Pickup with a plow",
+    "level": 1
+   },
+   {
+    "t": 8751,
+    "id": "contracts-pass-road",
+    "name": "Contract: Harrow Pass",
+    "level": 1
+   },
+   {
+    "t": 8869,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 3
+   },
+   {
+    "t": 9049,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 4
+   },
+   {
+    "t": 9334,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 1
+   },
+   {
+    "t": 9334,
+    "id": "transport-pickup-bed",
+    "name": "Pickup truck",
+    "level": 1
+   },
+   {
+    "t": 9334,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 1
+   },
+   {
+    "t": 9334,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 2
+   },
+   {
+    "t": 9425,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 3
+   },
+   {
+    "t": 9515,
+    "id": "crews-chains",
+    "name": "Chains on every truck",
+    "level": 1
+   },
+   {
+    "t": 9616,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 4
+   },
+   {
+    "t": 9722,
+    "id": "crews-heated-garage",
+    "name": "Heated garage",
+    "level": 1
+   },
+   {
+    "t": 9826,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 5
+   },
+   {
+    "t": 9923,
+    "id": "transport-dump-truck",
+    "name": "Dump truck",
+    "level": 1
+   },
+   {
+    "t": 9923,
+    "id": "extraction-motor-grader",
+    "name": "Motor grader",
+    "level": 1
+   },
+   {
+    "t": 10014,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 1
+   },
+   {
+    "t": 10014,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 2
+   },
+   {
+    "t": 10100,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 3
+   },
+   {
+    "t": 10187,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 1
+   },
+   {
+    "t": 10187,
+    "id": "salt-salt-shed",
+    "name": "Salt shed",
+    "level": 1
+   },
+   {
+    "t": 10273,
+    "id": "extraction-rotary-truck",
+    "name": "Rotary blower truck",
+    "level": 1
+   },
+   {
+    "t": 10491,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 2
+   },
+   {
+    "t": 10491,
+    "id": "crews-melter-line",
+    "name": "Second melter",
+    "level": 1
+   },
+   {
+    "t": 10790,
+    "id": "science-cold-physics",
+    "name": "Cold physics",
+    "level": 1
+   },
+   {
+    "t": 10979,
+    "id": "transport-snow-hauler",
+    "name": "Autonomous snow hauler",
+    "level": 1
+   },
+   {
+    "t": 11135,
+    "id": "science-quiet-engine",
+    "name": "Quiet the engine",
+    "level": 1
+   },
+   {
+    "t": 11304,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 2
+   },
+   {
+    "t": 11304,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 3
+   },
+   {
+    "t": 11653,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 4
+   }
+  ],
+  "firstBought": {
+   "transport-sled": 111.28269765549182,
+   "extraction-wide-pusher": 111.28269765549182,
+   "contracts-school-lane": 206.7994567611685,
+   "contracts-clinic-drive": 488.49906406835447,
+   "transport-toboggan": 918.7006881411222,
+   "extraction-steel-scoop": 1277.2557457035623,
+   "forecast-barometer": 1984.72391496986,
+   "contracts-reservoir-road": 2466.1314214462514,
+   "crews-kids": 2652.4432960674885,
+   "salt-salt-bags": 2914.2692998599664,
+   "contracts-depot-road": 3222.7888141321105,
+   "contracts-gazette": 3343.726096383941,
+   "contracts-better-terms": 3441.4698539228393,
+   "town-snowshoes": 3833.145824822777,
+   "contracts-ski-road": 4031.697795217729,
+   "science-barograph": 4778.246620189832,
+   "forecast-weather-radio": 4778.246620189832,
+   "forecast-ida-notes": 4877.668535267618,
+   "extraction-snowblower": 5428.55122688255,
+   "salt-spreader": 5580.04537094299,
+   "crews-night-shift": 6169.6441970646165,
+   "transport-atv-trailer": 6374.016912723407,
+   "forecast-doppler-radar": 6582.276955931323,
+   "science-ice-cores": 7554.1558720605435,
+   "extraction-atv-plow": 7736.017455194771,
+   "contracts-ridge-road": 8226.496997887118,
+   "extraction-pickup-plow": 8533.538397745648,
+   "contracts-pass-road": 8751.246078329854,
+   "crews-plow-crew": 9334.409098679385,
+   "transport-pickup-bed": 9334.409098679385,
+   "crews-loader": 9334.409098679385,
+   "crews-chains": 9515.194803453835,
+   "crews-heated-garage": 9722.100364792464,
+   "transport-dump-truck": 9923.366052125839,
+   "extraction-motor-grader": 9923.366052125839,
+   "crews-ice-crew": 10013.773748681908,
+   "salt-sander-truck": 10186.658895912204,
+   "salt-salt-shed": 10186.658895912204,
+   "extraction-rotary-truck": 10273.10200839959,
+   "crews-melter-line": 10490.99457637987,
+   "science-cold-physics": 10790.034299535702,
+   "transport-snow-hauler": 10979.35495653961,
+   "science-quiet-engine": 11134.703478788719
+  },
+  "milestones": [
+   {
+    "t": 17,
+    "kind": "objective",
+    "id": "goal-first-clear",
+    "title": "First shovelful"
+   },
+   {
+    "t": 20,
+    "kind": "objective",
+    "id": "goal-first-pay",
+    "title": "Paid by the kilo"
+   },
+   {
+    "t": 112,
+    "kind": "objective",
+    "id": "goal-first-tool",
+    "title": "A bigger blade"
+   },
+   {
+    "t": 207,
+    "kind": "objective",
+    "id": "goal-second-road",
+    "title": "A second road"
+   },
+   {
+    "t": 1278,
+    "kind": "objective",
+    "id": "goal-steel",
+    "title": "Packed snow and ice"
+   },
+   {
+    "t": 1550,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "exposed"
+   },
+   {
+    "t": 1554,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "investigated"
+   },
+   {
+    "t": 1555,
+    "kind": "objective",
+    "id": "goal-car",
+    "title": "The car on Main Street"
+   },
+   {
+    "t": 2653,
+    "kind": "objective",
+    "id": "goal-kids",
+    "title": "Help"
+   },
+   {
+    "t": 3344,
+    "kind": "objective",
+    "id": "goal-salt",
+    "title": "Salt the road"
+   },
+   {
+    "t": 4589,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "exposed"
+   },
+   {
+    "t": 4593,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "investigated"
+   },
+   {
+    "t": 4593,
+    "kind": "objective",
+    "id": "goal-station",
+    "title": "Up the ridge"
+   },
+   {
+    "t": 4779,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "understood"
+   },
+   {
+    "t": 5429,
+    "kind": "objective",
+    "id": "goal-blower",
+    "title": "Two-stage"
+   },
+   {
+    "t": 6401,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "exposed"
+   },
+   {
+    "t": 6403,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "investigated"
+   },
+   {
+    "t": 6404,
+    "kind": "objective",
+    "id": "goal-rotary",
+    "title": "Rotary No. 7"
+   },
+   {
+    "t": 6444,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "exposed"
+   },
+   {
+    "t": 6446,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "investigated"
+   },
+   {
+    "t": 6447,
+    "kind": "objective",
+    "id": "goal-ring",
+    "title": "Under the ice"
+   },
+   {
+    "t": 6804,
+    "kind": "objective",
+    "id": "goal-depot",
+    "title": "Freight is moving"
+   },
+   {
+    "t": 7555,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "understood"
+   },
+   {
+    "t": 8752,
+    "kind": "objective",
+    "id": "goal-pass-signed",
+    "title": "The pass"
+   },
+   {
+    "t": 9335,
+    "kind": "objective",
+    "id": "goal-plow-crew",
+    "title": "A plow crew"
+   },
+   {
+    "t": 10043,
+    "kind": "victory",
+    "id": "economic-victory",
+    "title": "Ostrowski & Co."
+   },
+   {
+    "t": 10840,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "exposed"
+   },
+   {
+    "t": 10845,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "investigated"
+   },
+   {
+    "t": 10845,
+    "kind": "objective",
+    "id": "goal-summit",
+    "title": "The top of the pass"
+   },
+   {
+    "t": 10847,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "exposed"
+   },
+   {
+    "t": 11004,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "investigated"
+   },
+   {
+    "t": 11004,
+    "kind": "mystery",
+    "id": "ida",
+    "title": "Where did Ida Vance go?"
+   },
+   {
+    "t": 11004,
+    "kind": "objective",
+    "id": "optional-papers",
+    "title": "Ida's papers"
+   },
+   {
+    "t": 11005,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "understood"
+   },
+   {
+    "t": 11005,
+    "kind": "mystery",
+    "id": "the-long-winter",
+    "title": "The long winter"
+   },
+   {
+    "t": 11005,
+    "kind": "victory",
+    "id": "narrative-victory",
+    "title": "The long winter"
+   },
+   {
+    "t": 11135,
+    "kind": "objective",
+    "id": "optional-quiet",
+    "title": "Spring"
+   },
+   {
+    "t": 11416,
+    "kind": "victory",
+    "id": "pass-victory",
+    "title": "The pass is open"
+   },
+   {
+    "t": 11508,
+    "kind": "objective",
+    "id": "goal-main-open",
+    "title": "Main Street is open"
+   },
+   {
+    "t": 11508,
+    "kind": "objective",
+    "id": "optional-all-open",
+    "title": "Every road"
+   },
+   {
+    "t": 12117,
+    "kind": "victory",
+    "id": "civic-victory",
+    "title": "Harrow stays open"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 38.36727284297179,
+    "incomePerMin": 18.060206375438874,
+    "extractedPerMin": 233.43948660713232,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.011066567021570828,
+    "techs": 3
+   },
+   {
+    "t": 600,
+    "balance": 2.322896278280018,
+    "incomePerMin": 16.777641199370517,
+    "extractedPerMin": 226.54680951558709,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.02966588791014213,
+    "techs": 4
+   },
+   {
+    "t": 901,
+    "balance": 139.1678892219116,
+    "incomePerMin": 27.34772719419861,
+    "extractedPerMin": 344.86127873344924,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.058430615904842664,
+    "techs": 4
+   },
+   {
+    "t": 1201,
+    "balance": 104.93414171652448,
+    "incomePerMin": 7.148749823083809,
+    "extractedPerMin": 107.57633736447696,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.07364623230629386,
+    "techs": 5
+   },
+   {
+    "t": 1501,
+    "balance": 263.393567617567,
+    "incomePerMin": 49.61058223889803,
+    "extractedPerMin": 587.0074405621947,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.12403711993512556,
+    "techs": 6
+   },
+   {
+    "t": 1802,
+    "balance": 271.928638515182,
+    "incomePerMin": 1.7053076383068495,
+    "extractedPerMin": 234.53167443474368,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.15725066698122947,
+    "techs": 6
+   },
+   {
+    "t": 2102,
+    "balance": 272.8401680240284,
+    "incomePerMin": 7.180161336554654,
+    "extractedPerMin": 235.22550593981114,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.18756070130372438,
+    "techs": 7
+   },
+   {
+    "t": 2402,
+    "balance": 422.83052313946314,
+    "incomePerMin": 29.953767941131204,
+    "extractedPerMin": 369.9165697035855,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.21929335666243865,
+    "techs": 7
+   },
+   {
+    "t": 2702,
+    "balance": 128.79693711078534,
+    "incomePerMin": 31.191275355694234,
+    "extractedPerMin": 355.1771411625754,
+    "agents": 2,
+    "agentShare": 0.0011124260568426095,
+    "metric": -0.27628934897160295,
+    "techs": 9
+   },
+   {
+    "t": 3003,
+    "balance": 754.2239337326214,
+    "incomePerMin": 136.90745860257536,
+    "extractedPerMin": 560.871027331498,
+    "agents": 2,
+    "agentShare": 0.24093322915956986,
+    "metric": -0.29888560430699584,
+    "techs": 10
+   },
+   {
+    "t": 3303,
+    "balance": 262.9062955176537,
+    "incomePerMin": 81.61604009589814,
+    "extractedPerMin": 383.4342062125763,
+    "agents": 2,
+    "agentShare": 0.40917409484918904,
+    "metric": -0.32385313098127244,
+    "techs": 11
+   },
+   {
+    "t": 3603,
+    "balance": 639.5763310639488,
+    "incomePerMin": 209.84742136613391,
+    "extractedPerMin": 551.993198331394,
+    "agents": 2,
+    "agentShare": 0.44019158827959654,
+    "metric": -0.3975334419091945,
+    "techs": 13
+   },
+   {
+    "t": 3903,
+    "balance": 1705.270577558953,
+    "incomePerMin": 259.60849488970166,
+    "extractedPerMin": 580.6963137372798,
+    "agents": 4,
+    "agentShare": 0.547540336815105,
+    "metric": -0.43738464017788514,
+    "techs": 15
+   },
+   {
+    "t": 4203,
+    "balance": 186.32296662090175,
+    "incomePerMin": 136.11319311951445,
+    "extractedPerMin": 489.25031628700015,
+    "agents": 4,
+    "agentShare": 0.7310281527913665,
+    "metric": -0.4691224338915716,
+    "techs": 16
+   },
+   {
+    "t": 4504,
+    "balance": 1086.8619527506219,
+    "incomePerMin": 468.14400950136036,
+    "extractedPerMin": 747.5739283772147,
+    "agents": 4,
+    "agentShare": 0.8727220256297853,
+    "metric": -0.504865487263293,
+    "techs": 17
+   },
+   {
+    "t": 4804,
+    "balance": 614.6673354650839,
+    "incomePerMin": 269.39563859196903,
+    "extractedPerMin": 369.37316507470433,
+    "agents": 4,
+    "agentShare": 0.977671165998242,
+    "metric": -0.553488831437452,
+    "techs": 19
+   },
+   {
+    "t": 5104,
+    "balance": 1436.5223235371645,
+    "incomePerMin": 344.06336193572776,
+    "extractedPerMin": 724.1525170776239,
+    "agents": 4,
+    "agentShare": 1.046008269561669,
+    "metric": -0.5882532001363963,
+    "techs": 20
+   },
+   {
+    "t": 5405,
+    "balance": 4260.010897621485,
+    "incomePerMin": 613.2898848431233,
+    "extractedPerMin": 776.8250241755297,
+    "agents": 6,
+    "agentShare": 1.1561389496419305,
+    "metric": -0.7404627670410464,
+    "techs": 21
+   },
+   {
+    "t": 5705,
+    "balance": 6475.9772258822195,
+    "incomePerMin": 728.9230305967394,
+    "extractedPerMin": 1606.3466874478333,
+    "agents": 8,
+    "agentShare": 1.2334007173181225,
+    "metric": -0.8146393411060151,
+    "techs": 24
+   },
+   {
+    "t": 6005,
+    "balance": 11144.9483217835,
+    "incomePerMin": 932.6837865580377,
+    "extractedPerMin": 2085.517029697141,
+    "agents": 8,
+    "agentShare": 1.161788692625716,
+    "metric": -0.8559224161505044,
+    "techs": 24
+   },
+   {
+    "t": 6305,
+    "balance": 13807.977966079963,
+    "incomePerMin": 833.0958598333157,
+    "extractedPerMin": 1507.1772406257587,
+    "agents": 8,
+    "agentShare": 1.2540904538305964,
+    "metric": -0.9059894589098392,
+    "techs": 25
+   },
+   {
+    "t": 6605,
+    "balance": 1189.5268847671907,
+    "incomePerMin": 836.4254095036566,
+    "extractedPerMin": 1835.0733331576985,
+    "agents": 8,
+    "agentShare": 1.2887533758743472,
+    "metric": -1.0166996917323794,
+    "techs": 27
+   },
+   {
+    "t": 6906,
+    "balance": 6374.493003534827,
+    "incomePerMin": 1036.81867209016,
+    "extractedPerMin": 2836.891270834666,
+    "agents": 8,
+    "agentShare": 1.1898154231692828,
+    "metric": -1.0762954394027218,
+    "techs": 27
+   },
+   {
+    "t": 7206,
+    "balance": 10153.935605925772,
+    "incomePerMin": 756.6405509658529,
+    "extractedPerMin": 2724.3023505749966,
+    "agents": 8,
+    "agentShare": 1.179018460112659,
+    "metric": -1.1860165442029524,
+    "techs": 27
+   },
+   {
+    "t": 7506,
+    "balance": 14863.369447873414,
+    "incomePerMin": 941.487408996086,
+    "extractedPerMin": 2985.028059998484,
+    "agents": 8,
+    "agentShare": 1.1546986347338497,
+    "metric": -1.2738799375303582,
+    "techs": 27
+   },
+   {
+    "t": 7806,
+    "balance": 1447.2741391218035,
+    "incomePerMin": 816.0593419276117,
+    "extractedPerMin": 2865.7927591678003,
+    "agents": 8,
+    "agentShare": 1.149058899935847,
+    "metric": -1.3768228064420756,
+    "techs": 29
+   },
+   {
+    "t": 8106,
+    "balance": 5703.058397669876,
+    "incomePerMin": 850.6644786512052,
+    "extractedPerMin": 4027.122121305764,
+    "agents": 8,
+    "agentShare": 1.1207714871495469,
+    "metric": -1.4401850452269294,
+    "techs": 29
+   },
+   {
+    "t": 8407,
+    "balance": 7938.279599818039,
+    "incomePerMin": 1847.7126295660262,
+    "extractedPerMin": 4955.8293865713995,
+    "agents": 8,
+    "agentShare": 1.0663060847352082,
+    "metric": -1.5845686426116479,
+    "techs": 30
+   },
+   {
+    "t": 8707,
+    "balance": 30673.64885959572,
+    "incomePerMin": 6343.200643854907,
+    "extractedPerMin": 8418.859378384186,
+    "agents": 8,
+    "agentShare": 0.9295122103213115,
+    "metric": -1.6355298500733766,
+    "techs": 31
+   },
+   {
+    "t": 9007,
+    "balance": 17026.89534622598,
+    "incomePerMin": 4187.181798527062,
+    "extractedPerMin": 5010.7361964366,
+    "agents": 8,
+    "agentShare": 0.9147143226645174,
+    "metric": -1.7164976914942058,
+    "techs": 33
+   },
+   {
+    "t": 9307,
+    "balance": 40560.56420448701,
+    "incomePerMin": 7650.535944479241,
+    "extractedPerMin": 5250.33596853688,
+    "agents": 8,
+    "agentShare": 0.8864289825081325,
+    "metric": -1.876857391747924,
+    "techs": 34
+   },
+   {
+    "t": 9608,
+    "balance": 56692.201485146456,
+    "incomePerMin": 17481.97714218557,
+    "extractedPerMin": 35353.58169196002,
+    "agents": 12,
+    "agentShare": 1.040623040623047,
+    "metric": -1.957291321135425,
+    "techs": 40
+   },
+   {
+    "t": 9908,
+    "balance": 46342.514141442356,
+    "incomePerMin": 21182.54374449511,
+    "extractedPerMin": 45979.619259914296,
+    "agents": 13,
+    "agentShare": 1.1452483233927115,
+    "metric": -1.9862559375860909,
+    "techs": 43
+   },
+   {
+    "t": 10208,
+    "balance": 42549.00621335561,
+    "incomePerMin": 25302.212046787452,
+    "extractedPerMin": 48464.85654401643,
+    "agents": 17,
+    "agentShare": 1.1982410688288656,
+    "metric": -2.0086827118598665,
+    "techs": 50
+   },
+   {
+    "t": 10509,
+    "balance": 54887.61348572168,
+    "incomePerMin": 16923.608356500958,
+    "extractedPerMin": 43923.3952797004,
+    "agents": 18,
+    "agentShare": 1.1866699623595864,
+    "metric": -2.0721944015881246,
+    "techs": 53
+   },
+   {
+    "t": 10809,
+    "balance": 54468.08724344572,
+    "incomePerMin": 7914.985101476658,
+    "extractedPerMin": 36673.73697637557,
+    "agents": 18,
+    "agentShare": 1.1953424002275894,
+    "metric": -2.098010524535123,
+    "techs": 54
+   },
+   {
+    "t": 11109,
+    "balance": 27274.461359721627,
+    "incomePerMin": 10564.632182055278,
+    "extractedPerMin": 41737.46129055979,
+    "agents": 18,
+    "agentShare": 1.151960133917914,
+    "metric": -2.2693287633216657,
+    "techs": 55
+   },
+   {
+    "t": 11409,
+    "balance": 104055.70369487816,
+    "incomePerMin": 19390.5872996189,
+    "extractedPerMin": 28098.82754083202,
+    "agents": 20,
+    "agentShare": 1.1827044372536684,
+    "metric": -2.294888647631452,
+    "techs": 58
+   },
+   {
+    "t": 11709,
+    "balance": 118914.82686903705,
+    "incomePerMin": 6251.675374193356,
+    "extractedPerMin": 31781.619348624045,
+    "agents": 21,
+    "agentShare": 1.1606559389951223,
+    "metric": -2.279397492734465,
+    "techs": 59
+   },
+   {
+    "t": 12009,
+    "balance": 141165.79808778444,
+    "incomePerMin": 4451.669456975035,
+    "extractedPerMin": 31415.925524592527,
+    "agents": 21,
+    "agentShare": 1.1318343254139085,
+    "metric": -2.2623879219483194,
+    "techs": 59
+   },
+   {
+    "t": 12166,
+    "balance": 152846.87442213096,
+    "incomePerMin": 4469.785679462465,
+    "extractedPerMin": 34196.268105724055,
+    "agents": 21,
+    "agentShare": 1.1119857367834278,
+    "metric": -2.259189502233496,
+    "techs": 59
+   }
+  ],
+  "revenue": {
+   "contracts": 797012.9244222007,
+   "finds": 132,
+   "sales": 14965
+  },
+  "expenditure": {
+   "tech": 659081.9199999999,
+   "salt": 181.1299999999999
+  },
+  "totals": {
+   "earned": 812109.9244222011,
+   "spent": 659263.0499999986,
+   "balance": 152846.87442213096,
+   "extracted": 2078168.9729259354,
+   "agents": 21,
+   "worldMetric": -2.259189502233496
+  },
+  "facilities": {
+   "garage": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12166,
+    "starved": 0
+   },
+   "town-hall": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12166,
+    "starved": 0
+   },
+   "melter": {
+    "batches": 3642,
+    "busy": 2809,
+    "idle": 9357,
+    "starved": 0
+   },
+   "ski-hill": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12166,
+    "starved": 0
+   },
+   "icehouse": {
+    "batches": 54,
+    "busy": 54,
+    "idle": 12112,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 6582.276955931323,
+    "to": 7554.1558720605435,
+    "id": "science-ice-cores",
+    "waited": 971.8789161292207,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "16m 11s saving for Ice cores (short of dollars)"
+   },
+   {
+    "from": 11345.267085748792,
+    "to": 12166.416423242259,
+    "id": "extraction-autonomous-rotary",
+    "waited": 821.1493374934671,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "13m 41s saving for Autonomous rotary (short of dollars)"
+   },
+   {
+    "from": 1663.630639456535,
+    "to": 2466.1314214462514,
+    "id": "contracts-reservoir-road",
+    "waited": 802.5007819897164,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "13m 22s saving for Contract: Reservoir Road (short of dollars)"
+   },
+   {
+    "from": 5881.965452406395,
+    "to": 6582.276955931323,
+    "id": "forecast-doppler-radar",
+    "waited": 700.3115035249275,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "11m 40s saving for Doppler radar (short of dollars)"
+   },
+   {
+    "from": 3441.4698539228393,
+    "to": 4031.697795217729,
+    "id": "contracts-ski-road",
+    "waited": 590.2279412948897,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "9m 50s saving for Contract: Ski Hill Road (short of dollars)"
+   },
+   {
+    "from": 2652.4432960674885,
+    "to": 3222.7888141321105,
+    "id": "contracts-depot-road",
+    "waited": 570.345518064622,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "9m 30s saving for Contract: Depot Road (short of dollars)"
+   },
+   {
+    "from": 10273.10200839959,
+    "to": 10790.034299535702,
+    "id": "transport-snow-hauler",
+    "waited": 516.9322911361123,
+    "bought": false,
+    "short": [],
+    "text": "8m 36s saving for Autonomous snow hauler"
+   },
+   {
+    "from": 7736.017455194771,
+    "to": 8226.496997887118,
+    "id": "contracts-ridge-road",
+    "waited": 490.4795426923465,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "8m 10s saving for Contract: Ridge Road (short of dollars)"
+   },
+   {
+    "from": 488.49906406835447,
+    "to": 918.7006881411222,
+    "id": "transport-toboggan",
+    "waited": 430.20162407276774,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "7m 10s saving for Toboggan (short of dollars)"
+   },
+   {
+    "from": 4031.697795217729,
+    "to": 4418.3689185312005,
+    "id": "contracts-better-terms",
+    "waited": 386.6711233134715,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 26s saving for Better terms (short of dollars)"
+   },
+   {
+    "from": 918.7006881411222,
+    "to": 1277.2557457035623,
+    "id": "extraction-steel-scoop",
+    "waited": 358.5550575624401,
+    "bought": true,
+    "short": [],
+    "text": "5m 58s saving for Steel scoop and chipper"
+   },
+   {
+    "from": 8226.496997887118,
+    "to": 8533.538397745648,
+    "id": "extraction-pickup-plow",
+    "waited": 307.04139985853,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 7s saving for Pickup with a plow (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "extraction-autonomous-rotary",
+    "name": "Autonomous rotary",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "crews-grader",
+    "name": "Grader crew",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "crews-rotary",
+    "name": "Rotary crew",
+    "status": "locked",
+    "why": "Grader crew"
+   },
+   {
+    "id": "crews-fleet",
+    "name": "Autonomous fleet",
+    "status": "locked",
+    "why": "Rotary crew"
+   }
+  ],
+  "notes": [],
+  "systems": {
+   "contracts": {
+    "contracts": [
+     {
+      "id": "main-street",
+      "active": true,
+      "paid": 13078,
+      "cleared": 68392,
+      "openMinutes": 11
+     },
+     {
+      "id": "school-lane",
+      "active": true,
+      "paid": 7396,
+      "cleared": 24100,
+      "openMinutes": 11
+     },
+     {
+      "id": "clinic-drive",
+      "active": true,
+      "paid": 7232,
+      "cleared": 20561,
+      "openMinutes": 20
+     },
+     {
+      "id": "reservoir-road",
+      "active": true,
+      "paid": 23785,
+      "cleared": 55976,
+      "openMinutes": 15
+     },
+     {
+      "id": "depot-road",
+      "active": true,
+      "paid": 21607,
+      "cleared": 34937,
+      "openMinutes": 30
+     },
+     {
+      "id": "ski-road",
+      "active": true,
+      "paid": 44797,
+      "cleared": 52613,
+      "openMinutes": 28
+     },
+     {
+      "id": "ridge-road",
+      "active": true,
+      "paid": 144159,
+      "cleared": 115422,
+      "openMinutes": 14
+     },
+     {
+      "id": "pass-road",
+      "active": true,
+      "paid": 534958,
+      "cleared": 272256,
+      "openMinutes": 14
+     }
+    ]
+   }
+  }
+ },
+ {
+  "game": "snowbound",
+  "title": "Snowbound: The Long Winter",
+  "strategy": "exploration-first",
+  "description": "Scanners, research and mystery prerequisites first; digs out discovery sites.",
+  "seed": 1958,
+  "simulated": 12934,
+  "wallMs": 12440,
+  "completed": true,
+  "completionTime": 12876.549696738923,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 111,
+    "id": "extraction-wide-pusher",
+    "name": "Wide pusher",
+    "level": 1
+   },
+   {
+    "t": 111,
+    "id": "contracts-school-lane",
+    "name": "Contract: School Lane",
+    "level": 1
+   },
+   {
+    "t": 488,
+    "id": "extraction-steel-scoop",
+    "name": "Steel scoop and chipper",
+    "level": 1
+   },
+   {
+    "t": 488,
+    "id": "transport-sled",
+    "name": "Sled",
+    "level": 1
+   },
+   {
+    "t": 2058,
+    "id": "forecast-barometer",
+    "name": "Barometer",
+    "level": 1
+   },
+   {
+    "t": 2175,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 1
+   },
+   {
+    "t": 2567,
+    "id": "salt-salt-bags",
+    "name": "Rock salt",
+    "level": 1
+   },
+   {
+    "t": 2664,
+    "id": "contracts-clinic-drive",
+    "name": "Contract: Clinic Drive",
+    "level": 1
+   },
+   {
+    "t": 2959,
+    "id": "transport-toboggan",
+    "name": "Toboggan",
+    "level": 1
+   },
+   {
+    "t": 3158,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 2
+   },
+   {
+    "t": 3270,
+    "id": "town-snowshoes",
+    "name": "Snowshoes and crampons",
+    "level": 1
+   },
+   {
+    "t": 4082,
+    "id": "science-barograph",
+    "name": "Read Ida's barograph",
+    "level": 1
+   },
+   {
+    "t": 4683,
+    "id": "extraction-snowblower",
+    "name": "Snowblower",
+    "level": 1
+   },
+   {
+    "t": 4942,
+    "id": "contracts-reservoir-road",
+    "name": "Contract: Reservoir Road",
+    "level": 1
+   },
+   {
+    "t": 5246,
+    "id": "contracts-depot-road",
+    "name": "Contract: Depot Road",
+    "level": 1
+   },
+   {
+    "t": 5346,
+    "id": "contracts-gazette",
+    "name": "An advert in the Gazette",
+    "level": 1
+   },
+   {
+    "t": 5444,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 1
+   },
+   {
+    "t": 5543,
+    "id": "contracts-ski-road",
+    "name": "Contract: Ski Hill Road",
+    "level": 1
+   },
+   {
+    "t": 5643,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 3
+   },
+   {
+    "t": 5753,
+    "id": "forecast-weather-radio",
+    "name": "Weather radio",
+    "level": 1
+   },
+   {
+    "t": 5753,
+    "id": "crews-kids",
+    "name": "Hire the Miller kids",
+    "level": 4
+   },
+   {
+    "t": 5753,
+    "id": "salt-spreader",
+    "name": "Walk-behind spreader",
+    "level": 1
+   },
+   {
+    "t": 5963,
+    "id": "forecast-ida-notes",
+    "name": "Ida's notes",
+    "level": 1
+   },
+   {
+    "t": 6181,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 2
+   },
+   {
+    "t": 6293,
+    "id": "crews-night-shift",
+    "name": "Night shift",
+    "level": 1
+   },
+   {
+    "t": 6505,
+    "id": "forecast-doppler-radar",
+    "name": "Doppler radar",
+    "level": 1
+   },
+   {
+    "t": 7686,
+    "id": "science-ice-cores",
+    "name": "Ice cores",
+    "level": 1
+   },
+   {
+    "t": 7918,
+    "id": "extraction-atv-plow",
+    "name": "Quad with a plow blade",
+    "level": 1
+   },
+   {
+    "t": 8435,
+    "id": "contracts-ridge-road",
+    "name": "Contract: Ridge Road",
+    "level": 1
+   },
+   {
+    "t": 8793,
+    "id": "extraction-pickup-plow",
+    "name": "Pickup with a plow",
+    "level": 1
+   },
+   {
+    "t": 9045,
+    "id": "transport-atv-trailer",
+    "name": "Quad and trailer",
+    "level": 1
+   },
+   {
+    "t": 9162,
+    "id": "contracts-pass-road",
+    "name": "Contract: Harrow Pass",
+    "level": 1
+   },
+   {
+    "t": 9465,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 3
+   },
+   {
+    "t": 9562,
+    "id": "salt-salt-shed",
+    "name": "Salt shed",
+    "level": 1
+   },
+   {
+    "t": 9655,
+    "id": "science-cold-physics",
+    "name": "Cold physics",
+    "level": 1
+   },
+   {
+    "t": 9950,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 4
+   },
+   {
+    "t": 10330,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 1
+   },
+   {
+    "t": 10330,
+    "id": "transport-pickup-bed",
+    "name": "Pickup truck",
+    "level": 1
+   },
+   {
+    "t": 10330,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 1
+   },
+   {
+    "t": 10431,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 2
+   },
+   {
+    "t": 10526,
+    "id": "contracts-better-terms",
+    "name": "Better terms",
+    "level": 5
+   },
+   {
+    "t": 10632,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 3
+   },
+   {
+    "t": 10632,
+    "id": "crews-chains",
+    "name": "Chains on every truck",
+    "level": 1
+   },
+   {
+    "t": 10737,
+    "id": "transport-dump-truck",
+    "name": "Dump truck",
+    "level": 1
+   },
+   {
+    "t": 10828,
+    "id": "crews-loader",
+    "name": "Loader and dump truck",
+    "level": 4
+   },
+   {
+    "t": 10918,
+    "id": "crews-heated-garage",
+    "name": "Heated garage",
+    "level": 1
+   },
+   {
+    "t": 11005,
+    "id": "extraction-motor-grader",
+    "name": "Motor grader",
+    "level": 1
+   },
+   {
+    "t": 11092,
+    "id": "extraction-rotary-truck",
+    "name": "Rotary blower truck",
+    "level": 1
+   },
+   {
+    "t": 11188,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 1
+   },
+   {
+    "t": 11188,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 2
+   },
+   {
+    "t": 11188,
+    "id": "crews-melter-line",
+    "name": "Second melter",
+    "level": 1
+   },
+   {
+    "t": 11282,
+    "id": "transport-snow-hauler",
+    "name": "Autonomous snow hauler",
+    "level": 1
+   },
+   {
+    "t": 11591,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 1
+   },
+   {
+    "t": 11591,
+    "id": "salt-sander-truck",
+    "name": "Sander truck",
+    "level": 2
+   },
+   {
+    "t": 11591,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 3
+   },
+   {
+    "t": 11698,
+    "id": "crews-plow-crew",
+    "name": "Plow crew",
+    "level": 4
+   },
+   {
+    "t": 11935,
+    "id": "crews-ice-crew",
+    "name": "Ice-cutting crew",
+    "level": 2
+   },
+   {
+    "t": 11935,
+    "id": "science-quiet-engine",
+    "name": "Quiet the engine",
+    "level": 1
+   },
+   {
+    "t": 12011,
+    "id": "crews-grader",
+    "name": "Grader crew",
+    "level": 1
+   },
+   {
+    "t": 12337,
+    "id": "extraction-autonomous-rotary",
+    "name": "Autonomous rotary",
+    "level": 1
+   }
+  ],
+  "firstBought": {
+   "extraction-wide-pusher": 111.28269765549182,
+   "contracts-school-lane": 111.28269765549182,
+   "extraction-steel-scoop": 488.49906406835447,
+   "transport-sled": 488.49906406835447,
+   "forecast-barometer": 2058.301733453941,
+   "crews-kids": 2175.2494856744406,
+   "salt-salt-bags": 2567.2450917887477,
+   "contracts-clinic-drive": 2663.5320528099683,
+   "transport-toboggan": 2959.2788426199786,
+   "town-snowshoes": 3269.730547890473,
+   "science-barograph": 4082.492581348062,
+   "extraction-snowblower": 4682.672643296135,
+   "contracts-reservoir-road": 4942.172092016491,
+   "contracts-depot-road": 5246.363527567623,
+   "contracts-gazette": 5346.199493436034,
+   "contracts-better-terms": 5444.159404437493,
+   "contracts-ski-road": 5543.04607958042,
+   "forecast-weather-radio": 5752.656824287544,
+   "salt-spreader": 5752.656824287544,
+   "forecast-ida-notes": 5962.761029889381,
+   "crews-night-shift": 6293.412303549757,
+   "forecast-doppler-radar": 6504.557516477181,
+   "science-ice-cores": 7685.531361929055,
+   "extraction-atv-plow": 7918.0373243929735,
+   "contracts-ridge-road": 8435.165155777144,
+   "extraction-pickup-plow": 8793.322466723263,
+   "transport-atv-trailer": 9045.163311823682,
+   "contracts-pass-road": 9162.313360422646,
+   "salt-salt-shed": 9561.531257703136,
+   "science-cold-physics": 9654.708498960039,
+   "crews-plow-crew": 10329.675613879255,
+   "transport-pickup-bed": 10329.675613879255,
+   "crews-loader": 10329.675613879255,
+   "crews-chains": 10631.611223033957,
+   "transport-dump-truck": 10736.784895121405,
+   "crews-heated-garage": 10918.250684997514,
+   "extraction-motor-grader": 11005.356818787568,
+   "extraction-rotary-truck": 11091.811753739827,
+   "salt-sander-truck": 11188.417156995652,
+   "crews-melter-line": 11188.417156995652,
+   "transport-snow-hauler": 11281.654080347435,
+   "crews-ice-crew": 11590.72114387032,
+   "science-quiet-engine": 11935.162846383264,
+   "crews-grader": 12010.505408441284,
+   "extraction-autonomous-rotary": 12337.153954205689
+  },
+  "milestones": [
+   {
+    "t": 17,
+    "kind": "objective",
+    "id": "goal-first-clear",
+    "title": "First shovelful"
+   },
+   {
+    "t": 20,
+    "kind": "objective",
+    "id": "goal-first-pay",
+    "title": "Paid by the kilo"
+   },
+   {
+    "t": 112,
+    "kind": "objective",
+    "id": "goal-first-tool",
+    "title": "A bigger blade"
+   },
+   {
+    "t": 112,
+    "kind": "objective",
+    "id": "goal-second-road",
+    "title": "A second road"
+   },
+   {
+    "t": 489,
+    "kind": "objective",
+    "id": "goal-steel",
+    "title": "Packed snow and ice"
+   },
+   {
+    "t": 565,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "exposed"
+   },
+   {
+    "t": 569,
+    "kind": "discovery",
+    "id": "buried-car",
+    "state": "investigated"
+   },
+   {
+    "t": 569,
+    "kind": "objective",
+    "id": "goal-car",
+    "title": "The car on Main Street"
+   },
+   {
+    "t": 1777,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "exposed"
+   },
+   {
+    "t": 1780,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "investigated"
+   },
+   {
+    "t": 1781,
+    "kind": "objective",
+    "id": "goal-station",
+    "title": "Up the ridge"
+   },
+   {
+    "t": 2176,
+    "kind": "objective",
+    "id": "goal-kids",
+    "title": "Help"
+   },
+   {
+    "t": 2568,
+    "kind": "objective",
+    "id": "goal-salt",
+    "title": "Salt the road"
+   },
+   {
+    "t": 4083,
+    "kind": "discovery",
+    "id": "weather-station",
+    "state": "understood"
+   },
+   {
+    "t": 4683,
+    "kind": "objective",
+    "id": "goal-blower",
+    "title": "Two-stage"
+   },
+   {
+    "t": 5006,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "exposed"
+   },
+   {
+    "t": 5008,
+    "kind": "discovery",
+    "id": "rotary-plow",
+    "state": "investigated"
+   },
+   {
+    "t": 5009,
+    "kind": "objective",
+    "id": "goal-rotary",
+    "title": "Rotary No. 7"
+   },
+   {
+    "t": 5286,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "exposed"
+   },
+   {
+    "t": 5289,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "investigated"
+   },
+   {
+    "t": 5289,
+    "kind": "objective",
+    "id": "goal-ring",
+    "title": "Under the ice"
+   },
+   {
+    "t": 6852,
+    "kind": "objective",
+    "id": "goal-depot",
+    "title": "Freight is moving"
+   },
+   {
+    "t": 7686,
+    "kind": "discovery",
+    "id": "stone-ring",
+    "state": "understood"
+   },
+   {
+    "t": 9163,
+    "kind": "objective",
+    "id": "goal-pass-signed",
+    "title": "The pass"
+   },
+   {
+    "t": 10330,
+    "kind": "objective",
+    "id": "goal-plow-crew",
+    "title": "A plow crew"
+   },
+   {
+    "t": 10969,
+    "kind": "victory",
+    "id": "economic-victory",
+    "title": "Ostrowski & Co."
+   },
+   {
+    "t": 11713,
+    "kind": "victory",
+    "id": "pass-victory",
+    "title": "The pass is open"
+   },
+   {
+    "t": 11744,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "exposed"
+   },
+   {
+    "t": 11749,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "investigated"
+   },
+   {
+    "t": 11750,
+    "kind": "objective",
+    "id": "goal-summit",
+    "title": "The top of the pass"
+   },
+   {
+    "t": 11751,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "exposed"
+   },
+   {
+    "t": 11813,
+    "kind": "discovery",
+    "id": "ida-cache",
+    "state": "investigated"
+   },
+   {
+    "t": 11814,
+    "kind": "mystery",
+    "id": "ida",
+    "title": "Where did Ida Vance go?"
+   },
+   {
+    "t": 11814,
+    "kind": "objective",
+    "id": "optional-papers",
+    "title": "Ida's papers"
+   },
+   {
+    "t": 11814,
+    "kind": "discovery",
+    "id": "summit-engine",
+    "state": "understood"
+   },
+   {
+    "t": 11815,
+    "kind": "mystery",
+    "id": "the-long-winter",
+    "title": "The long winter"
+   },
+   {
+    "t": 11815,
+    "kind": "victory",
+    "id": "narrative-victory",
+    "title": "The long winter"
+   },
+   {
+    "t": 11936,
+    "kind": "objective",
+    "id": "optional-quiet",
+    "title": "Spring"
+   },
+   {
+    "t": 12036,
+    "kind": "objective",
+    "id": "goal-main-open",
+    "title": "Main Street is open"
+   },
+   {
+    "t": 12041,
+    "kind": "objective",
+    "id": "optional-all-open",
+    "title": "Every road"
+   },
+   {
+    "t": 12877,
+    "kind": "victory",
+    "id": "civic-victory",
+    "title": "Harrow stays open"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 48.36727284297178,
+    "incomePerMin": 18.060206375438874,
+    "extractedPerMin": 233.43948660713232,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.011066567021569718,
+    "techs": 2
+   },
+   {
+    "t": 600,
+    "balance": 30.231152400700353,
+    "incomePerMin": 16.358733314036776,
+    "extractedPerMin": 470.5150922218266,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.029567943417821763,
+    "techs": 4
+   },
+   {
+    "t": 901,
+    "balance": 106.56713231948727,
+    "incomePerMin": 15.265503596758618,
+    "extractedPerMin": 340.9529427623462,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.058259459173351846,
+    "techs": 4
+   },
+   {
+    "t": 1201,
+    "balance": 108.59617388291036,
+    "incomePerMin": 0.4057989517377604,
+    "extractedPerMin": 197.59787401162023,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.07356539397352302,
+    "techs": 4
+   },
+   {
+    "t": 1501,
+    "balance": 110.64997519857445,
+    "incomePerMin": 0.41061665566583655,
+    "extractedPerMin": 140.02182620832093,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.12380832129000852,
+    "techs": 4
+   },
+   {
+    "t": 1801,
+    "balance": 209.06976440725637,
+    "incomePerMin": 19.664831359501637,
+    "extractedPerMin": 337.7315749958039,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.15704469470533766,
+    "techs": 4
+   },
+   {
+    "t": 2101,
+    "balance": 334.87501369493236,
+    "incomePerMin": 32.12242950847764,
+    "extractedPerMin": 370.85542348344165,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": -0.18745734444978757,
+    "techs": 5
+   },
+   {
+    "t": 2402,
+    "balance": 471.17671912891694,
+    "incomePerMin": 37.2028312765857,
+    "extractedPerMin": 355.4373655906123,
+    "agents": 2,
+    "agentShare": 0.21789785819543384,
+    "metric": -0.2191441317270415,
+    "techs": 6
+   },
+   {
+    "t": 2702,
+    "balance": 302.09385763801805,
+    "incomePerMin": 3.2738687130725475,
+    "extractedPerMin": 12.743463970097496,
+    "agents": 2,
+    "agentShare": 0.24097191941558252,
+    "metric": -0.2761599836171156,
+    "techs": 8
+   },
+   {
+    "t": 3002,
+    "balance": 705.4448268212296,
+    "incomePerMin": 94.57002303854121,
+    "extractedPerMin": 691.5888026115382,
+    "agents": 2,
+    "agentShare": 0.38938637234492623,
+    "metric": -0.2988924730139233,
+    "techs": 9
+   },
+   {
+    "t": 3302,
+    "balance": 887.1374747347867,
+    "incomePerMin": 83.42838812181542,
+    "extractedPerMin": 643.4191607025675,
+    "agents": 4,
+    "agentShare": 0.600009697596807,
+    "metric": -0.3235177620580727,
+    "techs": 11
+   },
+   {
+    "t": 3602,
+    "balance": 1117.0162486936463,
+    "incomePerMin": 45.95122669888978,
+    "extractedPerMin": 235.04297587060415,
+    "agents": 4,
+    "agentShare": 0.7761310430380894,
+    "metric": -0.3974286728785852,
+    "techs": 11
+   },
+   {
+    "t": 3903,
+    "balance": 1306.625219863408,
+    "incomePerMin": 38.990835860827296,
+    "extractedPerMin": 280.3932129841751,
+    "agents": 4,
+    "agentShare": 0.9118404034657476,
+    "metric": -0.4375086322029875,
+    "techs": 11
+   },
+   {
+    "t": 4203,
+    "balance": 155.44651306860948,
+    "incomePerMin": 69.69511826768405,
+    "extractedPerMin": 422.83398013827247,
+    "agents": 4,
+    "agentShare": 0.9752119129666731,
+    "metric": -0.46900664933380853,
+    "techs": 12
+   },
+   {
+    "t": 4503,
+    "balance": 297.601721768134,
+    "incomePerMin": 28.430612209060108,
+    "extractedPerMin": 425.0130050264567,
+    "agents": 4,
+    "agentShare": 1.0309093039738733,
+    "metric": -0.5044291023657195,
+    "techs": 12
+   },
+   {
+    "t": 4803,
+    "balance": 183.00658701682417,
+    "incomePerMin": 67.01833312096026,
+    "extractedPerMin": 1117.3556428125676,
+    "agents": 4,
+    "agentShare": 1.0212934420647883,
+    "metric": -0.5532444909191883,
+    "techs": 13
+   },
+   {
+    "t": 5103,
+    "balance": 466.0262860310037,
+    "incomePerMin": 136.56213341401985,
+    "extractedPerMin": 1211.6290784634566,
+    "agents": 4,
+    "agentShare": 1.0026944366372805,
+    "metric": -0.5863501055782054,
+    "techs": 14
+   },
+   {
+    "t": 5403,
+    "balance": 1462.9117037854319,
+    "incomePerMin": 423.9252756934085,
+    "extractedPerMin": 1427.1388262356747,
+    "agents": 4,
+    "agentShare": 0.9699907606560536,
+    "metric": -0.7393760359238168,
+    "techs": 16
+   },
+   {
+    "t": 5704,
+    "balance": 4071.862856380818,
+    "incomePerMin": 1099.2596380557966,
+    "extractedPerMin": 2408.830052447537,
+    "agents": 6,
+    "agentShare": 0.911650478380162,
+    "metric": -0.8135837444871346,
+    "techs": 19
+   },
+   {
+    "t": 6004,
+    "balance": 8806.743846573545,
+    "incomePerMin": 1386.6602643183448,
+    "extractedPerMin": 2050.82284140127,
+    "agents": 8,
+    "agentShare": 0.9716999201148135,
+    "metric": -0.8548614223157853,
+    "techs": 23
+   },
+   {
+    "t": 6304,
+    "balance": 11190.60294072678,
+    "incomePerMin": 1063.728843030098,
+    "extractedPerMin": 1905.1684276497267,
+    "agents": 8,
+    "agentShare": 1.026663605981145,
+    "metric": -0.9041293741590704,
+    "techs": 25
+   },
+   {
+    "t": 6604,
+    "balance": 1381.7981121112184,
+    "incomePerMin": 1038.0725599066782,
+    "extractedPerMin": 1780.550084400565,
+    "agents": 8,
+    "agentShare": 1.1083270751173195,
+    "metric": -1.0152355510259383,
+    "techs": 26
+   },
+   {
+    "t": 6905,
+    "balance": 6008.383780322239,
+    "incomePerMin": 924.3355393644729,
+    "extractedPerMin": 1990.011994368308,
+    "agents": 8,
+    "agentShare": 1.1230580266661931,
+    "metric": -1.074817262802942,
+    "techs": 26
+   },
+   {
+    "t": 7205,
+    "balance": 9360.896975795204,
+    "incomePerMin": 670.9850838295018,
+    "extractedPerMin": 1430.8859666848077,
+    "agents": 8,
+    "agentShare": 1.1971611480949103,
+    "metric": -1.1837962353365121,
+    "techs": 26
+   },
+   {
+    "t": 7505,
+    "balance": 13385.682253801451,
+    "incomePerMin": 805.1377205789342,
+    "extractedPerMin": 1943.137599568622,
+    "agents": 8,
+    "agentShare": 1.2450645217759142,
+    "metric": -1.2718394035666032,
+    "techs": 26
+   },
+   {
+    "t": 7805,
+    "balance": 1875.4950356360916,
+    "incomePerMin": 698.1721283194051,
+    "extractedPerMin": 1583.2552188791642,
+    "agents": 8,
+    "agentShare": 1.3106352378958144,
+    "metric": -1.3744855402109888,
+    "techs": 27
+   },
+   {
+    "t": 8106,
+    "balance": 2524.82859523998,
+    "incomePerMin": 629.2168865955582,
+    "extractedPerMin": 2171.976588021649,
+    "agents": 8,
+    "agentShare": 1.308240751770406,
+    "metric": -1.4373697975434312,
+    "techs": 28
+   },
+   {
+    "t": 8406,
+    "balance": 7226.240965077781,
+    "incomePerMin": 940.4479450691908,
+    "extractedPerMin": 2544.055929478546,
+    "agents": 8,
+    "agentShare": 1.3084318136992459,
+    "metric": -1.582773171837486,
+    "techs": 28
+   },
+   {
+    "t": 8706,
+    "balance": 9144.414006504488,
+    "incomePerMin": 1783.0457206171513,
+    "extractedPerMin": 2477.1502913783497,
+    "agents": 8,
+    "agentShare": 1.2880957808110514,
+    "metric": -1.633666437618083,
+    "techs": 29
+   },
+   {
+    "t": 9006,
+    "balance": 22441.88052524212,
+    "incomePerMin": 4457.887767317449,
+    "extractedPerMin": 5517.107051726008,
+    "agents": 8,
+    "agentShare": 1.1925146464317649,
+    "metric": -1.7144517147082055,
+    "techs": 30
+   },
+   {
+    "t": 9306,
+    "balance": 21042.19459862297,
+    "incomePerMin": 6076.023484068746,
+    "extractedPerMin": 7854.9632251889425,
+    "agents": 8,
+    "agentShare": 1.05200298689219,
+    "metric": -1.8739523460853271,
+    "techs": 32
+   },
+   {
+    "t": 9606,
+    "balance": 37760.767866027025,
+    "incomePerMin": 4864.648702928167,
+    "extractedPerMin": 4479.719508180982,
+    "agents": 8,
+    "agentShare": 1.0309509641955392,
+    "metric": -1.9778147044209509,
+    "techs": 34
+   },
+   {
+    "t": 9907,
+    "balance": 25154.40713470702,
+    "incomePerMin": 5471.171025220312,
+    "extractedPerMin": 4948.426568992874,
+    "agents": 8,
+    "agentShare": 0.9967226816804715,
+    "metric": -2.0392696482414525,
+    "techs": 35
+   },
+   {
+    "t": 10207,
+    "balance": 28160.724844148204,
+    "incomePerMin": 3549.3012882563476,
+    "extractedPerMin": 3195.759119083407,
+    "agents": 8,
+    "agentShare": 0.9913195541751746,
+    "metric": -2.0928830620941294,
+    "techs": 36
+   },
+   {
+    "t": 10507,
+    "balance": 52629.373419867705,
+    "incomePerMin": 11943.118622761402,
+    "extractedPerMin": 16080.879805741984,
+    "agents": 11,
+    "agentShare": 1.0518771989314366,
+    "metric": -2.177255784334647,
+    "techs": 40
+   },
+   {
+    "t": 10808,
+    "balance": 49919.654199878874,
+    "incomePerMin": 21073.783695426595,
+    "extractedPerMin": 37205.48728769254,
+    "agents": 12,
+    "agentShare": 1.1279955326579525,
+    "metric": -2.20335853939778,
+    "techs": 44
+   },
+   {
+    "t": 11108,
+    "balance": 14079.045388414012,
+    "incomePerMin": 23637.881150266843,
+    "extractedPerMin": 46474.67779808317,
+    "agents": 13,
+    "agentShare": 1.2133707662022606,
+    "metric": -2.364228797219504,
+    "techs": 48
+   },
+   {
+    "t": 11409,
+    "balance": 46225.74017475795,
+    "incomePerMin": 25871.05729474194,
+    "extractedPerMin": 53669.93431495455,
+    "agents": 15,
+    "agentShare": 1.2094711050820715,
+    "metric": -2.4809676048763882,
+    "techs": 52
+   },
+   {
+    "t": 11709,
+    "balance": 138330.87565476022,
+    "incomePerMin": 28113.579271426097,
+    "extractedPerMin": 47301.55030912522,
+    "agents": 19,
+    "agentShare": 1.2283151470991251,
+    "metric": -2.5048072177904896,
+    "techs": 56
+   },
+   {
+    "t": 12010,
+    "balance": 186578.35441847725,
+    "incomePerMin": 13953.20270313969,
+    "extractedPerMin": 43213.150677920254,
+    "agents": 20,
+    "agentShare": 1.2011648007257374,
+    "metric": -2.5199140898466936,
+    "techs": 58
+   },
+   {
+    "t": 12310,
+    "balance": 199040.54651987783,
+    "incomePerMin": 6488.183622834472,
+    "extractedPerMin": 29518.486950157658,
+    "agents": 21,
+    "agentShare": 1.1958876930495013,
+    "metric": -2.5214483667164127,
+    "techs": 59
+   },
+   {
+    "t": 12610,
+    "balance": 21372.477736665078,
+    "incomePerMin": 4459.913366564726,
+    "extractedPerMin": 37356.90594221268,
+    "agents": 21,
+    "agentShare": 1.1539063156814622,
+    "metric": -2.5017002377827784,
+    "techs": 60
+   },
+   {
+    "t": 12911,
+    "balance": 44167.17851671646,
+    "incomePerMin": 4561.600046823705,
+    "extractedPerMin": 36828.821448935756,
+    "agents": 21,
+    "agentShare": 1.1119597553434857,
+    "metric": -2.4838902979949573,
+    "techs": 60
+   },
+   {
+    "t": 12934,
+    "balance": 46148.06573800613,
+    "incomePerMin": 5106.470013230042,
+    "extractedPerMin": 29928.50430221991,
+    "agents": 21,
+    "agentShare": 1.1089821455082254,
+    "metric": -2.4845784726875957,
+    "techs": 60
+   }
+  ],
+  "revenue": {
+   "contracts": 873198.9157380752,
+   "finds": 122,
+   "sales": 13204
+  },
+  "expenditure": {
+   "tech": 840201.9199999999,
+   "salt": 174.92999999999995
+  },
+  "totals": {
+   "earned": 886524.9157380752,
+   "spent": 840376.8499999986,
+   "balance": 46148.06573800613,
+   "extracted": 2038333.7958081872,
+   "agents": 21,
+   "worldMetric": -2.4845784726875957
+  },
+  "facilities": {
+   "garage": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12934,
+    "starved": 0
+   },
+   "town-hall": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12934,
+    "starved": 0
+   },
+   "melter": {
+    "batches": 3303,
+    "busy": 2582,
+    "idle": 10352,
+    "starved": 0
+   },
+   "ski-hill": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12934,
+    "starved": 0
+   },
+   "icehouse": {
+    "batches": 0,
+    "busy": 0,
+    "idle": 12934,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 6849.090066240356,
+    "to": 7685.531361929055,
+    "id": "science-ice-cores",
+    "waited": 836.441295688699,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "13m 56s saving for Ice cores (short of dollars)"
+   },
+   {
+    "from": 11582.040326260012,
+    "to": 12337.153954205689,
+    "id": "extraction-autonomous-rotary",
+    "waited": 755.1136279456769,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "12m 35s saving for Autonomous rotary (short of dollars)"
+   },
+   {
+    "from": 3376.6865306533914,
+    "to": 4082.492581348062,
+    "id": "science-barograph",
+    "waited": 705.8060506946704,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "11m 45s saving for Read Ida's barograph (short of dollars)"
+   },
+   {
+    "from": 1671.5344309760335,
+    "to": 2374.6721696550935,
+    "id": "extraction-snowblower",
+    "waited": 703.13773867906,
+    "bought": false,
+    "short": [],
+    "text": "11m 43s saving for Snowblower"
+   },
+   {
+    "from": 4082.492581348062,
+    "to": 4682.672643296135,
+    "id": "extraction-snowblower",
+    "waited": 600.1800619480732,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "10m 0s saving for Snowblower (short of dollars)"
+   },
+   {
+    "from": 12337.153954205689,
+    "to": 12933.80572762323,
+    "id": "crews-rotary",
+    "waited": 596.6517734175413,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "9m 56s saving for Rotary crew (short of dollars)"
+   },
+   {
+    "from": 5962.761029889381,
+    "to": 6504.557516477181,
+    "id": "forecast-doppler-radar",
+    "waited": 541.7964865878002,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "9m 1s saving for Doppler radar (short of dollars)"
+   },
+   {
+    "from": 7918.0373243929735,
+    "to": 8435.165155777144,
+    "id": "contracts-ridge-road",
+    "waited": 517.1278313841703,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "8m 37s saving for Contract: Ridge Road (short of dollars)"
+   },
+   {
+    "from": 9949.561415639057,
+    "to": 10329.675613879255,
+    "id": "contracts-better-terms",
+    "waited": 380.1141982401987,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 20s saving for Better terms (short of dollars)"
+   },
+   {
+    "from": 111.28269765549182,
+    "to": 488.49906406835447,
+    "id": "extraction-steel-scoop",
+    "waited": 377.21636641286267,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 17s saving for Steel scoop and chipper (short of dollars)"
+   },
+   {
+    "from": 8793.322466723263,
+    "to": 9162.313360422646,
+    "id": "contracts-pass-road",
+    "waited": 368.9908936993834,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 8s saving for Contract: Harrow Pass (short of dollars)"
+   },
+   {
+    "from": 8435.165155777144,
+    "to": 8793.322466723263,
+    "id": "extraction-pickup-plow",
+    "waited": 358.15731094611874,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 58s saving for Pickup with a plow (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "crews-rotary",
+    "name": "Rotary crew",
+    "status": "available",
+    "why": "not reached in time"
+   },
+   {
+    "id": "crews-fleet",
+    "name": "Autonomous fleet",
+    "status": "locked",
+    "why": "Rotary crew"
+   }
+  ],
+  "notes": [],
+  "systems": {
+   "contracts": {
+    "contracts": [
+     {
+      "id": "main-street",
+      "active": true,
+      "paid": 15216,
+      "cleared": 76593,
+      "openMinutes": 15
+     },
+     {
+      "id": "school-lane",
+      "active": true,
+      "paid": 7252,
+      "cleared": 27559,
+      "openMinutes": 15
+     },
+     {
+      "id": "clinic-drive",
+      "active": true,
+      "paid": 8009,
+      "cleared": 24218,
+      "openMinutes": 26
+     },
+     {
+      "id": "reservoir-road",
+      "active": true,
+      "paid": 26325,
+      "cleared": 57488,
+      "openMinutes": 20
+     },
+     {
+      "id": "depot-road",
+      "active": true,
+      "paid": 22688,
+      "cleared": 38422,
+      "openMinutes": 25
+     },
+     {
+      "id": "ski-road",
+      "active": true,
+      "paid": 48701,
+      "cleared": 61391,
+      "openMinutes": 26
+     },
+     {
+      "id": "ridge-road",
+      "active": true,
+      "paid": 158373,
+      "cleared": 122687,
+      "openMinutes": 22
+     },
+     {
+      "id": "pass-road",
+      "active": true,
+      "paid": 586634,
+      "cleared": 288504,
+      "openMinutes": 20
+     }
+    ]
+   }
+  }
+ }
+]

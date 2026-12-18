@@ -1,0 +1,1452 @@
+{
+ "tracks": [
+  {
+   "id": "extraction",
+   "name": "Shovels and plows",
+   "ladder": true,
+   "icon": "tool"
+  },
+  {
+   "id": "transport",
+   "name": "Sleds and trucks",
+   "ladder": true,
+   "icon": "carry"
+  },
+  {
+   "id": "forecast",
+   "name": "Weather instruments",
+   "ladder": true,
+   "icon": "sight"
+  },
+  {
+   "id": "contracts",
+   "name": "Road contracts",
+   "branch": true,
+   "icon": "feet"
+  },
+  {
+   "id": "crews",
+   "name": "Crews and machines",
+   "branch": true,
+   "icon": "scan"
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "branch": true,
+   "icon": "gear"
+  },
+  {
+   "id": "science",
+   "name": "Ida's work",
+   "branch": true,
+   "icon": "glyph"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "extraction-snow-shovel",
+   "name": "Snow shovel",
+   "description": "A blue plastic shovel. Moves fresh snow, five kilos at a time, and throws it two metres.",
+   "track": "extraction",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "snow-shovel"
+    }
+   ]
+  },
+  {
+   "id": "extraction-wide-pusher",
+   "name": "Wide pusher",
+   "description": "A metre-wide pusher blade: nine kilos a push.",
+   "track": "extraction",
+   "tier": 1,
+   "cost": {
+    "dollars": 12
+   },
+   "requires": [
+    "extraction-snow-shovel"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "wide-pusher"
+    }
+   ]
+  },
+  {
+   "id": "extraction-steel-scoop",
+   "name": "Steel scoop and chipper",
+   "description": "A steel-edged scoop with a chipping bar: cuts packed snow and road ice.",
+   "track": "extraction",
+   "tier": 2,
+   "cost": {
+    "dollars": 90
+   },
+   "requires": [
+    "extraction-wide-pusher"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "steel-scoop"
+    }
+   ]
+  },
+  {
+   "id": "extraction-snowblower",
+   "name": "Snowblower",
+   "description": "A two-stage walk-behind blower: thirty kilos a bite, thrown nine metres off the road.",
+   "track": "extraction",
+   "tier": 3,
+   "cost": {
+    "dollars": 450
+   },
+   "requires": [
+    "extraction-steel-scoop"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "snowblower"
+    }
+   ]
+  },
+  {
+   "id": "extraction-atv-plow",
+   "name": "Quad with a plow blade",
+   "description": "A four-wheeler with a straight blade: seventy kilos a pass.",
+   "track": "extraction",
+   "tier": 4,
+   "cost": {
+    "dollars": 2500
+   },
+   "requires": [
+    "extraction-snowblower"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "atv-plow"
+    }
+   ]
+  },
+  {
+   "id": "extraction-pickup-plow",
+   "name": "Pickup with a plow",
+   "description": "A three-quarter-ton pickup with a yellow blade. Packed snow, ice, the lot.",
+   "track": "extraction",
+   "tier": 5,
+   "cost": {
+    "dollars": 9000
+   },
+   "requires": [
+    "extraction-atv-plow"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "pickup-plow"
+    }
+   ]
+  },
+  {
+   "id": "extraction-motor-grader",
+   "name": "Motor grader",
+   "description": "Fourteen tonnes and a four-metre blade that scrapes roads down to the gravel, and lake ice too.",
+   "track": "extraction",
+   "tier": 6,
+   "cost": {
+    "dollars": 25000
+   },
+   "requires": [
+    "extraction-pickup-plow"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "motor-grader"
+    }
+   ]
+  },
+  {
+   "id": "extraction-rotary-truck",
+   "name": "Rotary blower truck",
+   "description": "A truck with a spinning drum on the front: a tonne a bite, thrown twenty metres. Eats firn.",
+   "track": "extraction",
+   "tier": 7,
+   "cost": {
+    "dollars": 60000
+   },
+   "requires": [
+    "extraction-motor-grader"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "rotary-truck"
+    }
+   ]
+  },
+  {
+   "id": "extraction-autonomous-rotary",
+   "name": "Autonomous rotary",
+   "description": "The rotary drives itself along the road you choose, two and a half tonnes a bite.",
+   "track": "extraction",
+   "tier": 8,
+   "cost": {
+    "dollars": 200000
+   },
+   "requires": [
+    "extraction-rotary-truck"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "autonomous-rotary"
+    }
+   ]
+  },
+  {
+   "id": "transport-bucket",
+   "name": "Bucket",
+   "description": "A red bucket: 20 kg of snow, for when you want to sell it.",
+   "track": "transport",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "bucket"
+    }
+   ]
+  },
+  {
+   "id": "transport-sled",
+   "name": "Sled",
+   "description": "A Flexible Flyer: 60 kg, and it slides.",
+   "track": "transport",
+   "tier": 1,
+   "cost": {
+    "dollars": 10
+   },
+   "requires": [
+    "transport-bucket"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "sled"
+    }
+   ]
+  },
+  {
+   "id": "transport-toboggan",
+   "name": "Toboggan",
+   "description": "Eight feet of ash: 150 kg.",
+   "track": "transport",
+   "tier": 2,
+   "cost": {
+    "dollars": 70
+   },
+   "requires": [
+    "transport-sled"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "toboggan"
+    }
+   ]
+  },
+  {
+   "id": "transport-atv-trailer",
+   "name": "Quad and trailer",
+   "description": "A four-wheeler and a tipping trailer: 600 kg, and twice as fast as walking.",
+   "track": "transport",
+   "tier": 3,
+   "cost": {
+    "dollars": 1800
+   },
+   "requires": [
+    "transport-toboggan"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "atv-trailer"
+    }
+   ]
+  },
+  {
+   "id": "transport-pickup-bed",
+   "name": "Pickup truck",
+   "description": "A tonne and a half in the bed.",
+   "track": "transport",
+   "tier": 4,
+   "cost": {
+    "dollars": 7000
+   },
+   "requires": [
+    "transport-atv-trailer"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "pickup-bed"
+    }
+   ]
+  },
+  {
+   "id": "transport-dump-truck",
+   "name": "Dump truck",
+   "description": "Ten tonnes, and chains on every wheel.",
+   "track": "transport",
+   "tier": 5,
+   "cost": {
+    "dollars": 25000
+   },
+   "requires": [
+    "transport-pickup-bed"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "dump-truck"
+    }
+   ]
+  },
+  {
+   "id": "transport-snow-hauler",
+   "name": "Autonomous snow hauler",
+   "description": "Thirty tonnes that follow you around.",
+   "track": "transport",
+   "tier": 6,
+   "cost": {
+    "dollars": 80000
+   },
+   "requires": [
+    "transport-dump-truck"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "snow-hauler"
+    }
+   ]
+  },
+  {
+   "id": "forecast-sky",
+   "name": "Reading the sky",
+   "description": "You can see what is falling now, and that is all.",
+   "track": "forecast",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "sky"
+    }
+   ]
+  },
+  {
+   "id": "forecast-barometer",
+   "name": "Barometer",
+   "description": "A brass aneroid on the garage wall. Tells you what the weather does next, and when.",
+   "track": "forecast",
+   "tier": 1,
+   "cost": {
+    "dollars": 35
+   },
+   "requires": [
+    "forecast-sky"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "barometer"
+    }
+   ]
+  },
+  {
+   "id": "forecast-weather-radio",
+   "name": "Weather radio",
+   "description": "The forecast from the valley station: three changes ahead.",
+   "track": "forecast",
+   "tier": 2,
+   "cost": {
+    "dollars": 320
+   },
+   "requires": [
+    "forecast-barometer"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "weather-radio"
+    }
+   ]
+  },
+  {
+   "id": "forecast-ida-notes",
+   "name": "Ida's notes",
+   "description": "Ida Vance's rules for reading Harrow weather. Five changes ahead, and how hard.",
+   "track": "forecast",
+   "tier": 3,
+   "cost": {
+    "dollars": 900
+   },
+   "requires": [
+    "forecast-weather-radio"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "ida-notes"
+    }
+   ],
+   "locked": true
+  },
+  {
+   "id": "forecast-doppler-radar",
+   "name": "Doppler radar",
+   "description": "A radar dome on the town hall. Eight changes ahead, and it sees through snow: there is something warm under the cornice at the pass.",
+   "track": "forecast",
+   "tier": 4,
+   "cost": {
+    "dollars": 15000
+   },
+   "requires": [
+    "forecast-ida-notes"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "doppler-radar"
+    }
+   ]
+  },
+  {
+   "id": "contracts-school-lane",
+   "name": "Contract: School Lane",
+   "description": "Get the kids to school. Pays $0.13 a kilo cleared and $9 a minute while open.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 30
+   },
+   "requires": [
+    "extraction-wide-pusher"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "contract:school-lane",
+     "label": "School Lane under contract"
+    }
+   ],
+   "tier": 1
+  },
+  {
+   "id": "contracts-clinic-drive",
+   "name": "Contract: Clinic Drive",
+   "description": "An ambulance has to get through, always. Pays $0.16 a kilo cleared and $14 a minute while open.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 120
+   },
+   "requires": [
+    "contracts-school-lane"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "contract:clinic-drive",
+     "label": "Clinic Drive under contract"
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "id": "contracts-reservoir-road",
+   "name": "Contract: Reservoir Road",
+   "description": "The icehouse and the waterworks. Packed snow under the powder. Pays $0.22 a kilo cleared and $22 a minute while open.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 400
+   },
+   "requires": [
+    "extraction-steel-scoop"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "contract:reservoir-road",
+     "label": "Reservoir Road under contract"
+    }
+   ],
+   "tier": 3
+  },
+  {
+   "id": "contracts-depot-road",
+   "name": "Contract: Depot Road",
+   "description": "Freight comes in by rail, when the road to the depot is open. Icy. Pays $0.29 a kilo cleared and $36 a minute while open.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 900
+   },
+   "requires": [
+    "extraction-steel-scoop"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "contract:depot-road",
+     "label": "Depot Road under contract"
+    }
+   ],
+   "tier": 4
+  },
+  {
+   "id": "contracts-ski-road",
+   "name": "Contract: Ski Hill Road",
+   "description": "The lodge pays well to keep its customers coming. Pays $0.40 a kilo cleared and $63 a minute while open.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 2200
+   },
+   "requires": [
+    "contracts-depot-road"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "contract:ski-road",
+     "label": "Ski Hill Road under contract"
+    }
+   ],
+   "tier": 5
+  },
+  {
+   "id": "contracts-ridge-road",
+   "name": "Contract: Ridge Road",
+   "description": "The old road up to the weather station. Nobody has driven it since 1958. Pays $0.54 a kilo cleared and $270 a minute while open.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 7000
+   },
+   "requires": [
+    "extraction-atv-plow"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "contract:ridge-road",
+     "label": "Ridge Road under contract"
+    }
+   ],
+   "tier": 6
+  },
+  {
+   "id": "contracts-pass-road",
+   "name": "Contract: Harrow Pass",
+   "description": "The road over the pass. Firn and ice under the powder; the state has given up on it. Pays $0.72 a kilo cleared and $1080 a minute while open.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 30000
+   },
+   "requires": [
+    "extraction-pickup-plow"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "contract:pass-road",
+     "label": "Harrow Pass under contract"
+    }
+   ],
+   "tier": 7,
+   "conditions": {
+    "discovery": "weather-station",
+    "state": "investigated",
+    "label": "Find out what Ida saw from the ridge"
+   }
+  },
+  {
+   "id": "contracts-better-terms",
+   "name": "Better terms",
+   "description": "The council renegotiates: every contract pays 20% more.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 450
+   },
+   "requires": [
+    "contracts-clinic-drive"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "contractPay",
+     "value": 1.2
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 5,
+   "costScale": 3.2,
+   "tier": 3
+  },
+  {
+   "id": "contracts-gazette",
+   "name": "An advert in the Gazette",
+   "description": "\"Ostrowski & Co., snow removal, reasonable rates.\" Every contract pays 10% more.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 220
+   },
+   "requires": [
+    "contracts-school-lane"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "contractPay",
+     "value": 1.1
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "id": "salt-salt-bags",
+   "name": "Rock salt",
+   "description": "Bags of rock salt. Press T on a road under contract: for a while, less snow settles on it and none of it packs or freezes. Costs a little per road.",
+   "track": "salt",
+   "cost": {
+    "dollars": 60
+   },
+   "requires": [
+    "contracts-school-lane"
+   ],
+   "effects": [
+    {
+     "type": "ability",
+     "id": "salt",
+     "label": "Salt a road (T)"
+    }
+   ],
+   "tier": 1
+  },
+  {
+   "id": "salt-spreader",
+   "name": "Walk-behind spreader",
+   "description": "Salt lasts 60% longer and costs a third less.",
+   "track": "salt",
+   "cost": {
+    "dollars": 450
+   },
+   "requires": [
+    "salt-salt-bags"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "saltDuration",
+     "value": 1.6
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "saltCost",
+     "value": 0.67
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "id": "salt-salt-shed",
+   "name": "Salt shed",
+   "description": "A dome of road salt bought by the trainload: half the price.",
+   "track": "salt",
+   "cost": {
+    "dollars": 3000
+   },
+   "requires": [
+    "salt-spreader",
+    "contracts-depot-road"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "saltCost",
+     "value": 0.5
+    }
+   ],
+   "tier": 3
+  },
+  {
+   "id": "salt-sander-truck",
+   "name": "Sander truck",
+   "description": "A truck that keeps every road under contract salted, paying for the salt from your account.",
+   "track": "salt",
+   "cost": {
+    "dollars": 5000
+   },
+   "requires": [
+    "salt-spreader",
+    "transport-pickup-bed"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "sander"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 2,
+   "costScale": 2,
+   "tier": 3
+  },
+  {
+   "id": "crews-kids",
+   "name": "Hire the Miller kids",
+   "description": "Two of them, with shovels, a dollar an hour each. They clear the snowiest road they can and throw it aside.",
+   "track": "crews",
+   "cost": {
+    "dollars": 50
+   },
+   "requires": [
+    "extraction-wide-pusher"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "kid",
+     "count": 2
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 4,
+   "costScale": 2.2,
+   "tier": 1
+  },
+  {
+   "id": "crews-plow-crew",
+   "name": "Plow crew",
+   "description": "A driver and a pickup with a blade, working the roads you have under contract. Packed snow and ice too. Fuels up at the garage.",
+   "track": "crews",
+   "cost": {
+    "dollars": 4000
+   },
+   "requires": [
+    "extraction-atv-plow"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "plow-crew"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 6,
+   "costScale": 1.6,
+   "tier": 2
+  },
+  {
+   "id": "crews-loader",
+   "name": "Loader and dump truck",
+   "description": "Lifts the snowbanks along the roads and hauls them to the melter: the town pays for the meltwater.",
+   "track": "crews",
+   "cost": {
+    "dollars": 9000
+   },
+   "requires": [
+    "crews-plow-crew",
+    "transport-pickup-bed"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "loader"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 4,
+   "costScale": 1.7,
+   "tier": 3
+  },
+  {
+   "id": "crews-ice-crew",
+   "name": "Ice-cutting crew",
+   "description": "Saws reservoir ice into blocks for the icehouse.",
+   "track": "crews",
+   "cost": {
+    "dollars": 12000
+   },
+   "requires": [
+    "extraction-motor-grader",
+    "contracts-reservoir-road"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "ice-crew"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 3,
+   "costScale": 1.8,
+   "tier": 3
+  },
+  {
+   "id": "crews-grader",
+   "name": "Grader crew",
+   "description": "A motor grader and its driver: four tonnes of road a minute, ice included.",
+   "track": "crews",
+   "cost": {
+    "dollars": 20000
+   },
+   "requires": [
+    "extraction-motor-grader",
+    "crews-plow-crew"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "grader"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 4,
+   "costScale": 1.6,
+   "tier": 4
+  },
+  {
+   "id": "crews-rotary",
+   "name": "Rotary crew",
+   "description": "A rotary blower truck that eats firn and throws it twenty metres.",
+   "track": "crews",
+   "cost": {
+    "dollars": 50000
+   },
+   "requires": [
+    "extraction-rotary-truck",
+    "crews-grader"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "rotary"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 4,
+   "costScale": 1.6,
+   "tier": 5
+  },
+  {
+   "id": "crews-night-shift",
+   "name": "Night shift",
+   "description": "Crews work in shifts: machines and kids clear 25% faster.",
+   "track": "crews",
+   "cost": {
+    "dollars": 1500
+   },
+   "requires": [
+    "crews-kids",
+    "contracts-clinic-drive"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentRate",
+     "value": 1.25
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "id": "crews-chains",
+   "name": "Chains on every truck",
+   "description": "Machines drive 30% faster on snow.",
+   "track": "crews",
+   "cost": {
+    "dollars": 10000
+   },
+   "requires": [
+    "crews-plow-crew"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentSpeed",
+     "value": 1.3
+    }
+   ],
+   "tier": 3
+  },
+  {
+   "id": "crews-heated-garage",
+   "name": "Heated garage",
+   "description": "Warm engines, sharp blades: machines move 40% more per pass.",
+   "track": "crews",
+   "cost": {
+    "dollars": 25000
+   },
+   "requires": [
+    "crews-chains"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentYield",
+     "value": 1.4
+    }
+   ],
+   "tier": 4
+  },
+  {
+   "id": "crews-melter-line",
+   "name": "Second melter",
+   "description": "Another melting tank at the yard.",
+   "track": "crews",
+   "cost": {
+    "dollars": 6000
+   },
+   "requires": [
+    "crews-loader"
+   ],
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "melterLines",
+     "value": 1
+    }
+   ],
+   "tier": 3
+  },
+  {
+   "id": "crews-fleet",
+   "name": "Autonomous fleet",
+   "description": "One dispatcher for every machine: they work twice as fast and move half as much again per pass, day and night.",
+   "track": "crews",
+   "cost": {
+    "dollars": 250000
+   },
+   "requires": [
+    "crews-rotary",
+    "forecast-doppler-radar"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentRate",
+     "value": 2
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentYield",
+     "value": 1.5
+    },
+    {
+     "type": "set-flag",
+     "flag": "autonomous-fleet",
+     "label": "The fleet runs itself"
+    }
+   ],
+   "tier": 6
+  },
+  {
+   "id": "town-snowshoes",
+   "name": "Snowshoes and crampons",
+   "description": "Walk 15% faster on snow.",
+   "track": "contracts",
+   "cost": {
+    "dollars": 120
+   },
+   "requires": [
+    "transport-sled"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "movementSpeed",
+     "value": 1.15
+    }
+   ],
+   "tier": 1
+  },
+  {
+   "id": "science-barograph",
+   "name": "Read Ida's barograph",
+   "description": "A week of pressure traces from February 1958, and a pattern nobody has looked at since.",
+   "track": "science",
+   "cost": {
+    "dollars": 1500
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "barograph",
+     "label": "Read the barograph"
+    }
+   ],
+   "locked": true,
+   "tier": 1
+  },
+  {
+   "id": "science-ice-cores",
+   "name": "Ice cores",
+   "description": "Drill the reservoir and the rail cut and count the winters, layer by layer.",
+   "track": "science",
+   "cost": {
+    "dollars": 15000
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "ice-cores",
+     "label": "Read the ice cores"
+    }
+   ],
+   "locked": true,
+   "tier": 2
+  },
+  {
+   "id": "science-cold-physics",
+   "name": "Cold physics",
+   "description": "A physicist from Berkeley, a cryostat and a very long cable up the pass.",
+   "track": "science",
+   "cost": {
+    "dollars": 40000
+   },
+   "requires": [
+    "science-ice-cores"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "cold-physics",
+     "label": "Measure the cold"
+    }
+   ],
+   "locked": true,
+   "tier": 3
+  },
+  {
+   "id": "science-quiet-engine",
+   "name": "Quiet the engine",
+   "description": "Do what Ida could not: turn it down. The storms will ease, and so will the work.",
+   "track": "science",
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "engine-quieted",
+     "label": "The engine is quiet"
+    }
+   ],
+   "locked": true,
+   "tier": 4
+  }
+ ],
+ "equipment": [
+  {
+   "id": "snow-shovel",
+   "name": "Snow shovel",
+   "slot": "tool",
+   "tier": 0,
+   "description": "A blue plastic shovel. Moves fresh snow, five kilos at a time, and throws it two metres.",
+   "stats": {
+    "extractionAmount": 5,
+    "extractionInterval": 0.45,
+    "extractionRadius": 0.7,
+    "reach": 4,
+    "throwDistance": 2.2,
+    "packPower": 0,
+    "icePower": 0
+   },
+   "visual": {
+    "viewmodel": "vm-sb-tool",
+    "tool": 0,
+    "sound": "shovel",
+    "particleCount": 8,
+    "particleScale": 0.05
+   }
+  },
+  {
+   "id": "wide-pusher",
+   "name": "Wide pusher",
+   "slot": "tool",
+   "tier": 1,
+   "description": "A metre-wide pusher blade: nine kilos a push.",
+   "stats": {
+    "extractionAmount": 9,
+    "extractionInterval": 0.45,
+    "extractionRadius": 1.0,
+    "reach": 4,
+    "throwDistance": 2.6,
+    "packPower": 0,
+    "icePower": 0
+   },
+   "visual": {
+    "viewmodel": "vm-sb-tool",
+    "tool": 1,
+    "sound": "shovel",
+    "particleCount": 11,
+    "particleScale": 0.062
+   }
+  },
+  {
+   "id": "steel-scoop",
+   "name": "Steel scoop and chipper",
+   "slot": "tool",
+   "tier": 2,
+   "description": "A steel-edged scoop with a chipping bar: cuts packed snow and road ice.",
+   "stats": {
+    "extractionAmount": 12,
+    "extractionInterval": 0.5,
+    "extractionRadius": 1.0,
+    "reach": 4,
+    "throwDistance": 3,
+    "packPower": 1,
+    "icePower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-sb-tool",
+    "tool": 2,
+    "sound": "chip",
+    "particleCount": 14,
+    "particleScale": 0.07400000000000001
+   }
+  },
+  {
+   "id": "snowblower",
+   "name": "Snowblower",
+   "slot": "tool",
+   "tier": 3,
+   "description": "A two-stage walk-behind blower: thirty kilos a bite, thrown nine metres off the road.",
+   "stats": {
+    "extractionAmount": 30,
+    "extractionInterval": 0.35,
+    "extractionRadius": 1.4,
+    "reach": 3.6,
+    "throwDistance": 9,
+    "packPower": 1,
+    "icePower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-sb-tool",
+    "tool": 3,
+    "sound": "blower",
+    "particleCount": 17,
+    "particleScale": 0.08600000000000001,
+    "loop": "motor",
+    "loopGain": 0.12
+   }
+  },
+  {
+   "id": "atv-plow",
+   "name": "Quad with a plow blade",
+   "slot": "tool",
+   "tier": 4,
+   "description": "A four-wheeler with a straight blade: seventy kilos a pass.",
+   "stats": {
+    "extractionAmount": 70,
+    "extractionInterval": 0.5,
+    "extractionRadius": 1.8,
+    "reach": 4.2,
+    "throwDistance": 4.5,
+    "packPower": 1,
+    "icePower": 1,
+    "eyeHeight": 1.85
+   },
+   "visual": {
+    "viewmodel": "vm-sb-tool",
+    "tool": 4,
+    "sound": "plow",
+    "particleCount": 20,
+    "particleScale": 0.098,
+    "loop": "engine",
+    "loopGain": 0.12
+   }
+  },
+  {
+   "id": "pickup-plow",
+   "name": "Pickup with a plow",
+   "slot": "tool",
+   "tier": 5,
+   "description": "A three-quarter-ton pickup with a yellow blade. Packed snow, ice, the lot.",
+   "stats": {
+    "extractionAmount": 180,
+    "extractionInterval": 0.5,
+    "extractionRadius": 2.4,
+    "reach": 6,
+    "throwDistance": 6,
+    "packPower": 1,
+    "icePower": 1,
+    "eyeHeight": 2.2
+   },
+   "visual": {
+    "viewmodel": "vm-sb-tool",
+    "tool": 5,
+    "sound": "plow",
+    "particleCount": 23,
+    "particleScale": 0.11,
+    "loop": "diesel",
+    "loopGain": 0.12
+   }
+  },
+  {
+   "id": "motor-grader",
+   "name": "Motor grader",
+   "slot": "tool",
+   "tier": 6,
+   "description": "Fourteen tonnes and a four-metre blade that scrapes roads down to the gravel, and lake ice too.",
+   "stats": {
+    "extractionAmount": 360,
+    "extractionInterval": 0.6,
+    "extractionRadius": 2.8,
+    "reach": 7,
+    "throwDistance": 6,
+    "packPower": 1,
+    "icePower": 2,
+    "eyeHeight": 2.6
+   },
+   "visual": {
+    "viewmodel": "vm-sb-tool",
+    "tool": 6,
+    "sound": "plow",
+    "particleCount": 26,
+    "particleScale": 0.12200000000000001,
+    "loop": "diesel",
+    "loopGain": 0.12
+   }
+  },
+  {
+   "id": "rotary-truck",
+   "name": "Rotary blower truck",
+   "slot": "tool",
+   "tier": 7,
+   "description": "A truck with a spinning drum on the front: a tonne a bite, thrown twenty metres. Eats firn.",
+   "stats": {
+    "extractionAmount": 900,
+    "extractionInterval": 0.6,
+    "extractionRadius": 3.2,
+    "reach": 8,
+    "throwDistance": 22,
+    "packPower": 2,
+    "icePower": 2,
+    "eyeHeight": 2.8
+   },
+   "visual": {
+    "viewmodel": "vm-sb-tool",
+    "tool": 7,
+    "sound": "rotary",
+    "particleCount": 29,
+    "particleScale": 0.134,
+    "loop": "drill",
+    "loopGain": 0.12
+   }
+  },
+  {
+   "id": "autonomous-rotary",
+   "name": "Autonomous rotary",
+   "slot": "tool",
+   "tier": 8,
+   "description": "The rotary drives itself along the road you choose, two and a half tonnes a bite.",
+   "stats": {
+    "extractionAmount": 2500,
+    "extractionInterval": 0.6,
+    "extractionRadius": 4,
+    "reach": 10,
+    "throwDistance": 26,
+    "packPower": 2,
+    "icePower": 2,
+    "eyeHeight": 3.2
+   },
+   "visual": {
+    "viewmodel": "vm-sb-tool",
+    "tool": 8,
+    "sound": "rotary",
+    "particleCount": 32,
+    "particleScale": 0.14600000000000002,
+    "loop": "hum",
+    "loopGain": 0.12
+   }
+  },
+  {
+   "id": "bucket",
+   "name": "Bucket",
+   "slot": "carry",
+   "tier": 0,
+   "description": "A red bucket: 20 kg of snow, for when you want to sell it.",
+   "stats": {
+    "capacity": 20,
+    "movementSpeed": 5
+   },
+   "visual": {
+    "ride": "carry-bucket"
+   }
+  },
+  {
+   "id": "sled",
+   "name": "Sled",
+   "slot": "carry",
+   "tier": 1,
+   "description": "A Flexible Flyer: 60 kg, and it slides.",
+   "stats": {
+    "capacity": 60,
+    "movementSpeed": 5
+   },
+   "visual": {
+    "ride": "carry-sled"
+   }
+  },
+  {
+   "id": "toboggan",
+   "name": "Toboggan",
+   "slot": "carry",
+   "tier": 2,
+   "description": "Eight feet of ash: 150 kg.",
+   "stats": {
+    "capacity": 150,
+    "movementSpeed": 5.2
+   },
+   "visual": {
+    "ride": "carry-toboggan"
+   }
+  },
+  {
+   "id": "atv-trailer",
+   "name": "Quad and trailer",
+   "slot": "carry",
+   "tier": 3,
+   "description": "A four-wheeler and a tipping trailer: 600 kg, and twice as fast as walking.",
+   "stats": {
+    "capacity": 600,
+    "movementSpeed": 9
+   },
+   "visual": {
+    "ride": "carry-atv-trailer",
+    "loop": "engine"
+   }
+  },
+  {
+   "id": "pickup-bed",
+   "name": "Pickup truck",
+   "slot": "carry",
+   "tier": 4,
+   "description": "A tonne and a half in the bed.",
+   "stats": {
+    "capacity": 1500,
+    "movementSpeed": 11
+   },
+   "visual": {
+    "ride": "carry-pickup-bed",
+    "loop": "engine",
+    "bob": 0
+   }
+  },
+  {
+   "id": "dump-truck",
+   "name": "Dump truck",
+   "slot": "carry",
+   "tier": 5,
+   "description": "Ten tonnes, and chains on every wheel.",
+   "stats": {
+    "capacity": 10000,
+    "movementSpeed": 12.5
+   },
+   "visual": {
+    "ride": "carry-dump-truck",
+    "loop": "diesel",
+    "bob": 0
+   }
+  },
+  {
+   "id": "snow-hauler",
+   "name": "Autonomous snow hauler",
+   "slot": "carry",
+   "tier": 6,
+   "description": "Thirty tonnes that follow you around.",
+   "stats": {
+    "capacity": 30000,
+    "movementSpeed": 14
+   },
+   "visual": {
+    "ride": "carry-hauler",
+    "loop": "hum",
+    "bob": 0
+   }
+  },
+  {
+   "id": "sky",
+   "name": "Reading the sky",
+   "slot": "forecast",
+   "tier": 0,
+   "description": "You can see what is falling now, and that is all.",
+   "stats": {
+    "forecast": 0,
+    "radarRange": 0
+   }
+  },
+  {
+   "id": "barometer",
+   "name": "Barometer",
+   "slot": "forecast",
+   "tier": 1,
+   "description": "A brass aneroid on the garage wall. Tells you what the weather does next, and when.",
+   "stats": {
+    "forecast": 1,
+    "radarRange": 0
+   }
+  },
+  {
+   "id": "weather-radio",
+   "name": "Weather radio",
+   "slot": "forecast",
+   "tier": 2,
+   "description": "The forecast from the valley station: three changes ahead.",
+   "stats": {
+    "forecast": 2,
+    "radarRange": 0
+   }
+  },
+  {
+   "id": "ida-notes",
+   "name": "Ida's notes",
+   "slot": "forecast",
+   "tier": 3,
+   "description": "Ida Vance's rules for reading Harrow weather. Five changes ahead, and how hard.",
+   "stats": {
+    "forecast": 3,
+    "radarRange": 0
+   }
+  },
+  {
+   "id": "doppler-radar",
+   "name": "Doppler radar",
+   "slot": "forecast",
+   "tier": 4,
+   "description": "A radar dome on the town hall. Eight changes ahead, and it sees through snow: there is something warm under the cornice at the pass.",
+   "stats": {
+    "forecast": 4,
+    "radarRange": 120
+   }
+  }
+ ]
+}

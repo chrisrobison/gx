@@ -1,0 +1,227 @@
+{
+ "facilities": [
+  {
+   "id": "garage",
+   "name": "Ostrowski's Garage",
+   "kind": "processor",
+   "position": [
+    46,
+    0,
+    134
+   ],
+   "radius": 7,
+   "opensPanel": "shop",
+   "label": "Garage",
+   "description": "Shovels, blowers, plows and trucks. Your machines fuel up here."
+  },
+  {
+   "id": "town-hall",
+   "name": "Town hall",
+   "kind": "processor",
+   "position": [
+    -6,
+    0,
+    108
+   ],
+   "radius": 7,
+   "opensPanel": "research",
+   "label": "Town hall",
+   "description": "Contracts, crews and the council."
+  },
+  {
+   "id": "mercantile",
+   "name": "Harrow Mercantile",
+   "kind": "market",
+   "position": [
+    14,
+    0,
+    108
+   ],
+   "radius": 7,
+   "label": "Mercantile",
+   "sells": "all",
+   "autoSell": [
+    "meltwater",
+    "groomed-snow",
+    "ice-blocks"
+   ],
+   "autoSellPeriodic": true,
+   "description": "Buys whatever the melter, the ski hill and the icehouse make, and anything you find in the snow."
+  },
+  {
+   "id": "melter",
+   "name": "Snow melter",
+   "kind": "processor",
+   "position": [
+    58,
+    0,
+    158
+   ],
+   "radius": 8,
+   "label": "Snow melter",
+   "accepts": [
+    "fresh-snow",
+    "packed-snow",
+    "road-ice",
+    "firn"
+   ],
+   "autoDeposit": true,
+   "auto": true,
+   "autoFromStorage": true,
+   "queue": 30,
+   "parallel": 2,
+   "parallelStat": "melterLines",
+   "description": "Tip snow in, meltwater out to the reservoir."
+  },
+  {
+   "id": "ski-hill",
+   "name": "Ski hill",
+   "kind": "processor",
+   "position": [
+    160,
+    0,
+    100
+   ],
+   "radius": 9,
+   "label": "Ski hill",
+   "accepts": [
+    "fresh-snow",
+    "packed-snow",
+    "firn"
+   ],
+   "autoDeposit": true,
+   "auto": true,
+   "autoFromStorage": true,
+   "queue": 30,
+   "parallel": 2,
+   "description": "The lodge pays four times what the melter does for clean snow, if you bring it out here."
+  },
+  {
+   "id": "icehouse",
+   "name": "Icehouse",
+   "kind": "processor",
+   "position": [
+    -118,
+    0,
+    60
+   ],
+   "radius": 8,
+   "label": "Icehouse",
+   "accepts": [
+    "lake-ice"
+   ],
+   "autoDeposit": true,
+   "auto": true,
+   "autoFromStorage": true,
+   "queue": 20,
+   "parallel": 2,
+   "description": "Cuts reservoir ice into blocks."
+  }
+ ],
+ "recipes": [
+  {
+   "id": "melt-fresh-snow",
+   "name": "Melt fresh snow",
+   "facility": "melter",
+   "inputs": {
+    "fresh-snow": 200
+   },
+   "outputs": {
+    "meltwater": 200
+   },
+   "duration": 1.2,
+   "priority": 1
+  },
+  {
+   "id": "melt-packed-snow",
+   "name": "Melt packed snow",
+   "facility": "melter",
+   "inputs": {
+    "packed-snow": 200
+   },
+   "outputs": {
+    "meltwater": 200
+   },
+   "duration": 1.2,
+   "priority": 1
+  },
+  {
+   "id": "melt-road-ice",
+   "name": "Melt road ice",
+   "facility": "melter",
+   "inputs": {
+    "road-ice": 200
+   },
+   "outputs": {
+    "meltwater": 200
+   },
+   "duration": 1.2,
+   "priority": 1
+  },
+  {
+   "id": "melt-firn",
+   "name": "Melt firn",
+   "facility": "melter",
+   "inputs": {
+    "firn": 200
+   },
+   "outputs": {
+    "meltwater": 200
+   },
+   "duration": 1.2,
+   "priority": 1
+  },
+  {
+   "id": "groom-fresh-snow",
+   "name": "Spread fresh snow on the runs",
+   "facility": "ski-hill",
+   "inputs": {
+    "fresh-snow": 100
+   },
+   "outputs": {
+    "groomed-snow": 100
+   },
+   "duration": 0.8,
+   "priority": 1
+  },
+  {
+   "id": "groom-packed-snow",
+   "name": "Spread packed snow on the runs",
+   "facility": "ski-hill",
+   "inputs": {
+    "packed-snow": 100
+   },
+   "outputs": {
+    "groomed-snow": 100
+   },
+   "duration": 0.8,
+   "priority": 1
+  },
+  {
+   "id": "groom-firn",
+   "name": "Spread firn on the runs",
+   "facility": "ski-hill",
+   "inputs": {
+    "firn": 100
+   },
+   "outputs": {
+    "groomed-snow": 100
+   },
+   "duration": 0.8,
+   "priority": 1
+  },
+  {
+   "id": "cut-ice",
+   "name": "Saw ice blocks",
+   "facility": "icehouse",
+   "inputs": {
+    "lake-ice": 50
+   },
+   "outputs": {
+    "ice-blocks": 50
+   },
+   "duration": 1,
+   "priority": 1
+  }
+ ]
+}

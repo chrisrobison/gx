@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>One Trillion Grains, Orbital Janitor and Gold Fever</title>
-<meta name="claude:search" content="Three first-person incremental collection games running on one data-driven WebGL engine. One Trillion Grains: dig a desert grain by grain, smelt glass, buy bigger tools and uncover a buried city. Orbital Janitor: fly through a debris field in orbit, salvage spacecraft, process scrap, build drone fleets and investigate an ancient non-human installation. Gold Fever: prospect a Sierra Nevada river valley, survey for rich gravel, build a mining operation and uncover a lost 1854 mining camp. Includes upgrade trees, automation, a discovery journal and saves.">
+<title>One Trillion Grains, Orbital Janitor, Gold Fever and Snowbound</title>
+<meta name="claude:search" content="Four first-person incremental collection games running on one data-driven WebGL engine. One Trillion Grains: dig a desert grain by grain, smelt glass, buy bigger tools and uncover a buried city. Orbital Janitor: fly through a debris field in orbit, salvage spacecraft, process scrap, build drone fleets and investigate an ancient non-human installation. Gold Fever: prospect a Sierra Nevada river valley, survey for rich gravel, build a mining operation and uncover a lost 1854 mining camp. Snowbound: shovel, plow and salt the roads of a snowed-in mountain town under contract, through storms that get worse every hour, and find out why it has not stopped snowing since 1958. Includes upgrade trees, automation, a discovery journal and saves.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e0b040%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&family=Chakra+Petch:wght@500;600;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&family=Chakra+Petch:wght@500;600;700&family=IM+Fell+English+SC&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="engine/ui/ui.css">
 <style>
 #launcher{position:fixed;inset:0;overflow:auto;display:grid;grid-template-rows:auto 1fr auto;background:#140d08;color:#fff6e6;font-family:Nunito,system-ui,sans-serif}
@@ -28,6 +28,8 @@
 .orbit .go{background:#2b6fd6;box-shadow:0 4px 0 #173e7c}
 .gold h2{font-family:"IM Fell English SC",Georgia,serif;color:#f5d27a;text-shadow:0 3px 0 #4a2e14}
 .gold .go{background:#2f5e3b;box-shadow:0 4px 0 #1d3a25}
+.snow h2{font-family:Oswald,system-ui,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 #7c1f19}
+.snow .go{background:#b8322a;box-shadow:0 4px 0 #7c1f19}
 .game:hover .go,.game:focus-visible .go{filter:brightness(1.12)}
 .game:focus-visible{outline:4px solid #7fd6ff;outline-offset:3px}
 #launcher footer{padding:0 clamp(18px,4vw,48px) 22px;font-size:14px;opacity:.75}
@@ -36,7 +38,7 @@
 </head>
 <body>
 <main id="launcher" hidden>
-  <header><h1>Three games, one engine</h1><p>Each game is a folder of definition files on the same engine: start with almost nothing, collect, process, upgrade, automate, and dig up something nobody was supposed to find.</p></header>
+  <header><h1>Four games, one engine</h1><p>Each game is a folder of definition files on the same engine: start with almost nothing, collect, process, upgrade, automate, and dig up something nobody was supposed to find.</p></header>
   <div class="games">
     <a class="game desert" href="#trillion-grains">
       <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -76,6 +78,22 @@
         <g transform="translate(600 330)" fill="#6b4a2b"><rect x="-30" y="-24" width="60" height="30"/><path d="M-36 -24 L0 -46 L36 -24z" fill="#4a3220"/></g>
       </svg>
       <div class="txt"><h2>Gold Fever</h2><p></p><span class="go">Play</span></div>
+    </a>
+    <a class="game snow" href="#snowbound">
+      <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d93b0"/><stop offset=".7" stop-color="#d9e2ec"/></linearGradient></defs>
+        <rect width="800" height="520" fill="url(#ss)"/>
+        <path d="M0 250 L140 120 L260 210 L380 90 L520 200 L640 130 L800 220 V520 H0Z" fill="#aebccc"/><path d="M380 90 l-40 40 l22 -6 l18 10 l20 -14 l20 8z" fill="#fff"/>
+        <path d="M0 330 Q200 290 400 320 T800 300 V520 H0Z" fill="#f2f6fb"/>
+        <g fill="#2f4a46"><path d="M60 330 l24 -80 l24 80z"/><path d="M700 320 l26 -86 l26 86z"/><path d="M650 330 l18 -60 l18 60z"/></g>
+        <g fill="#fff"><path d="M60 300 l24 -50 l24 50z" opacity=".85"/><path d="M700 290 l26 -56 l26 56z" opacity=".85"/></g>
+        <g transform="translate(250 300)"><rect x="-40" y="-36" width="80" height="44" fill="#9c5a3c"/><path d="M-48 -34 L0 -70 L48 -34z" fill="#fff"/><rect x="-26" y="-22" width="14" height="14" fill="#ffd56a"/><rect x="12" y="-22" width="14" height="14" fill="#ffd56a"/></g>
+        <g transform="translate(470 292)"><rect x="-34" y="-30" width="68" height="38" fill="#5b6f8a"/><path d="M-40 -28 L0 -58 L40 -28z" fill="#fff"/><rect x="-10" y="-16" width="20" height="24" fill="#ffd56a"/></g>
+        <path d="M0 410 Q400 380 800 410 L800 450 Q400 420 0 450Z" fill="#8f9aa8"/>
+        <g transform="translate(560 410)"><rect x="-56" y="-34" width="80" height="30" rx="4" fill="#e0b72f"/><rect x="0" y="-52" width="34" height="22" fill="#e0b72f"/><rect x="6" y="-48" width="22" height="12" fill="#bfe0f4"/><path d="M-70 -2 L-56 -40 L-50 -2z" fill="#c9cfd6"/><circle cx="-36" cy="0" r="10" fill="#222"/><circle cx="14" cy="0" r="10" fill="#222"/></g>
+        <g fill="#fff" opacity=".9"><circle cx="90" cy="80" r="3"/><circle cx="180" cy="160" r="2.5"/><circle cx="300" cy="60" r="3"/><circle cx="430" cy="140" r="2"/><circle cx="560" cy="70" r="3"/><circle cx="690" cy="120" r="2.5"/><circle cx="760" cy="60" r="2"/><circle cx="350" cy="230" r="2.5"/><circle cx="620" cy="230" r="2"/><circle cx="130" cy="250" r="2.5"/></g>
+      </svg>
+      <div class="txt"><h2>Snowbound</h2><p></p><span class="go">Play</span></div>
     </a>
   </div>
   <footer>Desktop: mouse and keyboard. Phones and tablets get touch controls. Progress saves in this browser.<br><a href="#example-snowfield" style="color:inherit;opacity:.8">First Snow</a>: a tiny example game built only from definition files.</footer>

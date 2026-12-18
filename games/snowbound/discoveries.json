@@ -1,0 +1,554 @@
+{
+ "discoveries": [
+  {
+   "id": "buried-car",
+   "name": "Ida Vance's car",
+   "unknownName": "A long hump in the snow on Main Street",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "car",
+   "description": "A 1956 Packard, buried where it was parked in February 1958. Nobody ever came back for it.",
+   "placement": {
+    "strategy": "site",
+    "site": "car",
+    "radius": 3,
+    "exposureRadius": 4.5,
+    "mound": {
+     "height": 1.9,
+     "radius": 6,
+     "material": "packed-snow"
+    }
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 40
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.3
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Open the car door",
+     "range": 6
+    }
+   },
+   "hints": {
+    "detected": "Something under the big drift on the south side of Main Street, about the size of a car. The snow on it is packed hard.",
+    "exposed": "A teal fender, and chrome."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "the-car"
+     },
+     {
+      "type": "journal-entry",
+      "id": "observer-log"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "observer-log",
+      "amount": 1,
+      "to": "storage"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "forecast-ida-notes"
+     },
+     {
+      "type": "reveal-location",
+      "id": "weather-station"
+     }
+    ]
+   }
+  },
+  {
+   "id": "weather-station",
+   "name": "The Harrow weather station",
+   "unknownName": "A hut on the ridge",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "gauge",
+   "description": "The cooperative observer station, 1931 to 1958. Instruments still on their posts.",
+   "placement": {
+    "strategy": "site",
+    "site": "station",
+    "radius": 4,
+    "exposureRadius": 6,
+    "mound": {
+     "height": 2.6,
+     "radius": 9,
+     "material": "packed-snow"
+    }
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 55
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.25
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Force the door",
+     "range": 9
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "science-barograph",
+      "label": "Read Ida's barograph"
+     }
+    }
+   },
+   "hints": {
+    "detected": "A white hut and a wind mast, drifted in to the eaves.",
+    "exposed": "The door. Frozen shut."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "the-station"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "barograph-roll",
+      "amount": 1,
+      "to": "storage"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "science-barograph"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "the-pattern"
+     },
+     {
+      "type": "reveal-location",
+      "id": "rotary-plow"
+     },
+     {
+      "type": "reveal-location",
+      "id": "stone-ring"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rotary-plow",
+   "name": "Rotary No. 7",
+   "unknownName": "Something big in the rail cut",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "train",
+   "description": "The Southern Pacific's rotary snowplow No. 7, sent up to open the pass on February 27th, 1958.",
+   "placement": {
+    "strategy": "site",
+    "site": "rotary",
+    "radius": 5,
+    "exposureRadius": 7,
+    "mound": {
+     "height": 3.6,
+     "radius": 10,
+     "material": "packed-snow"
+    }
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 45
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.3
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Climb into the cab",
+     "range": 9
+    }
+   },
+   "hints": {
+    "detected": "A red drum the height of a house, under the drift in the rail cut.",
+    "exposed": "Black steel. A locomotive, nose-first into the snow."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "the-rotary"
+     },
+     {
+      "type": "journal-entry",
+      "id": "crew-log"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "crew-logbook",
+      "amount": 1,
+      "to": "storage"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "science-ice-cores"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stone-ring",
+   "name": "The ring under the ice",
+   "unknownName": "A dark shape under the reservoir ice",
+   "type": "anomaly",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "five-dots",
+   "description": "Five standing stones in a ring on the floor of the reservoir, flooded when the dam was built in 1929.",
+   "placement": {
+    "strategy": "site",
+    "site": "ring",
+    "radius": 5,
+    "exposureRadius": 7
+   },
+   "stages": {
+    "detect": {
+     "type": "reveal"
+    },
+    "expose": {
+     "type": "dig",
+     "hits": 14
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Look down through the ice",
+     "range": 10
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "science-ice-cores",
+      "label": "Read the ice cores"
+     }
+    }
+   },
+   "hints": {
+    "detected": "Something regular under the middle of the reservoir. You will need to cut through the ice: a grader blade will do it.",
+    "exposed": "Dark water. Five shapes standing in it."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "the-ring"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "ring-sample",
+      "amount": 1,
+      "to": "storage"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "cold-stones"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "science-cold-physics"
+     }
+    ]
+   }
+  },
+  {
+   "id": "summit-engine",
+   "name": "The engine under the pass",
+   "unknownName": "Something warm under the cornice",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "five-dots",
+   "labelHeight": 10,
+   "description": "A ring of dark arches under the firn at the top of Harrow Pass, breathing cold.",
+   "placement": {
+    "strategy": "site",
+    "site": "summit",
+    "radius": 8,
+    "exposureRadius": 9,
+    "mound": {
+     "height": 4,
+     "radius": 15,
+     "material": "firn"
+    }
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": "radarRange"
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.28
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Step inside",
+     "range": 15
+    },
+    "understand": {
+     "type": "interact",
+     "verb": "Measure it",
+     "range": 15,
+     "when": {
+      "all": [
+       {
+        "tech": "science-cold-physics",
+        "label": "Needs cold physics"
+       },
+       {
+        "discovery": "ida-cache",
+        "state": "investigated",
+        "label": "Find what Ida left"
+       }
+      ]
+     }
+    }
+   },
+   "hints": {
+    "detected": "The radar shows a ring of arches under the cornice, thirty metres across. It is warmer than the snow around it, and the snow above it is the deepest in the county.",
+    "exposed": "Dark arches. Frost grows on them while you watch."
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "journal-entry",
+      "id": "the-arches"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "inside"
+     },
+     {
+      "type": "reveal-location",
+      "id": "ida-cache"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "what-it-does"
+     },
+     {
+      "type": "journal-entry",
+      "id": "five-points"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "science-quiet-engine"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ida-cache",
+   "name": "Ida's thermos",
+   "unknownName": "A green thermos in the snow",
+   "type": "artifact",
+   "glyph": "gauge",
+   "description": "A thermos and a red tin, wedged against the arches.",
+   "placement": {
+    "strategy": "site",
+    "site": "summit",
+    "offset": [
+     5,
+     0,
+     9
+    ],
+    "radius": 1.5,
+    "exposureRadius": 3.6
+   },
+   "stages": {
+    "detect": {
+     "type": "reveal"
+    },
+    "expose": {
+     "type": "dig",
+     "hits": 5
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Open the thermos",
+     "range": 5
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "ida-last-page"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "ida-letter",
+      "amount": 1,
+      "to": "storage"
+     }
+    ]
+   }
+  }
+ ],
+ "collectibles": {
+  "spawn": {
+   "interval": 14,
+   "near": [
+    10,
+    60
+   ],
+   "nearChance": 0.8,
+   "exclusionRadius": 0,
+   "minPlayerDistance": 8,
+   "minDepth": 0.08,
+   "despawnAfter": 300,
+   "despawnDistance": 110
+  },
+  "hit": {
+   "base": 1.4,
+   "radiusFactor": 0.6
+  },
+  "lucky": {
+   "chance": 0.002,
+   "types": [
+    "lost-mitten",
+    "lost-keys"
+   ]
+  },
+  "types": [
+   {
+    "id": "lost-mitten",
+    "name": "Lost mitten",
+    "weight": 30,
+    "value": {
+     "stat": "contractPay",
+     "factor": 2,
+     "min": 1,
+     "max": 200
+    },
+    "need": 1,
+    "height": 0.2,
+    "asset": "lost-mitten",
+    "rarity": 1,
+    "description": "Red wool, knitted by somebody's grandmother. The mercantile keeps a box of them."
+   },
+   {
+    "id": "lost-keys",
+    "name": "Car keys",
+    "weight": 18,
+    "value": {
+     "stat": "contractPay",
+     "factor": 6,
+     "min": 5,
+     "max": 600
+    },
+    "need": 1,
+    "height": 0.15,
+    "asset": "lost-keys",
+    "rarity": 1,
+    "description": "Somebody will be very glad. There is a reward."
+   },
+   {
+    "id": "old-dime",
+    "name": "1958 dime",
+    "weight": 12,
+    "value": {
+     "stat": "contractPay",
+     "factor": 4,
+     "min": 2,
+     "max": 400
+    },
+    "need": 2,
+    "height": 0.12,
+    "asset": "old-dime",
+    "rarity": 2,
+    "description": "Under sixty years of snow."
+   },
+   {
+    "id": "ski-pass",
+    "name": "Season ski pass",
+    "weight": 10,
+    "value": {
+     "stat": "contractPay",
+     "factor": 8,
+     "min": 6,
+     "max": 800
+    },
+    "need": 1,
+    "height": 0.12,
+    "asset": "ski-pass",
+    "rarity": 1,
+    "description": "The lodge will refund it."
+   },
+   {
+    "id": "lunchbox",
+    "name": "Tin lunchbox",
+    "weight": 6,
+    "value": {
+     "stat": "contractPay",
+     "factor": 12,
+     "min": 10,
+     "max": 1200
+    },
+    "need": 2,
+    "height": 0.25,
+    "asset": "lunchbox",
+    "rarity": 2,
+    "description": "A cowboy on the lid. 1957, by the cartoon."
+   },
+   {
+    "id": "dog-tag",
+    "name": "Dog tag",
+    "weight": 5,
+    "value": {
+     "stat": "contractPay",
+     "factor": 15,
+     "min": 12,
+     "max": 1500
+    },
+    "need": 3,
+    "height": 0.12,
+    "asset": "dog-tag",
+    "rarity": 3,
+    "description": "\"VANCE, R. J.\" Ida's husband, Korea."
+   },
+   {
+    "id": "toy-sled",
+    "name": "Toy sled",
+    "weight": 7,
+    "value": {
+     "stat": "contractPay",
+     "factor": 10,
+     "min": 8,
+     "max": 1000
+    },
+    "need": 2,
+    "height": 0.2,
+    "asset": "toy-sled",
+    "rarity": 2,
+    "description": "For a doll. Somebody looked for it for a whole winter."
+   }
+  ]
+ }
+}

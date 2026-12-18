@@ -306,6 +306,15 @@ id to `ui.tabs`. Machines with a `behavior` get `step(agent, type, dt, automatio
 `simulator` object; see BALANCE.md). Plugins are installed again whenever a new engine is
 created (a new game or a load), so keep their state on `game`, not in module variables.
 
+**A world that changes by itself.** Snowbound's weather is a system like the one above, grown up:
+every second it adds snow to every vertex with `world.accrete('fresh-snow', (idx, x, z) => kg)`,
+its contracts system turns packed powder into packed snow with `world.strata.convert(...)`, and
+what the player clears is put beside the road with `world.depositAt(idx, ...)`. Pay is a mass
+balance: what was on the road, plus what fell on it, minus what is on it now. Nothing in the
+engine knows about snow; `games/snowbound/extensions/winter.js` is the worked example, and its
+`simulator` getter shows how to teach the bot a loop the default trip cannot play (`trip`) and
+income the estimate cannot see (`income`).
+
 ## 9. Balancing
 
 See [BALANCE.md](BALANCE.md). The short version: run every strategy, look at the time to the

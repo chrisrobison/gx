@@ -173,6 +173,9 @@ export class EconomySimulator {
     this.trips = (this.trips || 0) + 1;
     // game systems can act for the bot before it sets out (e.g. take survey samples)
     for (const sys of Object.values(e.systems)) sys.simulator?.beforeTrip?.(this);
+    // or play the whole outing the way the game's own rules want (e.g. clear a road and come
+    // back); the hook spends the player's time through travel() and advance() like a trip does
+    for (const sys of Object.values(e.systems)) { const r = sys.simulator?.trip?.(this); if (r !== undefined && r !== null) return r; }
     let target = this.pickTarget();
     if (!target) return false;
     const start = e.time; this.tripStart = start;
@@ -333,6 +336,15 @@ export class EconomySimulator {
     }
     return out;
   }
+  // technologies that become available once `n` is owned (all their other requirements met)
+  opensNext(n) {
+    const T = this.e.tech, out = [];
+    for (const d of T.nodes.values()) {
+      if (T.has(d.id) || !T.isUnlocked(d.id) || !(d.requires || []).includes(n.id)) continue;
+      if ((d.requires || []).every(r => r === n.id || T.has(r))) out.push(d);
+    }
+    return out;
+  }
   // estimated income per second with the current stats (the whatIf sandbox swaps them)
   rate(extraAgents = {}, extraRecipes = new Set()) {
     const e = this.e, S = k => e.stats.get(k), A = this.A;
@@ -351,7 +363,10 @@ export class EconomySimulator {
     // game systems can scale the estimate (e.g. survey instruments: knowing where the gold is
     // raises the grade of what gets dug); they read current stats, so whatIf sees upgrades too
     let k = 1; for (const sys of Object.values(e.systems)) k *= sys.simulator?.rateFactor?.(this) ?? 1;
-    return units * this.valuePerUnit(extraRecipes) * k;
+    // and can add income that does not come from selling what is dug (e.g. contracts paid for
+    // clearing ground); whatIf passes the node being considered and the machines it would add
+    let passive = 0; for (const sys of Object.values(e.systems)) passive += sys.simulator?.income?.(this, { node: this.considering || null, agents: extraAgents }) ?? 0;
+    return units * this.valuePerUnit(extraRecipes) * k + passive;
   }
   valuePerUnit(extraRecipes) {
     const e = this.e, P = e.processing, mk = this.market(); if (!mk) return 0;
@@ -384,7 +399,9 @@ export class EconomySimulator {
       else if (x.type === 'add-agent') agents[x.agent] = (agents[x.agent] || 0) + (x.count ?? 1);
       else if (x.type === 'unlock-recipe') recipes.add(x.id);
     }
+    this.considering = node;
     const r = this.rate(agents, recipes);
+    this.considering = null;
     st.removeSource(src);
     return r;
   }
@@ -416,7 +433,12 @@ export class EconomySimulator {
   rankCandidates() {
     const e = this.e, base = this.rate(), list = [], story = this.strategy === 'cheapest' ? new Map() : this.storyNeeds(base);
     for (const n of this.candidates()) {
-      const cost = Math.max(1, this.costValue(n.id)), gain = this.whatIf(n) - base;
+      const cost = Math.max(1, this.costValue(n.id)); let gain = this.whatIf(n) - base;
+      // a gateway (a tool that only lets you sign a better contract, a licence that only opens a
+      // building) earns nothing itself: value it by the best purchase it opens, sharing the price
+      // (opt-in per game, game.json "simulator": { "gateways": true }: a game whose estimates
+      // overrate some purchase would chase that purchase through its prerequisites too)
+      if (e.def.simulator?.gateways) for (const d of this.opensNext(n)) { const g2 = this.whatIf({ id: d.id, effects: [...(n.effects || []), ...(d.effects || [])] }) - base, c2 = cost + Math.max(1, this.costValue(d.id)); if (g2 > 1e-12 && g2 / c2 > Math.max(0, gain) / cost) gain = g2 * cost / c2; }
       const stats = (n.effects || []).flatMap(x => (x.type === 'equip' ? Object.keys(e.equipment.item(x.item).stats || {}) : x.stat ? [x.stat] : []));
       const automation = (n.effects || []).some(x => x.type === 'add-agent' || x.type === 'set-facility') || stats.some(s => s.startsWith('agent'));
       const exploring = this.missionTech.has(n.id) || stats.some(s => EXPLORE_STATS.has(s)) || ['scanning', 'archaeology', 'analysis'].includes(n.track);
@@ -430,7 +452,10 @@ export class EconomySimulator {
     if (S === 'cheapest') return list.sort((a, b) => a.cost - b.cost);
     if (S === 'productivity') return by(c => c.gain);
     if (S === 'roi') return by(c => (c.gain > 1e-12 ? c.roi : -1 / c.cost));
-    if (S === 'automation-first') return by(c => (c.automation ? 1e9 : 0) + (c.gain > 1e-12 ? c.roi : -1 / c.cost));
+    // (a game can set "simulator": { "automationFloor": 0.2 }: then a machine jumps the queue only
+    // if it returns at least that fraction of what the best purchase would, so the bot does not buy
+    // machines with nothing left to do)
+    if (S === 'automation-first') { const fl = e.def.simulator?.automationFloor || 0, top = Math.max(0, ...list.map(c => c.roi)); return by(c => (c.automation && (!fl || (c.gain > 1e-12 && c.roi >= top * fl)) ? 1e9 : 0) + (c.gain > 1e-12 ? c.roi : -1 / c.cost)); }
     const inc = Math.max(1e-9, base);
     // exploration tools first, as long as one costs no more than ~10 minutes of current income
     if (S === 'exploration-first') return by(c => (c.exploring && c.cost < inc * 600 + 50 ? 1e9 - c.cost / 1e9 : 0) + (c.gain > 1e-12 ? c.roi : -1 / c.cost));

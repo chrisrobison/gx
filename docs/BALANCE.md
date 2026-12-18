@@ -20,7 +20,7 @@ node tools/simulate.mjs games/trillion-grains --strategy roi,cheapest --seed 7
 | `productivity` | the largest increase in estimated income |
 | `roi` | the largest increase in estimated income per credit |
 | `balanced` | best return, plus cheap research and discovery tools (under about two minutes of income) |
-| `automation-first` | machines and machine upgrades first, then best return |
+| `automation-first` | machines and machine upgrades first, then best return (a game can set `simulator.automationFloor`: a machine then jumps the queue only if it returns at least that fraction of the best purchase's return) |
 | `exploration-first` | scanners, research and mystery prerequisites first (if under ten minutes of income); digs out discovery sites every other trip |
 
 "Estimated income" comes from a small model evaluated with each candidate's effects applied in a
@@ -69,6 +69,15 @@ through its extension systems rather than a separate economic model. Each system
 | `onFull(sim)` → `true` | the load is full on site | dump worthless overburden beside the hole, or pan in the creek, and keep digging |
 | `rateFactor(sim)` → number | estimating an upgrade's income | value instruments and crews by how much better the known ground is |
 | `report(sim)` | building the report | add survey coverage and the gold ledger to the JSON |
+| `trip(sim)` → `true` | instead of the default outing (return `undefined` to let the default run) | (Snowbound) clear the snowiest paying road for a minute and throw the snow aside, salt before a storm, dig out a found site every fourth trip, drive the length of a road when there is nothing to clear |
+| `income(sim, { node, agents })` → per second | estimating income, with the purchase being considered | (Snowbound) contract pay at the clearing capacity the player and machines would have, limited by how much snow falls on the roads under contract |
+
+A game can also ask for a two-step lookahead with `"simulator": { "gateways": true }` in
+`game.json`: each candidate is then also valued by the best purchase it would make available,
+sharing the price (a plow that is worth little until you can sign the road it opens). It is off
+by default because it trusts the income estimate twice; One Trillion Grains' estimate overrates
+its camel caravan, and with the lookahead every strategy chased the caravan through its
+prerequisites and finished up to an hour later.
 
 `sim` is the simulator: `sim.e` is the engine, `sim.travel(point)`, `sim.advance(seconds)` and
 `sim.A` (the assumptions) are what a hook needs to spend the player's time honestly. Nothing in
@@ -87,8 +96,9 @@ never bought and why, the assumptions above and the completion time.
 ## Results
 
 Run with the shipped definitions, default seeds, 10 simulated hours for Orbital Janitor, 3 for
-One Trillion Grains and 6 for Gold Fever. The full reports are in `docs/sim-orbital-janitor.json`,
-`docs/sim-trillion-grains.json` and `docs/sim-gold-fever.json`.
+One Trillion Grains and 6 for Gold Fever and Snowbound. The full reports are in
+`docs/sim-orbital-janitor.json`, `docs/sim-trillion-grains.json`, `docs/sim-gold-fever.json` and
+`docs/sim-snowbound.json`.
 
 The One Trillion Grains and Orbital Janitor tables were re-run after the bot learned to follow
 the story (Gold Fever's work): every strategy except `cheapest` now saves for research a found
@@ -320,6 +330,60 @@ What the numbers say, and what was left alone:
 - In the first hour no bot waits longer than about 12 minutes without a purchase or a milestone.
   The longest late waits (10 to 27 minutes, once 65 for exploration-first on seed 7 after its other
   three victories) are saves for the machine capstones.
+
+### Snowbound
+
+Seed 1958, 6 simulated hours, every strategy finishes all four victories. Seeds 7 and 2026 land
+within a quarter of an hour of these (balanced 2h 43m to 2h 52m; every other strategy except
+`cheapest` 3h 02m to 3h 34m; `cheapest` 4h 32m to 4h 55m).
+
+| Strategy | Wide pusher | Second road | Steel scoop | Snowblower | Ida's car | First plow crew | Pass signed | Longest wait* | All goals |
+|---|---|---|---|---|---|---|---|---|---|
+| cheapest | 1m 51s | 3m 27s | 21m 24s | 47m 33s | 26m 01s | 1h 20m | 4h 20m | 17m 09s | 4h 32m |
+| productivity | 1m 51s | 1m 51s | 1h 26m | 2h 01m | 1h 33m | 2h 46m | 2h 39m | 25m 20s | 3h 21m |
+| roi | 1m 51s | 3m 27s | 21m 17s | 1h 30m | 25m 54s | 2h 36m | 2h 26m | 9m 27s | 3h 10m |
+| balanced | 1m 51s | 3m 27s | 16m 52s | 40m 53s | 19m 51s | 2h 15m | 2h 14m | 24m 22s | 2h 43m |
+| automation-first | 1m 51s | 3m 27s | 21m 17s | 1h 30m | 25m 54s | 2h 35m | 2h 25m | 12m 30s | 3h 21m |
+| exploration-first | 1m 51s | 1m 51s | 8m 08s | 1h 18m | 9m 29s | 2h 52m | 2h 32m | 20m 08s | 3h 34m |
+
+Milestones with the balanced strategy: Ida's car 19m, the weather station 47m, Rotary No. 7 1h 02m,
+the ring under the ice 1h 10m, the economic victory 2h 25m, the pass open 2h 40m, the engine
+understood and both mysteries 2h 41m, the town open through a storm 2h 43m.
+
+What the simulator found while Snowbound was balanced:
+
+1. **Thrown snow landed on the next road.** At junctions the snow thrown off one road fell on
+   another; at a berm whose stack was full of rounding slivers it fell back where it came from.
+   Throws now look ring by ring for the nearest vertex off every road, land as loose snow, and a
+   full stack is compacted before it refuses anything (a generic `Strata` fix).
+2. **Snow thrown back on the buried car undid the digging.** Throws now also avoid discovery
+   sites that are still being dug out.
+3. **The pass paid a fortune once.** Contracts pay per kilogram removed, and the pass carries
+   two hundred tonnes of old snow: at its first rate, opening it paid $1.9 M in ten minutes and
+   bought the rest of the game. Rates are now much flatter (Main Street $0.09 a kilo, the pass
+   $0.72) and the late roads pay more of their money by the minute while open.
+4. **Packing locked out the shovel.** Deep road powder packed in minutes, faster than a plastic
+   shovel could clear it. Packing is now slow and only above 12 cm.
+5. **Main Street never opened.** The first road was 185 vertices long under 16 cm of snow, and
+   the first storm came at 20 minutes: the bot first opened it after two hours. Main Street is
+   now the four blocks of downtown under 10 cm, the early weather is lighter (and grows faster
+   with time), and a road counts as open at 85 % clear.
+6. **The story never started.** The bot only ever cleared roads, so it never dug out the car
+   beside Main Street, and with plows on every road it stood at the garage. It now digs out a
+   found site every fourth trip and drives the length of a road when there is nothing to clear.
+   Story stages referred to flags that research sets; they now name the research itself, so the
+   bot (and the goal list) can see what they wait for.
+7. **Gateways looked worthless.** A plow that only lets you sign the ridge contract adds little
+   capacity on its own, so ROI strategies waited an hour for it. Snowbound turns on the
+   simulator's two-step lookahead (above).
+8. **Machines with nothing to do.** `automation-first` bought every level of plow crew while the
+   roads it could have signed waited. Snowbound sets `"automationFloor": 0.2`: a machine must
+   return a fifth of the best purchase's return to jump the queue.
+
+What the numbers say: the first upgrade comes before two minutes and the second road before
+four on every strategy. Kids are hired at 8 to 18 minutes, but the first plow crew comes late
+(1h 20m to 2h 50m): the bots prefer signing roads and better tools, which pay sooner. The longest
+waits (9 to 25 minutes) are saves for the ridge and pass contracts and the rotary truck.
 
 ## Balancing a new game
 

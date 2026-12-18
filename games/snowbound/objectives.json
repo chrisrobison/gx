@@ -1,0 +1,354 @@
+[
+ {
+  "id": "goal-first-clear",
+  "title": "First shovelful",
+  "kind": "goal",
+  "description": "Shovel snow off Main Street.",
+  "when": {
+   "counter": "snow:cleared",
+   "gte": 20,
+   "label": "Clear 20 kg"
+  }
+ },
+ {
+  "id": "goal-first-pay",
+  "title": "Paid by the kilo",
+  "kind": "goal",
+  "description": "Earn your first $5 from the council.",
+  "when": {
+   "counter": "contracts:earned",
+   "gte": 5
+  }
+ },
+ {
+  "id": "goal-first-tool",
+  "title": "A bigger blade",
+  "kind": "goal",
+  "description": "Buy the wide pusher at the garage.",
+  "when": {
+   "tech": "extraction-wide-pusher"
+  }
+ },
+ {
+  "id": "goal-main-open",
+  "title": "Main Street is open",
+  "kind": "goal",
+  "description": "Get Main Street 85% clear.",
+  "when": {
+   "counter": "open:main-street",
+   "gte": 1,
+   "label": "Main Street open"
+  }
+ },
+ {
+  "id": "goal-second-road",
+  "title": "A second road",
+  "kind": "goal",
+  "description": "Sign the School Lane contract at the town hall.",
+  "when": {
+   "tech": "contracts-school-lane"
+  }
+ },
+ {
+  "id": "goal-kids",
+  "title": "Help",
+  "kind": "goal",
+  "description": "Hire the Miller kids.",
+  "when": {
+   "agents": "kid",
+   "gte": 1
+  }
+ },
+ {
+  "id": "goal-salt",
+  "title": "Salt the road",
+  "kind": "goal",
+  "description": "Salt a road before a storm (T).",
+  "when": {
+   "counter": "salt:spread",
+   "gte": 1
+  }
+ },
+ {
+  "id": "goal-steel",
+  "title": "Packed snow and ice",
+  "kind": "goal",
+  "description": "Buy the steel scoop and chipper.",
+  "when": {
+   "tech": "extraction-steel-scoop"
+  }
+ },
+ {
+  "id": "goal-car",
+  "title": "The car on Main Street",
+  "kind": "goal",
+  "description": "Dig out whatever is under the big drift on Main Street.",
+  "when": {
+   "discovery": "buried-car",
+   "state": "investigated"
+  }
+ },
+ {
+  "id": "goal-blower",
+  "title": "Two-stage",
+  "kind": "goal",
+  "description": "Buy a snowblower.",
+  "when": {
+   "tech": "extraction-snowblower"
+  }
+ },
+ {
+  "id": "goal-depot",
+  "title": "Freight is moving",
+  "kind": "goal",
+  "description": "Open Depot Road.",
+  "when": {
+   "counter": "open:depot-road",
+   "gte": 1,
+   "label": "Depot Road open"
+  }
+ },
+ {
+  "id": "goal-plow-crew",
+  "title": "A plow crew",
+  "kind": "goal",
+  "description": "Put a plow truck on the roads.",
+  "when": {
+   "agents": "plow-crew",
+   "gte": 1
+  }
+ },
+ {
+  "id": "goal-station",
+  "title": "Up the ridge",
+  "kind": "goal",
+  "description": "Reach Ida's weather station.",
+  "when": {
+   "discovery": "weather-station",
+   "state": "investigated"
+  }
+ },
+ {
+  "id": "goal-rotary",
+  "title": "Rotary No. 7",
+  "kind": "goal",
+  "description": "Find what is buried in the rail cut.",
+  "when": {
+   "discovery": "rotary-plow",
+   "state": "investigated"
+  }
+ },
+ {
+  "id": "goal-ring",
+  "title": "Under the ice",
+  "kind": "goal",
+  "description": "Cut down to what lies under the reservoir.",
+  "when": {
+   "discovery": "stone-ring",
+   "state": "investigated"
+  }
+ },
+ {
+  "id": "goal-pass-signed",
+  "title": "The pass",
+  "kind": "goal",
+  "description": "Take on Harrow Pass.",
+  "when": {
+   "tech": "contracts-pass-road"
+  }
+ },
+ {
+  "id": "goal-summit",
+  "title": "The top of the pass",
+  "kind": "goal",
+  "description": "Find what is under the cornice.",
+  "when": {
+   "discovery": "summit-engine",
+   "state": "investigated"
+  }
+ },
+ {
+  "id": "economic-victory",
+  "title": "Ostrowski & Co.",
+  "kind": "victory",
+  "description": "Earn $400,000 from road contracts.",
+  "winTitle": "Harrow's contractor",
+  "winText": "The council renews every contract for ten years. Mrs. Petrakis retires her yardstick. Harrow has never been this open in living memory.",
+  "when": {
+   "counter": "contracts:earned",
+   "gte": 400000
+  },
+  "hud": {
+   "counter": "contracts:earned",
+   "target": 400000,
+   "label": "Earned from contracts ($)",
+   "ticks": [
+    "0",
+    "100k",
+    "200k",
+    "300k",
+    "400k"
+   ]
+  }
+ },
+ {
+  "id": "civic-victory",
+  "title": "Harrow stays open",
+  "kind": "victory",
+  "description": "Keep every town road open at once, through a storm, for a full minute.",
+  "winTitle": "The town stays open",
+  "winText": "Through the worst storm of the winter, the school bus ran, the ambulance got through and the freight came in. Nobody in Harrow remembers the last time that happened.",
+  "when": {
+   "counter": "town:open-in-storm",
+   "gte": 60,
+   "label": "A minute of storm with every town road open"
+  }
+ },
+ {
+  "id": "pass-victory",
+  "title": "The pass is open",
+  "kind": "victory",
+  "description": "Keep Harrow Pass open for a minute: first time since 1958.",
+  "winTitle": "The pass is open",
+  "winText": "For the first time since 1958 a car drives over Harrow Pass. The Courier runs a photograph on the front page.",
+  "when": {
+   "counter": "open:pass-road",
+   "gte": 60,
+   "label": "Harrow Pass open for a minute"
+  }
+ },
+ {
+  "id": "narrative-victory",
+  "title": "The long winter",
+  "kind": "victory",
+  "description": "Find out what happened to Ida Vance, and why it never stops snowing.",
+  "winTitle": "The long winter",
+  "winText": "Ida Vance found it first, and slowed it down with her bare hands. Now you know what it is. What you do about it is up to you.",
+  "when": {
+   "all": [
+    {
+     "mystery": "ida"
+    },
+    {
+     "mystery": "the-long-winter"
+    }
+   ]
+  }
+ },
+ {
+  "id": "optional-quiet",
+  "title": "Spring",
+  "kind": "optional",
+  "description": "Finish what Ida started.",
+  "when": {
+   "flag": "engine-quieted",
+   "label": "Quiet the engine"
+  }
+ },
+ {
+  "id": "optional-lost-found",
+  "title": "Lost and found",
+  "kind": "optional",
+  "description": "Find one of everything the snow swallowed.",
+  "when": {
+   "set": "lost-and-found"
+  }
+ },
+ {
+  "id": "optional-papers",
+  "title": "Ida's papers",
+  "kind": "optional",
+  "description": "Find everything Ida Vance left behind.",
+  "when": {
+   "set": "ida-papers"
+  }
+ },
+ {
+  "id": "optional-all-open",
+  "title": "Every road",
+  "kind": "optional",
+  "description": "Open every road under contract, the ridge and the pass included.",
+  "when": {
+   "all": [
+    {
+     "counter": "open:main-street",
+     "gte": 1,
+     "label": "Main Street"
+    },
+    {
+     "counter": "open:school-lane",
+     "gte": 1,
+     "label": "School Lane"
+    },
+    {
+     "counter": "open:clinic-drive",
+     "gte": 1,
+     "label": "Clinic Drive"
+    },
+    {
+     "counter": "open:reservoir-road",
+     "gte": 1,
+     "label": "Reservoir Road"
+    },
+    {
+     "counter": "open:depot-road",
+     "gte": 1,
+     "label": "Depot Road"
+    },
+    {
+     "counter": "open:ski-road",
+     "gte": 1,
+     "label": "Ski Hill Road"
+    },
+    {
+     "counter": "open:ridge-road",
+     "gte": 1,
+     "label": "Ridge Road"
+    },
+    {
+     "counter": "open:pass-road",
+     "gte": 1,
+     "label": "Harrow Pass"
+    }
+   ]
+  }
+ },
+ {
+  "id": "optional-fleet",
+  "title": "The fleet",
+  "kind": "optional",
+  "description": "Run the autonomous fleet with twenty machines.",
+  "when": {
+   "all": [
+    {
+     "flag": "autonomous-fleet",
+     "label": "Autonomous fleet"
+    },
+    {
+     "agents": "*",
+     "gte": 20
+    }
+   ]
+  }
+ },
+ {
+  "id": "optional-thousand",
+  "title": "A thousand tonnes",
+  "kind": "optional",
+  "description": "Clear a thousand tonnes of snow off roads under contract.",
+  "when": {
+   "counter": "snow:cleared",
+   "gte": 1000000
+  }
+ },
+ {
+  "id": "optional-ice",
+  "title": "The ice trade",
+  "kind": "optional",
+  "description": "Sell 20 tonnes of ice blocks.",
+  "when": {
+   "counter": "sold:ice-blocks",
+   "gte": 20000
+  }
+ }
+]

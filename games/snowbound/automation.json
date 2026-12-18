@@ -1,0 +1,167 @@
+{
+ "agents": [
+  {
+   "id": "kid",
+   "name": "The Miller kids",
+   "description": "Shovel the snowiest road they can reach and throw it aside.",
+   "home": "garage",
+   "movement": "ground",
+   "speed": 3.4,
+   "capacity": 1,
+   "behavior": "plow",
+   "plow": {
+    "amount": 5,
+    "interval": 0.7,
+    "radius": 0.8,
+    "throw": 2.5
+   },
+   "capabilities": {},
+   "asset": "agent-kid"
+  },
+  {
+   "id": "plow-crew",
+   "name": "Plow crew",
+   "description": "A pickup with a blade: packed snow and ice too.",
+   "home": "garage",
+   "movement": "ground",
+   "speed": 9,
+   "capacity": 1,
+   "behavior": "plow",
+   "plow": {
+    "amount": 110,
+    "interval": 0.6,
+    "radius": 2,
+    "throw": 6
+   },
+   "capabilities": {
+    "packPower": 1,
+    "icePower": 1
+   },
+   "energy": {
+    "capacity": 420,
+    "drain": 1,
+    "recharge": 30
+   },
+   "asset": "agent-plow-truck"
+  },
+  {
+   "id": "sander",
+   "name": "Sander truck",
+   "description": "Keeps the roads salted.",
+   "home": "garage",
+   "movement": "ground",
+   "speed": 9,
+   "capacity": 1,
+   "behavior": "sander",
+   "sander": {
+    "time": 4,
+    "reserve": 4
+   },
+   "asset": "agent-sander"
+  },
+  {
+   "id": "loader",
+   "name": "Loader and dump truck",
+   "description": "Hauls snowbanks to the melter.",
+   "home": "melter",
+   "movement": "ground",
+   "speed": 8,
+   "capacityMass": 6000,
+   "banks": true,
+   "extraction": {
+    "amount": 250,
+    "interval": 0.8,
+    "radius": 2.2
+   },
+   "capabilities": {
+    "packPower": 1
+   },
+   "resources": [
+    "fresh-snow",
+    "packed-snow"
+   ],
+   "range": 300,
+   "targeting": "richest",
+   "asset": "agent-loader"
+  },
+  {
+   "id": "ice-crew",
+   "name": "Ice-cutting crew",
+   "description": "Saws reservoir ice for the icehouse.",
+   "home": "icehouse",
+   "movement": "ground",
+   "speed": 4,
+   "capacityMass": 900,
+   "harvest": "ice",
+   "extraction": {
+    "amount": 60,
+    "interval": 0.9,
+    "radius": 1.4
+   },
+   "capabilities": {
+    "icePower": 2
+   },
+   "resources": [
+    "lake-ice"
+   ],
+   "overburden": [
+    "fresh-snow"
+   ],
+   "range": 120,
+   "targeting": "richest",
+   "asset": "agent-ice-crew"
+  },
+  {
+   "id": "grader",
+   "name": "Grader crew",
+   "description": "Scrapes roads down to the gravel.",
+   "home": "garage",
+   "movement": "ground",
+   "speed": 8,
+   "capacity": 1,
+   "behavior": "plow",
+   "plow": {
+    "amount": 300,
+    "interval": 0.6,
+    "radius": 2.6,
+    "throw": 6
+   },
+   "capabilities": {
+    "packPower": 1,
+    "icePower": 2
+   },
+   "energy": {
+    "capacity": 500,
+    "drain": 1,
+    "recharge": 35
+   },
+   "asset": "agent-grader"
+  },
+  {
+   "id": "rotary",
+   "name": "Rotary crew",
+   "description": "Eats firn, throws it twenty metres.",
+   "home": "garage",
+   "movement": "ground",
+   "speed": 8,
+   "capacity": 1,
+   "behavior": "plow",
+   "plow": {
+    "amount": 800,
+    "interval": 0.6,
+    "radius": 3,
+    "throw": 20
+   },
+   "capabilities": {
+    "packPower": 2,
+    "icePower": 2
+   },
+   "energy": {
+    "capacity": 600,
+    "drain": 1,
+    "recharge": 40
+   },
+   "asset": "agent-rotary"
+  }
+ ]
+}

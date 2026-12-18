@@ -1,0 +1,259 @@
+{
+ "entries": [
+  {
+   "id": "the-job",
+   "title": "The job",
+   "category": "record",
+   "glyph": "ledger",
+   "when": {
+    "counter": "trips",
+    "gte": 0
+   },
+   "text": "The advertisement in the Valley Courier said: \"HARROW. Snow removal contractor wanted. Council will pay by the ton. Must not mind winter.\" The bus left you at the end of Main Street, which is about as far as it gets, with a shovel, a bucket and a key to the old garage.\n\nIt has been snowing in Harrow since November. The man at the garage says it has been snowing in Harrow, one way and another, since 1958."
+  },
+  {
+   "id": "first-pay",
+   "title": "By the ton",
+   "category": "clue",
+   "glyph": "ledger",
+   "when": {
+    "counter": "contracts:earned",
+    "gte": 3
+   },
+   "text": "The council clerk, Mrs. Petrakis, measures Main Street every morning with a yardstick and writes it in a ledger. Every kilo you move off it is money. Every kilo you throw back on it, she says, is not."
+  },
+  {
+   "id": "the-storms",
+   "title": "Worse every year",
+   "category": "clue",
+   "glyph": "eye",
+   "when": {
+    "counter": "snowfall",
+    "gte": 2000000
+   },
+   "text": "Old Ostrowski at the garage keeps a calendar of storms on the wall going back to 1959, one pencil mark for every foot of snow. The marks get closer together every winter. \"It's not the weather,\" he says. \"Weather comes and goes. This comes.\""
+  },
+  {
+   "id": "the-car",
+   "title": "The car on Main Street",
+   "category": "landmark",
+   "glyph": "car",
+   "text": "A teal 1956 Packard, keys in the ignition, a dog blanket on the back seat. Under the blanket, a logbook with \"U.S. Weather Bureau, Cooperative Observer, Harrow\" stamped on the cover. The last entry is February 26th, 1958. The owner, Ida Vance, walked out of town that night and was never found."
+  },
+  {
+   "id": "observer-log",
+   "title": "Ida's log",
+   "category": "record",
+   "glyph": "gauge",
+   "text": "\"Feb 24. 31 inches since midnight. Barometer behaving very oddly: it rises before every storm instead of falling. Storms come from the pass, never from the west as they should.\n\nFeb 25. Took the readings up at the station. The ridge was clear and the pass was snowing out of a clear sky. Snow forming at the cornice and blowing down on the town. Telephoned the district office. They laughed.\n\nFeb 26. Going up to the pass with the barograph. Somebody has to.\""
+  },
+  {
+   "id": "the-station",
+   "title": "The weather station",
+   "category": "landmark",
+   "glyph": "gauge",
+   "text": "The hut is exactly as Ida left it: a stove, a cot, a desk, a kerosene lamp with oil still in it. On the desk, a barograph drum with the last week of February 1958 still clamped on it, the pen fallen off the end. The trace does not look like weather. It looks like a heartbeat."
+  },
+  {
+   "id": "the-pattern",
+   "title": "The heartbeat",
+   "category": "research",
+   "glyph": "gauge",
+   "text": "Laid out on the garage floor, Ida's barograph traces show the pressure over Harrow pulsing every nineteen hours, each pulse a little stronger than the last, and every storm starting on the upswing. Ostrowski's calendar fits the same curve, stretched out over sixty years. In the margin of the last roll, in pencil: \"Rotary No. 7 felt it too. Ask the crew. And something under the reservoir is cold.\""
+  },
+  {
+   "id": "the-rotary",
+   "title": "Rotary No. 7",
+   "category": "landmark",
+   "glyph": "train",
+   "text": "The rotary is nose-first into the cut, its drum packed solid with snow that has turned to ice, the cab door open. The crew walked down to Harrow on February 28th, 1958 and never went back for her. The railroad abandoned the line over the pass that spring."
+  },
+  {
+   "id": "crew-log",
+   "title": "The crew's log",
+   "category": "record",
+   "glyph": "ledger",
+   "text": "\"Feb 27. Cut to milepost 212. Snow in the cut is not drifted, it is growing: we clear a hundred feet and the walls close up behind us. Fireman Delgado says the drum is cold to the touch with the engine running hot. Met a woman walking up the line with a box under her arm. Said she was the weather observer. Told her to go home. She thanked us and kept walking.\""
+  },
+  {
+   "id": "the-ring",
+   "title": "Five stones",
+   "category": "landmark",
+   "glyph": "five-dots",
+   "text": "Through the hole in the ice, in water clear as glass, five dark standing stones in a ring on the floor of the reservoir. They were here before the dam: there is a photograph in the town hall of the valley in 1928 with the stones in a hayfield, and a family picnicking beside them. The water around them is colder than the ice above it."
+  },
+  {
+   "id": "cold-stones",
+   "title": "Cold stones",
+   "category": "research",
+   "glyph": "five-dots",
+   "text": "The ice cores tell it plainly. Harrow had ordinary winters until 1929, when the reservoir flooded the stones. Every winter since has been a little worse, and the ice laid down nearest the ring carries a trace of a metal nobody can identify. Whatever the stones are, they are not making the cold. They are passing it on, up the valley, to the pass."
+  },
+  {
+   "id": "the-arches",
+   "title": "The arches",
+   "category": "landmark",
+   "glyph": "five-dots",
+   "text": "Under the firn at the top of the pass: five dark arches leaning together over a ring, as tall as the church steeple. Frost grows on them as you watch, and the air between them is perfectly still while the wind howls everywhere else. The snow on Harrow Pass is not falling on it. It is coming out of it."
+  },
+  {
+   "id": "inside",
+   "title": "Inside",
+   "category": "clue",
+   "glyph": "five-dots",
+   "text": "Inside the ring the cold is so complete that your breath falls to the ground as glitter. In the middle, a low dark drum turns, very slowly, with no sound at all. Against one of the arches, half-buried: a green thermos and a red tin."
+  },
+  {
+   "id": "ida-last-page",
+   "title": "Ida's last page",
+   "category": "record",
+   "glyph": "gauge",
+   "text": "\"Feb 27, 1958, at the top of the pass. It is a machine. It is not ours. It has been asleep here a very long time and the dam woke it up: the stones in the valley are part of it, and when the water came, it began to do what it was made for, which as far as I can tell is to make winter.\n\nI have turned the drum back as far as I can with my hands. It will not stop, but it will run slower. Somebody with better tools should finish the job. I am very cold now and I think I will stay with it a while. Tell Ray's mother the car is hers. I.V.\""
+  },
+  {
+   "id": "what-it-does",
+   "title": "What it does",
+   "category": "record",
+   "glyph": "five-dots",
+   "text": "With the cryostat and a lot of cable, the drum gives up its secret: it is a heat pump the size of a mountain, pulling warmth out of the valley and pushing it somewhere you cannot measure. It has been running faster every year since Ida slowed it, and the storms have kept pace. It can be turned down. It cannot be turned off, and you would not know how to ask it what it is for."
+  },
+  {
+   "id": "five-points",
+   "title": "Five points",
+   "category": "clue",
+   "glyph": "five-dots",
+   "text": "Five arches, five stones, five spokes on the drum. Ostrowski remembers his father talking about a prospector from the Sierra who came through in the thirties asking about \"five-point rings\", and an old desert hand who said the same about a city of glass. Somebody built these all over the West, a very long time ago. Nobody knows who, or what they were for."
+  }
+ ],
+ "connections": [
+  {
+   "a": "observer-log",
+   "b": "the-pattern",
+   "text": "Ida wrote that the storms came from the pass. Her barograph shows them coming on a nineteen-hour beat."
+  },
+  {
+   "a": "the-pattern",
+   "b": "crew-log",
+   "text": "The crew of Rotary No. 7 met the weather observer on the line, walking up to the pass."
+  },
+  {
+   "a": "crew-log",
+   "b": "ida-last-page",
+   "text": "The woman with the box under her arm was Ida, carrying her barograph to the top."
+  },
+  {
+   "a": "the-ring",
+   "b": "cold-stones",
+   "text": "The water round the stones is colder than the ice above it, and the long winter began the year the dam was built."
+  },
+  {
+   "a": "cold-stones",
+   "b": "what-it-does",
+   "text": "The stones pass the cold up the valley to the machine at the pass, and the machine makes winter."
+  }
+ ],
+ "mysteries": [
+  {
+   "id": "ida",
+   "title": "Where did Ida Vance go?",
+   "question": "The weather observer walked out of Harrow on February 26th, 1958. Where to, and why?",
+   "clues": [
+    "the-car",
+    "observer-log",
+    "the-station",
+    "crew-log",
+    "ida-last-page"
+   ],
+   "resolvedWhen": {
+    "entry": "ida-last-page"
+   },
+   "resolution": "ida-last-page"
+  },
+  {
+   "id": "the-long-winter",
+   "title": "The long winter",
+   "question": "Why does it never stop snowing in Harrow?",
+   "clues": [
+    "the-storms",
+    "the-pattern",
+    "the-ring",
+    "cold-stones",
+    "the-arches",
+    "what-it-does"
+   ],
+   "resolvedWhen": {
+    "discovery": "summit-engine",
+    "state": "understood"
+   },
+   "resolution": "what-it-does"
+  },
+  {
+   "id": "five-points",
+   "title": "The five points",
+   "question": "Who built the five-point rings, and what are they for?",
+   "clues": [
+    "the-ring",
+    "five-points"
+   ],
+   "resolvedWhen": {
+    "flag": "five-points-answered",
+    "label": "Not in this valley"
+   }
+  }
+ ],
+ "sets": [
+  {
+   "id": "ida-papers",
+   "name": "Ida's papers",
+   "description": "Everything Ida Vance left behind.",
+   "items": [
+    {
+     "discovery": "buried-car"
+    },
+    {
+     "discovery": "weather-station"
+    },
+    {
+     "discovery": "rotary-plow"
+    },
+    {
+     "discovery": "stone-ring"
+    },
+    {
+     "discovery": "summit-engine"
+    },
+    {
+     "discovery": "ida-cache"
+    }
+   ]
+  },
+  {
+   "id": "lost-and-found",
+   "name": "Lost and found",
+   "description": "Everything sixty winters of snow swallowed in Harrow.",
+   "items": [
+    {
+     "collectible": "lost-mitten"
+    },
+    {
+     "collectible": "lost-keys"
+    },
+    {
+     "collectible": "old-dime"
+    },
+    {
+     "collectible": "ski-pass"
+    },
+    {
+     "collectible": "lunchbox"
+    },
+    {
+     "collectible": "dog-tag"
+    },
+    {
+     "collectible": "toy-sled"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+[
+ {
+  "id": "fresh-snow",
+  "name": "Fresh snow",
+  "unit": "kg",
+  "mass": 1,
+  "category": "snow",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.95,
+   0.97,
+   1
+  ],
+  "description": "New powder. Light, and anything with a blade will move it."
+ },
+ {
+  "id": "packed-snow",
+  "name": "Packed snow",
+  "unit": "kg",
+  "mass": 1,
+  "category": "snow",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.86,
+   0.89,
+   0.95
+  ],
+  "requires": {
+   "packPower": 1
+  },
+  "description": "Snow that traffic and time have pressed hard. A plastic shovel bounces off it: you need a steel edge."
+ },
+ {
+  "id": "road-ice",
+  "name": "Road ice",
+  "unit": "kg",
+  "mass": 1,
+  "category": "snow",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.62,
+   0.76,
+   0.86
+  ],
+  "requires": {
+   "icePower": 1
+  },
+  "description": "What a thaw leaves when it freezes again. Needs a chipping edge or a grader blade."
+ },
+ {
+  "id": "lake-ice",
+  "name": "Lake ice",
+  "unit": "kg",
+  "mass": 1,
+  "category": "snow",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.55,
+   0.75,
+   0.88
+  ],
+  "requires": {
+   "icePower": 2
+  },
+  "description": "Clear, hard reservoir ice, half a metre thick. The icehouse cuts it into blocks."
+ },
+ {
+  "id": "firn",
+  "name": "Firn",
+  "unit": "kg",
+  "mass": 1,
+  "category": "snow",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.8,
+   0.84,
+   0.9
+  ],
+  "requires": {
+   "packPower": 2
+  },
+  "description": "Old, granular snow from winters past, halfway to glacier ice. Only a rotary blower bites into it."
+ },
+ {
+  "id": "meltwater",
+  "name": "Meltwater",
+  "unit": "kg",
+  "mass": 1,
+  "category": "product",
+  "value": 0.02,
+  "color": [
+   0.4,
+   0.6,
+   0.85
+  ],
+  "description": "Melted snow for the town reservoir. The council pays a little for every tonne."
+ },
+ {
+  "id": "groomed-snow",
+  "name": "Snow for the ski runs",
+  "unit": "kg",
+  "mass": 1,
+  "category": "product",
+  "value": 0.05,
+  "color": [
+   0.95,
+   0.97,
+   1
+  ],
+  "description": "The ski hill buys clean snow to build up its runs."
+ },
+ {
+  "id": "ice-blocks",
+  "name": "Ice blocks",
+  "unit": "kg",
+  "mass": 1,
+  "category": "product",
+  "value": 0.15,
+  "color": [
+   0.65,
+   0.85,
+   0.95
+  ],
+  "description": "Sawn reservoir ice, packed in sawdust and sold down the valley."
+ },
+ {
+  "id": "observer-log",
+  "name": "Ida Vance's observer log",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "The town weather observer's logbook, 1955 to 1958."
+ },
+ {
+  "id": "barograph-roll",
+  "name": "Barograph roll",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "A pressure trace from the last week of February 1958."
+ },
+ {
+  "id": "crew-logbook",
+  "name": "Rotary No. 7's logbook",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "The rotary plow crew's running log."
+ },
+ {
+  "id": "ring-sample",
+  "name": "Chip of ring-stone",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "Dark stone, colder than the ice around it. Frost grows on it in the hand."
+ },
+ {
+  "id": "ida-letter",
+  "name": "Ida's last page",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "Torn from the log, folded in a thermos."
+ }
+]

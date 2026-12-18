@@ -26,6 +26,7 @@ export class Strata {
     this.amt = new Float64Array(n); this.mat = new Uint8Array(n); this.amt0 = null; this.mat0 = null;
     this.req = this.materials.map(r => catalog.get(r)?.requires || null);
     this.remaining = new Float64Array(this.materials.length);
+    this.compactFull = !!def.compactLayers;
   }
   id(midx) { return this.materials[midx]; }
   meets(req, caps) { if (!req) return true; for (const [k, v] of Object.entries(req)) if (!(caps(k) >= v)) return false; return true; }
@@ -57,9 +58,48 @@ export class Strata {
   cover(idx, m, amount) {
     const L = this.L, b = idx * L;
     if (this.mat[b] === m + 1 || this.amt[b] <= 0) { this.mat[b] = m + 1; this.amt[b] += amount; return amount; }
+    if (this.compactFull && this.amt[b + L - 1] > 0) this.compact(idx);   // slivers left by digging take slots: squeeze them out (world.compactLayers)
+    if (this.mat[b] === m + 1 || this.amt[b] <= 0) { this.mat[b] = m + 1; this.amt[b] += amount; return amount; }
     if (this.amt[b + L - 1] > 0) return 0;           // stack full: nothing deposited here
     for (let k = L - 1; k > 0; k--) { this.amt[b + k] = this.amt[b + k - 1]; this.mat[b + k] = this.mat[b + k - 1]; }
     this.mat[b] = m + 1; this.amt[b] = amount; return amount;
+  }
+  // drop near-empty slots (rounding residue from digging) and merge neighbours of the same
+  // material; the dropped residue is far below anything a tool can see and is not counted
+  compact(idx, eps = 1e-6) {
+    const L = this.L, b = idx * L; let w = 0;
+    for (let k = 0; k < L; k++) {
+      const a = this.amt[b + k], m = this.mat[b + k]; if (!m) continue; if (!(a > eps)) { this.remaining[m - 1] -= a; continue; }
+      if (w > 0 && this.mat[b + w - 1] === m) this.amt[b + w - 1] += a; else { this.amt[b + w] = a; this.mat[b + w] = m; w++; }
+    }
+    for (let k = w; k < L; k++) { this.amt[b + k] = 0; this.mat[b + k] = 0; }
+  }
+  // turn some of one material into another in place (snow packing into ice, sediment
+  // compacting): the mass stays, only what it is changes; returns the amount converted
+  // `above`: the converted part goes on top of what is left instead (a thaw's glaze forms on the
+  // surface; packing happens from below)
+  convert(idx, from, to, amount, above = false) {
+    const L = this.L, b = idx * L; let left = amount;
+    for (let k = 0; k < L && left > 0; k++) {
+      if (this.mat[b + k] !== from + 1 || !(this.amt[b + k] > 0)) continue;
+      const t = Math.min(this.amt[b + k], left); left -= t;
+      if (t >= this.amt[b + k]) this.mat[b + k] = to + 1;       // the whole slot changes
+      else {
+        if (above) {
+          if (k > 0 && this.mat[b + k - 1] === to + 1) { this.amt[b + k] -= t; this.amt[b + k - 1] += t; continue; }
+          if (this.amt[b + L - 1] > 0) { left += t; break; }
+          for (let j = L - 1; j > k; j--) { this.amt[b + j] = this.amt[b + j - 1]; this.mat[b + j] = this.mat[b + j - 1]; }
+          this.amt[b + k + 1] -= t; this.amt[b + k] = t; this.mat[b + k] = to + 1; break;
+        }
+        // split the slot: the converted part goes underneath (packing happens from below)
+        const below = k + 1 < L && this.amt[b + k + 1] > 0 ? k + 1 : -1;
+        if (below >= 0 && this.mat[b + below] === to + 1) { this.amt[b + k] -= t; this.amt[b + below] += t; }
+        else if (this.amt[b + L - 1] > 0) { left += t; break; }  // stack full: leave it
+        else { for (let j = L - 1; j > k + 1; j--) { this.amt[b + j] = this.amt[b + j - 1]; this.mat[b + j] = this.mat[b + j - 1]; } this.amt[b + k] -= t; this.amt[b + k + 1] = t; this.mat[b + k + 1] = to + 1; }
+      }
+    }
+    const done = amount - left; this.remaining[from] -= done; this.remaining[to] += done;
+    return done;
   }
   total(idx) { let s = 0; const b = idx * this.L; for (let k = 0; k < this.L; k++) s += this.amt[b + k]; return s; }
   recount() {
@@ -114,7 +154,11 @@ export class Strata {
     return out;
   }
   // persistence: changed slots only
+  // (when most slots have changed, as when snow falls everywhere, the whole arrays are cheaper
+  // than indices: `dense` saves them without indices)
   serialize() {
+    let changed = 0; for (let s = 0; s < this.amt.length; s++) if (this.amt[s] !== this.amt0[s] || this.mat[s] !== this.mat0[s]) changed++;
+    if (changed > this.amt.length * 0.6) return { slots: this.L, materials: this.materials.length, dense: true, am: this.amt, mt: this.mat };
     const ix = [], am = [], mt = [];
     for (let s = 0; s < this.amt.length; s++) if (this.amt[s] !== this.amt0[s] || this.mat[s] !== this.mat0[s]) { ix.push(s); am.push(this.amt[s]); mt.push(this.mat[s]); }
     return { slots: this.L, materials: this.materials.length, ix, am, mt };
@@ -123,6 +167,7 @@ export class Strata {
     if (!s) return;
     if (s.slots !== this.L || s.materials !== this.materials.length) throw new Error('Saved geology does not match this world');
     this.amt.set(this.amt0); this.mat.set(this.mat0);
+    if (s.dense) { this.amt.set(new Float64Array(unpack(s.am))); this.mat.set(new Uint8Array(unpack(s.mt))); this.recount(); return; }
     const ix = new Uint32Array(unpack(s.ix)), am = new Float64Array(unpack(s.am)), mt = new Uint8Array(unpack(s.mt));
     for (let k = 0; k < ix.length; k++) { this.amt[ix[k]] = am[k]; this.mat[ix[k]] = mt[k]; }
     this.recount();

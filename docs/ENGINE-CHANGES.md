@@ -1,4 +1,4 @@
-# Engine changes made for Gold Fever
+# Engine changes made for Gold Fever and Snowbound
 
 Gold Fever needed a world with layered geology, a game rule that is neither a resource nor a
 recipe (the survey), machines that choose ground by what the player knows, and an interface with
@@ -26,6 +26,26 @@ saves, progress, simulator runs for every strategy, validator; browser screensho
 | Unit-aware quantities (`fmtUnit`: g → kg → t) and a HUD readout of the material under the crosshair for layered worlds | `core/Quantity.js`, `ui/Hud.js` | layered worlds, units in resources | none |
 | Economy simulator: system hooks (`beforeTrip`, `onFull`, `rateFactor`, `report`), preference weights for targets, story-aware play (research that a found discovery waits for and instruments that detect a hidden one, once they cost under half an hour of income; digging out found sites every fourth trip), visiting only facilities that accept the cargo | `tools/EconomySimulator.js` | always (hooks only when a game has systems) | the bot plays One Trillion Grains and Orbital Janitor differently (it now follows their stories too): the trillionth grain comes 5 to 25 minutes later in its runs, Orbital Janitor moves by minutes. Their reports were re-run (BALANCE.md); the games themselves are unchanged |
 
+## Changes made for Snowbound
+
+Snowbound adds material to the world all the time (snowfall), changes what it is in place
+(packing, icing), throws what the player clears to one side instead of carrying it, and pays by
+mass balance. These are the generic pieces it needed; none of them names a Snowbound thing.
+
+| Change | Where | Turned on by | Effect on the other games |
+|---|---|---|---|
+| `world.accrete(resource, amountAt(idx, x, z), placed?)`: add material on every vertex in one pass, one touched region, a callback per vertex placed | `world/HeightfieldWorld.js` | a call from a system | none |
+| `world.depositAt(idx, resources)`: put material on one vertex (a thrown shovelful, a bank) | `world/HeightfieldWorld.js` | a call | none |
+| `strata.convert(idx, from, to, amount, above?)`: change material in place, mass-neutral; the converted part goes under what is left (packing) or on top (a glaze) | `world/Strata.js` | a call | none |
+| `strata.compact(idx)`: squeeze rounding slivers out of a stack; with `world.compactLayers: true`, `cover` compacts a full stack before refusing new material | `world/Strata.js` | that field (Snowbound sets it) | none: off by default. On for every game it shifted Gold Fever's runs by up to twelve minutes either way (stacks that used to refuse a deposit accept it), so it stays opt-in |
+| Dense layered saves: when most slots have changed, the stack is saved whole (`dense: true`) instead of as changed slots | `world/Strata.js`, `world/HeightfieldWorld.js` | automatic | none: Gold Fever saves stay sparse; old saves load |
+| Decor with `onBed: true` stands on the ground under the material, and chunks of it are never rebuilt when the material changes | `rendering/HeightfieldView.js` | that field | none |
+| Terrain surface texture is tunable: `presentation.terrain.ripple`, `cracks`, `coverDepth` | `rendering/Renderer.js` | those fields | none: the defaults are the old constants |
+| Particle kind 6, snowflakes (steady fall, wind drift, flutter, fade in and out) | `rendering/Particles.js` | emitting kind 6 | none |
+| Economy simulator: system hooks `trip` (play a whole outing the game's way) and `income` (passive or capacity-limited income the estimate cannot see); `whatIf` tells hooks which purchase it is considering | `tools/EconomySimulator.js` | systems providing them | none |
+| Economy simulator: optional two-step lookahead, `game.json` `"simulator": { "gateways": true }`: a purchase is also valued by the best purchase it opens (a tool that only lets you sign a better contract) | `tools/EconomySimulator.js` | that field | none: off by default. It was tried on for every game and left off, because One Trillion Grains' estimate overrates its camel caravan and the bot then chased it through its prerequisites |
+| Economy simulator, `automation-first`: optional `"simulator": { "automationFloor": 0.2 }`, a machine jumps the queue only if it returns at least that fraction of the best purchase's return | `tools/EconomySimulator.js` | that field | none: off by default (tried on for every game: it made Orbital Janitor and One Trillion Grains finish sooner but Gold Fever half an hour later, so it stays a per-game choice) |
+
 ## Things that did not change
 
 - The world adapter contract, the extraction request and response, inventories, the wallet,
@@ -44,3 +64,6 @@ saves, progress, simulator runs for every strategy, validator; browser screensho
   economy simulator through its hooks.
 - Interfaces can grow new panels, keys, touch buttons, HUD lines, map layers and ambience
   without touching `Panels.js` or `Hud.js`.
+- Worlds that change on their own (snow, sediment, growth, erosion) can add and transform
+  material every tick with `accrete`, `depositAt` and `convert`, and a system can turn the
+  resulting mass balance into money, as Snowbound's contracts do.

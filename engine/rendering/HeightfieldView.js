@@ -114,7 +114,9 @@ export class HeightfieldView {
     const w = this.w, S = 48, cpu = new Map(), chunks = new Map();
     const parts = id => { if (!cpu.has(id)) cpu.set(id, this.g.assets.buildParts(id).filter(p => p.mb?.count && !p.kind).map(p => p.mb.data())); return cpu.get(id); };
     for (const d of w.entities) { const k = Math.floor((d.x + w.HALF) / S) + ',' + Math.floor((d.z + w.HALF) / S); if (!chunks.has(k)) chunks.set(k, { items: [], mesh: null, x: 0, z: 0 }); chunks.get(k).items.push(d); }
-    for (const c of chunks.values()) { c.x = c.items.reduce((a, d) => a + d.x, 0) / c.items.length; c.z = c.items.reduce((a, d) => a + d.z, 0) / c.items.length; }
+    // items anchored to the ground under the deposit (`onBed`, e.g. trees in falling snow) never
+    // move, so their chunks are never rebuilt when the surface changes
+    for (const c of chunks.values()) { c.x = c.items.reduce((a, d) => a + d.x, 0) / c.items.length; c.z = c.items.reduce((a, d) => a + d.z, 0) / c.items.length; c.fixed = c.items.every(d => d.onBed); }
     this.decorParts = parts; this.decorChunks = chunks; this.decorSize = S;
     for (const c of chunks.values()) this.buildDecorChunk(c);
   }
@@ -124,7 +126,7 @@ export class HeightfieldView {
     for (const d of c.items) for (const a of this.decorParts(d.asset)) { arrays.push([d, a]); n += a.length; }
     const out = new Float32Array(n); let o = 0;
     for (const [d, a] of arrays) {
-      const M = trs(d.x, w.surfaceHeight(d.x, d.z) - (d.sink || 0) * d.scale, d.z, d.rotation ?? d.rot ?? 0, 0, 0, d.scale);
+      const M = trs(d.x, (d.onBed ? w.bedFn(d.x, d.z) : w.surfaceHeight(d.x, d.z)) - (d.sink || 0) * d.scale, d.z, d.rotation ?? d.rot ?? 0, 0, 0, d.scale);
       for (let i = 0; i < a.length; i += 9, o += 9) {
         const x = a[i], y = a[i + 1], z = a[i + 2], nx = a[i + 3], ny = a[i + 4], nz = a[i + 5];
         out[o] = M[0] * x + M[4] * y + M[8] * z + M[12]; out[o + 1] = M[1] * x + M[5] * y + M[9] * z + M[13]; out[o + 2] = M[2] * x + M[6] * y + M[10] * z + M[14];
@@ -141,7 +143,7 @@ export class HeightfieldView {
   }
   drawDecorBatched(cam) {
     if (!this.decorChunks) this.buildDecor();
-    for (const k of this.decorDirty) { const c = this.decorChunks.get(k); if (c) this.buildDecorChunk(c); }
+    for (const k of this.decorDirty) { const c = this.decorChunks.get(k); if (c && !c.fixed) this.buildDecorChunk(c); }
     this.decorDirty.clear();
     const I = M4.I(), far = (this.e.def.presentation?.decorDistance ?? 420) + this.decorSize;
     for (const c of this.decorChunks.values()) if (Math.hypot(c.x - cam[0], c.z - cam[2]) < far) this.r.draw(c.mesh, I, 0);

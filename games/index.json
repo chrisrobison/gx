@@ -2,5 +2,6 @@
  {"id": "trillion-grains", "title": "One Trillion Grains", "tagline": "Dig a desert to the bedrock, one grain at a time, and uncover the city of glass beneath it."},
  {"id": "orbital-janitor", "title": "Orbital Janitor", "tagline": "Clean up a crowded orbit. Some of the junk is older than anyone remembers."},
  {"id": "gold-fever", "title": "Gold Fever: The Mother Lode", "tagline": "Read a Sierra river for gold, build a mining empire, and learn why the miners of Alder Creek vanished in 1854."},
+ {"id": "snowbound", "title": "Snowbound: The Long Winter", "tagline": "Keep a snowed-in mountain town open, road by road, and find out why it has not stopped snowing since 1958."},
  {"id": "example-snowfield", "title": "First Snow (example)", "tagline": "A tiny example game made only from definition files.", "example": true}
 ]

@@ -81,6 +81,7 @@ keep working on top of it.
   "seed"?: 2077,                                  // world seed
   "extensions"?: ["./extensions/orbital.js"],     // ES modules with register(api)
   "systems"?: { "survey": { ...config } },        // extension simulation systems (below)
+  "simulator"?: { "gateways"?: true, "automationFloor"?: 0.2 },  // economy-simulator options (BALANCE.md)
   "definitions": { "resources": "./resources.json", ... },     // any file left out is empty
   "economy": { "currency": "credits", "symbol": " cr", "symbolAfter"?: true, "startingBalance"?: 0 },
   "world": { "adapter": "free-space" | "heightfield", ... },  // see below
@@ -117,7 +118,9 @@ default for `site` (bedrock for `discovery`), the original ground before any dig
 
 **Presentation additions** (all optional): `terrain.materials` colours each layered-world
 material (`{ "clay": [r, g, b] }`, falling back to the resource's `color`), `terrain.outerMaterial`
-colours the ring beyond the edge, `water.shallow`/`water.deep` colour water, `decorDistance`
+colours the ring beyond the edge, `terrain.ripple` (default 0.055), `terrain.cracks` (0.22) and
+`terrain.coverDepth` (metres of material that fully hide the rock colour, 0.3) tune the surface
+texture, `water.shallow`/`water.deep` colour water, `decorDistance`
 (metres, default 420) is how far batched decor is drawn. Emitters may give `site` (+ `offset`)
 instead of `position`, and two more kinds exist for falling water: `mist` (`spread`, `height`,
 `rate`, `size`, `alpha`, `color`) and `splash` (`spread`, `count`, `height`, `size`, `color`).
@@ -158,9 +161,15 @@ The generator (registered in `registries.generators`) provides, besides `bed`:
 | `sites(world)`? | `{ name: [x, z] }`: named places for `placement.strategy: "site"`, buildings and emitters |
 | `ground(x, z, params, seed, world)`? | the original surface (default bed + depth) |
 | `far(x, z)`? | height of the terrain ring beyond the edge |
-| `decor(world, rng)`? | `[{ asset, position, rotation?, scale? }]`, merged into one mesh per 48 m chunk |
+| `decor(world, rng)`? | `[{ asset, position, rotation?, scale?, onBed?, sink? }]`, merged into one mesh per 48 m chunk; `onBed` items stand on the ground under the material (trees in snow) and their chunks are never rebuilt when the material changes |
 
-`bed` and other hooks now also receive the world as their fifth argument. A resource's `requires`
+`bed` and other hooks now also receive the world as their fifth argument. Systems can change a
+layered world while it runs: `world.accrete(resource, (idx, x, z) => amount, placed?)` adds
+material everywhere in one pass (snowfall), `world.depositAt(idx, { resource: amount })` puts it
+on one vertex, and `world.strata.convert(idx, from, to, amount, above?)` turns one material into
+another in place without changing the mass (packing, icing). `world.compactLayers: true` lets a
+full stack squeeze out near-empty slivers before it refuses new material (worlds that gain and
+lose material all the time need it). A resource's `requires`
 (`{ "rockPower": 1 }`) stops a dig at that layer unless the digger's capabilities meet it. Mounds
 over discoveries take a `material`. Worlds without `materials` behave exactly as before.
 

@@ -19,7 +19,7 @@ void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=(uM*vec4(aN,0.)).xyz;vC=aC;
  gl_Position=uPV*w;}`;
 const LIT_FS = `precision highp float;
 varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec3 vMat;
-uniform vec3 uSun,uSunCol,uCam,uFog,uEmis,uAmbSky,uAmbGnd,uSand,uRock,uRock2,uGrass,uPond,uWater1,uWater2,uZenith;
+uniform vec3 uSun,uSunCol,uCam,uFog,uEmis,uAmbSky,uAmbGnd,uSand,uRock,uRock2,uGrass,uPond,uWater1,uWater2,uZenith,uTex;
 uniform float uMode,uAlpha,uFogD,uTime,uAmbK;
 ${NOISE}
 void main(){
@@ -29,12 +29,12 @@ void main(){
  if(uMode>0.5&&uMode<1.5){
   float depth=vC.x;vec3 sd=vC.z>.5?vMat:uSand;float fade=clamp(1.-dist/70.,0.,1.);
   float rip=sin(dot(vW.xz,vec2(.8,.6))*3.6+vn(vW.xz*.3)*7.);
-  sd*=1.+.055*rip*fade;sd*=.9+.14*vn(vW.xz*.05)+.05*vn(vW.xz*.9)*fade;
+  sd*=1.+uTex.x*rip*fade;sd*=.9+.14*vn(vW.xz*.05)+.05*vn(vW.xz*.9)*fade;
   vec3 rk=mix(uRock,uRock2,vn(vW.xz*.25));
-  float cr=smoothstep(.025,0.,abs(vn(vW.xz*1.7)-.5))*clamp(1.-dist/30.,0.,1.);rk*=1.-.22*cr;
+  float cr=smoothstep(.025,0.,abs(vn(vW.xz*1.7)-.5))*clamp(1.-dist/30.,0.,1.);rk*=1.-uTex.y*cr;
   float dp=length(vW.xz-uPond.xy);
   rk=mix(rk,uGrass*(.85+.3*vn(vW.xz*1.3)),smoothstep(uPond.z+7.,uPond.z+1.,dp)*.85);
-  base=mix(rk,sd,smoothstep(.02,.3,depth));spec=.04*fade;
+  base=mix(rk,sd,smoothstep(.02,uTex.z,depth));spec=.04*fade;
  }
  float dif=max(dot(n,uSun),0.);
  vec3 amb=mix(uAmbGnd,uAmbSky,n.y*.5+.5);
@@ -140,7 +140,9 @@ export class Renderer {
       skyType: p.sky?.type === 'space' ? 1 : 0, zenith: p.sky?.zenith || [0.27, 0.5, 0.8], clouds: p.sky?.clouds ? 1 : 0,
       planetDir: norm(p.sky?.planet?.direction || [0, -1, 0]), planetR: Math.sin(p.sky?.planet?.angularRadius ?? 1.2),
       sand: t.sand || [0.91, 0.73, 0.49], rock: t.rock || [0.84, 0.64, 0.47], rock2: t.rock2 || [0.74, 0.54, 0.4], grass: t.grass || [0.5, 0.6, 0.3],
-      pond: [...(t.grassCenter || [1e6, 1e6]), t.grassRadius ?? 0], fov: p.fov || 72, clear: p.clear || p.fog || [0, 0, 0],
+      pond: [...(t.grassCenter || [1e6, 1e6]), t.grassRadius ?? 0],
+      // surface texture: ripple strength, crack darkness, depth at which material fully covers rock
+      tex: [t.ripple ?? 0.055, t.cracks ?? 0.22, t.coverDepth ?? 0.3], fov: p.fov || 72, clear: p.clear || p.fog || [0, 0, 0],
       water1: p.water?.shallow || [0.3, 0.6, 0.62], water2: p.water?.deep || [0.05, 0.22, 0.3],
     };
     this.matPalette = this.matPalette || new Float32Array(48);
@@ -214,7 +216,7 @@ export class Renderer {
   useLit() {
     const gl = this.gl, l = this.lit, e = this.env; this.use(l);
     gl.uniformMatrix4fv(this.u(l, 'uPV'), false, this.PV);
-    for (const [k, v] of [['uSun', e.sun], ['uSunCol', e.sunColor], ['uCam', this.cam.pos], ['uFog', e.fog], ['uAmbSky', e.ambSky], ['uAmbGnd', e.ambGnd], ['uSand', e.sand], ['uRock', e.rock], ['uRock2', e.rock2], ['uGrass', e.grass], ['uPond', e.pond]]) gl.uniform3fv(this.u(l, k), v);
+    for (const [k, v] of [['uSun', e.sun], ['uSunCol', e.sunColor], ['uCam', this.cam.pos], ['uFog', e.fog], ['uAmbSky', e.ambSky], ['uAmbGnd', e.ambGnd], ['uSand', e.sand], ['uRock', e.rock], ['uRock2', e.rock2], ['uGrass', e.grass], ['uPond', e.pond], ['uTex', e.tex]]) gl.uniform3fv(this.u(l, k), v);
     gl.uniform1f(this.u(l, 'uFogD'), e.fogD); gl.uniform1f(this.u(l, 'uTime'), this.time); gl.uniform1f(this.u(l, 'uAmbK'), e.ambK);
     gl.uniform3fv(this.u(l, 'uWater1'), e.water1); gl.uniform3fv(this.u(l, 'uWater2'), e.water2); gl.uniform3fv(this.u(l, 'uZenith'), e.zenith);
     const um = this.u(l, 'uMat[0]') || this.u(l, 'uMat'); if (um) gl.uniform3fv(um, this.matPalette);

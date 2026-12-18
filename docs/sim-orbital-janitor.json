@@ -6,7 +6,7 @@
   "description": "Buy the cheapest available upgrade whenever it is affordable.",
   "seed": 2077,
   "simulated": 13588,
-  "wallMs": 7409,
+  "wallMs": 6892,
   "completed": true,
   "completionTime": 13568.011074236543,
   "assumptions": {
@@ -733,7 +733,7 @@
     "extractedPerMin": 14.70936619634446,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000020141285567598644,
+    "metric": 2.0141285567598644e-05,
     "techs": 2
    },
    {
@@ -743,7 +743,7 @@
     "extractedPerMin": 22.332044991055085,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000050695008745771375,
+    "metric": 5.0695008745771375e-05,
     "techs": 3
    },
    {
@@ -753,7 +753,7 @@
     "extractedPerMin": 29.35245858383158,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.00009083265887410708,
+    "metric": 9.083265887410708e-05,
     "techs": 4
    },
    {
@@ -1399,7 +1399,7 @@
   "description": "Save for whichever upgrade raises estimated income the most.",
   "seed": 2077,
   "simulated": 18734,
-  "wallMs": 8132,
+  "wallMs": 7950,
   "completed": true,
   "completionTime": 18675.58588706868,
   "assumptions": {
@@ -2119,7 +2119,7 @@
     "extractedPerMin": 7.99789016303864,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000010937434465119189,
+    "metric": 1.0937434465119189e-05,
     "techs": 1
    },
    {
@@ -2129,7 +2129,7 @@
     "extractedPerMin": 23.990219886175954,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000043749737860476756,
+    "metric": 4.3749737860476756e-05,
     "techs": 2
    },
    {
@@ -2948,7 +2948,7 @@
   "description": "Save for the best income gain per credit spent.",
   "seed": 2077,
   "simulated": 14532,
-  "wallMs": 6144,
+  "wallMs": 6155,
   "completed": true,
   "completionTime": 14473.486033903113,
   "assumptions": {
@@ -3668,7 +3668,7 @@
     "extractedPerMin": 7.99789016303864,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000010937434465119189,
+    "metric": 1.0937434465119189e-05,
     "techs": 1
    },
    {
@@ -3678,7 +3678,7 @@
     "extractedPerMin": 23.990219886175954,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000043749737860476756,
+    "metric": 4.3749737860476756e-05,
     "techs": 2
    },
    {
@@ -4344,7 +4344,7 @@
   "description": "Best return on investment, plus cheap research and discovery tools along the way.",
   "seed": 2077,
   "simulated": 16855,
-  "wallMs": 7022,
+  "wallMs": 6971,
   "completed": true,
   "completionTime": 16796.286159845797,
   "assumptions": {
@@ -5064,7 +5064,7 @@
     "extractedPerMin": 7.99789016303864,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000010937434465119189,
+    "metric": 1.0937434465119189e-05,
     "techs": 1
    },
    {
@@ -5074,7 +5074,7 @@
     "extractedPerMin": 23.990219886175954,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000043749737860476756,
+    "metric": 4.3749737860476756e-05,
     "techs": 2
    },
    {
@@ -5851,7 +5851,7 @@
   "description": "Machines and machine upgrades first, then best return.",
   "seed": 2077,
   "simulated": 16103,
-  "wallMs": 7476,
+  "wallMs": 11592,
   "completed": true,
   "completionTime": 16044.2824861107,
   "assumptions": {
@@ -6571,7 +6571,7 @@
     "extractedPerMin": 7.99789016303864,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000010937434465119189,
+    "metric": 1.0937434465119189e-05,
     "techs": 1
    },
    {
@@ -6581,7 +6581,7 @@
     "extractedPerMin": 23.990219886175954,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000043749737860476756,
+    "metric": 4.3749737860476756e-05,
     "techs": 2
    },
    {
@@ -7335,7 +7335,7 @@
   "description": "Scanners, research and mystery prerequisites first; digs out discovery sites.",
   "seed": 2077,
   "simulated": 15546,
-  "wallMs": 6425,
+  "wallMs": 5775,
   "completed": true,
   "completionTime": 15487.114106592411,
   "assumptions": {
@@ -8055,7 +8055,7 @@
     "extractedPerMin": 14.70936619634446,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000020141285567598644,
+    "metric": 2.0141285567598644e-05,
     "techs": 2
    },
    {
@@ -8065,7 +8065,7 @@
     "extractedPerMin": 22.332044991055085,
     "agents": 0,
     "agentShare": 0,
-    "metric": 0.000050695008745771375,
+    "metric": 5.0695008745771375e-05,
     "techs": 2
    },
    {

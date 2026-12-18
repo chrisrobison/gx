@@ -6,7 +6,7 @@
   "description": "Buy the cheapest available upgrade whenever it is affordable.",
   "seed": 1337,
   "simulated": 6657,
-  "wallMs": 1798,
+  "wallMs": 1571,
   "completed": true,
   "completionTime": 6634.982109896932,
   "assumptions": {
@@ -849,7 +849,7 @@
     "extractedPerMin": 199.74995433005213,
     "agents": 0,
     "agentShare": 0,
-    "metric": 1.1574073921494232e-9,
+    "metric": 1.1574073921494232e-09,
     "techs": 8
    },
    {
@@ -859,7 +859,7 @@
     "extractedPerMin": 675.3661991736099,
     "agents": 0,
     "agentShare": 0,
-    "metric": 4.2870370586811646e-9,
+    "metric": 4.2870370586811646e-09,
     "techs": 12
    },
    {
@@ -869,7 +869,7 @@
     "extractedPerMin": 1677.5176065197556,
     "agents": 1,
     "agentShare": 0,
-    "metric": 1.2064814813861346e-8,
+    "metric": 1.2064814813861346e-08,
     "techs": 15
    },
    {
@@ -879,7 +879,7 @@
     "extractedPerMin": 9927.740548243353,
     "agents": 4,
     "agentShare": 0.3586800573888092,
-    "metric": 5.8083333365210876e-8,
+    "metric": 5.8083333365210876e-08,
     "techs": 21
    },
    {
@@ -889,7 +889,7 @@
     "extractedPerMin": 22290.350832903536,
     "agents": 6,
     "agentShare": 0.41300980898296336,
-    "metric": 1.6141666669966526e-7,
+    "metric": 1.6141666669966526e-07,
     "techs": 26
    },
    {
@@ -899,7 +899,7 @@
     "extractedPerMin": 43475.070878969615,
     "agents": 8,
     "agentShare": 0.3675063165148151,
-    "metric": 3.6280555559820016e-7,
+    "metric": 3.6280555559820016e-07,
     "techs": 30
    },
    {
@@ -909,7 +909,7 @@
     "extractedPerMin": 106688.48360797233,
     "agents": 8,
     "agentShare": 0.25072074114865084,
-    "metric": 8.57527777786693e-7,
+    "metric": 8.57527777786693e-07,
     "techs": 34
    },
    {
@@ -919,7 +919,7 @@
     "extractedPerMin": 392013.40625348315,
     "agents": 8,
     "agentShare": 0.11909256866528338,
-    "metric": 0.00000267299074074856,
+    "metric": 2.67299074074856e-06,
     "techs": 36
    },
    {
@@ -929,7 +929,7 @@
     "extractedPerMin": 620314.1029850111,
     "agents": 8,
     "agentShare": 0.07538191501431556,
-    "metric": 0.000005549518518499497,
+    "metric": 5.549518518499497e-06,
     "techs": 39
    },
    {
@@ -939,7 +939,7 @@
     "extractedPerMin": 670044.5571558041,
     "agents": 8,
     "agentShare": 0.05979183583081125,
-    "metric": 0.000008655027777804136,
+    "metric": 8.655027777804136e-06,
     "techs": 40
    },
    {
@@ -949,7 +949,7 @@
     "extractedPerMin": 12067774.859094748,
     "agents": 9,
     "agentShare": 0.43953709032381827,
-    "metric": 0.00006458183333335477,
+    "metric": 6.458183333335477e-05,
     "techs": 43
    },
    {
@@ -1177,7 +1177,7 @@
   "description": "Save for whichever upgrade raises estimated income the most.",
   "seed": 1337,
   "simulated": 4695,
-  "wallMs": 1081,
+  "wallMs": 891,
   "completed": true,
   "completionTime": 4670.734805448556,
   "assumptions": {
@@ -2020,7 +2020,7 @@
     "extractedPerMin": 208.4016768999376,
     "agents": 0,
     "agentShare": 0,
-    "metric": 1.212962952301666e-9,
+    "metric": 1.212962952301666e-09,
     "techs": 6
    },
    {
@@ -2030,7 +2030,7 @@
     "extractedPerMin": 319.6520424913583,
     "agents": 0,
     "agentShare": 0,
-    "metric": 2.6944444453391725e-9,
+    "metric": 2.6944444453391725e-09,
     "techs": 8
    },
    {
@@ -2040,7 +2040,7 @@
     "extractedPerMin": 390.1357425633659,
     "agents": 0,
     "agentShare": 0,
-    "metric": 4.501851891269837e-9,
+    "metric": 4.501851891269837e-09,
     "techs": 10
    },
    {
@@ -2050,7 +2050,7 @@
     "extractedPerMin": 1733.120379173447,
     "agents": 0,
     "agentShare": 0,
-    "metric": 1.2527777815130037e-8,
+    "metric": 1.2527777815130037e-08,
     "techs": 13
    },
    {
@@ -2060,7 +2060,7 @@
     "extractedPerMin": 8988.36310805044,
     "agents": 1,
     "agentShare": 0,
-    "metric": 5.4194444487620785e-8,
+    "metric": 5.4194444487620785e-08,
     "techs": 17
    },
    {
@@ -2070,7 +2070,7 @@
     "extractedPerMin": 27145.772128535275,
     "agents": 4,
     "agentShare": 0.12960962814380497,
-    "metric": 1.8002777779635437e-7,
+    "metric": 1.8002777779635437e-07,
     "techs": 23
    },
    {
@@ -2080,7 +2080,7 @@
     "extractedPerMin": 130425.11346398022,
     "agents": 8,
     "agentShare": 0.09238611022618669,
-    "metric": 7.847499999824592e-7,
+    "metric": 7.847499999824592e-07,
     "techs": 31
    },
    {
@@ -2090,7 +2090,7 @@
     "extractedPerMin": 364196.9391895127,
     "agents": 8,
     "agentShare": 0.05935852323189172,
-    "metric": 0.0000024708611111590173,
+    "metric": 2.4708611111590173e-06,
     "techs": 35
    },
    {
@@ -2100,7 +2100,7 @@
     "extractedPerMin": 12801135.5853086,
     "agents": 9,
     "agentShare": 0.505488743091817,
-    "metric": 0.00006180752832529723,
+    "metric": 6.180752832529723e-05,
     "techs": 37
    },
    {
@@ -2337,7 +2337,7 @@
   "description": "Save for the best income gain per credit spent.",
   "seed": 1337,
   "simulated": 4347,
-  "wallMs": 746,
+  "wallMs": 778,
   "completed": true,
   "completionTime": 4284.275280239581,
   "assumptions": {
@@ -3180,7 +3180,7 @@
     "extractedPerMin": 251.1483561276844,
     "agents": 0,
     "agentShare": 0,
-    "metric": 1.3981481528091422e-9,
+    "metric": 1.3981481528091422e-09,
     "techs": 7
    },
    {
@@ -3190,7 +3190,7 @@
     "extractedPerMin": 319.9161011859604,
     "agents": 0,
     "agentShare": 0,
-    "metric": 2.8796296458466486e-9,
+    "metric": 2.8796296458466486e-09,
     "techs": 8
    },
    {
@@ -3200,7 +3200,7 @@
     "extractedPerMin": 611.6311114267958,
     "agents": 0,
     "agentShare": 0,
-    "metric": 5.712962991566428e-9,
+    "metric": 5.712962991566428e-09,
     "techs": 11
    },
    {
@@ -3210,7 +3210,7 @@
     "extractedPerMin": 3318.3811641707634,
     "agents": 1,
     "agentShare": 0.039525691699604744,
-    "metric": 2.1083333301419316e-8,
+    "metric": 2.1083333301419316e-08,
     "techs": 15
    },
    {
@@ -3220,7 +3220,7 @@
     "extractedPerMin": 22056.799787490665,
     "agents": 3,
     "agentShare": 0.10821372210114977,
-    "metric": 1.232129629435974e-7,
+    "metric": 1.232129629435974e-07,
     "techs": 21
    },
    {
@@ -3230,7 +3230,7 @@
     "extractedPerMin": 89305.10217346424,
     "agents": 6,
     "agentShare": 0.09620357918692458,
-    "metric": 5.370555555828105e-7,
+    "metric": 5.370555555828105e-07,
     "techs": 28
    },
    {
@@ -3240,7 +3240,7 @@
     "extractedPerMin": 210821.5017305903,
     "agents": 8,
     "agentShare": 0.07922874242711384,
-    "metric": 0.0000015146018518263915,
+    "metric": 1.5146018518263915e-06,
     "techs": 35
    },
    {
@@ -3250,7 +3250,7 @@
     "extractedPerMin": 669774.6012090348,
     "agents": 8,
     "agentShare": 0.046015314377830845,
-    "metric": 0.000004618027777736344,
+    "metric": 4.618027777736344e-06,
     "techs": 36
    },
    {
@@ -3458,7 +3458,7 @@
   "description": "Best return on investment, plus cheap research and discovery tools along the way.",
   "seed": 1337,
   "simulated": 4885,
-  "wallMs": 801,
+  "wallMs": 808,
   "completed": true,
   "completionTime": 4859.706082204188,
   "assumptions": {
@@ -4301,7 +4301,7 @@
     "extractedPerMin": 251.1483561276844,
     "agents": 0,
     "agentShare": 0,
-    "metric": 1.3981481528091422e-9,
+    "metric": 1.3981481528091422e-09,
     "techs": 7
    },
    {
@@ -4311,7 +4311,7 @@
     "extractedPerMin": 319.9161011859604,
     "agents": 0,
     "agentShare": 0,
-    "metric": 2.8796296458466486e-9,
+    "metric": 2.8796296458466486e-09,
     "techs": 8
    },
    {
@@ -4321,7 +4321,7 @@
     "extractedPerMin": 611.6311114267958,
     "agents": 0,
     "agentShare": 0,
-    "metric": 5.712962991566428e-9,
+    "metric": 5.712962991566428e-09,
     "techs": 11
    },
    {
@@ -4331,7 +4331,7 @@
     "extractedPerMin": 3828.1324875825376,
     "agents": 2,
     "agentShare": 0.1066350710900474,
-    "metric": 2.3444444496867334e-8,
+    "metric": 2.3444444496867334e-08,
     "techs": 16
    },
    {
@@ -4341,7 +4341,7 @@
     "extractedPerMin": 15256.33724451071,
     "agents": 6,
     "agentShare": 0.4426084390675716,
-    "metric": 9.413888890641431e-8,
+    "metric": 9.413888890641431e-08,
     "techs": 22
    },
    {
@@ -4351,7 +4351,7 @@
     "extractedPerMin": 28700.98723712402,
     "agents": 7,
     "agentShare": 0.44765166340508805,
-    "metric": 2.2711111113959959e-7,
+    "metric": 2.2711111113959959e-07,
     "techs": 27
    },
    {
@@ -4361,7 +4361,7 @@
     "extractedPerMin": 56901.84889141931,
     "agents": 8,
     "agentShare": 0.35835597826086957,
-    "metric": 4.90666666630446e-7,
+    "metric": 4.90666666630446e-07,
     "techs": 31
    },
    {
@@ -4371,7 +4371,7 @@
     "extractedPerMin": 261573.98657367122,
     "agents": 8,
     "agentShare": 0.1472386636012327,
-    "metric": 0.0000017035833332901262,
+    "metric": 1.7035833332901262e-06,
     "techs": 34
    },
    {
@@ -4381,7 +4381,7 @@
     "extractedPerMin": 619309.2255224425,
     "agents": 8,
     "agentShare": 0.07540571553467024,
-    "metric": 0.000004575249999971831,
+    "metric": 4.575249999971831e-06,
     "techs": 37
    },
    {
@@ -4586,7 +4586,7 @@
   "description": "Machines and machine upgrades first, then best return.",
   "seed": 1337,
   "simulated": 6266,
-  "wallMs": 1253,
+  "wallMs": 2298,
   "completed": true,
   "completionTime": 6205.271160104348,
   "assumptions": {
@@ -5429,7 +5429,7 @@
     "extractedPerMin": 251.1483561276844,
     "agents": 0,
     "agentShare": 0,
-    "metric": 1.3981481528091422e-9,
+    "metric": 1.3981481528091422e-09,
     "techs": 7
    },
    {
@@ -5439,7 +5439,7 @@
     "extractedPerMin": 319.9161011859604,
     "agents": 0,
     "agentShare": 0,
-    "metric": 2.8796296458466486e-9,
+    "metric": 2.8796296458466486e-09,
     "techs": 8
    },
    {
@@ -5449,7 +5449,7 @@
     "extractedPerMin": 611.6311114267958,
     "agents": 0,
     "agentShare": 0,
-    "metric": 5.712962991566428e-9,
+    "metric": 5.712962991566428e-09,
     "techs": 11
    },
    {
@@ -5459,7 +5459,7 @@
     "extractedPerMin": 3828.1324875825376,
     "agents": 2,
     "agentShare": 0.1066350710900474,
-    "metric": 2.3444444496867334e-8,
+    "metric": 2.3444444496867334e-08,
     "techs": 16
    },
    {
@@ -5469,7 +5469,7 @@
     "extractedPerMin": 15256.33724451071,
     "agents": 6,
     "agentShare": 0.4426084390675716,
-    "metric": 9.413888890641431e-8,
+    "metric": 9.413888890641431e-08,
     "techs": 21
    },
    {
@@ -5479,7 +5479,7 @@
     "extractedPerMin": 20458.655823895137,
     "agents": 7,
     "agentShare": 0.564373897707231,
-    "metric": 1.8899999998378547e-7,
+    "metric": 1.8899999998378547e-07,
     "techs": 24
    },
    {
@@ -5489,7 +5489,7 @@
     "extractedPerMin": 24140.033245415256,
     "agents": 7,
     "agentShare": 0.606424220047997,
-    "metric": 3.009444444757037e-7,
+    "metric": 3.009444444757037e-07,
     "techs": 26
    },
    {
@@ -5499,7 +5499,7 @@
     "extractedPerMin": 31086.377500913262,
     "agents": 7,
     "agentShare": 0.6161433297958674,
-    "metric": 4.4497222217998456e-7,
+    "metric": 4.4497222217998456e-07,
     "techs": 28
    },
    {
@@ -5509,7 +5509,7 @@
     "extractedPerMin": 48555.80121378316,
     "agents": 7,
     "agentShare": 0.5424234884299577,
-    "metric": 6.698333333554629e-7,
+    "metric": 6.698333333554629e-07,
     "techs": 29
    },
    {
@@ -5519,7 +5519,7 @@
     "extractedPerMin": 50796.41669644675,
     "agents": 8,
     "agentShare": 0.5137490793027253,
-    "metric": 9.051111110602861e-7,
+    "metric": 9.051111110602861e-07,
     "techs": 31
    },
    {
@@ -5529,7 +5529,7 @@
     "extractedPerMin": 53503.25862874458,
     "agents": 8,
     "agentShare": 0.4944101773323053,
-    "metric": 0.0000011528888889111855,
+    "metric": 1.1528888889111855e-06,
     "techs": 32
    },
    {
@@ -5539,7 +5539,7 @@
     "extractedPerMin": 132834.66595063332,
     "agents": 8,
     "agentShare": 0.3798959920815724,
-    "metric": 0.0000017680277777376574,
+    "metric": 1.7680277777376574e-06,
     "techs": 34
    },
    {
@@ -5549,7 +5549,7 @@
     "extractedPerMin": 177684.6539492787,
     "agents": 8,
     "agentShare": 0.2990546015820953,
-    "metric": 0.0000025915000000376054,
+    "metric": 2.5915000000376054e-06,
     "techs": 34
    },
    {
@@ -5559,7 +5559,7 @@
     "extractedPerMin": 177984.25204857494,
     "agents": 8,
     "agentShare": 0.25707526077447784,
-    "metric": 0.000003416638888920076,
+    "metric": 3.416638888920076e-06,
     "techs": 35
    },
    {
@@ -5569,7 +5569,7 @@
     "extractedPerMin": 200999.85248503962,
     "agents": 8,
     "agentShare": 0.2246300886764969,
-    "metric": 0.000004347888888922569,
+    "metric": 4.347888888922569e-06,
     "techs": 35
    },
    {
@@ -5723,7 +5723,7 @@
   "description": "Scanners, research and mystery prerequisites first; digs out discovery sites.",
   "seed": 1337,
   "simulated": 8978,
-  "wallMs": 1451,
+  "wallMs": 1604,
   "completed": true,
   "completionTime": 8935.2794411715,
   "assumptions": {
@@ -6596,7 +6596,7 @@
     "extractedPerMin": 151.81101036064743,
     "agents": 0,
     "agentShare": 0,
-    "metric": 1.2037036922762923e-9,
+    "metric": 1.2037036922762923e-09,
     "techs": 7
    },
    {
@@ -6606,7 +6606,7 @@
     "extractedPerMin": 223.9941601299976,
     "agents": 0,
     "agentShare": 0,
-    "metric": 2.240740704095856e-9,
+    "metric": 2.240740704095856e-09,
     "techs": 8
    },
    {
@@ -6616,7 +6616,7 @@
     "extractedPerMin": 223.99631792264222,
     "agents": 0,
     "agentShare": 0,
-    "metric": 3.2777778269377222e-9,
+    "metric": 3.2777778269377222e-09,
     "techs": 9
    },
    {
@@ -6626,7 +6626,7 @@
     "extractedPerMin": 363.95189973813507,
     "agents": 0,
     "agentShare": 0,
-    "metric": 4.96296292951115e-9,
+    "metric": 4.96296292951115e-09,
     "techs": 11
    },
    {
@@ -6636,7 +6636,7 @@
     "extractedPerMin": 979.1885808902765,
     "agents": 0,
     "agentShare": 0,
-    "metric": 9.500000008877407e-9,
+    "metric": 9.500000008877407e-09,
     "techs": 12
    },
    {
@@ -6646,7 +6646,7 @@
     "extractedPerMin": 1259.5097675488269,
     "agents": 0,
     "agentShare": 0,
-    "metric": 1.5333333380773695e-8,
+    "metric": 1.5333333380773695e-08,
     "techs": 13
    },
    {
@@ -6656,7 +6656,7 @@
     "extractedPerMin": 1718.4551159859548,
     "agents": 0,
     "agentShare": 0,
-    "metric": 2.3296296336461353e-8,
+    "metric": 2.3296296336461353e-08,
     "techs": 15
    },
    {
@@ -6666,7 +6666,7 @@
     "extractedPerMin": 4799.464280331394,
     "agents": 0,
     "agentShare": 0,
-    "metric": 4.5518518509979344e-8,
+    "metric": 4.5518518509979344e-08,
     "techs": 16
    },
    {
@@ -6676,7 +6676,7 @@
     "extractedPerMin": 15281.92120153031,
     "agents": 3,
     "agentShare": 0.050135285691548626,
-    "metric": 1.1635185181990693e-7,
+    "metric": 1.1635185181990693e-07,
     "techs": 22
    },
    {
@@ -6686,7 +6686,7 @@
     "extractedPerMin": 29852.992925281957,
     "agents": 4,
     "agentShare": 0.1341525485348651,
-    "metric": 2.5468518516369443e-7,
+    "metric": 2.5468518516369443e-07,
     "techs": 25
    },
    {
@@ -6696,7 +6696,7 @@
     "extractedPerMin": 89013.44359371442,
     "agents": 7,
     "agentShare": 0.11618383975791563,
-    "metric": 6.6704629630987e-7,
+    "metric": 6.6704629630987e-07,
     "techs": 30
    },
    {
@@ -6706,7 +6706,7 @@
     "extractedPerMin": 134912.6656463351,
     "agents": 8,
     "agentShare": 0.11218890146576305,
-    "metric": 0.0000012924629629873507,
+    "metric": 1.2924629629873507e-06,
     "techs": 33
    },
    {
@@ -6716,7 +6716,7 @@
     "extractedPerMin": 150732.69264234358,
     "agents": 8,
     "agentShare": 0.11722238761536172,
-    "metric": 0.0000019905185185686847,
+    "metric": 1.9905185185686847e-06,
     "techs": 36
    },
    {
@@ -6726,7 +6726,7 @@
     "extractedPerMin": 166165.8220493559,
     "agents": 8,
     "agentShare": 0.12228424965445055,
-    "metric": 0.0000027599629629504463,
+    "metric": 2.7599629629504463e-06,
     "techs": 36
    },
    {
@@ -6736,7 +6736,7 @@
     "extractedPerMin": 166529.8734299893,
     "agents": 8,
     "agentShare": 0.12527655737189233,
-    "metric": 0.0000035321851852287978,
+    "metric": 3.5321851852287978e-06,
     "techs": 37
    },
    {
@@ -6746,7 +6746,7 @@
     "extractedPerMin": 153762.99822493142,
     "agents": 8,
     "agentShare": 0.12838325652004162,
-    "metric": 0.000004245101851818589,
+    "metric": 4.245101851818589e-06,
     "techs": 37
    },
    {
@@ -6756,7 +6756,7 @@
     "extractedPerMin": 165461.95494864864,
     "agents": 8,
     "agentShare": 0.12870421863827758,
-    "metric": 0.000005011490740725044,
+    "metric": 5.011490740725044e-06,
     "techs": 37
    },
    {
@@ -6766,7 +6766,7 @@
     "extractedPerMin": 152693.5397092168,
     "agents": 8,
     "agentShare": 0.12925716395242273,
-    "metric": 0.0000057185740740539615,
+    "metric": 5.7185740740539615e-06,
     "techs": 37
    },
    {
@@ -6776,7 +6776,7 @@
     "extractedPerMin": 153051.96887075284,
     "agents": 8,
     "agentShare": 0.13004375128754406,
-    "metric": 0.000006427324074076424,
+    "metric": 6.427324074076424e-06,
     "techs": 37
    },
    {

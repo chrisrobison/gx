@@ -203,6 +203,20 @@ engine keeps relative precision (about 1 part in 10¹⁵) rather than pretending
 No resource is ever represented by one object per unit: inventories, the heightfield and
 entity masses all store amounts. Tests cover totals past 2⁵³ and at the clamp.
 
+### A world that changes on its own (Snowbound)
+
+Snowbound uses the same layered world, but material arrives as well as leaves. `accrete` adds
+an amount on every vertex in one pass and touches one region of the GPU mesh; `depositAt` adds
+to one vertex; `convert` changes material in place (packing from below, a glaze on top) without
+changing the mass, so `sand` needs no update. Repeated digging and converting can leave slots
+holding a few billionths of a kilogram; with `compactLayers`, a full stack first squeezes those out
+(`compact`). Decor flagged `onBed` stands on the ground under the snow, so the chunks of trees
+are never rebuilt by snowfall. Snowfall changes the top slot of nearly every vertex, so a
+layered save can be written densely (every slot) instead of as a list of changed slots; the
+engine chooses whichever is smaller. A Snowbound save is 4 KB at the start and about 285 KB after
+half an hour of weather; a snowfall tick over 16,641 vertices takes about 2.6 ms, once a
+second.
+
 ## Saves
 
 ```json

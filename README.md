@@ -4,7 +4,7 @@ A small, data-driven 3D engine for games about collecting things, getting better
 them, building machines that collect for you, and digging up secrets along the way. Vanilla
 JavaScript, native ES modules and raw WebGL. No dependencies, no build step.
 
-Three games ship with it:
+Four games ship with it:
 
 - **One Trillion Grains**: the original desert game, rebuilt on the engine. Scoop sand one grain
   at a time, turn it into glass at the kiln, buy bigger pockets and better tools, and keep going
@@ -18,10 +18,16 @@ Three games ship with it:
   creek, work up from a pan to rock drills and autonomous haul trucks, run crews and machines on
   the ground your survey says is rich, and follow a vanished mining camp's trail up Alder Creek
   to what is under the mountain. See [games/gold-fever/README.md](games/gold-fever/README.md).
+- **Snowbound: The Long Winter**: a snow-clearing game in a mountain town where it has snowed
+  since 1958. The council pays by the kilo for snow moved off the roads you have under contract,
+  and by the minute while a road stays open; storms grow worse every hour, thaws leave ice,
+  salt buys time. Work up from a plastic shovel to rotary blowers and an autonomous fleet, and
+  follow the town's missing weather observer to what sits under the cornice at the top of the
+  pass. See [games/snowbound/README.md](games/snowbound/README.md).
 
 ## Play online
 
-**https://chrisrobison.github.io/gx/**: all four games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
+**https://chrisrobison.github.io/gx/**: all games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [Snowbound](https://chrisrobison.github.io/gx/#snowbound), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
 
 ## Running
 
@@ -33,23 +39,24 @@ python3 -m http.server 8765        # or: npm start
 # open http://localhost:8765/
 ```
 
-The launcher lists the games. `#trillion-grains`, `#orbital-janitor` and `#gold-fever` open one
-directly.
-`#example-snowfield` opens **First Snow**, a tiny third game made only from definition files
+The launcher lists the games. `#trillion-grains`, `#orbital-janitor`, `#gold-fever` and
+`#snowbound` open one directly.
+`#example-snowfield` opens **First Snow**, a tiny example game made only from definition files
 (no JavaScript): it is the starting point for [docs/AUTHORING.md](docs/AUTHORING.md).
 
 Controls are shown on each title screen. On desktop: WASD to move, the mouse to look, hold the
 mouse button to dig or grab, E to use the kiln or station, J for the journal. Orbital Janitor adds
 Space and C for up and down, X to brake, F to toggle flight assist and V for free rotation. Gold
 Fever adds Q to sample the ground, R to pan at the water, G to dump a load and H for the survey
-heatmap. Touch devices get a stick and buttons.
+heatmap. Snowbound adds F to switch between throwing snow aside and loading it to sell, T to
+salt the road you are on and G to tip out a load. Touch devices get a stick and buttons.
 
 ## Tests, validation and balancing
 
 Node 20 or later, with no packages to install:
 
 ```sh
-npm test                                     # node --test tests/*.test.mjs (37 tests)
+npm test                                     # node --test tests/*.test.mjs (50 tests)
 node tools/validate.mjs games/gold-fever
 node tools/simulate.mjs games/gold-fever --strategy all --hours 6
 python3 tests/browser/run.py steps.json      # Playwright screenshots (optional)
@@ -81,11 +88,13 @@ games/
   orbital-janitor/        same files + extensions/orbital.js
   gold-fever/             same files + assets.json + extensions/geology.js, prospecting.js,
                           assets.js, and its own README
+  snowbound/              same files + extensions/town.js, winter.js, assets.js, ui.js, and its
+                          own README
   example-snowfield/      definitions and assets.json only
 reference/                the original One Trillion Grains, unmodified
 tests/                    node:test suites, terrain fixture, browser runner
 tools/                    simulate.mjs, validate.mjs; dev/ holds the scripts that write
-                          Gold Fever's definition files
+                          Gold Fever's and Snowbound's definition files
 docs/                     architecture, schemas, authoring guide, balancing notes
 ```
 
@@ -98,8 +107,8 @@ docs/                     architecture, schemas, authoring guide, balancing note
   behaviours, technology trees, discoveries and narratives.
 - [docs/BALANCE.md](docs/BALANCE.md): the economy simulator, its assumptions, the hooks games use
   to teach it their rules, and the results it produced for every game.
-- [docs/ENGINE-CHANGES.md](docs/ENGINE-CHANGES.md): what Gold Fever added to the engine and what
-  that means for the other games.
+- [docs/ENGINE-CHANGES.md](docs/ENGINE-CHANGES.md): what Gold Fever and Snowbound added to the
+  engine and what that means for the other games.
 - [docs/BASELINE.md](docs/BASELINE.md): the original game's structure and where each part went.
 
 ## Debugging and development mode
