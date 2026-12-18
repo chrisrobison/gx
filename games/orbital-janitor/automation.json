@@ -1,0 +1,122 @@
+{
+ "agents": [
+  {
+   "id": "collector-drone",
+   "name": "Collection drone",
+   "asset": "agent-collector",
+   "movement": "space",
+   "speed": 18,
+   "capacityMass": 60,
+   "extraction": {
+    "amount": 6,
+    "interval": 0.6,
+    "radius": 6
+   },
+   "home": "salvage-station",
+   "range": 2500,
+   "capabilities": {
+    "cuttingPower": 0
+   },
+   "energy": {
+    "capacity": 200,
+    "drain": 1,
+    "recharge": 25
+   }
+  },
+  {
+   "id": "cargo-drone",
+   "name": "Cargo drone",
+   "asset": "agent-cargo",
+   "movement": "space",
+   "speed": 35,
+   "capacityMass": 600,
+   "extraction": {
+    "amount": 40,
+    "interval": 0.5,
+    "radius": 15
+   },
+   "home": "salvage-station",
+   "range": 4000,
+   "capabilities": {
+    "cuttingPower": 0
+   },
+   "energy": {
+    "capacity": 300,
+    "drain": 1,
+    "recharge": 40
+   }
+  },
+  {
+   "id": "salvage-tug",
+   "name": "Salvage tug",
+   "asset": "agent-tug",
+   "movement": "space",
+   "speed": 45,
+   "capacityMass": 6000,
+   "extraction": {
+    "amount": 400,
+    "interval": 0.6,
+    "radius": 20
+   },
+   "home": "salvage-station",
+   "range": 6000,
+   "capabilities": {
+    "cuttingPower": 1
+   }
+  },
+  {
+   "id": "refinery-barge",
+   "name": "Refinery barge",
+   "asset": "agent-barge",
+   "movement": "space",
+   "speed": 30,
+   "capacityMass": 20000,
+   "extraction": {
+    "amount": 1500,
+    "interval": 0.8,
+    "radius": 30
+   },
+   "home": "salvage-station",
+   "range": 7000,
+   "capabilities": {
+    "cuttingPower": 1
+   }
+  },
+  {
+   "id": "reclaimer",
+   "name": "Reclamation platform",
+   "asset": "agent-reclaimer",
+   "movement": "space",
+   "speed": 60,
+   "capacityMass": 80000,
+   "extraction": {
+    "amount": 6000,
+    "interval": 0.5,
+    "radius": 60
+   },
+   "home": "salvage-station",
+   "range": 9000,
+   "capabilities": {
+    "cuttingPower": 2
+   }
+  },
+  {
+   "id": "custodian-drone",
+   "name": "Custodian drone",
+   "asset": "agent-custodian",
+   "movement": "space",
+   "speed": 120,
+   "capacityMass": 200000,
+   "extraction": {
+    "amount": 20000,
+    "interval": 0.4,
+    "radius": 80
+   },
+   "home": "salvage-station",
+   "range": 12000,
+   "capabilities": {
+    "cuttingPower": 3
+   }
+  }
+ ]
+}

@@ -1,0 +1,413 @@
+{
+ "id": "example-snowfield",
+ "version": "1.0.0",
+ "title": "First Snow",
+ "tagline": "A small example game made only from definition files: no JavaScript.",
+ "description": "Shovel a snowfield into bricks, sell them, buy a better shovel, and find out what is frozen under the drifts.",
+ "seed": 42,
+ "economy": {
+  "currency": "coins",
+  "symbol": "\u00a4",
+  "startingBalance": 0
+ },
+ "world": {
+  "adapter": "heightfield",
+  "generator": "noise-field",
+  "resource": "snow",
+  "size": 97,
+  "cell": 3,
+  "total": 1500000,
+  "params": {
+   "bedAmplitude": 3,
+   "bedScale": 70,
+   "depth": 1.4,
+   "depthAmplitude": 0.9,
+   "depthScale": 30,
+   "clearRadius": 6,
+   "decor": {
+    "count": 40,
+    "assets": [
+     "pine"
+    ],
+    "minDistance": 30,
+    "scale": [
+     0.8,
+     1.4
+    ]
+   },
+   "flatRadius": 14
+  },
+  "colliders": [
+   {
+    "x": 0,
+    "z": -8,
+    "r": 2.2
+   },
+   {
+    "x": 7,
+    "z": -6,
+    "r": 1.8
+   }
+  ]
+ },
+ "player": {
+  "controller": "ground",
+  "spawn": [
+   0,
+   0,
+   6
+  ],
+  "yaw": 0,
+  "stats": {
+   "capacity": 20,
+   "extractionAmount": 2,
+   "extractionInterval": 0.5,
+   "extractionRadius": 0.6,
+   "reach": 4,
+   "movementSpeed": 5,
+   "scanRange": 25,
+   "eyeHeight": 1.6
+  },
+  "inventory": {
+   "rules": [
+    {
+     "type": "quantity",
+     "stat": "capacity"
+    }
+   ]
+  },
+  "startingTech": [
+   "carry-hands",
+   "tool-mittens"
+  ]
+ },
+ "stats": {
+  "capacity": {
+   "label": "Carry",
+   "unit": "kg"
+  },
+  "extractionAmount": {
+   "label": "Per scoop",
+   "unit": "kg"
+  },
+  "movementSpeed": {
+   "label": "Speed",
+   "unit": "m/s"
+  }
+ },
+ "presentation": {
+  "environment": "snow",
+  "sun": [
+   0.4,
+   0.5,
+   0.75
+  ],
+  "sunColor": [
+   1,
+   0.97,
+   0.92
+  ],
+  "ambientSky": [
+   0.7,
+   0.78,
+   0.9
+  ],
+  "ambientGround": [
+   0.8,
+   0.82,
+   0.88
+  ],
+  "fog": [
+   0.86,
+   0.9,
+   0.96
+  ],
+  "fogDensity": 0.004,
+  "far": 1500,
+  "fov": 72,
+  "sky": {
+   "type": "gradient",
+   "zenith": [
+    0.45,
+    0.6,
+    0.85
+   ],
+   "clouds": true
+  },
+  "terrain": {
+   "sand": [
+    0.95,
+    0.97,
+    1.0
+   ],
+   "rock": [
+    0.62,
+    0.6,
+    0.58
+   ],
+   "rock2": [
+    0.5,
+    0.49,
+    0.48
+   ],
+   "outerRing": true
+  },
+  "titleCamera": {
+   "center": [
+    0,
+    0,
+    0
+   ],
+   "radius": 30,
+   "height": 9,
+   "speed": 0.05,
+   "pitch": -0.2,
+   "look": [
+    0,
+    1,
+    -6
+   ]
+  },
+  "glints": {
+   "collectible": [
+    0.7,
+    0.9,
+    1
+   ],
+   "rare": [
+    1,
+    0.85,
+    0.5
+   ],
+   "artifact": [
+    0.6,
+    1,
+    1
+   ]
+  },
+  "particles": {
+   "sand": [
+    0.95,
+    0.97,
+    1
+   ]
+  },
+  "emitters": [],
+  "map": {
+   "material": [
+    244,
+    248,
+    255
+   ],
+   "deep": [
+    190,
+    210,
+    235
+   ],
+   "bare": [
+    120,
+    118,
+    115
+   ],
+   "center": [
+    140,
+    138,
+    135
+   ],
+   "centerRadius": 14
+  }
+ },
+ "buildings": [
+  {
+   "asset": "snow-press",
+   "position": [
+    0,
+    0,
+    -8
+   ]
+  },
+  {
+   "asset": "trading-post",
+   "position": [
+    7,
+    0,
+    -6
+   ],
+   "rotation": [
+    0,
+    -0.5,
+    0
+   ]
+  }
+ ],
+ "ui": {
+  "theme": {
+   "accent": "#3a6ea5",
+   "accentDark": "#1f4470",
+   "panel": "rgba(20,40,70,.55)",
+   "ink": "#f4f8ff",
+   "card": "#f4f8ff",
+   "cardInk": "#18304f",
+   "gold": "#ffd25e",
+   "glass": "#bfe6ff",
+   "soft": "#e4eef9",
+   "line": "#c3d5ea",
+   "font": "Nunito",
+   "display": "Nunito",
+   "titleColor": "#ffffff",
+   "titleAccent": "#bfe6ff"
+  },
+  "title": {
+   "heading": [
+    "First",
+    "Snow"
+   ],
+   "button": "Start shovelling",
+   "continue": "Keep shovelling"
+  },
+  "terms": {
+   "perAction": "kg per scoop",
+   "cargo": "Arms",
+   "full": "{carry} full! Take it to the {home}",
+   "aim": "Aim at the snow",
+   "empty": "Bare ground here",
+   "journal": "Notebook",
+   "shop": "Trading post",
+   "touchPrimary": "SCOOP"
+  },
+  "hud": {
+   "carrySlot": "carry",
+   "toolSlot": "tool",
+   "storage": [
+    {
+     "resource": "snow-brick",
+     "label": "Snow bricks"
+    }
+   ],
+   "goal": "clear-the-field",
+   "home": "snow-press",
+   "homeLabel": "Snow press",
+   "labels": [
+    {
+     "facility": "snow-press",
+     "text": "Snow press",
+     "height": 3.4
+    },
+    {
+     "facility": "trading-post",
+     "text": "Trading post",
+     "height": 3.2
+    }
+   ]
+  },
+  "itemStats": {
+   "carry": [
+    "capacity"
+   ],
+   "tool": [
+    "extractionAmount"
+   ]
+  },
+  "tabs": [
+   "upgrades",
+   "research",
+   "journal",
+   "goals",
+   "stats",
+   "settings"
+  ],
+  "tutorial": [
+   {
+    "when": {
+     "not": {
+      "counter": "trips",
+      "gte": 1
+     }
+    },
+    "text": "Hold the mouse button on the snow, then carry it to the snow press"
+   }
+  ]
+ },
+ "audio": {
+  "sounds": {
+   "buy": [
+    {
+     "tone": 660,
+     "dur": 0.12,
+     "wave": "triangle",
+     "gain": 0.1
+    },
+    {
+     "tone": 990,
+     "dur": 0.2,
+     "wave": "triangle",
+     "gain": 0.1,
+     "delay": 0.08
+    }
+   ],
+   "deposit": [
+    {
+     "burst": 600,
+     "q": 1,
+     "dur": 0.3,
+     "gain": 0.12
+    }
+   ],
+   "sell": [
+    {
+     "tone": 1200,
+     "dur": 0.15,
+     "wave": "sine",
+     "gain": 0.08
+    }
+   ],
+   "discovery": [
+    {
+     "tone": 330,
+     "dur": 0.6,
+     "wave": "sine",
+     "gain": 0.1
+    },
+    {
+     "tone": 495,
+     "dur": 0.8,
+     "wave": "sine",
+     "gain": 0.1,
+     "delay": 0.25
+    }
+   ]
+  },
+  "loops": {}
+ },
+ "controls": [
+  [
+   "W A S D",
+   "walk"
+  ],
+  [
+   "Mouse",
+   "look"
+  ],
+  [
+   "Hold click",
+   "scoop"
+  ],
+  [
+   "E",
+   "press / trade"
+  ],
+  [
+   "J",
+   "notebook"
+  ]
+ ],
+ "definitions": {
+  "resources": "./resources.json",
+  "technology": "./technology.json",
+  "recipes": "./recipes.json",
+  "discoveries": "./discoveries.json",
+  "narrative": "./narrative.json",
+  "objectives": "./objectives.json",
+  "assets": "./assets.json"
+ }
+}

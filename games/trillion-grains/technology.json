@@ -1,0 +1,2198 @@
+{
+ "tracks": [
+  {
+   "id": "carry",
+   "name": "Carry",
+   "ladder": true,
+   "icon": "carry"
+  },
+  {
+   "id": "tool",
+   "name": "Dig tool",
+   "ladder": true,
+   "icon": "tool"
+  },
+  {
+   "id": "gloves",
+   "name": "Gloves",
+   "ladder": true,
+   "icon": "gloves"
+  },
+  {
+   "id": "feet",
+   "name": "Footwear & rides",
+   "ladder": true,
+   "icon": "feet"
+  },
+  {
+   "id": "sight",
+   "name": "Treasure sight",
+   "ladder": true,
+   "icon": "sight"
+  },
+  {
+   "id": "archaeology",
+   "name": "Archaeology",
+   "branch": true,
+   "icon": "glyph"
+  },
+  {
+   "id": "industry",
+   "name": "Hired help & machines",
+   "branch": true,
+   "icon": "gear"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "carry-tiny-pockets",
+   "name": "Tiny Pockets",
+   "description": "Barely room for a pebble.",
+   "track": "carry",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "tiny-pockets"
+    }
+   ]
+  },
+  {
+   "id": "carry-deep-pockets",
+   "name": "Deep Pockets",
+   "description": "Sewn extra deep by a patient tailor.",
+   "track": "carry",
+   "tier": 1,
+   "cost": {
+    "dollars": 27
+   },
+   "requires": [
+    "carry-tiny-pockets"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "deep-pockets"
+    }
+   ]
+  },
+  {
+   "id": "carry-cargo-pants",
+   "name": "Cargo Pants",
+   "description": "Six pockets. Questionable fashion.",
+   "track": "carry",
+   "tier": 2,
+   "cost": {
+    "dollars": 142
+   },
+   "requires": [
+    "carry-deep-pockets"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "cargo-pants"
+    }
+   ]
+  },
+  {
+   "id": "carry-fanny-pack",
+   "name": "Fanny Pack",
+   "description": "Bold. Practical. Sandy.",
+   "track": "carry",
+   "tier": 3,
+   "cost": {
+    "dollars": 762
+   },
+   "requires": [
+    "carry-cargo-pants"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "fanny-pack"
+    }
+   ]
+  },
+  {
+   "id": "carry-burlap-sack",
+   "name": "Burlap Sack",
+   "description": "Scratchy, roomy, timeless.",
+   "track": "carry",
+   "tier": 4,
+   "cost": {
+    "dollars": 4080
+   },
+   "requires": [
+    "carry-fanny-pack"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "burlap-sack"
+    }
+   ]
+  },
+  {
+   "id": "carry-hiking-backpack",
+   "name": "Hiking Backpack",
+   "description": "Forty liters of pure ambition.",
+   "track": "carry",
+   "tier": 5,
+   "cost": {
+    "dollars": 20300
+   },
+   "requires": [
+    "carry-burlap-sack"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "hiking-backpack"
+    }
+   ]
+  },
+  {
+   "id": "carry-wheelbarrow",
+   "name": "Wheelbarrow",
+   "description": "One wheel, endless possibilities.",
+   "track": "carry",
+   "tier": 6,
+   "cost": {
+    "dollars": 107800
+   },
+   "requires": [
+    "carry-hiking-backpack"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "wheelbarrow"
+    }
+   ]
+  },
+  {
+   "id": "carry-big-wheelbarrow",
+   "name": "Big Wheelbarrow",
+   "description": "Two wheels. Living large.",
+   "track": "carry",
+   "tier": 7,
+   "cost": {
+    "dollars": 570500
+   },
+   "requires": [
+    "carry-wheelbarrow"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "big-wheelbarrow"
+    }
+   ]
+  },
+  {
+   "id": "carry-mine-cart",
+   "name": "Mine Cart",
+   "description": "Rails not included. Works anyway.",
+   "track": "carry",
+   "tier": 8,
+   "cost": {
+    "dollars": 3096000
+   },
+   "requires": [
+    "carry-big-wheelbarrow"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "mine-cart"
+    }
+   ]
+  },
+  {
+   "id": "carry-vacuum-bag",
+   "name": "Vacuum Bag",
+   "description": "Clips onto your vacuum.",
+   "track": "carry",
+   "tier": 9,
+   "cost": {
+    "dollars": 16290000
+   },
+   "requires": [
+    "carry-mine-cart",
+    "tool-shop-vac"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "vacuum-bag"
+    }
+   ]
+  },
+  {
+   "id": "carry-bigger-vacuum-bag",
+   "name": "Bigger Vacuum Bag",
+   "description": "Double-stitched, extra puffy.",
+   "track": "carry",
+   "tier": 10,
+   "cost": {
+    "dollars": 85500000
+   },
+   "requires": [
+    "carry-vacuum-bag",
+    "tool-shop-vac"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "bigger-vacuum-bag"
+    }
+   ]
+  },
+  {
+   "id": "carry-industrial-vacuum-bag",
+   "name": "Industrial Vacuum Bag",
+   "description": "Could swallow a whole dune.",
+   "track": "carry",
+   "tier": 11,
+   "cost": {
+    "dollars": 477600000
+   },
+   "requires": [
+    "carry-bigger-vacuum-bag",
+    "tool-shop-vac"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "industrial-vacuum-bag"
+    }
+   ]
+  },
+  {
+   "id": "carry-dump-truck",
+   "name": "Dump Truck",
+   "description": "Beep. Beep. Beep.",
+   "track": "carry",
+   "tier": 12,
+   "cost": {
+    "dollars": 2704000000
+   },
+   "requires": [
+    "carry-industrial-vacuum-bag"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "dump-truck"
+    }
+   ]
+  },
+  {
+   "id": "carry-mining-haul-truck",
+   "name": "Mining Haul Truck",
+   "description": "Tires taller than a house.",
+   "track": "carry",
+   "tier": 13,
+   "cost": {
+    "dollars": 15190000000
+   },
+   "requires": [
+    "carry-dump-truck"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "mining-haul-truck"
+    }
+   ]
+  },
+  {
+   "id": "carry-cargo-zeppelin",
+   "name": "Cargo Zeppelin",
+   "description": "Floats over the dunes, full of sand.",
+   "track": "carry",
+   "tier": 14,
+   "cost": {
+    "dollars": 90400000000
+   },
+   "requires": [
+    "carry-mining-haul-truck"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "cargo-zeppelin"
+    }
+   ]
+  },
+  {
+   "id": "carry-pocket-dimension",
+   "name": "Pocket Dimension",
+   "description": "Much bigger on the inside.",
+   "track": "carry",
+   "tier": 15,
+   "cost": {
+    "dollars": 470000000000
+   },
+   "requires": [
+    "carry-cargo-zeppelin"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "pocket-dimension"
+    }
+   ]
+  },
+  {
+   "id": "tool-fingertips",
+   "name": "Fingertips",
+   "description": "One grain at a time. Humble beginnings.",
+   "track": "tool",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "fingertips"
+    }
+   ]
+  },
+  {
+   "id": "tool-pinch",
+   "name": "Pinch",
+   "description": "Thumb and finger, three grains strong.",
+   "track": "tool",
+   "tier": 1,
+   "cost": {
+    "dollars": 16
+   },
+   "requires": [
+    "tool-fingertips"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "pinch"
+    }
+   ]
+  },
+  {
+   "id": "tool-cupped-hand",
+   "name": "Cupped Hand",
+   "description": "A proper handful.",
+   "track": "tool",
+   "tier": 2,
+   "cost": {
+    "dollars": 106
+   },
+   "requires": [
+    "tool-pinch"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "cupped-hand"
+    }
+   ]
+  },
+  {
+   "id": "tool-two-hands",
+   "name": "Two Hands",
+   "description": "Both hands, working together.",
+   "track": "tool",
+   "tier": 3,
+   "cost": {
+    "dollars": 572
+   },
+   "requires": [
+    "tool-cupped-hand"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "two-hands"
+    }
+   ]
+  },
+  {
+   "id": "tool-spade",
+   "name": "Spade",
+   "description": "A garden spade. Now we are digging.",
+   "track": "tool",
+   "tier": 4,
+   "cost": {
+    "dollars": 2992
+   },
+   "requires": [
+    "tool-two-hands"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "spade"
+    }
+   ]
+  },
+  {
+   "id": "tool-big-spade",
+   "name": "Big Spade",
+   "description": "More spade per spade.",
+   "track": "tool",
+   "tier": 5,
+   "cost": {
+    "dollars": 14500
+   },
+   "requires": [
+    "tool-spade"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "big-spade"
+    }
+   ]
+  },
+  {
+   "id": "tool-shovel",
+   "name": "Shovel",
+   "description": "The real deal.",
+   "track": "tool",
+   "tier": 6,
+   "cost": {
+    "dollars": 77000
+   },
+   "requires": [
+    "tool-big-spade"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "shovel"
+    }
+   ]
+  },
+  {
+   "id": "tool-big-shovel",
+   "name": "Big Shovel",
+   "description": "Requires a strong back.",
+   "track": "tool",
+   "tier": 7,
+   "cost": {
+    "dollars": 391200
+   },
+   "requires": [
+    "tool-shovel"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "big-shovel"
+    }
+   ]
+  },
+  {
+   "id": "tool-grain-scoop",
+   "name": "Grain Scoop",
+   "description": "Wide aluminum scoop for loose stuff.",
+   "track": "tool",
+   "tier": 8,
+   "cost": {
+    "dollars": 2064000
+   },
+   "requires": [
+    "tool-big-shovel"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "grain-scoop"
+    }
+   ]
+  },
+  {
+   "id": "tool-shop-vac",
+   "name": "Shop Vac",
+   "description": "Sucks sand up fast. Very fast.",
+   "track": "tool",
+   "tier": 9,
+   "cost": {
+    "dollars": 12670000
+   },
+   "requires": [
+    "tool-grain-scoop"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "shop-vac"
+    }
+   ]
+  },
+  {
+   "id": "tool-industrial-vacuum",
+   "name": "Industrial Vacuum",
+   "description": "Jet-engine suction.",
+   "track": "tool",
+   "tier": 10,
+   "cost": {
+    "dollars": 76000000
+   },
+   "requires": [
+    "tool-shop-vac"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "industrial-vacuum"
+    }
+   ]
+  },
+  {
+   "id": "tool-backhoe",
+   "name": "Backhoe",
+   "description": "Hydraulic arm, bucket full of teeth.",
+   "track": "tool",
+   "tier": 11,
+   "cost": {
+    "dollars": 497500000
+   },
+   "requires": [
+    "tool-industrial-vacuum"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "backhoe"
+    }
+   ]
+  },
+  {
+   "id": "tool-excavator",
+   "name": "Excavator",
+   "description": "Moves dunes before lunch.",
+   "track": "tool",
+   "tier": 12,
+   "cost": {
+    "dollars": 3120000000
+   },
+   "requires": [
+    "tool-backhoe"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "excavator"
+    }
+   ]
+  },
+  {
+   "id": "tool-bucket-wheel-excavator",
+   "name": "Bucket-Wheel Excavator",
+   "description": "A spinning wheel of buckets the size of a building.",
+   "track": "tool",
+   "tier": 13,
+   "cost": {
+    "dollars": 21700000000
+   },
+   "requires": [
+    "tool-excavator"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "bucket-wheel-excavator"
+    }
+   ]
+  },
+  {
+   "id": "tool-gravity-well",
+   "name": "Gravity Well",
+   "description": "Bends space a little. Sand falls in.",
+   "track": "tool",
+   "tier": 14,
+   "cost": {
+    "dollars": 180800000000
+   },
+   "requires": [
+    "tool-bucket-wheel-excavator"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "gravity-well"
+    }
+   ]
+  },
+  {
+   "id": "gloves-bare-hands",
+   "name": "Bare Hands",
+   "description": "Soft, for now.",
+   "track": "gloves",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "bare-hands"
+    }
+   ]
+  },
+  {
+   "id": "gloves-work-gloves",
+   "name": "Work Gloves",
+   "description": "No more blisters.",
+   "track": "gloves",
+   "tier": 1,
+   "cost": {
+    "dollars": 65
+   },
+   "requires": [
+    "gloves-bare-hands"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "work-gloves"
+    }
+   ]
+  },
+  {
+   "id": "gloves-leather-gloves",
+   "name": "Leather Gloves",
+   "description": "Supple and tough.",
+   "track": "gloves",
+   "tier": 2,
+   "cost": {
+    "dollars": 1770
+   },
+   "requires": [
+    "gloves-work-gloves"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "leather-gloves"
+    }
+   ]
+  },
+  {
+   "id": "gloves-grip-gloves",
+   "name": "Grip Gloves",
+   "description": "Rubberized palms for speed.",
+   "track": "gloves",
+   "tier": 3,
+   "cost": {
+    "dollars": 50800
+   },
+   "requires": [
+    "gloves-leather-gloves"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "grip-gloves"
+    }
+   ]
+  },
+  {
+   "id": "gloves-power-gloves",
+   "name": "Power Gloves",
+   "description": "Servo-assisted fingers.",
+   "track": "gloves",
+   "tier": 4,
+   "cost": {
+    "dollars": 2040000
+   },
+   "requires": [
+    "gloves-grip-gloves"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "power-gloves"
+    }
+   ]
+  },
+  {
+   "id": "gloves-hydraulic-arms",
+   "name": "Hydraulic Arms",
+   "description": "Pistons for forearms.",
+   "track": "gloves",
+   "tier": 5,
+   "cost": {
+    "dollars": 116000000
+   },
+   "requires": [
+    "gloves-power-gloves"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "hydraulic-arms"
+    }
+   ]
+  },
+  {
+   "id": "gloves-exosuit",
+   "name": "Exosuit",
+   "description": "Full-body power frame.",
+   "track": "gloves",
+   "tier": 6,
+   "cost": {
+    "dollars": 7700000000
+   },
+   "requires": [
+    "gloves-hydraulic-arms"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "exosuit"
+    }
+   ]
+  },
+  {
+   "id": "feet-bare-feet",
+   "name": "Bare Feet",
+   "description": "Hot sand. Ouch.",
+   "track": "feet",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "bare-feet"
+    }
+   ]
+  },
+  {
+   "id": "feet-flip-flops",
+   "name": "Flip-Flops",
+   "description": "Slap, slap, slap.",
+   "track": "feet",
+   "tier": 1,
+   "cost": {
+    "dollars": 44
+   },
+   "requires": [
+    "feet-bare-feet"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "flip-flops"
+    }
+   ]
+  },
+  {
+   "id": "feet-running-shoes",
+   "name": "Running Shoes",
+   "description": "Built for distance.",
+   "track": "feet",
+   "tier": 2,
+   "cost": {
+    "dollars": 472
+   },
+   "requires": [
+    "feet-flip-flops"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "running-shoes"
+    }
+   ]
+  },
+  {
+   "id": "feet-desert-boots",
+   "name": "Desert Boots",
+   "description": "The sand stays out.",
+   "track": "feet",
+   "tier": 3,
+   "cost": {
+    "dollars": 6350
+   },
+   "requires": [
+    "feet-running-shoes"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "desert-boots"
+    }
+   ]
+  },
+  {
+   "id": "feet-sand-skis",
+   "name": "Sand Skis",
+   "description": "Glide over the dunes.",
+   "track": "feet",
+   "tier": 4,
+   "cost": {
+    "dollars": 108800
+   },
+   "requires": [
+    "feet-desert-boots"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "sand-skis"
+    }
+   ]
+  },
+  {
+   "id": "feet-camel",
+   "name": "Camel",
+   "description": "Loyal, fast, opinionated.",
+   "track": "feet",
+   "tier": 5,
+   "cost": {
+    "dollars": 2175000
+   },
+   "requires": [
+    "feet-sand-skis"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "camel"
+    }
+   ]
+  },
+  {
+   "id": "feet-dune-buggy",
+   "name": "Dune Buggy",
+   "description": "Open-air sand machine.",
+   "track": "feet",
+   "tier": 6,
+   "cost": {
+    "dollars": 61600000
+   },
+   "requires": [
+    "feet-camel"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "dune-buggy"
+    }
+   ]
+  },
+  {
+   "id": "feet-sand-rail",
+   "name": "Sand Rail",
+   "description": "Long-travel suspension, big grin.",
+   "track": "feet",
+   "tier": 7,
+   "cost": {
+    "dollars": 1630000000
+   },
+   "requires": [
+    "feet-dune-buggy"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "sand-rail"
+    }
+   ]
+  },
+  {
+   "id": "feet-hoverboard",
+   "name": "Hoverboard",
+   "description": "Who needs friction?",
+   "track": "feet",
+   "tier": 8,
+   "cost": {
+    "dollars": 51600000000
+   },
+   "requires": [
+    "feet-sand-rail"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "hoverboard"
+    }
+   ]
+  },
+  {
+   "id": "sight-squinting",
+   "name": "Squinting",
+   "description": "You will spot a glint if it is close.",
+   "track": "sight",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "squinting"
+    }
+   ]
+  },
+  {
+   "id": "sight-sunglasses",
+   "name": "Sunglasses",
+   "description": "Cut the glare, see farther.",
+   "track": "sight",
+   "tier": 1,
+   "cost": {
+    "dollars": 272
+   },
+   "requires": [
+    "sight-squinting"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "sunglasses"
+    }
+   ]
+  },
+  {
+   "id": "sight-metal-detector",
+   "name": "Metal Detector",
+   "description": "Beeps near treasure and marks finds on your map.",
+   "track": "sight",
+   "tier": 2,
+   "cost": {
+    "dollars": 9440
+   },
+   "requires": [
+    "sight-sunglasses"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "metal-detector"
+    }
+   ]
+  },
+  {
+   "id": "sight-pro-detector",
+   "name": "Pro Detector",
+   "description": "Longer range, louder beeps.",
+   "track": "sight",
+   "tier": 3,
+   "cost": {
+    "dollars": 1270000
+   },
+   "requires": [
+    "sight-metal-detector"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "pro-detector"
+    }
+   ]
+  },
+  {
+   "id": "sight-ground-radar",
+   "name": "Ground Radar",
+   "description": "Sees deep and wide.",
+   "track": "sight",
+   "tier": 4,
+   "cost": {
+    "dollars": 136000000
+   },
+   "requires": [
+    "sight-pro-detector"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "ground-radar"
+    }
+   ]
+  },
+  {
+   "id": "sight-satellite-survey",
+   "name": "Satellite Survey",
+   "description": "Every treasure in the desert, on your map.",
+   "track": "sight",
+   "tier": 5,
+   "cost": {
+    "dollars": 29000000000
+   },
+   "requires": [
+    "sight-ground-radar"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "satellite-survey"
+    }
+   ]
+  },
+  {
+   "id": "field-journal",
+   "name": "Field Journal",
+   "track": "archaeology",
+   "description": "A notebook, a pencil and a habit of writing things down. Known dig sites appear on your map.",
+   "cost": {
+    "dollars": 30
+   },
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "map-sites",
+     "label": "Dig sites appear on the map"
+    }
+   ],
+   "requires": []
+  },
+  {
+   "id": "epigraphy",
+   "name": "Epigraphy",
+   "track": "archaeology",
+   "description": "Learn to copy and compare carved signs. Lets you read inscriptions on the ruins.",
+   "requires": [
+    "field-journal"
+   ],
+   "cost": {
+    "dollars": 2500
+   },
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "can-read",
+     "label": "Read inscriptions"
+    }
+   ]
+  },
+  {
+   "id": "glass-analysis",
+   "name": "Glass Analysis",
+   "track": "archaeology",
+   "description": "Grade glass by color, bubbles and age. Old glass tells you who made it; your own sells for more.",
+   "requires": [
+    "epigraphy"
+   ],
+   "cost": {
+    "dollars": 60000
+   },
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "sellPrice",
+     "value": 1.1
+    }
+   ]
+  },
+  {
+   "id": "stratigraphy",
+   "name": "Stratigraphy",
+   "track": "archaeology",
+   "description": "Read the layers. The old roads show up on your map, and your digging follows the grain of the sand.",
+   "requires": [
+    "glass-analysis"
+   ],
+   "cost": {
+    "dollars": 1200000
+   },
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "map-roads",
+     "label": "Ancient roads appear on the map"
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "extractionRadius",
+     "value": 1.15
+    }
+   ]
+  },
+  {
+   "id": "sandwright-numerals",
+   "name": "Sandwright Numerals",
+   "track": "archaeology",
+   "description": "The three tablets together are a counting table. Their numbers are written in fives.",
+   "locked": true,
+   "cost": {
+    "dollars": 10000
+   },
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "numerals",
+     "label": "Read Sandwright numbers"
+    }
+   ],
+   "requires": []
+  },
+  {
+   "id": "sun-lens-kiln",
+   "name": "Sun-Lens Kiln",
+   "track": "archaeology",
+   "description": "Mount the Great Lens over your kiln. The glass comes out gold-tinted and sells for almost twice as much.",
+   "locked": true,
+   "exclusiveGroup": "great-lens",
+   "cost": {
+    "dollars": 4000000000.0
+   },
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "smelt-sunglass"
+    }
+   ],
+   "requires": []
+  },
+  {
+   "id": "lens-array-drones",
+   "name": "Lens-Array Drones",
+   "track": "archaeology",
+   "description": "Cut the Great Lens into a hundred eyes and give them to your machines. Four free dredge drones; every machine moves twice as fast.",
+   "locked": true,
+   "exclusiveGroup": "great-lens",
+   "cost": {
+    "dollars": 4000000000.0
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "dredge-drone",
+     "count": 4
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentSpeed",
+     "value": 2
+    }
+   ],
+   "requires": []
+  },
+  {
+   "id": "hire-digger",
+   "name": "Hire a Digger",
+   "track": "industry",
+   "description": "A local digger with a spade and a wheelbarrow. Hauls sand to your kiln on their own.",
+   "conditions": {
+    "tech": "tool-spade"
+   },
+   "repeatable": true,
+   "maxLevel": 8,
+   "costScale": 1.55,
+   "cost": {
+    "dollars": 2500
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "digger",
+     "count": 1
+    }
+   ],
+   "requires": []
+  },
+  {
+   "id": "glass-contract",
+   "name": "Glass Merchant Contract",
+   "track": "industry",
+   "description": "The stall buys your panes the moment they cool, even while you are out in the dunes.",
+   "requires": [
+    "hire-digger"
+   ],
+   "cost": {
+    "dollars": 15000
+   },
+   "effects": [
+    {
+     "type": "set-facility",
+     "facility": "glass-gear",
+     "prop": "autoSellPeriodic",
+     "value": true,
+     "label": "Panes sell automatically"
+    }
+   ]
+  },
+  {
+   "id": "foreman",
+   "name": "Foreman",
+   "track": "industry",
+   "description": "Somebody to keep the crew moving. Machines and workers move and dig 40% faster.",
+   "requires": [
+    "hire-digger"
+   ],
+   "cost": {
+    "dollars": 120000
+   },
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentSpeed",
+     "value": 1.4
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentRate",
+     "value": 1.4
+    }
+   ]
+  },
+  {
+   "id": "camel-caravan",
+   "name": "Camel Caravan",
+   "track": "industry",
+   "description": "A string of camels with panniers and a driver who never stops singing.",
+   "requires": [
+    "foreman"
+   ],
+   "repeatable": true,
+   "maxLevel": 6,
+   "costScale": 1.6,
+   "cost": {
+    "dollars": 4000000.0
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "caravan",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "water-wells",
+   "name": "Water Wells",
+   "track": "industry",
+   "description": "Wells along the caravan routes. Everyone carries twice as much.",
+   "requires": [
+    "camel-caravan"
+   ],
+   "cost": {
+    "dollars": 40000000.0
+   },
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentCapacity",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "dredge-drone",
+   "name": "Dredge Drone",
+   "track": "industry",
+   "description": "A flying vacuum that hovers over the dunes and empties itself into the kiln.",
+   "requires": [
+    "water-wells"
+   ],
+   "conditions": {
+    "tech": "tool-shop-vac"
+   },
+   "repeatable": true,
+   "maxLevel": 10,
+   "costScale": 1.6,
+   "cost": {
+    "dollars": 600000000.0
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "dredge-drone",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "swarm-control",
+   "name": "Swarm Control",
+   "track": "industry",
+   "description": "One mind for the whole fleet. Machines dig three times as much per scoop.",
+   "requires": [
+    "dredge-drone"
+   ],
+   "cost": {
+    "dollars": 30000000000.0
+   },
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentYield",
+     "value": 3
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentSpeed",
+     "value": 1.5
+    }
+   ]
+  }
+ ],
+ "equipment": [
+  {
+   "id": "tiny-pockets",
+   "name": "Tiny Pockets",
+   "slot": "carry",
+   "tier": 0,
+   "description": "Barely room for a pebble.",
+   "stats": {
+    "capacity": 10
+   }
+  },
+  {
+   "id": "deep-pockets",
+   "name": "Deep Pockets",
+   "slot": "carry",
+   "tier": 1,
+   "description": "Sewn extra deep by a patient tailor.",
+   "stats": {
+    "capacity": 40
+   }
+  },
+  {
+   "id": "cargo-pants",
+   "name": "Cargo Pants",
+   "slot": "carry",
+   "tier": 2,
+   "description": "Six pockets. Questionable fashion.",
+   "stats": {
+    "capacity": 160
+   }
+  },
+  {
+   "id": "fanny-pack",
+   "name": "Fanny Pack",
+   "slot": "carry",
+   "tier": 3,
+   "description": "Bold. Practical. Sandy.",
+   "stats": {
+    "capacity": 700
+   }
+  },
+  {
+   "id": "burlap-sack",
+   "name": "Burlap Sack",
+   "slot": "carry",
+   "tier": 4,
+   "description": "Scratchy, roomy, timeless.",
+   "stats": {
+    "capacity": 3000
+   }
+  },
+  {
+   "id": "hiking-backpack",
+   "name": "Hiking Backpack",
+   "slot": "carry",
+   "tier": 5,
+   "description": "Forty liters of pure ambition.",
+   "stats": {
+    "capacity": 12000
+   }
+  },
+  {
+   "id": "wheelbarrow",
+   "name": "Wheelbarrow",
+   "slot": "carry",
+   "tier": 6,
+   "description": "One wheel, endless possibilities.",
+   "stats": {
+    "capacity": 60000
+   }
+  },
+  {
+   "id": "big-wheelbarrow",
+   "name": "Big Wheelbarrow",
+   "slot": "carry",
+   "tier": 7,
+   "description": "Two wheels. Living large.",
+   "stats": {
+    "capacity": 250000
+   }
+  },
+  {
+   "id": "mine-cart",
+   "name": "Mine Cart",
+   "slot": "carry",
+   "tier": 8,
+   "description": "Rails not included. Works anyway.",
+   "stats": {
+    "capacity": 1200000.0
+   }
+  },
+  {
+   "id": "vacuum-bag",
+   "name": "Vacuum Bag",
+   "slot": "carry",
+   "tier": 9,
+   "description": "Clips onto your vacuum.",
+   "stats": {
+    "capacity": 6000000.0
+   }
+  },
+  {
+   "id": "bigger-vacuum-bag",
+   "name": "Bigger Vacuum Bag",
+   "slot": "carry",
+   "tier": 10,
+   "description": "Double-stitched, extra puffy.",
+   "stats": {
+    "capacity": 30000000.0
+   }
+  },
+  {
+   "id": "industrial-vacuum-bag",
+   "name": "Industrial Vacuum Bag",
+   "slot": "carry",
+   "tier": 11,
+   "description": "Could swallow a whole dune.",
+   "stats": {
+    "capacity": 150000000.0
+   }
+  },
+  {
+   "id": "dump-truck",
+   "name": "Dump Truck",
+   "slot": "carry",
+   "tier": 12,
+   "description": "Beep. Beep. Beep.",
+   "stats": {
+    "capacity": 800000000.0
+   }
+  },
+  {
+   "id": "mining-haul-truck",
+   "name": "Mining Haul Truck",
+   "slot": "carry",
+   "tier": 13,
+   "description": "Tires taller than a house.",
+   "stats": {
+    "capacity": 4000000000.0
+   }
+  },
+  {
+   "id": "cargo-zeppelin",
+   "name": "Cargo Zeppelin",
+   "slot": "carry",
+   "tier": 14,
+   "description": "Floats over the dunes, full of sand.",
+   "stats": {
+    "capacity": 20000000000.0
+   }
+  },
+  {
+   "id": "pocket-dimension",
+   "name": "Pocket Dimension",
+   "slot": "carry",
+   "tier": 15,
+   "description": "Much bigger on the inside.",
+   "stats": {
+    "capacity": 100000000000.0
+   }
+  },
+  {
+   "id": "fingertips",
+   "name": "Fingertips",
+   "slot": "tool",
+   "tier": 0,
+   "description": "One grain at a time. Humble beginnings.",
+   "stats": {
+    "extractionAmount": 1,
+    "extractionInterval": 0.3,
+    "extractionRadius": 0.55,
+    "reach": 3.7875,
+    "excavationPower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 0,
+    "sound": "dig-hand",
+    "particleScale": 0.035,
+    "particleCount": 4
+   }
+  },
+  {
+   "id": "pinch",
+   "name": "Pinch",
+   "slot": "tool",
+   "tier": 1,
+   "description": "Thumb and finger, three grains strong.",
+   "stats": {
+    "extractionAmount": 3,
+    "extractionInterval": 0.3,
+    "extractionRadius": 0.6,
+    "reach": 3.85,
+    "excavationPower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 1,
+    "sound": "dig-hand",
+    "particleScale": 0.035,
+    "particleCount": 6
+   }
+  },
+  {
+   "id": "cupped-hand",
+   "name": "Cupped Hand",
+   "slot": "tool",
+   "tier": 2,
+   "description": "A proper handful.",
+   "stats": {
+    "extractionAmount": 12,
+    "extractionInterval": 0.35,
+    "extractionRadius": 0.7,
+    "reach": 3.975,
+    "excavationPower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 2,
+    "sound": "dig-hand",
+    "particleScale": 0.035,
+    "particleCount": 8
+   }
+  },
+  {
+   "id": "two-hands",
+   "name": "Two Hands",
+   "slot": "tool",
+   "tier": 3,
+   "description": "Both hands, working together.",
+   "stats": {
+    "extractionAmount": 45,
+    "extractionInterval": 0.4,
+    "extractionRadius": 0.8,
+    "reach": 4.1,
+    "excavationPower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 3,
+    "sound": "dig-hand",
+    "particleScale": 0.035,
+    "particleCount": 10
+   }
+  },
+  {
+   "id": "spade",
+   "name": "Spade",
+   "slot": "tool",
+   "tier": 4,
+   "description": "A garden spade. Now we are digging.",
+   "stats": {
+    "extractionAmount": 180,
+    "extractionInterval": 0.45,
+    "extractionRadius": 1.0,
+    "reach": 4.35,
+    "excavationPower": 2
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 4,
+    "sound": "dig-tool",
+    "particleScale": 0.07,
+    "particleCount": 14
+   }
+  },
+  {
+   "id": "big-spade",
+   "name": "Big Spade",
+   "slot": "tool",
+   "tier": 5,
+   "description": "More spade per spade.",
+   "stats": {
+    "extractionAmount": 700,
+    "extractionInterval": 0.45,
+    "extractionRadius": 1.2,
+    "reach": 4.6,
+    "excavationPower": 2
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 5,
+    "sound": "dig-tool",
+    "particleScale": 0.07,
+    "particleCount": 14
+   }
+  },
+  {
+   "id": "shovel",
+   "name": "Shovel",
+   "slot": "tool",
+   "tier": 6,
+   "description": "The real deal.",
+   "stats": {
+    "extractionAmount": 3000,
+    "extractionInterval": 0.5,
+    "extractionRadius": 1.5,
+    "reach": 4.975,
+    "excavationPower": 2
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 6,
+    "sound": "dig-tool",
+    "particleScale": 0.07,
+    "particleCount": 14
+   }
+  },
+  {
+   "id": "big-shovel",
+   "name": "Big Shovel",
+   "slot": "tool",
+   "tier": 7,
+   "description": "Requires a strong back.",
+   "stats": {
+    "extractionAmount": 12000,
+    "extractionInterval": 0.5,
+    "extractionRadius": 1.8,
+    "reach": 5.35,
+    "excavationPower": 2
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 7,
+    "sound": "dig-tool",
+    "particleScale": 0.07,
+    "particleCount": 14
+   }
+  },
+  {
+   "id": "grain-scoop",
+   "name": "Grain Scoop",
+   "slot": "tool",
+   "tier": 8,
+   "description": "Wide aluminum scoop for loose stuff.",
+   "stats": {
+    "extractionAmount": 50000,
+    "extractionInterval": 0.5,
+    "extractionRadius": 2.2,
+    "reach": 5.85,
+    "excavationPower": 3
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 8,
+    "sound": "dig-tool",
+    "particleScale": 0.07,
+    "particleCount": 14
+   }
+  },
+  {
+   "id": "shop-vac",
+   "name": "Shop Vac",
+   "slot": "tool",
+   "tier": 9,
+   "description": "Sucks sand up fast. Very fast.",
+   "stats": {
+    "extractionAmount": 200000,
+    "extractionInterval": 0.25,
+    "extractionRadius": 3,
+    "reach": 6.85,
+    "excavationPower": 3
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 9,
+    "sound": null,
+    "loop": "vac",
+    "loopGain": 0.18,
+    "particles": "suck",
+    "particleScale": 0.12,
+    "particleCount": 22
+   }
+  },
+  {
+   "id": "industrial-vacuum",
+   "name": "Industrial Vacuum",
+   "slot": "tool",
+   "tier": 10,
+   "description": "Jet-engine suction.",
+   "stats": {
+    "extractionAmount": 1000000.0,
+    "extractionInterval": 0.25,
+    "extractionRadius": 4,
+    "reach": 8.1,
+    "excavationPower": 3
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 10,
+    "sound": null,
+    "loop": "vac",
+    "loopGain": 0.28,
+    "particles": "suck",
+    "particleScale": 0.12,
+    "particleCount": 22
+   }
+  },
+  {
+   "id": "backhoe",
+   "name": "Backhoe",
+   "slot": "tool",
+   "tier": 11,
+   "description": "Hydraulic arm, bucket full of teeth.",
+   "stats": {
+    "extractionAmount": 8000000.0,
+    "extractionInterval": 0.6,
+    "extractionRadius": 5,
+    "reach": 9.35,
+    "excavationPower": 3
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 11,
+    "sound": "dig-machine",
+    "loop": "engine",
+    "loopGain": 0.1,
+    "particleScale": 0.36,
+    "particleCount": 22
+   }
+  },
+  {
+   "id": "excavator",
+   "name": "Excavator",
+   "slot": "tool",
+   "tier": 12,
+   "description": "Moves dunes before lunch.",
+   "stats": {
+    "extractionAmount": 50000000.0,
+    "extractionInterval": 0.6,
+    "extractionRadius": 7,
+    "reach": 11.85,
+    "excavationPower": 4
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 12,
+    "sound": "dig-machine",
+    "loop": "engine",
+    "loopGain": 0.1,
+    "particleScale": 0.36,
+    "particleCount": 22
+   }
+  },
+  {
+   "id": "bucket-wheel-excavator",
+   "name": "Bucket-Wheel Excavator",
+   "slot": "tool",
+   "tier": 13,
+   "description": "A spinning wheel of buckets the size of a building.",
+   "stats": {
+    "extractionAmount": 300000000.0,
+    "extractionInterval": 0.5,
+    "extractionRadius": 11,
+    "reach": 16.85,
+    "excavationPower": 4
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 13,
+    "sound": "dig-machine",
+    "loop": "engine",
+    "loopGain": 0.1,
+    "particleScale": 0.36,
+    "particleCount": 22
+   }
+  },
+  {
+   "id": "gravity-well",
+   "name": "Gravity Well",
+   "slot": "tool",
+   "tier": 14,
+   "description": "Bends space a little. Sand falls in.",
+   "stats": {
+    "extractionAmount": 2500000000.0,
+    "extractionInterval": 0.5,
+    "extractionRadius": 18,
+    "reach": 25.6,
+    "excavationPower": 4
+   },
+   "visual": {
+    "viewmodel": "vm-tool",
+    "tool": 14,
+    "sound": null,
+    "loop": "hum",
+    "loopGain": 0.06,
+    "particleScale": 0.36,
+    "particleCount": 22
+   }
+  },
+  {
+   "id": "bare-hands",
+   "name": "Bare Hands",
+   "slot": "gloves",
+   "tier": 0,
+   "description": "Soft, for now.",
+   "stats": {
+    "extractionSpeed": 1
+   },
+   "visual": {
+    "color": [
+     0.85,
+     0.63,
+     0.47
+    ]
+   }
+  },
+  {
+   "id": "work-gloves",
+   "name": "Work Gloves",
+   "slot": "gloves",
+   "tier": 1,
+   "description": "No more blisters.",
+   "stats": {
+    "extractionSpeed": 1.3
+   },
+   "visual": {
+    "color": [
+     0.86,
+     0.72,
+     0.42
+    ]
+   }
+  },
+  {
+   "id": "leather-gloves",
+   "name": "Leather Gloves",
+   "slot": "gloves",
+   "tier": 2,
+   "description": "Supple and tough.",
+   "stats": {
+    "extractionSpeed": 1.7
+   },
+   "visual": {
+    "color": [
+     0.45,
+     0.27,
+     0.14
+    ]
+   }
+  },
+  {
+   "id": "grip-gloves",
+   "name": "Grip Gloves",
+   "slot": "gloves",
+   "tier": 3,
+   "description": "Rubberized palms for speed.",
+   "stats": {
+    "extractionSpeed": 2.2
+   },
+   "visual": {
+    "color": [
+     0.18,
+     0.18,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "power-gloves",
+   "name": "Power Gloves",
+   "slot": "gloves",
+   "tier": 4,
+   "description": "Servo-assisted fingers.",
+   "stats": {
+    "extractionSpeed": 3
+   },
+   "visual": {
+    "color": [
+     0.8,
+     0.16,
+     0.12
+    ]
+   }
+  },
+  {
+   "id": "hydraulic-arms",
+   "name": "Hydraulic Arms",
+   "slot": "gloves",
+   "tier": 5,
+   "description": "Pistons for forearms.",
+   "stats": {
+    "extractionSpeed": 4
+   },
+   "visual": {
+    "color": [
+     0.55,
+     0.58,
+     0.62
+    ]
+   }
+  },
+  {
+   "id": "exosuit",
+   "name": "Exosuit",
+   "slot": "gloves",
+   "tier": 6,
+   "description": "Full-body power frame.",
+   "stats": {
+    "extractionSpeed": 5.5
+   },
+   "visual": {
+    "color": [
+     0.9,
+     0.9,
+     0.94
+    ]
+   }
+  },
+  {
+   "id": "bare-feet",
+   "name": "Bare Feet",
+   "slot": "feet",
+   "tier": 0,
+   "description": "Hot sand. Ouch.",
+   "stats": {
+    "movementSpeed": 6,
+    "eyeHeight": 1.65,
+    "hover": 0,
+    "vehicle": 0
+   },
+   "visual": {
+    "ride": null,
+    "footsteps": true,
+    "bob": 0.045
+   }
+  },
+  {
+   "id": "flip-flops",
+   "name": "Flip-Flops",
+   "slot": "feet",
+   "tier": 1,
+   "description": "Slap, slap, slap.",
+   "stats": {
+    "movementSpeed": 7,
+    "eyeHeight": 1.65,
+    "hover": 0,
+    "vehicle": 0
+   },
+   "visual": {
+    "ride": null,
+    "footsteps": true,
+    "bob": 0.045
+   }
+  },
+  {
+   "id": "running-shoes",
+   "name": "Running Shoes",
+   "slot": "feet",
+   "tier": 2,
+   "description": "Built for distance.",
+   "stats": {
+    "movementSpeed": 8.5,
+    "eyeHeight": 1.65,
+    "hover": 0,
+    "vehicle": 0
+   },
+   "visual": {
+    "ride": null,
+    "footsteps": true,
+    "bob": 0.045
+   }
+  },
+  {
+   "id": "desert-boots",
+   "name": "Desert Boots",
+   "slot": "feet",
+   "tier": 3,
+   "description": "The sand stays out.",
+   "stats": {
+    "movementSpeed": 10,
+    "eyeHeight": 1.65,
+    "hover": 0,
+    "vehicle": 0
+   },
+   "visual": {
+    "ride": null,
+    "footsteps": true,
+    "bob": 0.045
+   }
+  },
+  {
+   "id": "sand-skis",
+   "name": "Sand Skis",
+   "slot": "feet",
+   "tier": 4,
+   "description": "Glide over the dunes.",
+   "stats": {
+    "movementSpeed": 12,
+    "eyeHeight": 1.7,
+    "hover": 0,
+    "vehicle": 1
+   },
+   "visual": {
+    "ride": "ride-sand-skis",
+    "footsteps": false,
+    "bob": 0
+   }
+  },
+  {
+   "id": "camel",
+   "name": "Camel",
+   "slot": "feet",
+   "tier": 5,
+   "description": "Loyal, fast, opinionated.",
+   "stats": {
+    "movementSpeed": 15,
+    "eyeHeight": 2.9,
+    "hover": 0,
+    "vehicle": 1
+   },
+   "visual": {
+    "ride": "ride-camel",
+    "footsteps": false,
+    "bob": 0.09
+   }
+  },
+  {
+   "id": "dune-buggy",
+   "name": "Dune Buggy",
+   "slot": "feet",
+   "tier": 6,
+   "description": "Open-air sand machine.",
+   "stats": {
+    "movementSpeed": 20,
+    "eyeHeight": 1.6,
+    "hover": 0,
+    "vehicle": 1
+   },
+   "visual": {
+    "ride": "ride-dune-buggy",
+    "loop": "engine",
+    "footsteps": false,
+    "bob": 0
+   }
+  },
+  {
+   "id": "sand-rail",
+   "name": "Sand Rail",
+   "slot": "feet",
+   "tier": 7,
+   "description": "Long-travel suspension, big grin.",
+   "stats": {
+    "movementSpeed": 27,
+    "eyeHeight": 1.65,
+    "hover": 0,
+    "vehicle": 1
+   },
+   "visual": {
+    "ride": "ride-sand-rail",
+    "loop": "engine",
+    "footsteps": false,
+    "bob": 0
+   }
+  },
+  {
+   "id": "hoverboard",
+   "name": "Hoverboard",
+   "slot": "feet",
+   "tier": 8,
+   "description": "Who needs friction?",
+   "stats": {
+    "movementSpeed": 36,
+    "eyeHeight": 2.1,
+    "hover": 0.15,
+    "vehicle": 1
+   },
+   "visual": {
+    "ride": "ride-hoverboard",
+    "loop": "hum",
+    "footsteps": false,
+    "bob": 0
+   }
+  },
+  {
+   "id": "squinting",
+   "name": "Squinting",
+   "slot": "sight",
+   "tier": 0,
+   "description": "You will spot a glint if it is close.",
+   "stats": {
+    "scanRange": 16,
+    "collectibleSlots": 10,
+    "detector": 0,
+    "mapFinds": 0
+   }
+  },
+  {
+   "id": "sunglasses",
+   "name": "Sunglasses",
+   "slot": "sight",
+   "tier": 1,
+   "description": "Cut the glare, see farther.",
+   "stats": {
+    "scanRange": 28,
+    "collectibleSlots": 12,
+    "detector": 0,
+    "mapFinds": 0
+   }
+  },
+  {
+   "id": "metal-detector",
+   "name": "Metal Detector",
+   "slot": "sight",
+   "tier": 2,
+   "description": "Beeps near treasure and marks finds on your map.",
+   "stats": {
+    "scanRange": 50,
+    "collectibleSlots": 14,
+    "detector": 1,
+    "mapFinds": 1
+   }
+  },
+  {
+   "id": "pro-detector",
+   "name": "Pro Detector",
+   "slot": "sight",
+   "tier": 3,
+   "description": "Longer range, louder beeps.",
+   "stats": {
+    "scanRange": 90,
+    "collectibleSlots": 16,
+    "detector": 2,
+    "mapFinds": 1
+   }
+  },
+  {
+   "id": "ground-radar",
+   "name": "Ground Radar",
+   "slot": "sight",
+   "tier": 4,
+   "description": "Sees deep and wide.",
+   "stats": {
+    "scanRange": 160,
+    "collectibleSlots": 18,
+    "detector": 2,
+    "mapFinds": 1
+   }
+  },
+  {
+   "id": "satellite-survey",
+   "name": "Satellite Survey",
+   "slot": "sight",
+   "tier": 5,
+   "description": "Every treasure in the desert, on your map.",
+   "stats": {
+    "scanRange": 999,
+    "collectibleSlots": 20,
+    "detector": 2,
+    "mapFinds": 1
+   }
+  }
+ ]
+}

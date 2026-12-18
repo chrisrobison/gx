@@ -1,0 +1,189 @@
+[
+ {
+  "id": "aluminum-scrap",
+  "name": "Aluminum scrap",
+  "description": "Panels, brackets and skins. Light and plentiful.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 0.6,
+  "category": "raw",
+  "sellable": true
+ },
+ {
+  "id": "steel-scrap",
+  "name": "Steel scrap",
+  "description": "Bolts, frames and tank walls.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 0.35,
+  "category": "raw",
+  "sellable": true
+ },
+ {
+  "id": "copper-wiring",
+  "name": "Copper wiring",
+  "description": "Harnesses and cable looms.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 1.8,
+  "category": "raw",
+  "sellable": true
+ },
+ {
+  "id": "electronic-scrap",
+  "name": "Electronic scrap",
+  "description": "Boards, boxes and sensors, mostly dead.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 3.5,
+  "category": "raw",
+  "sellable": true
+ },
+ {
+  "id": "solar-cells",
+  "name": "Solar cells",
+  "description": "Cracked photovoltaic panels.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 5,
+  "category": "raw",
+  "sellable": true
+ },
+ {
+  "id": "propellant",
+  "name": "Propellant",
+  "description": "Residual fuel drained from old stages. Shuttles and tugs burn it.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 2.5,
+  "category": "raw",
+  "sellable": true
+ },
+ {
+  "id": "intact-equipment",
+  "name": "Intact equipment",
+  "description": "A working instrument somebody lost. Collectors pay well.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 60,
+  "category": "raw",
+  "sellable": true
+ },
+ {
+  "id": "unknown-alloy",
+  "name": "Unknown alloy",
+  "description": "Dense, dark, slightly warm. Not in any database.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 0,
+  "category": "anomalous",
+  "sellable": false
+ },
+ {
+  "id": "ancient-fragment",
+  "name": "Ancient fragment",
+  "description": "A piece of a folded lattice. Nobody can sell this to you, and nobody would buy it.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 0,
+  "category": "anomalous",
+  "sellable": false
+ },
+ {
+  "id": "aluminum",
+  "name": "Aluminum",
+  "description": "Clean, sorted aluminum ingots.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 2.5,
+  "category": "processed",
+  "sellable": true
+ },
+ {
+  "id": "steel",
+  "name": "Steel",
+  "description": "Sorted, compacted steel.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 1.4,
+  "category": "processed",
+  "sellable": true
+ },
+ {
+  "id": "copper",
+  "name": "Copper",
+  "description": "Stripped and melted copper.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 7,
+  "category": "processed",
+  "sellable": true
+ },
+ {
+  "id": "rare-metals",
+  "name": "Rare metals",
+  "description": "Gold, palladium, tantalum and friends.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 160,
+  "category": "processed",
+  "sellable": true
+ },
+ {
+  "id": "silicon",
+  "name": "Silicon",
+  "description": "Reclaimed solar-grade silicon.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 14,
+  "category": "processed",
+  "sellable": true
+ },
+ {
+  "id": "components",
+  "name": "Components",
+  "description": "Space-rated parts made from reclaimed metal.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 320,
+  "category": "product",
+  "sellable": true
+ },
+ {
+  "id": "power-cell",
+  "name": "Power cell",
+  "description": "A dense energy cell. Strong enough to wake something.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 0,
+  "category": "product",
+  "sellable": false
+ },
+ {
+  "id": "waste",
+  "name": "Waste",
+  "description": "Unusable slag. Worth almost nothing.",
+  "unit": "kg",
+  "mass": 1,
+  "volume": 1,
+  "value": 0.02,
+  "category": "processed",
+  "sellable": true
+ }
+]

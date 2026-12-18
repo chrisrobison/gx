@@ -1,0 +1,200 @@
+{
+ "agents": [
+  {
+   "id": "hired-prospector",
+   "name": "Hired prospector",
+   "description": "Test-pans unsurveyed ground and logs it on your map.",
+   "home": "map-table",
+   "movement": "ground",
+   "speed": 3.4,
+   "capacity": 1,
+   "behavior": "survey",
+   "survey": {
+    "accuracy": 0.45,
+    "radius": 0,
+    "depth": 0.6,
+    "time": 6,
+    "range": 220
+   },
+   "asset": "agent-prospector"
+  },
+  {
+   "id": "hired-miner",
+   "name": "Hired miner",
+   "description": "Digs placer gravel and carries it to the wash station.",
+   "home": "wash-station",
+   "movement": "ground",
+   "speed": 4,
+   "capacityMass": 80,
+   "extraction": {
+    "amount": 8,
+    "interval": 0.8,
+    "radius": 0.8
+   },
+   "capabilities": {
+    "digPower": 2
+   },
+   "resources": [
+    "river-sand",
+    "gravel-low",
+    "gravel-medium",
+    "gravel-high",
+    "black-sand",
+    "clay"
+   ],
+   "overburden": [
+    "topsoil"
+   ],
+   "range": 260,
+   "asset": "agent-miner"
+  },
+  {
+   "id": "pack-mule",
+   "name": "Mule team",
+   "description": "A muleskinner digs, the mule carries 400 kg.",
+   "home": "wash-station",
+   "movement": "ground",
+   "speed": 3.6,
+   "capacityMass": 400,
+   "extraction": {
+    "amount": 14,
+    "interval": 0.8,
+    "radius": 1
+   },
+   "capabilities": {
+    "digPower": 2
+   },
+   "resources": [
+    "river-sand",
+    "gravel-low",
+    "gravel-medium",
+    "gravel-high",
+    "black-sand",
+    "clay"
+   ],
+   "overburden": [
+    "topsoil"
+   ],
+   "range": 320,
+   "asset": "agent-mule"
+  },
+  {
+   "id": "dredge",
+   "name": "Automated dredge",
+   "description": "Works the river bed only.",
+   "home": "wash-station",
+   "movement": "ground",
+   "speed": 5,
+   "capacityMass": 1500,
+   "waterOnly": true,
+   "extraction": {
+    "amount": 80,
+    "interval": 0.6,
+    "radius": 1.6
+   },
+   "capabilities": {
+    "digPower": 3
+   },
+   "resources": [
+    "river-sand",
+    "gravel-low",
+    "gravel-medium",
+    "gravel-high",
+    "black-sand",
+    "clay"
+   ],
+   "range": 360,
+   "targeting": "richest",
+   "asset": "agent-dredge"
+  },
+  {
+   "id": "auto-excavator",
+   "name": "Automated excavator",
+   "description": "Strips overburden and digs placer gravel and clay.",
+   "home": "wash-station",
+   "movement": "ground",
+   "speed": 8,
+   "capacityMass": 4000,
+   "extraction": {
+    "amount": 200,
+    "interval": 0.8,
+    "radius": 2.4
+   },
+   "capabilities": {
+    "digPower": 4,
+    "rockPower": 1
+   },
+   "resources": [
+    "river-sand",
+    "gravel-low",
+    "gravel-medium",
+    "gravel-high",
+    "black-sand",
+    "clay"
+   ],
+   "overburden": [
+    "topsoil",
+    "rock"
+   ],
+   "range": 420,
+   "targeting": "richest",
+   "asset": "agent-excavator"
+  },
+  {
+   "id": "ore-drill",
+   "name": "Autonomous ore drill",
+   "description": "Mines quartz and high-grade ore for the stamp mill.",
+   "home": "ore-bin",
+   "movement": "ground",
+   "speed": 8,
+   "capacityMass": 6000,
+   "extraction": {
+    "amount": 400,
+    "interval": 0.8,
+    "radius": 2.4
+   },
+   "capabilities": {
+    "digPower": 4,
+    "rockPower": 2
+   },
+   "resources": [
+    "quartz-ore",
+    "high-grade-ore"
+   ],
+   "overburden": [
+    "topsoil",
+    "rock",
+    "river-sand",
+    "gravel-low",
+    "clay"
+   ],
+   "range": 460,
+   "targeting": "richest",
+   "asset": "agent-drill"
+  },
+  {
+   "id": "survey-drone",
+   "name": "Survey drone",
+   "description": "Maps unsurveyed ground with radar from the air.",
+   "home": "map-table",
+   "movement": "air",
+   "cruise": 9,
+   "speed": 14,
+   "capacity": 1,
+   "behavior": "survey",
+   "survey": {
+    "accuracy": 0.18,
+    "radius": 4,
+    "depth": 5,
+    "time": 2.5,
+    "range": 600
+   },
+   "energy": {
+    "capacity": 240,
+    "drain": 1,
+    "recharge": 12
+   },
+   "asset": "agent-survey-drone"
+  }
+ ]
+}

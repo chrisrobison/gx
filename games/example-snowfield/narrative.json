@@ -1,0 +1,36 @@
+{
+ "entries": [
+  {
+   "id": "hump",
+   "title": "Something under the snow",
+   "category": "landmark",
+   "text": "The drift was hiding a long, curved shape, taller than the press."
+  },
+  {
+   "id": "tusks",
+   "title": "Tusks",
+   "category": "clue",
+   "text": "Two great curved tusks, and a coat of coarse red hair under the frost."
+  },
+  {
+   "id": "mammoth",
+   "title": "A mammoth",
+   "category": "record",
+   "text": "It is a woolly mammoth, frozen standing up. The snow here has not melted for a very long time."
+  }
+ ],
+ "mysteries": [
+  {
+   "id": "the-hump",
+   "title": "What is under the drift?",
+   "question": "Something big is buried out here.",
+   "clues": [
+    "hump",
+    "tusks"
+   ],
+   "resolvedWhen": {
+    "entry": "mammoth"
+   }
+  }
+ ]
+}

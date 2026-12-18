@@ -1,0 +1,432 @@
+{
+ "entries": [
+  {
+   "id": "seal-found",
+   "title": "A clay seal",
+   "category": "artifact",
+   "glyph": "five-dots",
+   "text": "Pressed into the clay: five dots in a ring, with a line drawn through the middle. It was buried shallow, as if someone dropped it on the way somewhere."
+  },
+  {
+   "id": "obelisk-uncovered",
+   "title": "The Sunken Obelisk",
+   "category": "landmark",
+   "glyph": "five-dots",
+   "text": "A needle of pale stone, taller than the kiln chimney, finally clear of its dune. Every face is covered in rows of carved dots."
+  },
+  {
+   "id": "obelisk-inscription",
+   "title": "Rows of dots",
+   "category": "clue",
+   "glyph": "five-dots",
+   "text": "Each row on the obelisk is built from the same dot-rings as the seal: one ring, two rings, five rings, a ring of rings. It is counting something. A great deal of something."
+  },
+  {
+   "id": "obelisk-translated",
+   "title": "The counting stone",
+   "category": "record",
+   "glyph": "five-dots",
+   "text": "Compared sign by sign, the obelisk reads like a ledger. \"Five grains to the pane. Five panes to the window. Five windows to the house.\" It goes on for a long way. At the bottom, an arrow points south, toward a carved face."
+  },
+  {
+   "id": "colonnade-uncovered",
+   "title": "The Buried Colonnade",
+   "category": "landmark",
+   "glyph": "pane",
+   "text": "Ten columns in a ring around an empty floor. Glass shards everywhere, pale green, exactly as thick as the panes your kiln makes."
+  },
+  {
+   "id": "colonnade-mural",
+   "title": "The mural",
+   "category": "clue",
+   "glyph": "wave",
+   "text": "Painted plaster on the inner wall: a blue band with boats on it, and people carrying flat, bright squares from the boats into a ring of columns. Above the river, a sun with five rays."
+  },
+  {
+   "id": "mural-translated",
+   "title": "The Hall of Panes",
+   "category": "record",
+   "glyph": "pane",
+   "text": "This was a glass market. The blue band was a river, and the boats came from the south-west, from a place the painter drew as a ship-shaped hill."
+  },
+  {
+   "id": "giant-uncovered",
+   "title": "The Stone Giant",
+   "category": "landmark",
+   "glyph": "eye",
+   "text": "A head the size of a house, eyes closed, wearing a striped headdress. Its chin rests on the bedrock as if it fell asleep in the sand."
+  },
+  {
+   "id": "giant-chamber",
+   "title": "The giant\u2019s chamber",
+   "category": "clue",
+   "glyph": "lens",
+   "text": "A passage behind the giant\u2019s ear opens into a small room. Five dots are carved above a niche shaped like a lens. Under a skin of sand in the niche, something glints."
+  },
+  {
+   "id": "giant-translated",
+   "title": "The Keeper",
+   "category": "record",
+   "glyph": "eye",
+   "text": "The giant is not a king. Its name is written with the same sign as \u2018kiln\u2019. It kept the key to the lens, and its eyes are closed because it was never meant to watch what came after."
+  },
+  {
+   "id": "ship-uncovered",
+   "title": "The Desert Ship",
+   "category": "landmark",
+   "glyph": "wave",
+   "text": "The ribs of a hull longer than the stall and kiln together, resting on clay that was once a riverbank. There is no water within a day\u2019s walk."
+  },
+  {
+   "id": "ship-log",
+   "title": "Cargo marks",
+   "category": "clue",
+   "glyph": "five-dots",
+   "text": "Tallies scratched along the gunwale: dot-rings, hundreds of them, each beside a small square. A cargo of panes, counted in fives."
+  },
+  {
+   "id": "ship-log-translated",
+   "title": "The river left",
+   "category": "record",
+   "glyph": "wave",
+   "text": "The last tally is short. Beside it the river is drawn as a line, then the same line bent far away, then nothing at all. They sailed one last load, and the river did not come back."
+  },
+  {
+   "id": "pyramid-uncovered",
+   "title": "The Golden Pyramid",
+   "category": "landmark",
+   "glyph": "lens",
+   "text": "The glint you saw from the oasis is gold over glass. Beneath it the pyramid is stepped and steep, with a door that has a lens-shaped socket and no handle."
+  },
+  {
+   "id": "pyramid-door",
+   "title": "The door opens",
+   "category": "clue",
+   "glyph": "lens",
+   "text": "The Lens Key fits the socket. The door swings inward onto a stair that climbs toward a room full of light."
+  },
+  {
+   "id": "great-lens",
+   "title": "The Great Lens",
+   "category": "artifact",
+   "glyph": "lens",
+   "text": "A disc of glass as wide as a camel is long, ground so true it throws a white-hot point onto the stone. It still works. You could use it."
+  },
+  {
+   "id": "pyramid-translated",
+   "title": "Sun to furnace",
+   "category": "record",
+   "glyph": "lens",
+   "text": "The pyramid is an instrument. Its lens gathered sunlight and sent it, mirror to mirror, to a furnace north of the oasis. No wood, no fuel. Only light."
+  },
+  {
+   "id": "tablet-1",
+   "title": "Glass tablet, first piece",
+   "category": "artifact",
+   "glyph": "five-dots",
+   "text": "A slab of greenish glass, snapped along one edge, with dot-rings fused into it in neat columns."
+  },
+  {
+   "id": "tablet-2",
+   "title": "Glass tablet, second piece",
+   "category": "artifact",
+   "glyph": "five-dots",
+   "text": "Another slab of the same green glass. Its broken edge would fit against the first one."
+  },
+  {
+   "id": "tablet-3",
+   "title": "Glass tablet, third piece",
+   "category": "artifact",
+   "glyph": "five-dots",
+   "text": "The last piece of the tablet. The columns of dots run off its edge and continue on the others."
+  },
+  {
+   "id": "tablets-assembled",
+   "title": "Three tablets",
+   "category": "record",
+   "glyph": "five-dots",
+   "text": "Fitted together, the three slabs make one table, counted in fives. With it, every row of dots on every ruin can be read."
+  },
+  {
+   "id": "lens-key-found",
+   "title": "The Lens Key",
+   "category": "artifact",
+   "glyph": "lens",
+   "text": "A thick, palm-sized lens set in a gold ring, with five notches around the rim. It is too small to focus much of anything. It looks made to fit something."
+  },
+  {
+   "id": "numerals-understood",
+   "title": "Five",
+   "category": "revelation",
+   "glyph": "five-dots",
+   "text": "The dots are numbers. A ring is five, a ring of rings is twenty-five, and so on up. The largest number on the obelisk, written in your numbers, is a little over one trillion."
+  },
+  {
+   "id": "the-sandwrights",
+   "title": "The Sandwrights",
+   "category": "revelation",
+   "glyph": "five-dots",
+   "text": "The people who lived here made glass. They counted it, sold it in the Hall of Panes and shipped it down a river that is gone. Their sign for themselves is the seal: five dots in a ring. You have started calling them the Sandwrights."
+  },
+  {
+   "id": "the-river-left",
+   "title": "Why there is a desert",
+   "category": "revelation",
+   "glyph": "wave",
+   "text": "This valley was green. When the river moved, there was no wood for the kilns and no way to ship the glass. The Sandwrights had to decide what to do with a city made of glass."
+  },
+  {
+   "id": "the-lens-explained",
+   "title": "Light instead of fire",
+   "category": "revelation",
+   "glyph": "lens",
+   "text": "With the river gone, they fired their last furnace with sunlight. It burned long enough for one final job."
+  },
+  {
+   "id": "furnace-uncovered",
+   "title": "The Great Furnace",
+   "category": "landmark",
+   "glyph": "furnace",
+   "text": "Five chimneys around one hearth, under the mound north of your own kiln. The hearth is lined with mirrors, and it is cold."
+  },
+  {
+   "id": "furnace-relit",
+   "title": "The furnace burns",
+   "category": "record",
+   "glyph": "furnace",
+   "text": "With light focused into the hearth again, the furnace roars. Smoke rises from all five chimneys, and the mirrors throw firelight across writing on the walls."
+  },
+  {
+   "id": "last-message",
+   "title": "The last message",
+   "category": "record",
+   "glyph": "furnace",
+   "text": "\u201cWe were a city of glass. When the water left we could not keep it, so we did the kind thing: we ground every pane back into sand and gave it to the wind. Whoever you are, you are standing on us. Five grains to the pane.\u201d"
+  },
+  {
+   "id": "the-cycle",
+   "title": "Standing on a city",
+   "category": "revelation",
+   "glyph": "furnace",
+   "text": "The dunes are not ordinary sand. Every grain you have carried to the kiln was once a window, a market stall, a ship\u2019s cargo. Counted their way, the desert is exactly the size of the city they ground down: a little over one trillion grains. You have not been clearing a desert. You have been putting a city back."
+  },
+  {
+   "id": "epilogue",
+   "title": "Five grains to the pane",
+   "category": "revelation",
+   "glyph": "five-dots",
+   "text": "Whatever you do next, the furnace will keep burning. The Sandwrights left the recipe where they knew someone would dig."
+  }
+ ],
+ "connections": [
+  {
+   "id": "c-seal-obelisk",
+   "a": "seal-found",
+   "b": "obelisk-inscription",
+   "text": "The seal and the obelisk use the same five-dot ring."
+  },
+  {
+   "id": "c-mural-ship",
+   "a": "colonnade-mural",
+   "b": "ship-log",
+   "text": "The boats on the mural carried the squares counted on the hull: panes of glass."
+  },
+  {
+   "id": "c-giant-pyramid",
+   "a": "giant-chamber",
+   "b": "pyramid-uncovered",
+   "text": "The niche in the giant\u2019s chamber is the same shape as the pyramid\u2019s door socket."
+  },
+  {
+   "id": "c-obelisk-tablets",
+   "a": "obelisk-inscription",
+   "b": "tablet-1",
+   "text": "The tablet\u2019s columns look like a key to the obelisk\u2019s rows."
+  },
+  {
+   "id": "c-lens-furnace",
+   "a": "great-lens",
+   "b": "furnace-uncovered",
+   "text": "The lens chamber faces north, straight at the furnace mound."
+  },
+  {
+   "id": "c-glass-shards",
+   "a": "colonnade-uncovered",
+   "b": "the-cycle",
+   "text": "The shards in the colonnade are the same glass as the sand."
+  }
+ ],
+ "mysteries": [
+  {
+   "id": "five-dots",
+   "title": "Five dots in a ring",
+   "question": "What does the sign on the seal mean?",
+   "clues": [
+    "seal-found",
+    "obelisk-inscription",
+    "giant-chamber",
+    "tablets-assembled"
+   ],
+   "resolvedWhen": {
+    "tech": "sandwright-numerals"
+   },
+   "resolution": "numerals-understood"
+  },
+  {
+   "id": "spire-builders",
+   "title": "Who built the spire?",
+   "question": "Who raised the obelisk, and the columns, and the giant?",
+   "clues": [
+    "obelisk-uncovered",
+    "obelisk-inscription",
+    "colonnade-mural",
+    "obelisk-translated"
+   ],
+   "resolvedWhen": {
+    "all": [
+     {
+      "entry": "obelisk-translated"
+     },
+     {
+      "entry": "mural-translated"
+     }
+    ]
+   },
+   "resolution": "the-sandwrights"
+  },
+  {
+   "id": "the-river",
+   "title": "A ship in the desert",
+   "question": "Why is there a ship a day\u2019s walk from any water?",
+   "clues": [
+    "ship-uncovered",
+    "ship-log",
+    "colonnade-mural",
+    "mural-translated"
+   ],
+   "resolvedWhen": {
+    "entry": "ship-log-translated"
+   },
+   "resolution": "the-river-left"
+  },
+  {
+   "id": "the-lens",
+   "title": "The lens and the key",
+   "question": "What did the pyramid\u2019s lens do?",
+   "clues": [
+    "giant-chamber",
+    "lens-key-found",
+    "pyramid-door",
+    "great-lens"
+   ],
+   "resolvedWhen": {
+    "entry": "pyramid-translated"
+   },
+   "resolution": "the-lens-explained"
+  },
+  {
+   "id": "the-furnace",
+   "title": "The cold hearth",
+   "question": "What were the Sandwrights burning at the end?",
+   "clues": [
+    "furnace-uncovered",
+    "furnace-relit",
+    "last-message"
+   ],
+   "resolvedWhen": {
+    "discovery": "great-furnace",
+    "state": "understood"
+   },
+   "resolution": "epilogue"
+  }
+ ],
+ "sets": [
+  {
+   "id": "the-tablets",
+   "name": "The three tablets",
+   "description": "Find all three pieces of the glass tablet.",
+   "items": [
+    {
+     "discovery": "glass-tablet-1"
+    },
+    {
+     "discovery": "glass-tablet-2"
+    },
+    {
+     "discovery": "glass-tablet-3"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "journal-entry",
+     "id": "tablets-assembled"
+    },
+    {
+     "type": "unlock-technology",
+     "id": "sandwright-numerals"
+    }
+   ]
+  },
+  {
+   "id": "caravan-finds",
+   "name": "Caravan cabinet",
+   "description": "Find one of every kind of buried treasure.",
+   "items": [
+    {
+     "collectible": "coin"
+    },
+    {
+     "collectible": "bone"
+    },
+    {
+     "collectible": "bottle"
+    },
+    {
+     "collectible": "pot"
+    },
+    {
+     "collectible": "skull"
+    },
+    {
+     "collectible": "fossil"
+    },
+    {
+     "collectible": "ring"
+    },
+    {
+     "collectible": "scarab"
+    },
+    {
+     "collectible": "gem"
+    },
+    {
+     "collectible": "chest"
+    },
+    {
+     "collectible": "meteor"
+    },
+    {
+     "collectible": "idol"
+    },
+    {
+     "collectible": "mask"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "grant-currency",
+     "scale": {
+      "stat": "capacity",
+      "factor": 200,
+      "min": 5000
+     }
+    },
+    {
+     "type": "message",
+     "title": "Caravan cabinet complete",
+     "text": "A collector pays handsomely for the full set."
+    }
+   ]
+  }
+ ]
+}

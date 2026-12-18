@@ -1,0 +1,7023 @@
+[
+ {
+  "game": "trillion-grains",
+  "title": "One Trillion Grains",
+  "strategy": "cheapest",
+  "description": "Buy the cheapest available upgrade whenever it is affordable.",
+  "seed": 1337,
+  "simulated": 6657,
+  "wallMs": 1798,
+  "completed": true,
+  "completionTime": 6634.982109896932,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 50,
+    "id": "tool-pinch",
+    "name": "Pinch",
+    "level": 1
+   },
+   {
+    "t": 158,
+    "id": "carry-deep-pockets",
+    "name": "Deep Pockets",
+    "level": 1
+   },
+   {
+    "t": 180,
+    "id": "field-journal",
+    "name": "Field Journal",
+    "level": 1
+   },
+   {
+    "t": 202,
+    "id": "feet-flip-flops",
+    "name": "Flip-Flops",
+    "level": 1
+   },
+   {
+    "t": 287,
+    "id": "gloves-work-gloves",
+    "name": "Work Gloves",
+    "level": 1
+   },
+   {
+    "t": 326,
+    "id": "tool-cupped-hand",
+    "name": "Cupped Hand",
+    "level": 1
+   },
+   {
+    "t": 438,
+    "id": "carry-cargo-pants",
+    "name": "Cargo Pants",
+    "level": 1
+   },
+   {
+    "t": 521,
+    "id": "sight-sunglasses",
+    "name": "Sunglasses",
+    "level": 1
+   },
+   {
+    "t": 625,
+    "id": "feet-running-shoes",
+    "name": "Running Shoes",
+    "level": 1
+   },
+   {
+    "t": 734,
+    "id": "tool-two-hands",
+    "name": "Two Hands",
+    "level": 1
+   },
+   {
+    "t": 831,
+    "id": "carry-fanny-pack",
+    "name": "Fanny Pack",
+    "level": 1
+   },
+   {
+    "t": 890,
+    "id": "gloves-leather-gloves",
+    "name": "Leather Gloves",
+    "level": 1
+   },
+   {
+    "t": 999,
+    "id": "epigraphy",
+    "name": "Epigraphy",
+    "level": 1
+   },
+   {
+    "t": 1108,
+    "id": "tool-spade",
+    "name": "Spade",
+    "level": 1
+   },
+   {
+    "t": 1189,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 1
+   },
+   {
+    "t": 1271,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 2
+   },
+   {
+    "t": 1352,
+    "id": "carry-burlap-sack",
+    "name": "Burlap Sack",
+    "level": 1
+   },
+   {
+    "t": 1372,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 3
+   },
+   {
+    "t": 1391,
+    "id": "feet-desert-boots",
+    "name": "Desert Boots",
+    "level": 1
+   },
+   {
+    "t": 1456,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 4
+   },
+   {
+    "t": 1492,
+    "id": "sight-metal-detector",
+    "name": "Metal Detector",
+    "level": 1
+   },
+   {
+    "t": 1558,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 5
+   },
+   {
+    "t": 1594,
+    "id": "tool-big-spade",
+    "name": "Big Spade",
+    "level": 1
+   },
+   {
+    "t": 1652,
+    "id": "glass-contract",
+    "name": "Glass Merchant Contract",
+    "level": 1
+   },
+   {
+    "t": 1740,
+    "id": "carry-hiking-backpack",
+    "name": "Hiking Backpack",
+    "level": 1
+   },
+   {
+    "t": 1758,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 6
+   },
+   {
+    "t": 1843,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 7
+   },
+   {
+    "t": 1879,
+    "id": "gloves-grip-gloves",
+    "name": "Grip Gloves",
+    "level": 1
+   },
+   {
+    "t": 1960,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 8
+   },
+   {
+    "t": 2041,
+    "id": "glass-analysis",
+    "name": "Glass Analysis",
+    "level": 1
+   },
+   {
+    "t": 2139,
+    "id": "tool-shovel",
+    "name": "Shovel",
+    "level": 1
+   },
+   {
+    "t": 2252,
+    "id": "carry-wheelbarrow",
+    "name": "Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 2318,
+    "id": "feet-sand-skis",
+    "name": "Sand Skis",
+    "level": 1
+   },
+   {
+    "t": 2335,
+    "id": "foreman",
+    "name": "Foreman",
+    "level": 1
+   },
+   {
+    "t": 2443,
+    "id": "tool-big-shovel",
+    "name": "Big Shovel",
+    "level": 1
+   },
+   {
+    "t": 2599,
+    "id": "carry-big-wheelbarrow",
+    "name": "Big Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 2710,
+    "id": "stratigraphy",
+    "name": "Stratigraphy",
+    "level": 1
+   },
+   {
+    "t": 2807,
+    "id": "sight-pro-detector",
+    "name": "Pro Detector",
+    "level": 1
+   },
+   {
+    "t": 2986,
+    "id": "gloves-power-gloves",
+    "name": "Power Gloves",
+    "level": 1
+   },
+   {
+    "t": 3153,
+    "id": "tool-grain-scoop",
+    "name": "Grain Scoop",
+    "level": 1
+   },
+   {
+    "t": 3315,
+    "id": "feet-camel",
+    "name": "Camel",
+    "level": 1
+   },
+   {
+    "t": 3519,
+    "id": "carry-mine-cart",
+    "name": "Mine Cart",
+    "level": 1
+   },
+   {
+    "t": 3572,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 1
+   },
+   {
+    "t": 3607,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 2
+   },
+   {
+    "t": 3607,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 3
+   },
+   {
+    "t": 3607,
+    "id": "tool-shop-vac",
+    "name": "Shop Vac",
+    "level": 1
+   },
+   {
+    "t": 3621,
+    "id": "carry-vacuum-bag",
+    "name": "Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 3621,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 4
+   },
+   {
+    "t": 3636,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 5
+   },
+   {
+    "t": 3636,
+    "id": "water-wells",
+    "name": "Water Wells",
+    "level": 1
+   },
+   {
+    "t": 3636,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 6
+   },
+   {
+    "t": 3652,
+    "id": "feet-dune-buggy",
+    "name": "Dune Buggy",
+    "level": 1
+   },
+   {
+    "t": 3679,
+    "id": "tool-industrial-vacuum",
+    "name": "Industrial Vacuum",
+    "level": 1
+   },
+   {
+    "t": 3679,
+    "id": "carry-bigger-vacuum-bag",
+    "name": "Bigger Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 3679,
+    "id": "gloves-hydraulic-arms",
+    "name": "Hydraulic Arms",
+    "level": 1
+   },
+   {
+    "t": 3679,
+    "id": "sight-ground-radar",
+    "name": "Ground Radar",
+    "level": 1
+   },
+   {
+    "t": 3720,
+    "id": "carry-industrial-vacuum-bag",
+    "name": "Industrial Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 3755,
+    "id": "tool-backhoe",
+    "name": "Backhoe",
+    "level": 1
+   },
+   {
+    "t": 3771,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 1
+   },
+   {
+    "t": 3790,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 2
+   },
+   {
+    "t": 3807,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 3
+   },
+   {
+    "t": 3834,
+    "id": "feet-sand-rail",
+    "name": "Sand Rail",
+    "level": 1
+   },
+   {
+    "t": 3851,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 4
+   },
+   {
+    "t": 3871,
+    "id": "carry-dump-truck",
+    "name": "Dump Truck",
+    "level": 1
+   },
+   {
+    "t": 3871,
+    "id": "tool-excavator",
+    "name": "Excavator",
+    "level": 1
+   },
+   {
+    "t": 3895,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 5
+   },
+   {
+    "t": 3917,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 6
+   },
+   {
+    "t": 3936,
+    "id": "gloves-exosuit",
+    "name": "Exosuit",
+    "level": 1
+   },
+   {
+    "t": 3979,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 7
+   },
+   {
+    "t": 4001,
+    "id": "carry-mining-haul-truck",
+    "name": "Mining Haul Truck",
+    "level": 1
+   },
+   {
+    "t": 4001,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 8
+   },
+   {
+    "t": 4056,
+    "id": "tool-bucket-wheel-excavator",
+    "name": "Bucket-Wheel Excavator",
+    "level": 1
+   },
+   {
+    "t": 4141,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 9
+   },
+   {
+    "t": 4141,
+    "id": "sight-satellite-survey",
+    "name": "Satellite Survey",
+    "level": 1
+   },
+   {
+    "t": 4141,
+    "id": "swarm-control",
+    "name": "Swarm Control",
+    "level": 1
+   },
+   {
+    "t": 4141,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 10
+   },
+   {
+    "t": 4207,
+    "id": "feet-hoverboard",
+    "name": "Hoverboard",
+    "level": 1
+   },
+   {
+    "t": 4261,
+    "id": "carry-cargo-zeppelin",
+    "name": "Cargo Zeppelin",
+    "level": 1
+   },
+   {
+    "t": 4407,
+    "id": "tool-gravity-well",
+    "name": "Gravity Well",
+    "level": 1
+   },
+   {
+    "t": 4440,
+    "id": "carry-pocket-dimension",
+    "name": "Pocket Dimension",
+    "level": 1
+   },
+   {
+    "t": 4525,
+    "id": "sun-lens-kiln",
+    "name": "Sun-Lens Kiln",
+    "level": 1
+   },
+   {
+    "t": 4818,
+    "id": "sandwright-numerals",
+    "name": "Sandwright Numerals",
+    "level": 1
+   }
+  ],
+  "firstBought": {
+   "tool-pinch": 50.04337298043707,
+   "carry-deep-pockets": 157.66419279107015,
+   "field-journal": 180.04289460524296,
+   "feet-flip-flops": 202.4215963680554,
+   "gloves-work-gloves": 286.77570980928647,
+   "tool-cupped-hand": 325.93652274102647,
+   "carry-cargo-pants": 437.9798767511634,
+   "sight-sunglasses": 521.3975349577663,
+   "feet-running-shoes": 624.9808829697379,
+   "tool-two-hands": 733.7367884935479,
+   "carry-fanny-pack": 831.4559032393477,
+   "gloves-leather-gloves": 890.1732576386491,
+   "epigraphy": 998.909479616364,
+   "tool-spade": 1107.6456950838005,
+   "hire-digger": 1189.2450284439071,
+   "carry-burlap-sack": 1352.4436851528153,
+   "feet-desert-boots": 1390.6688303918406,
+   "sight-metal-detector": 1492.1067435893417,
+   "tool-big-spade": 1593.5446305033768,
+   "glass-contract": 1652.438401501944,
+   "carry-hiking-backpack": 1740.0655073210214,
+   "gloves-grip-gloves": 1878.8682749595173,
+   "glass-analysis": 2040.7689545336827,
+   "tool-shovel": 2138.6491314493646,
+   "carry-wheelbarrow": 2252.305943095329,
+   "feet-sand-skis": 2318.2036565132394,
+   "foreman": 2334.850901084058,
+   "tool-big-shovel": 2443.2205793051317,
+   "carry-big-wheelbarrow": 2598.9968866218182,
+   "stratigraphy": 2709.83628193906,
+   "sight-pro-detector": 2807.0191170816984,
+   "gloves-power-gloves": 2985.675570832069,
+   "tool-grain-scoop": 3153.2249495770125,
+   "feet-camel": 3315.497742414776,
+   "carry-mine-cart": 3518.7024029307645,
+   "camel-caravan": 3571.833468939132,
+   "tool-shop-vac": 3606.7716011693965,
+   "carry-vacuum-bag": 3620.7608314739973,
+   "water-wells": 3636.152422052986,
+   "feet-dune-buggy": 3652.3695741797396,
+   "tool-industrial-vacuum": 3679.429108885652,
+   "carry-bigger-vacuum-bag": 3679.429108885652,
+   "gloves-hydraulic-arms": 3679.429108885652,
+   "sight-ground-radar": 3679.429108885652,
+   "carry-industrial-vacuum-bag": 3719.759205147609,
+   "tool-backhoe": 3754.5606601896193,
+   "dredge-drone": 3770.65650991571,
+   "feet-sand-rail": 3834.3286966035403,
+   "carry-dump-truck": 3871.343266233296,
+   "tool-excavator": 3871.343266233296,
+   "gloves-exosuit": 3936.084534731908,
+   "carry-mining-haul-truck": 4000.5512145390094,
+   "tool-bucket-wheel-excavator": 4056.2392578162803,
+   "sight-satellite-survey": 4141.37973328563,
+   "swarm-control": 4141.37973328563,
+   "feet-hoverboard": 4206.526496083208,
+   "carry-cargo-zeppelin": 4260.885713190167,
+   "tool-gravity-well": 4406.949839803911,
+   "carry-pocket-dimension": 4439.909343890666,
+   "sun-lens-kiln": 4525.112692251867,
+   "sandwright-numerals": 4817.557434460834
+  },
+  "milestones": [
+   {
+    "t": 22,
+    "kind": "objective",
+    "id": "first-pane",
+    "title": "Make your first pane of glass"
+   },
+   {
+    "t": 1558,
+    "kind": "objective",
+    "id": "crew",
+    "title": "Hire a crew"
+   },
+   {
+    "t": 3796,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "exposed"
+   },
+   {
+    "t": 3796,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "investigated"
+   },
+   {
+    "t": 3988,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "exposed"
+   },
+   {
+    "t": 3989,
+    "kind": "objective",
+    "id": "first-ruin",
+    "title": "Uncover something old"
+   },
+   {
+    "t": 4009,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "investigated"
+   },
+   {
+    "t": 4009,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "understood"
+   },
+   {
+    "t": 4109,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "exposed"
+   },
+   {
+    "t": 4151,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "investigated"
+   },
+   {
+    "t": 4151,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "exposed"
+   },
+   {
+    "t": 4151,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "investigated"
+   },
+   {
+    "t": 4236,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "exposed"
+   },
+   {
+    "t": 4236,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "exposed"
+   },
+   {
+    "t": 4236,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "investigated"
+   },
+   {
+    "t": 4269,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "investigated"
+   },
+   {
+    "t": 4414,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "exposed"
+   },
+   {
+    "t": 4419,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "exposed"
+   },
+   {
+    "t": 4419,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "investigated"
+   },
+   {
+    "t": 4448,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "investigated"
+   },
+   {
+    "t": 4752,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "exposed"
+   },
+   {
+    "t": 4752,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "exposed"
+   },
+   {
+    "t": 4752,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "investigated"
+   },
+   {
+    "t": 4757,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "investigated"
+   },
+   {
+    "t": 4757,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "understood"
+   },
+   {
+    "t": 4757,
+    "kind": "mystery",
+    "id": "spire-builders",
+    "title": "Who built the spire?"
+   },
+   {
+    "t": 4818,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "understood"
+   },
+   {
+    "t": 4818,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "understood"
+   },
+   {
+    "t": 4818,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "understood"
+   },
+   {
+    "t": 4818,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "exposed"
+   },
+   {
+    "t": 4818,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "understood"
+   },
+   {
+    "t": 4818,
+    "kind": "mystery",
+    "id": "five-dots",
+    "title": "Five dots in a ring"
+   },
+   {
+    "t": 4818,
+    "kind": "mystery",
+    "id": "the-river",
+    "title": "A ship in the desert"
+   },
+   {
+    "t": 4818,
+    "kind": "mystery",
+    "id": "the-lens",
+    "title": "The lens and the key"
+   },
+   {
+    "t": 5009,
+    "kind": "victory",
+    "id": "one-trillion",
+    "title": "Deliver one trillion grains"
+   },
+   {
+    "t": 6634,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "investigated"
+   },
+   {
+    "t": 6635,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "understood"
+   },
+   {
+    "t": 6635,
+    "kind": "mystery",
+    "id": "the-furnace",
+    "title": "The cold hearth"
+   },
+   {
+    "t": 6635,
+    "kind": "victory",
+    "id": "sandwrights",
+    "title": "Understand the Sandwrights"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 28,
+    "incomePerMin": 41.997734487130266,
+    "extractedPerMin": 49.99730296086937,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.3148150063434514e-10,
+    "techs": 5
+   },
+   {
+    "t": 600,
+    "balance": 388,
+    "incomePerMin": 175.77995981044586,
+    "extractedPerMin": 199.74995433005213,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 1.1574073921494232e-9,
+    "techs": 8
+   },
+   {
+    "t": 901,
+    "balance": 352,
+    "incomePerMin": 707.3361967676269,
+    "extractedPerMin": 675.3661991736099,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 4.2870370586811646e-9,
+    "techs": 12
+   },
+   {
+    "t": 1201,
+    "balance": 760,
+    "incomePerMin": 1677.5176065197556,
+    "extractedPerMin": 1677.5176065197556,
+    "agents": 1,
+    "agentShare": 0,
+    "metric": 1.2064814813861346e-8,
+    "techs": 15
+   },
+   {
+    "t": 1501,
+    "balance": 4799.0599999999995,
+    "incomePerMin": 8609.368563969587,
+    "extractedPerMin": 9927.740548243353,
+    "agents": 4,
+    "agentShare": 0.3586800573888092,
+    "metric": 5.8083333365210876e-8,
+    "techs": 21
+   },
+   {
+    "t": 1802,
+    "balance": 33702.52,
+    "incomePerMin": 23069.3147060964,
+    "extractedPerMin": 22290.350832903536,
+    "agents": 6,
+    "agentShare": 0.41300980898296336,
+    "metric": 1.6141666669966526e-7,
+    "techs": 26
+   },
+   {
+    "t": 2102,
+    "balance": 61508.84,
+    "incomePerMin": 45375.98087464319,
+    "extractedPerMin": 43475.070878969615,
+    "agents": 8,
+    "agentShare": 0.3675063165148151,
+    "metric": 3.6280555559820016e-7,
+    "techs": 30
+   },
+   {
+    "t": 2403,
+    "balance": 209328.84,
+    "incomePerMin": 112103.77777875318,
+    "extractedPerMin": 106688.48360797233,
+    "agents": 8,
+    "agentShare": 0.25072074114865084,
+    "metric": 8.57527777786693e-7,
+    "techs": 34
+   },
+   {
+    "t": 2703,
+    "balance": 1195398.8399999999,
+    "incomePerMin": 389428.24108652363,
+    "extractedPerMin": 392013.40625348315,
+    "agents": 8,
+    "agentShare": 0.11909256866528338,
+    "metric": 0.00000267299074074856,
+    "techs": 36
+   },
+   {
+    "t": 3003,
+    "balance": 380188.83999999985,
+    "incomePerMin": 737749.7769520187,
+    "extractedPerMin": 620314.1029850111,
+    "agents": 8,
+    "agentShare": 0.07538191501431556,
+    "metric": 0.000005549518518499497,
+    "techs": 39
+   },
+   {
+    "t": 3303,
+    "balance": 2008998.8399999999,
+    "incomePerMin": 737741.2427467688,
+    "extractedPerMin": 670044.5571558041,
+    "agents": 8,
+    "agentShare": 0.05979183583081125,
+    "metric": 0.000008655027777804136,
+    "techs": 40
+   },
+   {
+    "t": 3604,
+    "balance": 34462418.84,
+    "incomePerMin": 8336307.734999367,
+    "extractedPerMin": 12067774.859094748,
+    "agents": 9,
+    "agentShare": 0.43953709032381827,
+    "metric": 0.00006458183333335477,
+    "techs": 43
+   },
+   {
+    "t": 3904,
+    "balance": 5060846307.84,
+    "incomePerMin": 4716838267.219681,
+    "extractedPerMin": 4624806759.927824,
+    "agents": 19,
+    "agentShare": 0.8673816365654045,
+    "metric": 0.021477806864652282,
+    "techs": 66
+   },
+   {
+    "t": 4204,
+    "balance": 61323549085.24,
+    "incomePerMin": 51824629220.40513,
+    "extractedPerMin": 20875555171.574726,
+    "agents": 24,
+    "agentShare": 0.7539059410942724,
+    "metric": 0.1181966103480464,
+    "techs": 76
+   },
+   {
+    "t": 4504,
+    "balance": 330348955349.74,
+    "incomePerMin": 212094568777.89526,
+    "extractedPerMin": 54684592090.684814,
+    "agents": 24,
+    "agentShare": 0.48674635764965524,
+    "metric": 0.37168891886766053,
+    "techs": 80
+   },
+   {
+    "t": 4805,
+    "balance": 6197231316998.939,
+    "incomePerMin": 1172640576356.5935,
+    "extractedPerMin": 72471877669.85072,
+    "agents": 24,
+    "agentShare": 0.352752384235461,
+    "metric": 0.7076463242582145,
+    "techs": 81
+   },
+   {
+    "t": 5105,
+    "balance": 16233158571669.844,
+    "incomePerMin": 2006574834307.8008,
+    "extractedPerMin": 63129183186.49237,
+    "agents": 24,
+    "agentShare": 0.32745567201893794,
+    "metric": 0.9999999999999997,
+    "techs": 82
+   },
+   {
+    "t": 5405,
+    "balance": 16233158571669.844,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 24,
+    "agentShare": 0.32745567201893794,
+    "metric": 0.9999999999999997,
+    "techs": 82
+   },
+   {
+    "t": 5705,
+    "balance": 16233158571669.844,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 24,
+    "agentShare": 0.32745567201893794,
+    "metric": 0.9999999999999997,
+    "techs": 82
+   },
+   {
+    "t": 6005,
+    "balance": 16233158571669.844,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 24,
+    "agentShare": 0.32745567201893794,
+    "metric": 0.9999999999999997,
+    "techs": 82
+   },
+   {
+    "t": 6305,
+    "balance": 16233158571669.844,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 24,
+    "agentShare": 0.32745567201893794,
+    "metric": 0.9999999999999997,
+    "techs": 82
+   },
+   {
+    "t": 6605,
+    "balance": 16233158571669.844,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 24,
+    "agentShare": 0.32745567201893794,
+    "metric": 0.9999999999999997,
+    "techs": 82
+   },
+   {
+    "t": 6657,
+    "balance": 16232658571669.844,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 24,
+    "agentShare": 0.32745567201893794,
+    "metric": 0.9999999999999997,
+    "techs": 82
+   }
+  ],
+  "revenue": {
+   "sales": 1771191559018.5999,
+   "finds": 6616400084300,
+   "discovery": 8864000000000
+  },
+  "expenditure": {
+   "tech": 1018433071648.76,
+   "discovery": 500000000
+  },
+  "totals": {
+   "earned": 17251591643318.604,
+   "spent": 1018933071648.76,
+   "balance": 16232658571669.844,
+   "extracted": 1080000000000.0109,
+   "agents": 24,
+   "worldMetric": 0.9999999999999997
+  },
+  "facilities": {
+   "kiln": {
+    "batches": 216000000000,
+    "busy": 0,
+    "idle": 6657,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 3315.497742414776,
+    "to": 3518.7024029307645,
+    "id": "carry-mine-cart",
+    "waited": 203.2046605159885,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 23s saving for Mine Cart (short of dollars)"
+   },
+   {
+    "from": 2807.0191170816984,
+    "to": 2985.675570832069,
+    "id": "gloves-power-gloves",
+    "waited": 178.65645375037047,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 58s saving for Power Gloves (short of dollars)"
+   },
+   {
+    "from": 2985.675570832069,
+    "to": 3153.2249495770125,
+    "id": "tool-grain-scoop",
+    "waited": 167.54937874494362,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 47s saving for Grain Scoop (short of dollars)"
+   },
+   {
+    "from": 3153.2249495770125,
+    "to": 3315.497742414776,
+    "id": "feet-camel",
+    "waited": 162.27279283776352,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 42s saving for Camel (short of dollars)"
+   },
+   {
+    "from": 2443.2205793051317,
+    "to": 2598.9968866218182,
+    "id": "carry-big-wheelbarrow",
+    "waited": 155.7763073166866,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 35s saving for Big Wheelbarrow (short of dollars)"
+   },
+   {
+    "from": 4260.885713190167,
+    "to": 4406.949839803911,
+    "id": "tool-gravity-well",
+    "waited": 146.06412661374452,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 26s saving for Gravity Well (short of dollars)"
+   },
+   {
+    "text": "21m 0s with nothing the player could collect"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "lens-array-drones",
+    "name": "Lens-Array Drones",
+    "status": "excluded",
+    "why": "excluded"
+   }
+  ],
+  "notes": [],
+  "systems": {}
+ },
+ {
+  "game": "trillion-grains",
+  "title": "One Trillion Grains",
+  "strategy": "productivity",
+  "description": "Save for whichever upgrade raises estimated income the most.",
+  "seed": 1337,
+  "simulated": 4695,
+  "wallMs": 1081,
+  "completed": true,
+  "completionTime": 4670.734805448556,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 71,
+    "id": "carry-deep-pockets",
+    "name": "Deep Pockets",
+    "level": 1
+   },
+   {
+    "t": 245,
+    "id": "carry-cargo-pants",
+    "name": "Cargo Pants",
+    "level": 1
+   },
+   {
+    "t": 365,
+    "id": "field-journal",
+    "name": "Field Journal",
+    "level": 1
+   },
+   {
+    "t": 365,
+    "id": "tool-pinch",
+    "name": "Pinch",
+    "level": 1
+   },
+   {
+    "t": 436,
+    "id": "feet-flip-flops",
+    "name": "Flip-Flops",
+    "level": 1
+   },
+   {
+    "t": 470,
+    "id": "gloves-work-gloves",
+    "name": "Work Gloves",
+    "level": 1
+   },
+   {
+    "t": 602,
+    "id": "tool-cupped-hand",
+    "name": "Cupped Hand",
+    "level": 1
+   },
+   {
+    "t": 849,
+    "id": "sight-sunglasses",
+    "name": "Sunglasses",
+    "level": 1
+   },
+   {
+    "t": 973,
+    "id": "epigraphy",
+    "name": "Epigraphy",
+    "level": 1
+   },
+   {
+    "t": 1117,
+    "id": "carry-fanny-pack",
+    "name": "Fanny Pack",
+    "level": 1
+   },
+   {
+    "t": 1370,
+    "id": "carry-burlap-sack",
+    "name": "Burlap Sack",
+    "level": 1
+   },
+   {
+    "t": 1459,
+    "id": "tool-two-hands",
+    "name": "Two Hands",
+    "level": 1
+   },
+   {
+    "t": 1497,
+    "id": "feet-running-shoes",
+    "name": "Running Shoes",
+    "level": 1
+   },
+   {
+    "t": 1534,
+    "id": "tool-spade",
+    "name": "Spade",
+    "level": 1
+   },
+   {
+    "t": 1652,
+    "id": "gloves-leather-gloves",
+    "name": "Leather Gloves",
+    "level": 1
+   },
+   {
+    "t": 1726,
+    "id": "carry-hiking-backpack",
+    "name": "Hiking Backpack",
+    "level": 1
+   },
+   {
+    "t": 1793,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 1
+   },
+   {
+    "t": 1861,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 2
+   },
+   {
+    "t": 1928,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 3
+   },
+   {
+    "t": 1928,
+    "id": "feet-desert-boots",
+    "name": "Desert Boots",
+    "level": 1
+   },
+   {
+    "t": 1961,
+    "id": "tool-big-spade",
+    "name": "Big Spade",
+    "level": 1
+   },
+   {
+    "t": 2027,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 4
+   },
+   {
+    "t": 2045,
+    "id": "sight-metal-detector",
+    "name": "Metal Detector",
+    "level": 1
+   },
+   {
+    "t": 2112,
+    "id": "carry-wheelbarrow",
+    "name": "Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 2187,
+    "id": "tool-shovel",
+    "name": "Shovel",
+    "level": 1
+   },
+   {
+    "t": 2206,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 5
+   },
+   {
+    "t": 2256,
+    "id": "glass-contract",
+    "name": "Glass Merchant Contract",
+    "level": 1
+   },
+   {
+    "t": 2275,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 6
+   },
+   {
+    "t": 2314,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 7
+   },
+   {
+    "t": 2382,
+    "id": "gloves-grip-gloves",
+    "name": "Grip Gloves",
+    "level": 1
+   },
+   {
+    "t": 2400,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 8
+   },
+   {
+    "t": 2466,
+    "id": "glass-analysis",
+    "name": "Glass Analysis",
+    "level": 1
+   },
+   {
+    "t": 2502,
+    "id": "carry-big-wheelbarrow",
+    "name": "Big Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 2633,
+    "id": "feet-sand-skis",
+    "name": "Sand Skis",
+    "level": 1
+   },
+   {
+    "t": 2633,
+    "id": "tool-big-shovel",
+    "name": "Big Shovel",
+    "level": 1
+   },
+   {
+    "t": 2710,
+    "id": "foreman",
+    "name": "Foreman",
+    "level": 1
+   },
+   {
+    "t": 2960,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 1
+   },
+   {
+    "t": 3003,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 2
+   },
+   {
+    "t": 3003,
+    "id": "carry-mine-cart",
+    "name": "Mine Cart",
+    "level": 1
+   },
+   {
+    "t": 3003,
+    "id": "tool-grain-scoop",
+    "name": "Grain Scoop",
+    "level": 1
+   },
+   {
+    "t": 3003,
+    "id": "feet-camel",
+    "name": "Camel",
+    "level": 1
+   },
+   {
+    "t": 3003,
+    "id": "gloves-power-gloves",
+    "name": "Power Gloves",
+    "level": 1
+   },
+   {
+    "t": 3003,
+    "id": "stratigraphy",
+    "name": "Stratigraphy",
+    "level": 1
+   },
+   {
+    "t": 3003,
+    "id": "sight-pro-detector",
+    "name": "Pro Detector",
+    "level": 1
+   },
+   {
+    "t": 3019,
+    "id": "water-wells",
+    "name": "Water Wells",
+    "level": 1
+   },
+   {
+    "t": 3019,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 3
+   },
+   {
+    "t": 3039,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 4
+   },
+   {
+    "t": 3039,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 5
+   },
+   {
+    "t": 3039,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 6
+   },
+   {
+    "t": 3039,
+    "id": "tool-shop-vac",
+    "name": "Shop Vac",
+    "level": 1
+   },
+   {
+    "t": 3084,
+    "id": "carry-vacuum-bag",
+    "name": "Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 3084,
+    "id": "feet-dune-buggy",
+    "name": "Dune Buggy",
+    "level": 1
+   },
+   {
+    "t": 3098,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 1
+   },
+   {
+    "t": 3114,
+    "id": "carry-bigger-vacuum-bag",
+    "name": "Bigger Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 3114,
+    "id": "tool-industrial-vacuum",
+    "name": "Industrial Vacuum",
+    "level": 1
+   },
+   {
+    "t": 3114,
+    "id": "gloves-hydraulic-arms",
+    "name": "Hydraulic Arms",
+    "level": 1
+   },
+   {
+    "t": 3127,
+    "id": "sight-ground-radar",
+    "name": "Ground Radar",
+    "level": 1
+   },
+   {
+    "t": 3154,
+    "id": "carry-industrial-vacuum-bag",
+    "name": "Industrial Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 3154,
+    "id": "tool-backhoe",
+    "name": "Backhoe",
+    "level": 1
+   },
+   {
+    "t": 3221,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 2
+   },
+   {
+    "t": 3285,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 3
+   },
+   {
+    "t": 3285,
+    "id": "feet-sand-rail",
+    "name": "Sand Rail",
+    "level": 1
+   },
+   {
+    "t": 3316,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 4
+   },
+   {
+    "t": 3356,
+    "id": "carry-dump-truck",
+    "name": "Dump Truck",
+    "level": 1
+   },
+   {
+    "t": 3394,
+    "id": "tool-excavator",
+    "name": "Excavator",
+    "level": 1
+   },
+   {
+    "t": 3415,
+    "id": "swarm-control",
+    "name": "Swarm Control",
+    "level": 1
+   },
+   {
+    "t": 3437,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 5
+   },
+   {
+    "t": 3462,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 6
+   },
+   {
+    "t": 3483,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 7
+   },
+   {
+    "t": 3527,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 8
+   },
+   {
+    "t": 3527,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 9
+   },
+   {
+    "t": 3632,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 10
+   },
+   {
+    "t": 3658,
+    "id": "carry-mining-haul-truck",
+    "name": "Mining Haul Truck",
+    "level": 1
+   },
+   {
+    "t": 3739,
+    "id": "gloves-exosuit",
+    "name": "Exosuit",
+    "level": 1
+   },
+   {
+    "t": 3806,
+    "id": "carry-cargo-zeppelin",
+    "name": "Cargo Zeppelin",
+    "level": 1
+   },
+   {
+    "t": 3806,
+    "id": "tool-bucket-wheel-excavator",
+    "name": "Bucket-Wheel Excavator",
+    "level": 1
+   },
+   {
+    "t": 3887,
+    "id": "sight-satellite-survey",
+    "name": "Satellite Survey",
+    "level": 1
+   },
+   {
+    "t": 4073,
+    "id": "sandwright-numerals",
+    "name": "Sandwright Numerals",
+    "level": 1
+   },
+   {
+    "t": 4073,
+    "id": "carry-pocket-dimension",
+    "name": "Pocket Dimension",
+    "level": 1
+   },
+   {
+    "t": 4073,
+    "id": "tool-gravity-well",
+    "name": "Gravity Well",
+    "level": 1
+   },
+   {
+    "t": 4073,
+    "id": "feet-hoverboard",
+    "name": "Hoverboard",
+    "level": 1
+   },
+   {
+    "t": 4188,
+    "id": "sun-lens-kiln",
+    "name": "Sun-Lens Kiln",
+    "level": 1
+   }
+  ],
+  "firstBought": {
+   "carry-deep-pockets": 71.11772699446249,
+   "carry-cargo-pants": 244.8129006391011,
+   "field-journal": 365.06762107970786,
+   "tool-pinch": 365.06762107970786,
+   "feet-flip-flops": 435.91198074316964,
+   "gloves-work-gloves": 469.58937685698834,
+   "tool-cupped-hand": 601.5172062931332,
+   "sight-sunglasses": 849.0152774079078,
+   "epigraphy": 972.7643102468824,
+   "carry-fanny-pack": 1116.6790290730285,
+   "carry-burlap-sack": 1369.5245029688085,
+   "tool-two-hands": 1458.7537334332571,
+   "feet-running-shoes": 1497.2304522481847,
+   "tool-spade": 1533.8597521117035,
+   "gloves-leather-gloves": 1651.8129360840453,
+   "carry-hiking-backpack": 1725.5209001590672,
+   "hire-digger": 1792.5183958680823,
+   "feet-desert-boots": 1928.4974319502862,
+   "tool-big-spade": 1960.702958587108,
+   "sight-metal-detector": 2045.184545708345,
+   "carry-wheelbarrow": 2111.5590598393587,
+   "tool-shovel": 2186.903499335138,
+   "glass-contract": 2255.707572529174,
+   "gloves-grip-gloves": 2382.476502689549,
+   "glass-analysis": 2466.242372415915,
+   "carry-big-wheelbarrow": 2501.979107614676,
+   "feet-sand-skis": 2633.175567684886,
+   "tool-big-shovel": 2633.175567684886,
+   "foreman": 2709.7325955682923,
+   "camel-caravan": 2960.438511532815,
+   "carry-mine-cart": 3002.7126869312697,
+   "tool-grain-scoop": 3002.7126869312697,
+   "feet-camel": 3002.7126869312697,
+   "gloves-power-gloves": 3002.7126869312697,
+   "stratigraphy": 3002.7126869312697,
+   "sight-pro-detector": 3002.7126869312697,
+   "water-wells": 3018.555016871524,
+   "tool-shop-vac": 3038.7476326584565,
+   "carry-vacuum-bag": 3084.2307930533,
+   "feet-dune-buggy": 3084.2307930533,
+   "dredge-drone": 3098.005761199642,
+   "carry-bigger-vacuum-bag": 3113.8738857763315,
+   "tool-industrial-vacuum": 3113.8738857763315,
+   "gloves-hydraulic-arms": 3113.8738857763315,
+   "sight-ground-radar": 3127.305484400837,
+   "carry-industrial-vacuum-bag": 3154.026171750364,
+   "tool-backhoe": 3154.026171750364,
+   "feet-sand-rail": 3284.565478876516,
+   "carry-dump-truck": 3355.579652439794,
+   "tool-excavator": 3393.5183146914324,
+   "swarm-control": 3415.09476243541,
+   "carry-mining-haul-truck": 3657.510502990054,
+   "gloves-exosuit": 3739.2768448078004,
+   "carry-cargo-zeppelin": 3805.5713956023505,
+   "tool-bucket-wheel-excavator": 3805.5713956023505,
+   "sight-satellite-survey": 3886.6181857325823,
+   "sandwright-numerals": 4073.211140525987,
+   "carry-pocket-dimension": 4073.211140525987,
+   "tool-gravity-well": 4073.211140525987,
+   "feet-hoverboard": 4073.211140525987,
+   "sun-lens-kiln": 4188.273068866397
+  },
+  "milestones": [
+   {
+    "t": 22,
+    "kind": "objective",
+    "id": "first-pane",
+    "title": "Make your first pane of glass"
+   },
+   {
+    "t": 2207,
+    "kind": "objective",
+    "id": "crew",
+    "title": "Hire a crew"
+   },
+   {
+    "t": 3248,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "exposed"
+   },
+   {
+    "t": 3248,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "investigated"
+   },
+   {
+    "t": 3515,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "exposed"
+   },
+   {
+    "t": 3515,
+    "kind": "objective",
+    "id": "first-ruin",
+    "title": "Uncover something old"
+   },
+   {
+    "t": 3536,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "investigated"
+   },
+   {
+    "t": 3536,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "understood"
+   },
+   {
+    "t": 3750,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "exposed"
+   },
+   {
+    "t": 3771,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "exposed"
+   },
+   {
+    "t": 3772,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "exposed"
+   },
+   {
+    "t": 3772,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "investigated"
+   },
+   {
+    "t": 3815,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "investigated"
+   },
+   {
+    "t": 3815,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "exposed"
+   },
+   {
+    "t": 3815,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "investigated"
+   },
+   {
+    "t": 3833,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "investigated"
+   },
+   {
+    "t": 4008,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "exposed"
+   },
+   {
+    "t": 4008,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "exposed"
+   },
+   {
+    "t": 4008,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "investigated"
+   },
+   {
+    "t": 4024,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "exposed"
+   },
+   {
+    "t": 4032,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "exposed"
+   },
+   {
+    "t": 4032,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "investigated"
+   },
+   {
+    "t": 4074,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "understood"
+   },
+   {
+    "t": 4074,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "understood"
+   },
+   {
+    "t": 4074,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "understood"
+   },
+   {
+    "t": 4074,
+    "kind": "mystery",
+    "id": "five-dots",
+    "title": "Five dots in a ring"
+   },
+   {
+    "t": 4074,
+    "kind": "mystery",
+    "id": "the-river",
+    "title": "A ship in the desert"
+   },
+   {
+    "t": 4081,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "investigated"
+   },
+   {
+    "t": 4082,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "understood"
+   },
+   {
+    "t": 4082,
+    "kind": "mystery",
+    "id": "spire-builders",
+    "title": "Who built the spire?"
+   },
+   {
+    "t": 4095,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "investigated"
+   },
+   {
+    "t": 4095,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "understood"
+   },
+   {
+    "t": 4095,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "exposed"
+   },
+   {
+    "t": 4095,
+    "kind": "mystery",
+    "id": "the-lens",
+    "title": "The lens and the key"
+   },
+   {
+    "t": 4193,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "investigated"
+   },
+   {
+    "t": 4194,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "understood"
+   },
+   {
+    "t": 4194,
+    "kind": "mystery",
+    "id": "the-furnace",
+    "title": "The cold hearth"
+   },
+   {
+    "t": 4194,
+    "kind": "victory",
+    "id": "sandwrights",
+    "title": "Understand the Sandwrights"
+   },
+   {
+    "t": 4671,
+    "kind": "victory",
+    "id": "one-trillion",
+    "title": "Deliver one trillion grains"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 21,
+    "incomePerMin": 37.97067212565068,
+    "extractedPerMin": 53.358786618677534,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.472222426774806e-10,
+    "techs": 2
+   },
+   {
+    "t": 601,
+    "balance": 986,
+    "incomePerMin": 223.78703559724843,
+    "extractedPerMin": 208.4016768999376,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 1.212962952301666e-9,
+    "techs": 6
+   },
+   {
+    "t": 901,
+    "balance": 2088,
+    "incomePerMin": 295.6781393045065,
+    "extractedPerMin": 319.6520424913583,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.6944444453391725e-9,
+    "techs": 8
+   },
+   {
+    "t": 1201,
+    "balance": 806,
+    "incomePerMin": 395.73195198538133,
+    "extractedPerMin": 390.1357425633659,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 4.501851891269837e-9,
+    "techs": 10
+   },
+   {
+    "t": 1501,
+    "balance": 4972,
+    "incomePerMin": 1857.4859624505448,
+    "extractedPerMin": 1733.120379173447,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 1.2527777815130037e-8,
+    "techs": 13
+   },
+   {
+    "t": 1802,
+    "balance": 22410,
+    "incomePerMin": 8988.36310805044,
+    "extractedPerMin": 8988.36310805044,
+    "agents": 1,
+    "agentShare": 0,
+    "metric": 5.4194444487620785e-8,
+    "techs": 17
+   },
+   {
+    "t": 2102,
+    "balance": 89629.06,
+    "incomePerMin": 23310.607854305126,
+    "extractedPerMin": 27145.772128535275,
+    "agents": 4,
+    "agentShare": 0.12960962814380497,
+    "metric": 1.8002777779635437e-7,
+    "techs": 23
+   },
+   {
+    "t": 2402,
+    "balance": 385228.84,
+    "incomePerMin": 134079.65270206143,
+    "extractedPerMin": 130425.11346398022,
+    "agents": 8,
+    "agentShare": 0.09238611022618669,
+    "metric": 7.847499999824592e-7,
+    "techs": 31
+   },
+   {
+    "t": 2702,
+    "balance": 968218.8400000001,
+    "incomePerMin": 342695.1198966711,
+    "extractedPerMin": 364196.9391895127,
+    "agents": 8,
+    "agentShare": 0.05935852323189172,
+    "metric": 0.0000024708611111590173,
+    "techs": 35
+   },
+   {
+    "t": 3003,
+    "balance": 37465673.84,
+    "incomePerMin": 8113613.214420528,
+    "extractedPerMin": 12801135.5853086,
+    "agents": 9,
+    "agentShare": 0.505488743091817,
+    "metric": 0.00006180752832529723,
+    "techs": 37
+   },
+   {
+    "t": 3303,
+    "balance": 16473879935.34,
+    "incomePerMin": 4557303504.4502535,
+    "extractedPerMin": 4393652409.00996,
+    "agents": 17,
+    "agentShare": 0.8923643770781,
+    "metric": 0.020410006565639738,
+    "techs": 62
+   },
+   {
+    "t": 3603,
+    "balance": 36921683789.84,
+    "incomePerMin": 24139183653.49253,
+    "extractedPerMin": 17625547048.40381,
+    "agents": 23,
+    "agentShare": 0.8987191328640798,
+    "metric": 0.10214454573452536,
+    "techs": 71
+   },
+   {
+    "t": 3903,
+    "balance": 265400553034.24,
+    "incomePerMin": 86710078755.20683,
+    "extractedPerMin": 29011031737.041378,
+    "agents": 24,
+    "agentShare": 0.7945732592351157,
+    "metric": 0.23650139664634273,
+    "techs": 77
+   },
+   {
+    "t": 4204,
+    "balance": 6155269307393.44,
+    "incomePerMin": 1318776024430.4587,
+    "extractedPerMin": 47465498124.834145,
+    "agents": 24,
+    "agentShare": 0.5843207912411965,
+    "metric": 0.45634534005245997,
+    "techs": 82
+   },
+   {
+    "t": 4504,
+    "balance": 8656795382941.065,
+    "incomePerMin": 500291326464.61646,
+    "extractedPerMin": 79266766695.84798,
+    "agents": 24,
+    "agentShare": 0.3896545478762383,
+    "metric": 0.8233312994489929,
+    "techs": 82
+   },
+   {
+    "t": 4695,
+    "balance": 10448784481549.316,
+    "incomePerMin": 560941698656.554,
+    "extractedPerMin": 59726316610.1711,
+    "agents": 24,
+    "agentShare": 0.3650022278947719,
+    "metric": 1,
+    "techs": 82
+   }
+  ],
+  "revenue": {
+   "sales": 2002697450868.075,
+   "finds": 3001020102330,
+   "discovery": 6464000000000
+  },
+  "expenditure": {
+   "tech": 1018433071648.76,
+   "discovery": 500000000
+  },
+  "totals": {
+   "earned": 11467717553198.074,
+   "spent": 1018933071648.76,
+   "balance": 10448784481549.316,
+   "extracted": 1080000000000.011,
+   "agents": 24,
+   "worldMetric": 1
+  },
+  "facilities": {
+   "kiln": {
+    "batches": 216000000000,
+    "busy": 0,
+    "idle": 4695,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 365.06762107970786,
+    "to": 972.7643102468824,
+    "id": "epigraphy",
+    "waited": 607.6966891671746,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "10m 7s saving for Epigraphy (short of dollars)"
+   },
+   {
+    "from": 3098.005761199642,
+    "to": 3415.09476243541,
+    "id": "swarm-control",
+    "waited": 317.0890012357677,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 17s saving for Swarm Control (short of dollars)"
+   },
+   {
+    "from": 2186.903499335138,
+    "to": 2501.979107614676,
+    "id": "carry-big-wheelbarrow",
+    "waited": 315.0756082795383,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 15s saving for Big Wheelbarrow (short of dollars)"
+   },
+   {
+    "from": 3805.5713956023505,
+    "to": 4073.211140525987,
+    "id": "carry-pocket-dimension",
+    "waited": 267.6397449236365,
+    "bought": false,
+    "short": [],
+    "text": "4m 27s saving for Pocket Dimension"
+   },
+   {
+    "from": 1116.6790290730285,
+    "to": 1369.5245029688085,
+    "id": "carry-burlap-sack",
+    "waited": 252.84547389578006,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 12s saving for Burlap Sack (short of dollars)"
+   },
+   {
+    "from": 2709.7325955682923,
+    "to": 2960.438511532815,
+    "id": "camel-caravan",
+    "waited": 250.70591596452277,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 10s saving for Camel Caravan (short of dollars)"
+   },
+   {
+    "from": 1725.5209001590672,
+    "to": 1960.702958587108,
+    "id": "carry-wheelbarrow",
+    "waited": 235.18205842804082,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 55s saving for Wheelbarrow (short of dollars)"
+   },
+   {
+    "from": 1533.8597521117035,
+    "to": 1725.5209001590672,
+    "id": "carry-hiking-backpack",
+    "waited": 191.66114804736367,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 11s saving for Hiking Backpack (short of dollars)"
+   },
+   {
+    "from": 71.11772699446249,
+    "to": 244.8129006391011,
+    "id": "carry-cargo-pants",
+    "waited": 173.6951736446386,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 53s saving for Cargo Pants (short of dollars)"
+   },
+   {
+    "from": 1960.702958587108,
+    "to": 2111.5590598393587,
+    "id": "carry-wheelbarrow",
+    "waited": 150.8561012522507,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 30s saving for Wheelbarrow (short of dollars)"
+   },
+   {
+    "from": 3657.510502990054,
+    "to": 3805.5713956023505,
+    "id": "carry-cargo-zeppelin",
+    "waited": 148.06089261229636,
+    "bought": true,
+    "short": [],
+    "text": "2m 28s saving for Cargo Zeppelin"
+   },
+   {
+    "from": 972.7643102468824,
+    "to": 1116.6790290730285,
+    "id": "carry-fanny-pack",
+    "waited": 143.9147188261461,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 23s saving for Fanny Pack (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "lens-array-drones",
+    "name": "Lens-Array Drones",
+    "status": "excluded",
+    "why": "excluded"
+   }
+  ],
+  "notes": [],
+  "systems": {}
+ },
+ {
+  "game": "trillion-grains",
+  "title": "One Trillion Grains",
+  "strategy": "roi",
+  "description": "Save for the best income gain per credit spent.",
+  "seed": 1337,
+  "simulated": 4347,
+  "wallMs": 746,
+  "completed": true,
+  "completionTime": 4284.275280239581,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 71,
+    "id": "carry-deep-pockets",
+    "name": "Deep Pockets",
+    "level": 1
+   },
+   {
+    "t": 152,
+    "id": "tool-pinch",
+    "name": "Pinch",
+    "level": 1
+   },
+   {
+    "t": 219,
+    "id": "field-journal",
+    "name": "Field Journal",
+    "level": 1
+   },
+   {
+    "t": 292,
+    "id": "carry-cargo-pants",
+    "name": "Cargo Pants",
+    "level": 1
+   },
+   {
+    "t": 398,
+    "id": "feet-flip-flops",
+    "name": "Flip-Flops",
+    "level": 1
+   },
+   {
+    "t": 475,
+    "id": "gloves-work-gloves",
+    "name": "Work Gloves",
+    "level": 1
+   },
+   {
+    "t": 534,
+    "id": "tool-cupped-hand",
+    "name": "Cupped Hand",
+    "level": 1
+   },
+   {
+    "t": 802,
+    "id": "sight-sunglasses",
+    "name": "Sunglasses",
+    "level": 1
+   },
+   {
+    "t": 926,
+    "id": "epigraphy",
+    "name": "Epigraphy",
+    "level": 1
+   },
+   {
+    "t": 1113,
+    "id": "carry-fanny-pack",
+    "name": "Fanny Pack",
+    "level": 1
+   },
+   {
+    "t": 1146,
+    "id": "tool-two-hands",
+    "name": "Two Hands",
+    "level": 1
+   },
+   {
+    "t": 1318,
+    "id": "carry-burlap-sack",
+    "name": "Burlap Sack",
+    "level": 1
+   },
+   {
+    "t": 1399,
+    "id": "feet-running-shoes",
+    "name": "Running Shoes",
+    "level": 1
+   },
+   {
+    "t": 1436,
+    "id": "tool-spade",
+    "name": "Spade",
+    "level": 1
+   },
+   {
+    "t": 1456,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 1
+   },
+   {
+    "t": 1554,
+    "id": "gloves-leather-gloves",
+    "name": "Leather Gloves",
+    "level": 1
+   },
+   {
+    "t": 1592,
+    "id": "carry-hiking-backpack",
+    "name": "Hiking Backpack",
+    "level": 1
+   },
+   {
+    "t": 1661,
+    "id": "tool-big-spade",
+    "name": "Big Spade",
+    "level": 1
+   },
+   {
+    "t": 1700,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 2
+   },
+   {
+    "t": 1774,
+    "id": "feet-desert-boots",
+    "name": "Desert Boots",
+    "level": 1
+   },
+   {
+    "t": 1774,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 3
+   },
+   {
+    "t": 1810,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 4
+   },
+   {
+    "t": 1828,
+    "id": "sight-metal-detector",
+    "name": "Metal Detector",
+    "level": 1
+   },
+   {
+    "t": 1913,
+    "id": "carry-wheelbarrow",
+    "name": "Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 2018,
+    "id": "tool-shovel",
+    "name": "Shovel",
+    "level": 1
+   },
+   {
+    "t": 2038,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 5
+   },
+   {
+    "t": 2057,
+    "id": "glass-contract",
+    "name": "Glass Merchant Contract",
+    "level": 1
+   },
+   {
+    "t": 2076,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 6
+   },
+   {
+    "t": 2145,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 7
+   },
+   {
+    "t": 2184,
+    "id": "gloves-grip-gloves",
+    "name": "Grip Gloves",
+    "level": 1
+   },
+   {
+    "t": 2232,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 8
+   },
+   {
+    "t": 2268,
+    "id": "glass-analysis",
+    "name": "Glass Analysis",
+    "level": 1
+   },
+   {
+    "t": 2333,
+    "id": "carry-big-wheelbarrow",
+    "name": "Big Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 2401,
+    "id": "tool-big-shovel",
+    "name": "Big Shovel",
+    "level": 1
+   },
+   {
+    "t": 2401,
+    "id": "feet-sand-skis",
+    "name": "Sand Skis",
+    "level": 1
+   },
+   {
+    "t": 2477,
+    "id": "foreman",
+    "name": "Foreman",
+    "level": 1
+   },
+   {
+    "t": 2752,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 1
+   },
+   {
+    "t": 2789,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 2
+   },
+   {
+    "t": 2789,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 3
+   },
+   {
+    "t": 2789,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 4
+   },
+   {
+    "t": 2813,
+    "id": "water-wells",
+    "name": "Water Wells",
+    "level": 1
+   },
+   {
+    "t": 2813,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 5
+   },
+   {
+    "t": 2813,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 6
+   },
+   {
+    "t": 2813,
+    "id": "carry-mine-cart",
+    "name": "Mine Cart",
+    "level": 1
+   },
+   {
+    "t": 2875,
+    "id": "tool-grain-scoop",
+    "name": "Grain Scoop",
+    "level": 1
+   },
+   {
+    "t": 2875,
+    "id": "feet-camel",
+    "name": "Camel",
+    "level": 1
+   },
+   {
+    "t": 2875,
+    "id": "gloves-power-gloves",
+    "name": "Power Gloves",
+    "level": 1
+   },
+   {
+    "t": 2875,
+    "id": "tool-shop-vac",
+    "name": "Shop Vac",
+    "level": 1
+   },
+   {
+    "t": 2875,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 1
+   },
+   {
+    "t": 2875,
+    "id": "carry-vacuum-bag",
+    "name": "Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 2875,
+    "id": "sight-pro-detector",
+    "name": "Pro Detector",
+    "level": 1
+   },
+   {
+    "t": 2875,
+    "id": "stratigraphy",
+    "name": "Stratigraphy",
+    "level": 1
+   },
+   {
+    "t": 2889,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 2
+   },
+   {
+    "t": 2904,
+    "id": "carry-bigger-vacuum-bag",
+    "name": "Bigger Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 2904,
+    "id": "tool-industrial-vacuum",
+    "name": "Industrial Vacuum",
+    "level": 1
+   },
+   {
+    "t": 2904,
+    "id": "feet-dune-buggy",
+    "name": "Dune Buggy",
+    "level": 1
+   },
+   {
+    "t": 2918,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 3
+   },
+   {
+    "t": 2918,
+    "id": "gloves-hydraulic-arms",
+    "name": "Hydraulic Arms",
+    "level": 1
+   },
+   {
+    "t": 2918,
+    "id": "sight-ground-radar",
+    "name": "Ground Radar",
+    "level": 1
+   },
+   {
+    "t": 2945,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 4
+   },
+   {
+    "t": 2961,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 5
+   },
+   {
+    "t": 2978,
+    "id": "carry-industrial-vacuum-bag",
+    "name": "Industrial Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 2978,
+    "id": "tool-backhoe",
+    "name": "Backhoe",
+    "level": 1
+   },
+   {
+    "t": 3032,
+    "id": "feet-sand-rail",
+    "name": "Sand Rail",
+    "level": 1
+   },
+   {
+    "t": 3050,
+    "id": "carry-dump-truck",
+    "name": "Dump Truck",
+    "level": 1
+   },
+   {
+    "t": 3092,
+    "id": "swarm-control",
+    "name": "Swarm Control",
+    "level": 1
+   },
+   {
+    "t": 3129,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 6
+   },
+   {
+    "t": 3129,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 7
+   },
+   {
+    "t": 3165,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 8
+   },
+   {
+    "t": 3244,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 9
+   },
+   {
+    "t": 3244,
+    "id": "tool-excavator",
+    "name": "Excavator",
+    "level": 1
+   },
+   {
+    "t": 3288,
+    "id": "carry-mining-haul-truck",
+    "name": "Mining Haul Truck",
+    "level": 1
+   },
+   {
+    "t": 3382,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 10
+   },
+   {
+    "t": 3438,
+    "id": "tool-bucket-wheel-excavator",
+    "name": "Bucket-Wheel Excavator",
+    "level": 1
+   },
+   {
+    "t": 3478,
+    "id": "carry-cargo-zeppelin",
+    "name": "Cargo Zeppelin",
+    "level": 1
+   },
+   {
+    "t": 3478,
+    "id": "gloves-exosuit",
+    "name": "Exosuit",
+    "level": 1
+   },
+   {
+    "t": 3671,
+    "id": "carry-pocket-dimension",
+    "name": "Pocket Dimension",
+    "level": 1
+   },
+   {
+    "t": 3671,
+    "id": "tool-gravity-well",
+    "name": "Gravity Well",
+    "level": 1
+   },
+   {
+    "t": 3671,
+    "id": "feet-hoverboard",
+    "name": "Hoverboard",
+    "level": 1
+   },
+   {
+    "t": 3671,
+    "id": "sight-satellite-survey",
+    "name": "Satellite Survey",
+    "level": 1
+   },
+   {
+    "t": 3757,
+    "id": "sandwright-numerals",
+    "name": "Sandwright Numerals",
+    "level": 1
+   },
+   {
+    "t": 3897,
+    "id": "sun-lens-kiln",
+    "name": "Sun-Lens Kiln",
+    "level": 1
+   }
+  ],
+  "firstBought": {
+   "carry-deep-pockets": 71.11772699446249,
+   "tool-pinch": 152.2420127030579,
+   "field-journal": 219.37811803040466,
+   "carry-cargo-pants": 292.024142818836,
+   "feet-flip-flops": 398.2906820063906,
+   "gloves-work-gloves": 475.0543553754861,
+   "tool-cupped-hand": 534.2820567751942,
+   "sight-sunglasses": 801.9458170579493,
+   "epigraphy": 925.6948495435329,
+   "carry-fanny-pack": 1112.695846752817,
+   "tool-two-hands": 1146.0304306915746,
+   "carry-burlap-sack": 1317.6359071961424,
+   "feet-running-shoes": 1399.198909309564,
+   "tool-spade": 1435.8282126909855,
+   "hire-digger": 1456.4458076805688,
+   "gloves-leather-gloves": 1553.7814044670224,
+   "carry-hiking-backpack": 1592.0065420987944,
+   "tool-big-spade": 1660.9881260435266,
+   "feet-desert-boots": 1774.0720631627091,
+   "sight-metal-detector": 1828.3932487085178,
+   "carry-wheelbarrow": 1912.8748060823063,
+   "tool-shovel": 2018.3797348817998,
+   "glass-contract": 2057.0233178434323,
+   "gloves-grip-gloves": 2183.7922443903785,
+   "glass-analysis": 2267.558113409182,
+   "carry-big-wheelbarrow": 2333.455465161184,
+   "tool-big-shovel": 2400.81269278688,
+   "feet-sand-skis": 2400.81269278688,
+   "foreman": 2477.369878439548,
+   "camel-caravan": 2751.7751074772077,
+   "water-wells": 2813.0730470911453,
+   "carry-mine-cart": 2813.0730470911453,
+   "tool-grain-scoop": 2874.6159483414685,
+   "feet-camel": 2874.6159483414685,
+   "gloves-power-gloves": 2874.6159483414685,
+   "tool-shop-vac": 2874.6159483414685,
+   "dredge-drone": 2874.6159483414685,
+   "carry-vacuum-bag": 2874.6159483414685,
+   "sight-pro-detector": 2874.6159483414685,
+   "stratigraphy": 2874.6159483414685,
+   "carry-bigger-vacuum-bag": 2904.19808980675,
+   "tool-industrial-vacuum": 2904.19808980675,
+   "feet-dune-buggy": 2904.19808980675,
+   "gloves-hydraulic-arms": 2917.9706777148226,
+   "sight-ground-radar": 2917.9706777148226,
+   "carry-industrial-vacuum-bag": 2978.1867969926716,
+   "tool-backhoe": 2978.1867969926716,
+   "feet-sand-rail": 3032.1608610513013,
+   "carry-dump-truck": 3049.650400822284,
+   "swarm-control": 3092.442437685199,
+   "tool-excavator": 3243.839282206275,
+   "carry-mining-haul-truck": 3288.0513873460263,
+   "tool-bucket-wheel-excavator": 3438.331679258478,
+   "carry-cargo-zeppelin": 3477.5378325300912,
+   "gloves-exosuit": 3477.5378325300912,
+   "carry-pocket-dimension": 3671.0228372420265,
+   "tool-gravity-well": 3671.0228372420265,
+   "feet-hoverboard": 3671.0228372420265,
+   "sight-satellite-survey": 3671.0228372420265,
+   "sandwright-numerals": 3757.3683968927076,
+   "sun-lens-kiln": 3897.1526651615163
+  },
+  "milestones": [
+   {
+    "t": 22,
+    "kind": "objective",
+    "id": "first-pane",
+    "title": "Make your first pane of glass"
+   },
+   {
+    "t": 2038,
+    "kind": "objective",
+    "id": "crew",
+    "title": "Hire a crew"
+   },
+   {
+    "t": 2950,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "exposed"
+   },
+   {
+    "t": 2950,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "investigated"
+   },
+   {
+    "t": 3446,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "exposed"
+   },
+   {
+    "t": 3446,
+    "kind": "objective",
+    "id": "first-ruin",
+    "title": "Uncover something old"
+   },
+   {
+    "t": 3446,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "exposed"
+   },
+   {
+    "t": 3446,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "investigated"
+   },
+   {
+    "t": 3486,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "investigated"
+   },
+   {
+    "t": 3486,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "understood"
+   },
+   {
+    "t": 3640,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "exposed"
+   },
+   {
+    "t": 3642,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "investigated"
+   },
+   {
+    "t": 3642,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "understood"
+   },
+   {
+    "t": 3642,
+    "kind": "mystery",
+    "id": "spire-builders",
+    "title": "Who built the spire?"
+   },
+   {
+    "t": 3643,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "exposed"
+   },
+   {
+    "t": 3643,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "investigated"
+   },
+   {
+    "t": 3678,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "exposed"
+   },
+   {
+    "t": 3692,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "exposed"
+   },
+   {
+    "t": 3692,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "exposed"
+   },
+   {
+    "t": 3692,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "investigated"
+   },
+   {
+    "t": 3704,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "exposed"
+   },
+   {
+    "t": 3758,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "understood"
+   },
+   {
+    "t": 3758,
+    "kind": "mystery",
+    "id": "five-dots",
+    "title": "Five dots in a ring"
+   },
+   {
+    "t": 3765,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "investigated"
+   },
+   {
+    "t": 3765,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "understood"
+   },
+   {
+    "t": 3765,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "exposed"
+   },
+   {
+    "t": 3765,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "investigated"
+   },
+   {
+    "t": 3779,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "investigated"
+   },
+   {
+    "t": 3780,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "understood"
+   },
+   {
+    "t": 3780,
+    "kind": "mystery",
+    "id": "the-river",
+    "title": "A ship in the desert"
+   },
+   {
+    "t": 3794,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "investigated"
+   },
+   {
+    "t": 3795,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "understood"
+   },
+   {
+    "t": 3795,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "exposed"
+   },
+   {
+    "t": 3795,
+    "kind": "mystery",
+    "id": "the-lens",
+    "title": "The lens and the key"
+   },
+   {
+    "t": 3902,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "investigated"
+   },
+   {
+    "t": 3903,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "understood"
+   },
+   {
+    "t": 3903,
+    "kind": "mystery",
+    "id": "the-furnace",
+    "title": "The cold hearth"
+   },
+   {
+    "t": 3903,
+    "kind": "victory",
+    "id": "sandwrights",
+    "title": "Understand the Sandwrights"
+   },
+   {
+    "t": 4284,
+    "kind": "victory",
+    "id": "one-trillion",
+    "title": "Deliver one trillion grains"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 15,
+    "incomePerMin": 45.99250889552592,
+    "extractedPerMin": 50.79172721505906,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.3518520464449466e-10,
+    "techs": 4
+   },
+   {
+    "t": 600,
+    "balance": 920,
+    "incomePerMin": 223.9539481393364,
+    "extractedPerMin": 251.1483561276844,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 1.3981481528091422e-9,
+    "techs": 7
+   },
+   {
+    "t": 900,
+    "balance": 2248,
+    "incomePerMin": 319.9161011859604,
+    "extractedPerMin": 319.9161011859604,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.8796296458466486e-9,
+    "techs": 8
+   },
+   {
+    "t": 1200,
+    "balance": 1674,
+    "incomePerMin": 651.6070010625341,
+    "extractedPerMin": 611.6311114267958,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 5.712962991566428e-9,
+    "techs": 11
+   },
+   {
+    "t": 1501,
+    "balance": 7630,
+    "incomePerMin": 3198.4396763091695,
+    "extractedPerMin": 3318.3811641707634,
+    "agents": 1,
+    "agentShare": 0.039525691699604744,
+    "metric": 2.1083333301419316e-8,
+    "techs": 15
+   },
+   {
+    "t": 1801,
+    "balance": 60728.75,
+    "incomePerMin": 21176.92744782649,
+    "extractedPerMin": 22056.799787490665,
+    "agents": 3,
+    "agentShare": 0.10821372210114977,
+    "metric": 1.232129629435974e-7,
+    "techs": 21
+   },
+   {
+    "t": 2101,
+    "balance": 207682.52,
+    "incomePerMin": 80383.58340840063,
+    "extractedPerMin": 89305.10217346424,
+    "agents": 6,
+    "agentShare": 0.09620357918692458,
+    "metric": 5.370555555828105e-7,
+    "techs": 28
+   },
+   {
+    "t": 2401,
+    "balance": 116388.84000000008,
+    "incomePerMin": 235315.33587908588,
+    "extractedPerMin": 210821.5017305903,
+    "agents": 8,
+    "agentShare": 0.07922874242711384,
+    "metric": 0.0000015146018518263915,
+    "techs": 35
+   },
+   {
+    "t": 2702,
+    "balance": 3443778.84,
+    "incomePerMin": 688896.4592481471,
+    "extractedPerMin": 669774.6012090348,
+    "agents": 8,
+    "agentShare": 0.046015314377830845,
+    "metric": 0.000004618027777736344,
+    "techs": 36
+   },
+   {
+    "t": 3002,
+    "balance": 11328628550.84,
+    "incomePerMin": 4484382182.250579,
+    "extractedPerMin": 4326893194.739634,
+    "agents": 19,
+    "agentShare": 0.9290203014265658,
+    "metric": 0.020059062982986764,
+    "techs": 63
+   },
+   {
+    "t": 3302,
+    "balance": 9504567898.84,
+    "incomePerMin": 21783500156.81088,
+    "extractedPerMin": 19249974925.649723,
+    "agents": 23,
+    "agentShare": 0.9323828247401771,
+    "metric": 0.10929072447905241,
+    "techs": 72
+   },
+   {
+    "t": 3603,
+    "balance": 150205711727.24,
+    "incomePerMin": 60298122438.30714,
+    "extractedPerMin": 32083900631.445595,
+    "agents": 24,
+    "agentShare": 0.7733667504729763,
+    "metric": 0.25794663582187505,
+    "techs": 76
+   },
+   {
+    "t": 3903,
+    "balance": 14893504039474.59,
+    "incomePerMin": 3093550472325.592,
+    "extractedPerMin": 58539816229.35662,
+    "agents": 24,
+    "agentShare": 0.5119683363518341,
+    "metric": 0.5291648538100522,
+    "techs": 82
+   },
+   {
+    "t": 4203,
+    "balance": 17085387008633.215,
+    "incomePerMin": 438260954763.8655,
+    "extractedPerMin": 79062170570.15317,
+    "agents": 24,
+    "agentShare": 0.36629518352272794,
+    "metric": 0.8952900011716839,
+    "techs": 82
+   },
+   {
+    "t": 4347,
+    "balance": 18069564054905.84,
+    "incomePerMin": 408632781564.7812,
+    "extractedPerMin": 46953922874.124794,
+    "agents": 24,
+    "agentShare": 0.3657427665567164,
+    "metric": 1,
+    "techs": 82
+   }
+  ],
+  "revenue": {
+   "sales": 1790657079414.6,
+   "finds": 2577840047140,
+   "discovery": 14720000000000
+  },
+  "expenditure": {
+   "tech": 1018433071648.76,
+   "discovery": 500000000
+  },
+  "totals": {
+   "earned": 19088497126554.6,
+   "spent": 1018933071648.76,
+   "balance": 18069564054905.84,
+   "extracted": 1080000000000.0115,
+   "agents": 24,
+   "worldMetric": 1
+  },
+  "facilities": {
+   "kiln": {
+    "batches": 208019134895,
+    "busy": 0,
+    "idle": 4347,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 292.024142818836,
+    "to": 925.6948495435329,
+    "id": "epigraphy",
+    "waited": 633.6707067246969,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "10m 33s saving for Epigraphy (short of dollars)"
+   },
+   {
+    "from": 2018.3797348817998,
+    "to": 2333.455465161184,
+    "id": "carry-big-wheelbarrow",
+    "waited": 315.07573027938406,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 15s saving for Big Wheelbarrow (short of dollars)"
+   },
+   {
+    "from": 2477.369878439548,
+    "to": 2751.7751074772077,
+    "id": "camel-caravan",
+    "waited": 274.40522903765986,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 34s saving for Camel Caravan (short of dollars)"
+   },
+   {
+    "from": 1660.9881260435266,
+    "to": 1912.8748060823063,
+    "id": "carry-wheelbarrow",
+    "waited": 251.8866800387798,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 11s saving for Wheelbarrow (short of dollars)"
+   },
+   {
+    "from": 3477.5378325300912,
+    "to": 3671.0228372420265,
+    "id": "carry-pocket-dimension",
+    "waited": 193.4850047119353,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 13s saving for Pocket Dimension (short of dollars)"
+   },
+   {
+    "from": 925.6948495435329,
+    "to": 1112.695846752817,
+    "id": "carry-fanny-pack",
+    "waited": 187.00099720928415,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 7s saving for Fanny Pack (short of dollars)"
+   },
+   {
+    "from": 1146.0304306915746,
+    "to": 1317.6359071961424,
+    "id": "carry-burlap-sack",
+    "waited": 171.60547650456783,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 51s saving for Burlap Sack (short of dollars)"
+   },
+   {
+    "from": 1456.4458076805688,
+    "to": 1592.0065420987944,
+    "id": "carry-hiking-backpack",
+    "waited": 135.5607344182256,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 15s saving for Hiking Backpack (short of dollars)"
+   },
+   {
+    "from": 2960.6634772062753,
+    "to": 3092.442437685199,
+    "id": "swarm-control",
+    "waited": 131.77896047892364,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 11s saving for Swarm Control (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "lens-array-drones",
+    "name": "Lens-Array Drones",
+    "status": "excluded",
+    "why": "excluded"
+   }
+  ],
+  "notes": [],
+  "systems": {}
+ },
+ {
+  "game": "trillion-grains",
+  "title": "One Trillion Grains",
+  "strategy": "balanced",
+  "description": "Best return on investment, plus cheap research and discovery tools along the way.",
+  "seed": 1337,
+  "simulated": 4885,
+  "wallMs": 801,
+  "completed": true,
+  "completionTime": 4859.706082204188,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 71,
+    "id": "carry-deep-pockets",
+    "name": "Deep Pockets",
+    "level": 1
+   },
+   {
+    "t": 152,
+    "id": "tool-pinch",
+    "name": "Pinch",
+    "level": 1
+   },
+   {
+    "t": 219,
+    "id": "field-journal",
+    "name": "Field Journal",
+    "level": 1
+   },
+   {
+    "t": 292,
+    "id": "carry-cargo-pants",
+    "name": "Cargo Pants",
+    "level": 1
+   },
+   {
+    "t": 398,
+    "id": "feet-flip-flops",
+    "name": "Flip-Flops",
+    "level": 1
+   },
+   {
+    "t": 475,
+    "id": "gloves-work-gloves",
+    "name": "Work Gloves",
+    "level": 1
+   },
+   {
+    "t": 534,
+    "id": "tool-cupped-hand",
+    "name": "Cupped Hand",
+    "level": 1
+   },
+   {
+    "t": 802,
+    "id": "sight-sunglasses",
+    "name": "Sunglasses",
+    "level": 1
+   },
+   {
+    "t": 926,
+    "id": "epigraphy",
+    "name": "Epigraphy",
+    "level": 1
+   },
+   {
+    "t": 1113,
+    "id": "carry-fanny-pack",
+    "name": "Fanny Pack",
+    "level": 1
+   },
+   {
+    "t": 1146,
+    "id": "tool-two-hands",
+    "name": "Two Hands",
+    "level": 1
+   },
+   {
+    "t": 1318,
+    "id": "carry-burlap-sack",
+    "name": "Burlap Sack",
+    "level": 1
+   },
+   {
+    "t": 1399,
+    "id": "feet-running-shoes",
+    "name": "Running Shoes",
+    "level": 1
+   },
+   {
+    "t": 1436,
+    "id": "tool-spade",
+    "name": "Spade",
+    "level": 1
+   },
+   {
+    "t": 1436,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 1
+   },
+   {
+    "t": 1456,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 2
+   },
+   {
+    "t": 1533,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 3
+   },
+   {
+    "t": 1554,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 4
+   },
+   {
+    "t": 1651,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 5
+   },
+   {
+    "t": 1692,
+    "id": "gloves-leather-gloves",
+    "name": "Leather Gloves",
+    "level": 1
+   },
+   {
+    "t": 1711,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 6
+   },
+   {
+    "t": 1766,
+    "id": "glass-contract",
+    "name": "Glass Merchant Contract",
+    "level": 1
+   },
+   {
+    "t": 1804,
+    "id": "sight-metal-detector",
+    "name": "Metal Detector",
+    "level": 1
+   },
+   {
+    "t": 1878,
+    "id": "carry-hiking-backpack",
+    "name": "Hiking Backpack",
+    "level": 1
+   },
+   {
+    "t": 1945,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 7
+   },
+   {
+    "t": 2047,
+    "id": "feet-desert-boots",
+    "name": "Desert Boots",
+    "level": 1
+   },
+   {
+    "t": 2080,
+    "id": "glass-analysis",
+    "name": "Glass Analysis",
+    "level": 1
+   },
+   {
+    "t": 2144,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 8
+   },
+   {
+    "t": 2206,
+    "id": "tool-big-spade",
+    "name": "Big Spade",
+    "level": 1
+   },
+   {
+    "t": 2327,
+    "id": "carry-wheelbarrow",
+    "name": "Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 2365,
+    "id": "tool-shovel",
+    "name": "Shovel",
+    "level": 1
+   },
+   {
+    "t": 2541,
+    "id": "gloves-grip-gloves",
+    "name": "Grip Gloves",
+    "level": 1
+   },
+   {
+    "t": 2595,
+    "id": "carry-big-wheelbarrow",
+    "name": "Big Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 2692,
+    "id": "tool-big-shovel",
+    "name": "Big Shovel",
+    "level": 1
+   },
+   {
+    "t": 2777,
+    "id": "feet-sand-skis",
+    "name": "Sand Skis",
+    "level": 1
+   },
+   {
+    "t": 2777,
+    "id": "foreman",
+    "name": "Foreman",
+    "level": 1
+   },
+   {
+    "t": 2812,
+    "id": "sight-pro-detector",
+    "name": "Pro Detector",
+    "level": 1
+   },
+   {
+    "t": 3165,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 1
+   },
+   {
+    "t": 3203,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 2
+   },
+   {
+    "t": 3203,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 3
+   },
+   {
+    "t": 3203,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 4
+   },
+   {
+    "t": 3227,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 5
+   },
+   {
+    "t": 3227,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 6
+   },
+   {
+    "t": 3227,
+    "id": "carry-mine-cart",
+    "name": "Mine Cart",
+    "level": 1
+   },
+   {
+    "t": 3227,
+    "id": "tool-grain-scoop",
+    "name": "Grain Scoop",
+    "level": 1
+   },
+   {
+    "t": 3227,
+    "id": "feet-camel",
+    "name": "Camel",
+    "level": 1
+   },
+   {
+    "t": 3227,
+    "id": "gloves-power-gloves",
+    "name": "Power Gloves",
+    "level": 1
+   },
+   {
+    "t": 3227,
+    "id": "stratigraphy",
+    "name": "Stratigraphy",
+    "level": 1
+   },
+   {
+    "t": 3262,
+    "id": "sight-ground-radar",
+    "name": "Ground Radar",
+    "level": 1
+   },
+   {
+    "t": 3262,
+    "id": "water-wells",
+    "name": "Water Wells",
+    "level": 1
+   },
+   {
+    "t": 3262,
+    "id": "tool-shop-vac",
+    "name": "Shop Vac",
+    "level": 1
+   },
+   {
+    "t": 3262,
+    "id": "carry-vacuum-bag",
+    "name": "Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 3293,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 1
+   },
+   {
+    "t": 3308,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 2
+   },
+   {
+    "t": 3308,
+    "id": "feet-dune-buggy",
+    "name": "Dune Buggy",
+    "level": 1
+   },
+   {
+    "t": 3335,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 3
+   },
+   {
+    "t": 3335,
+    "id": "carry-bigger-vacuum-bag",
+    "name": "Bigger Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 3335,
+    "id": "tool-industrial-vacuum",
+    "name": "Industrial Vacuum",
+    "level": 1
+   },
+   {
+    "t": 3335,
+    "id": "gloves-hydraulic-arms",
+    "name": "Hydraulic Arms",
+    "level": 1
+   },
+   {
+    "t": 3348,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 4
+   },
+   {
+    "t": 3388,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 5
+   },
+   {
+    "t": 3388,
+    "id": "carry-industrial-vacuum-bag",
+    "name": "Industrial Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 3423,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 6
+   },
+   {
+    "t": 3423,
+    "id": "tool-backhoe",
+    "name": "Backhoe",
+    "level": 1
+   },
+   {
+    "t": 3442,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 7
+   },
+   {
+    "t": 3506,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 8
+   },
+   {
+    "t": 3552,
+    "id": "feet-sand-rail",
+    "name": "Sand Rail",
+    "level": 1
+   },
+   {
+    "t": 3569,
+    "id": "carry-dump-truck",
+    "name": "Dump Truck",
+    "level": 1
+   },
+   {
+    "t": 3605,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 9
+   },
+   {
+    "t": 3722,
+    "id": "tool-excavator",
+    "name": "Excavator",
+    "level": 1
+   },
+   {
+    "t": 3744,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 10
+   },
+   {
+    "t": 3782,
+    "id": "sight-satellite-survey",
+    "name": "Satellite Survey",
+    "level": 1
+   },
+   {
+    "t": 3896,
+    "id": "swarm-control",
+    "name": "Swarm Control",
+    "level": 1
+   },
+   {
+    "t": 3921,
+    "id": "carry-mining-haul-truck",
+    "name": "Mining Haul Truck",
+    "level": 1
+   },
+   {
+    "t": 4005,
+    "id": "tool-bucket-wheel-excavator",
+    "name": "Bucket-Wheel Excavator",
+    "level": 1
+   },
+   {
+    "t": 4005,
+    "id": "carry-cargo-zeppelin",
+    "name": "Cargo Zeppelin",
+    "level": 1
+   },
+   {
+    "t": 4005,
+    "id": "gloves-exosuit",
+    "name": "Exosuit",
+    "level": 1
+   },
+   {
+    "t": 4271,
+    "id": "sandwright-numerals",
+    "name": "Sandwright Numerals",
+    "level": 1
+   },
+   {
+    "t": 4271,
+    "id": "carry-pocket-dimension",
+    "name": "Pocket Dimension",
+    "level": 1
+   },
+   {
+    "t": 4271,
+    "id": "tool-gravity-well",
+    "name": "Gravity Well",
+    "level": 1
+   },
+   {
+    "t": 4271,
+    "id": "feet-hoverboard",
+    "name": "Hoverboard",
+    "level": 1
+   },
+   {
+    "t": 4383,
+    "id": "sun-lens-kiln",
+    "name": "Sun-Lens Kiln",
+    "level": 1
+   }
+  ],
+  "firstBought": {
+   "carry-deep-pockets": 71.11772699446249,
+   "tool-pinch": 152.2420127030579,
+   "field-journal": 219.37811803040466,
+   "carry-cargo-pants": 292.024142818836,
+   "feet-flip-flops": 398.2906820063906,
+   "gloves-work-gloves": 475.0543553754861,
+   "tool-cupped-hand": 534.2820567751942,
+   "sight-sunglasses": 801.9458170579493,
+   "epigraphy": 925.6948495435329,
+   "carry-fanny-pack": 1112.695846752817,
+   "tool-two-hands": 1146.0304306915746,
+   "carry-burlap-sack": 1317.6359071961424,
+   "feet-running-shoes": 1399.198909309564,
+   "tool-spade": 1435.8282126909855,
+   "hire-digger": 1435.8282126909855,
+   "gloves-leather-gloves": 1692.3521359768845,
+   "glass-contract": 1766.060082525904,
+   "sight-metal-detector": 1804.2851804071177,
+   "carry-hiking-backpack": 1877.993113008801,
+   "feet-desert-boots": 2047.4708335699481,
+   "glass-analysis": 2079.6763436428314,
+   "tool-big-spade": 2206.45327942355,
+   "carry-wheelbarrow": 2327.1487394209603,
+   "tool-shovel": 2364.820929799143,
+   "gloves-grip-gloves": 2541.0722700886,
+   "carry-big-wheelbarrow": 2594.677551347582,
+   "tool-big-shovel": 2692.1955014550053,
+   "feet-sand-skis": 2777.44312576955,
+   "foreman": 2777.44312576955,
+   "sight-pro-detector": 2811.725359536888,
+   "camel-caravan": 3165.382448145897,
+   "carry-mine-cart": 3226.7415305653817,
+   "tool-grain-scoop": 3226.7415305653817,
+   "feet-camel": 3226.7415305653817,
+   "gloves-power-gloves": 3226.7415305653817,
+   "stratigraphy": 3226.7415305653817,
+   "sight-ground-radar": 3261.6805758684623,
+   "water-wells": 3261.6805758684623,
+   "tool-shop-vac": 3261.6805758684623,
+   "carry-vacuum-bag": 3261.6805758684623,
+   "dredge-drone": 3292.8714550214654,
+   "feet-dune-buggy": 3307.8615080038767,
+   "carry-bigger-vacuum-bag": 3334.9217237363137,
+   "tool-industrial-vacuum": 3334.9217237363137,
+   "gloves-hydraulic-arms": 3334.9217237363137,
+   "carry-industrial-vacuum-bag": 3388.1268500373963,
+   "tool-backhoe": 3422.9289674499487,
+   "feet-sand-rail": 3552.298460536389,
+   "carry-dump-truck": 3568.687933404874,
+   "tool-excavator": 3721.792047041364,
+   "sight-satellite-survey": 3782.162814065355,
+   "swarm-control": 3896.303086728068,
+   "carry-mining-haul-truck": 3921.30303232316,
+   "tool-bucket-wheel-excavator": 4004.504949766178,
+   "carry-cargo-zeppelin": 4004.504949766178,
+   "gloves-exosuit": 4004.504949766178,
+   "sandwright-numerals": 4270.6184477865945,
+   "carry-pocket-dimension": 4270.6184477865945,
+   "tool-gravity-well": 4270.6184477865945,
+   "feet-hoverboard": 4270.6184477865945,
+   "sun-lens-kiln": 4383.06947486034
+  },
+  "milestones": [
+   {
+    "t": 22,
+    "kind": "objective",
+    "id": "first-pane",
+    "title": "Make your first pane of glass"
+   },
+   {
+    "t": 1652,
+    "kind": "objective",
+    "id": "crew",
+    "title": "Hire a crew"
+   },
+   {
+    "t": 3392,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "exposed"
+   },
+   {
+    "t": 3392,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "investigated"
+   },
+   {
+    "t": 3732,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "exposed"
+   },
+   {
+    "t": 3732,
+    "kind": "objective",
+    "id": "first-ruin",
+    "title": "Uncover something old"
+   },
+   {
+    "t": 3752,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "investigated"
+   },
+   {
+    "t": 3753,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "understood"
+   },
+   {
+    "t": 3932,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "exposed"
+   },
+   {
+    "t": 4014,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "investigated"
+   },
+   {
+    "t": 4014,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "exposed"
+   },
+   {
+    "t": 4014,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "investigated"
+   },
+   {
+    "t": 4199,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "exposed"
+   },
+   {
+    "t": 4199,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "exposed"
+   },
+   {
+    "t": 4199,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "investigated"
+   },
+   {
+    "t": 4212,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "exposed"
+   },
+   {
+    "t": 4212,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "exposed"
+   },
+   {
+    "t": 4212,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "investigated"
+   },
+   {
+    "t": 4229,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "exposed"
+   },
+   {
+    "t": 4237,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "exposed"
+   },
+   {
+    "t": 4237,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "investigated"
+   },
+   {
+    "t": 4271,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "understood"
+   },
+   {
+    "t": 4271,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "understood"
+   },
+   {
+    "t": 4271,
+    "kind": "mystery",
+    "id": "five-dots",
+    "title": "Five dots in a ring"
+   },
+   {
+    "t": 4278,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "investigated"
+   },
+   {
+    "t": 4279,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "understood"
+   },
+   {
+    "t": 4279,
+    "kind": "mystery",
+    "id": "spire-builders",
+    "title": "Who built the spire?"
+   },
+   {
+    "t": 4289,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "investigated"
+   },
+   {
+    "t": 4290,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "understood"
+   },
+   {
+    "t": 4290,
+    "kind": "mystery",
+    "id": "the-river",
+    "title": "A ship in the desert"
+   },
+   {
+    "t": 4304,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "investigated"
+   },
+   {
+    "t": 4304,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "understood"
+   },
+   {
+    "t": 4304,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "exposed"
+   },
+   {
+    "t": 4304,
+    "kind": "mystery",
+    "id": "the-lens",
+    "title": "The lens and the key"
+   },
+   {
+    "t": 4388,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "investigated"
+   },
+   {
+    "t": 4389,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "understood"
+   },
+   {
+    "t": 4389,
+    "kind": "mystery",
+    "id": "the-furnace",
+    "title": "The cold hearth"
+   },
+   {
+    "t": 4389,
+    "kind": "victory",
+    "id": "sandwrights",
+    "title": "Understand the Sandwrights"
+   },
+   {
+    "t": 4860,
+    "kind": "victory",
+    "id": "one-trillion",
+    "title": "Deliver one trillion grains"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 15,
+    "incomePerMin": 45.99250889552592,
+    "extractedPerMin": 50.79172721505906,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.3518520464449466e-10,
+    "techs": 4
+   },
+   {
+    "t": 600,
+    "balance": 920,
+    "incomePerMin": 223.9539481393364,
+    "extractedPerMin": 251.1483561276844,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 1.3981481528091422e-9,
+    "techs": 7
+   },
+   {
+    "t": 900,
+    "balance": 2248,
+    "incomePerMin": 319.9161011859604,
+    "extractedPerMin": 319.9161011859604,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.8796296458466486e-9,
+    "techs": 8
+   },
+   {
+    "t": 1200,
+    "balance": 1674,
+    "incomePerMin": 651.6070010625341,
+    "extractedPerMin": 611.6311114267958,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 5.712962991566428e-9,
+    "techs": 11
+   },
+   {
+    "t": 1501,
+    "balance": 4655,
+    "incomePerMin": 3378.3519081015606,
+    "extractedPerMin": 3828.1324875825376,
+    "agents": 2,
+    "agentShare": 0.1066350710900474,
+    "metric": 2.3444444496867334e-8,
+    "techs": 16
+   },
+   {
+    "t": 1801,
+    "balance": 14522.519999999997,
+    "incomePerMin": 15735.90776693148,
+    "extractedPerMin": 15256.33724451071,
+    "agents": 6,
+    "agentShare": 0.4426084390675716,
+    "metric": 9.413888890641431e-8,
+    "techs": 22
+   },
+   {
+    "t": 2101,
+    "balance": 14834.410000000003,
+    "incomePerMin": 26194.822067891128,
+    "extractedPerMin": 28700.98723712402,
+    "agents": 7,
+    "agentShare": 0.44765166340508805,
+    "metric": 2.2711111113959959e-7,
+    "techs": 27
+   },
+   {
+    "t": 2401,
+    "balance": 87508.84,
+    "incomePerMin": 65112.07561278872,
+    "extractedPerMin": 56901.84889141931,
+    "agents": 8,
+    "agentShare": 0.35835597826086957,
+    "metric": 4.90666666630446e-7,
+    "techs": 31
+   },
+   {
+    "t": 2702,
+    "balance": 251108.83999999997,
+    "incomePerMin": 234846.49460612598,
+    "extractedPerMin": 261573.98657367122,
+    "agents": 8,
+    "agentShare": 0.1472386636012327,
+    "metric": 0.0000017035833332901262,
+    "techs": 34
+   },
+   {
+    "t": 3002,
+    "balance": 2439178.84,
+    "incomePerMin": 736219.966564109,
+    "extractedPerMin": 619309.2255224425,
+    "agents": 8,
+    "agentShare": 0.07540571553467024,
+    "metric": 0.000004575249999971831,
+    "techs": 37
+   },
+   {
+    "t": 3303,
+    "balance": 30374283.340000033,
+    "incomePerMin": 189469599.584322,
+    "extractedPerMin": 382733998.6804778,
+    "agents": 15,
+    "agentShare": 0.8667404254352762,
+    "metric": 0.0017789300599021507,
+    "techs": 53
+   },
+   {
+    "t": 3603,
+    "balance": 28577196161.34,
+    "incomePerMin": 15095756597.158642,
+    "extractedPerMin": 13461063843.938114,
+    "agents": 22,
+    "agentShare": 0.965500891718736,
+    "metric": 0.06415309079520337,
+    "techs": 68
+   },
+   {
+    "t": 3903,
+    "balance": 7835519234.739998,
+    "incomePerMin": 21665468500.039417,
+    "extractedPerMin": 15380934878.375057,
+    "agents": 24,
+    "agentShare": 0.9218799149852085,
+    "metric": 0.13539561359235053,
+    "techs": 73
+   },
+   {
+    "t": 4203,
+    "balance": 790232426910.24,
+    "incomePerMin": 183372588104.7175,
+    "extractedPerMin": 34060263275.07659,
+    "agents": 24,
+    "agentShare": 0.748526083768222,
+    "metric": 0.29317213198065206,
+    "techs": 77
+   },
+   {
+    "t": 4503,
+    "balance": 8282111285810.141,
+    "incomePerMin": 1638901095646.0115,
+    "extractedPerMin": 61745013512.666626,
+    "agents": 24,
+    "agentShare": 0.5033844899425327,
+    "metric": 0.5791777486757925,
+    "techs": 82
+   },
+   {
+    "t": 4803,
+    "balance": 11768208142457.64,
+    "incomePerMin": 696988273885.0756,
+    "extractedPerMin": 85594285835.60463,
+    "agents": 24,
+    "agentShare": 0.3697187636886353,
+    "metric": 0.9755789800172461,
+    "techs": 82
+   },
+   {
+    "t": 4885,
+    "balance": 12932764580642.266,
+    "incomePerMin": 858727058609.5654,
+    "extractedPerMin": 19448323128.06153,
+    "agents": 24,
+    "agentShare": 0.36985726037261213,
+    "metric": 1,
+    "techs": 82
+   }
+  ],
+  "revenue": {
+   "sales": 2011237640401.025,
+   "finds": 4996460011890,
+   "discovery": 6944000000000
+  },
+  "expenditure": {
+   "tech": 1018433071648.76,
+   "discovery": 500000000
+  },
+  "totals": {
+   "earned": 13951697652291.025,
+   "spent": 1018933071648.76,
+   "balance": 12932764580642.266,
+   "extracted": 1080000000000.011,
+   "agents": 24,
+   "worldMetric": 1
+  },
+  "facilities": {
+   "kiln": {
+    "batches": 216000000000,
+    "busy": 0,
+    "idle": 4885,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 292.024142818836,
+    "to": 925.6948495435329,
+    "id": "epigraphy",
+    "waited": 633.6707067246969,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "10m 33s saving for Epigraphy (short of dollars)"
+   },
+   {
+    "from": 2811.725359536888,
+    "to": 3165.382448145897,
+    "id": "camel-caravan",
+    "waited": 353.65708860900895,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "5m 53s saving for Camel Caravan (short of dollars)"
+   },
+   {
+    "from": 4004.504949766178,
+    "to": 4270.6184477865945,
+    "id": "carry-pocket-dimension",
+    "waited": 266.1134980204165,
+    "bought": false,
+    "short": [],
+    "text": "4m 26s saving for Pocket Dimension"
+   },
+   {
+    "from": 2364.820929799143,
+    "to": 2594.677551347582,
+    "id": "carry-big-wheelbarrow",
+    "waited": 229.85662154843885,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 49s saving for Big Wheelbarrow (short of dollars)"
+   },
+   {
+    "from": 925.6948495435329,
+    "to": 1112.695846752817,
+    "id": "carry-fanny-pack",
+    "waited": 187.00099720928415,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 7s saving for Fanny Pack (short of dollars)"
+   },
+   {
+    "from": 1146.0304306915746,
+    "to": 1317.6359071961424,
+    "id": "carry-burlap-sack",
+    "waited": 171.60547650456783,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 51s saving for Burlap Sack (short of dollars)"
+   },
+   {
+    "from": 3604.764847535196,
+    "to": 3744.1676487931995,
+    "id": "dredge-drone",
+    "waited": 139.40280125800336,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 19s saving for Dredge Drone (short of dollars)"
+   },
+   {
+    "from": 2206.45327942355,
+    "to": 2327.1487394209603,
+    "id": "carry-wheelbarrow",
+    "waited": 120.69545999741013,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 0s saving for Wheelbarrow (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "lens-array-drones",
+    "name": "Lens-Array Drones",
+    "status": "excluded",
+    "why": "excluded"
+   }
+  ],
+  "notes": [],
+  "systems": {}
+ },
+ {
+  "game": "trillion-grains",
+  "title": "One Trillion Grains",
+  "strategy": "automation-first",
+  "description": "Machines and machine upgrades first, then best return.",
+  "seed": 1337,
+  "simulated": 6266,
+  "wallMs": 1253,
+  "completed": true,
+  "completionTime": 6205.271160104348,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 71,
+    "id": "carry-deep-pockets",
+    "name": "Deep Pockets",
+    "level": 1
+   },
+   {
+    "t": 152,
+    "id": "tool-pinch",
+    "name": "Pinch",
+    "level": 1
+   },
+   {
+    "t": 219,
+    "id": "field-journal",
+    "name": "Field Journal",
+    "level": 1
+   },
+   {
+    "t": 292,
+    "id": "carry-cargo-pants",
+    "name": "Cargo Pants",
+    "level": 1
+   },
+   {
+    "t": 398,
+    "id": "feet-flip-flops",
+    "name": "Flip-Flops",
+    "level": 1
+   },
+   {
+    "t": 475,
+    "id": "gloves-work-gloves",
+    "name": "Work Gloves",
+    "level": 1
+   },
+   {
+    "t": 534,
+    "id": "tool-cupped-hand",
+    "name": "Cupped Hand",
+    "level": 1
+   },
+   {
+    "t": 802,
+    "id": "sight-sunglasses",
+    "name": "Sunglasses",
+    "level": 1
+   },
+   {
+    "t": 926,
+    "id": "epigraphy",
+    "name": "Epigraphy",
+    "level": 1
+   },
+   {
+    "t": 1113,
+    "id": "carry-fanny-pack",
+    "name": "Fanny Pack",
+    "level": 1
+   },
+   {
+    "t": 1146,
+    "id": "tool-two-hands",
+    "name": "Two Hands",
+    "level": 1
+   },
+   {
+    "t": 1318,
+    "id": "carry-burlap-sack",
+    "name": "Burlap Sack",
+    "level": 1
+   },
+   {
+    "t": 1399,
+    "id": "feet-running-shoes",
+    "name": "Running Shoes",
+    "level": 1
+   },
+   {
+    "t": 1436,
+    "id": "tool-spade",
+    "name": "Spade",
+    "level": 1
+   },
+   {
+    "t": 1436,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 1
+   },
+   {
+    "t": 1456,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 2
+   },
+   {
+    "t": 1533,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 3
+   },
+   {
+    "t": 1554,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 4
+   },
+   {
+    "t": 1651,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 5
+   },
+   {
+    "t": 1692,
+    "id": "gloves-leather-gloves",
+    "name": "Leather Gloves",
+    "level": 1
+   },
+   {
+    "t": 1711,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 6
+   },
+   {
+    "t": 1823,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 7
+   },
+   {
+    "t": 1990,
+    "id": "feet-desert-boots",
+    "name": "Desert Boots",
+    "level": 1
+   },
+   {
+    "t": 2091,
+    "id": "sight-metal-detector",
+    "name": "Metal Detector",
+    "level": 1
+   },
+   {
+    "t": 2211,
+    "id": "tool-big-spade",
+    "name": "Big Spade",
+    "level": 1
+   },
+   {
+    "t": 2284,
+    "id": "foreman",
+    "name": "Foreman",
+    "level": 1
+   },
+   {
+    "t": 2547,
+    "id": "glass-contract",
+    "name": "Glass Merchant Contract",
+    "level": 1
+   },
+   {
+    "t": 2649,
+    "id": "carry-hiking-backpack",
+    "name": "Hiking Backpack",
+    "level": 1
+   },
+   {
+    "t": 2975,
+    "id": "gloves-grip-gloves",
+    "name": "Grip Gloves",
+    "level": 1
+   },
+   {
+    "t": 3073,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 8
+   },
+   {
+    "t": 3187,
+    "id": "glass-analysis",
+    "name": "Glass Analysis",
+    "level": 1
+   },
+   {
+    "t": 3383,
+    "id": "tool-shovel",
+    "name": "Shovel",
+    "level": 1
+   },
+   {
+    "t": 3712,
+    "id": "carry-wheelbarrow",
+    "name": "Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 3778,
+    "id": "feet-sand-skis",
+    "name": "Sand Skis",
+    "level": 1
+   },
+   {
+    "t": 4470,
+    "id": "tool-big-shovel",
+    "name": "Big Shovel",
+    "level": 1
+   },
+   {
+    "t": 4838,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 1
+   },
+   {
+    "t": 4868,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 2
+   },
+   {
+    "t": 4868,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 3
+   },
+   {
+    "t": 4868,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 4
+   },
+   {
+    "t": 4882,
+    "id": "water-wells",
+    "name": "Water Wells",
+    "level": 1
+   },
+   {
+    "t": 4921,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 5
+   },
+   {
+    "t": 4921,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 6
+   },
+   {
+    "t": 4921,
+    "id": "carry-big-wheelbarrow",
+    "name": "Big Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 4921,
+    "id": "carry-mine-cart",
+    "name": "Mine Cart",
+    "level": 1
+   },
+   {
+    "t": 4921,
+    "id": "tool-grain-scoop",
+    "name": "Grain Scoop",
+    "level": 1
+   },
+   {
+    "t": 4921,
+    "id": "feet-camel",
+    "name": "Camel",
+    "level": 1
+   },
+   {
+    "t": 4921,
+    "id": "gloves-power-gloves",
+    "name": "Power Gloves",
+    "level": 1
+   },
+   {
+    "t": 4921,
+    "id": "tool-shop-vac",
+    "name": "Shop Vac",
+    "level": 1
+   },
+   {
+    "t": 4921,
+    "id": "carry-vacuum-bag",
+    "name": "Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 4921,
+    "id": "sight-pro-detector",
+    "name": "Pro Detector",
+    "level": 1
+   },
+   {
+    "t": 4921,
+    "id": "stratigraphy",
+    "name": "Stratigraphy",
+    "level": 1
+   },
+   {
+    "t": 4955,
+    "id": "feet-dune-buggy",
+    "name": "Dune Buggy",
+    "level": 1
+   },
+   {
+    "t": 4968,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 1
+   },
+   {
+    "t": 4995,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 2
+   },
+   {
+    "t": 4995,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 3
+   },
+   {
+    "t": 5009,
+    "id": "carry-bigger-vacuum-bag",
+    "name": "Bigger Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 5009,
+    "id": "tool-industrial-vacuum",
+    "name": "Industrial Vacuum",
+    "level": 1
+   },
+   {
+    "t": 5009,
+    "id": "gloves-hydraulic-arms",
+    "name": "Hydraulic Arms",
+    "level": 1
+   },
+   {
+    "t": 5009,
+    "id": "sight-ground-radar",
+    "name": "Ground Radar",
+    "level": 1
+   },
+   {
+    "t": 5025,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 4
+   },
+   {
+    "t": 5065,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 5
+   },
+   {
+    "t": 5087,
+    "id": "carry-industrial-vacuum-bag",
+    "name": "Industrial Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 5087,
+    "id": "tool-backhoe",
+    "name": "Backhoe",
+    "level": 1
+   },
+   {
+    "t": 5105,
+    "id": "feet-sand-rail",
+    "name": "Sand Rail",
+    "level": 1
+   },
+   {
+    "t": 5144,
+    "id": "carry-dump-truck",
+    "name": "Dump Truck",
+    "level": 1
+   },
+   {
+    "t": 5180,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 6
+   },
+   {
+    "t": 5218,
+    "id": "swarm-control",
+    "name": "Swarm Control",
+    "level": 1
+   },
+   {
+    "t": 5258,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 7
+   },
+   {
+    "t": 5294,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 8
+   },
+   {
+    "t": 5385,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 9
+   },
+   {
+    "t": 5425,
+    "id": "tool-excavator",
+    "name": "Excavator",
+    "level": 1
+   },
+   {
+    "t": 5471,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 10
+   },
+   {
+    "t": 5495,
+    "id": "carry-mining-haul-truck",
+    "name": "Mining Haul Truck",
+    "level": 1
+   },
+   {
+    "t": 5547,
+    "id": "tool-bucket-wheel-excavator",
+    "name": "Bucket-Wheel Excavator",
+    "level": 1
+   },
+   {
+    "t": 5582,
+    "id": "carry-cargo-zeppelin",
+    "name": "Cargo Zeppelin",
+    "level": 1
+   },
+   {
+    "t": 5582,
+    "id": "gloves-exosuit",
+    "name": "Exosuit",
+    "level": 1
+   },
+   {
+    "t": 5669,
+    "id": "carry-pocket-dimension",
+    "name": "Pocket Dimension",
+    "level": 1
+   },
+   {
+    "t": 5669,
+    "id": "tool-gravity-well",
+    "name": "Gravity Well",
+    "level": 1
+   },
+   {
+    "t": 5669,
+    "id": "feet-hoverboard",
+    "name": "Hoverboard",
+    "level": 1
+   },
+   {
+    "t": 5669,
+    "id": "sight-satellite-survey",
+    "name": "Satellite Survey",
+    "level": 1
+   },
+   {
+    "t": 5890,
+    "id": "sandwright-numerals",
+    "name": "Sandwright Numerals",
+    "level": 1
+   },
+   {
+    "t": 6020,
+    "id": "lens-array-drones",
+    "name": "Lens-Array Drones",
+    "level": 1
+   }
+  ],
+  "firstBought": {
+   "carry-deep-pockets": 71.11772699446249,
+   "tool-pinch": 152.2420127030579,
+   "field-journal": 219.37811803040466,
+   "carry-cargo-pants": 292.024142818836,
+   "feet-flip-flops": 398.2906820063906,
+   "gloves-work-gloves": 475.0543553754861,
+   "tool-cupped-hand": 534.2820567751942,
+   "sight-sunglasses": 801.9458170579493,
+   "epigraphy": 925.6948495435329,
+   "carry-fanny-pack": 1112.695846752817,
+   "tool-two-hands": 1146.0304306915746,
+   "carry-burlap-sack": 1317.6359071961424,
+   "feet-running-shoes": 1399.198909309564,
+   "tool-spade": 1435.8282126909855,
+   "hire-digger": 1435.8282126909855,
+   "gloves-leather-gloves": 1692.3521359768845,
+   "feet-desert-boots": 1989.926102362929,
+   "sight-metal-detector": 2091.3638944344707,
+   "tool-big-spade": 2210.6209698602715,
+   "foreman": 2283.881312453968,
+   "glass-contract": 2546.7620549528842,
+   "carry-hiking-backpack": 2648.7554840154075,
+   "gloves-grip-gloves": 2974.6273431186387,
+   "glass-analysis": 3187.3167992629415,
+   "tool-shovel": 3383.0760468340927,
+   "carry-wheelbarrow": 3712.4564552126003,
+   "feet-sand-skis": 3778.3538716856942,
+   "tool-big-shovel": 4470.348508571204,
+   "camel-caravan": 4837.643272173889,
+   "water-wells": 4882.434921633572,
+   "carry-big-wheelbarrow": 4920.756751671652,
+   "carry-mine-cart": 4920.756751671652,
+   "tool-grain-scoop": 4920.756751671652,
+   "feet-camel": 4920.756751671652,
+   "gloves-power-gloves": 4920.756751671652,
+   "tool-shop-vac": 4920.756751671652,
+   "carry-vacuum-bag": 4920.756751671652,
+   "sight-pro-detector": 4920.756751671652,
+   "stratigraphy": 4920.756751671652,
+   "feet-dune-buggy": 4954.994269661441,
+   "dredge-drone": 4968.314036610498,
+   "carry-bigger-vacuum-bag": 5009.170879385796,
+   "tool-industrial-vacuum": 5009.170879385796,
+   "gloves-hydraulic-arms": 5009.170879385796,
+   "sight-ground-radar": 5009.170879385796,
+   "carry-industrial-vacuum-bag": 5086.971058823707,
+   "tool-backhoe": 5086.971058823707,
+   "feet-sand-rail": 5105.458380320997,
+   "carry-dump-truck": 5144.256990394736,
+   "swarm-control": 5218.155943056113,
+   "tool-excavator": 5424.902502974654,
+   "carry-mining-haul-truck": 5495.4016392312815,
+   "tool-bucket-wheel-excavator": 5547.085599505107,
+   "carry-cargo-zeppelin": 5582.144412744305,
+   "gloves-exosuit": 5582.144412744305,
+   "carry-pocket-dimension": 5668.668806490463,
+   "tool-gravity-well": 5668.668806490463,
+   "feet-hoverboard": 5668.668806490463,
+   "sight-satellite-survey": 5668.668806490463,
+   "sandwright-numerals": 5889.906892318533,
+   "lens-array-drones": 6019.9634122000425
+  },
+  "milestones": [
+   {
+    "t": 22,
+    "kind": "objective",
+    "id": "first-pane",
+    "title": "Make your first pane of glass"
+   },
+   {
+    "t": 1652,
+    "kind": "objective",
+    "id": "crew",
+    "title": "Hire a crew"
+   },
+   {
+    "t": 5014,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "exposed"
+   },
+   {
+    "t": 5014,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "investigated"
+   },
+   {
+    "t": 5555,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "exposed"
+   },
+   {
+    "t": 5555,
+    "kind": "objective",
+    "id": "first-ruin",
+    "title": "Uncover something old"
+   },
+   {
+    "t": 5555,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "exposed"
+   },
+   {
+    "t": 5555,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "investigated"
+   },
+   {
+    "t": 5568,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "exposed"
+   },
+   {
+    "t": 5590,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "investigated"
+   },
+   {
+    "t": 5591,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "understood"
+   },
+   {
+    "t": 5604,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "investigated"
+   },
+   {
+    "t": 5632,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "exposed"
+   },
+   {
+    "t": 5632,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "exposed"
+   },
+   {
+    "t": 5632,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "investigated"
+   },
+   {
+    "t": 5633,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "investigated"
+   },
+   {
+    "t": 5634,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "understood"
+   },
+   {
+    "t": 5634,
+    "kind": "mystery",
+    "id": "spire-builders",
+    "title": "Who built the spire?"
+   },
+   {
+    "t": 5812,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "exposed"
+   },
+   {
+    "t": 5812,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "exposed"
+   },
+   {
+    "t": 5812,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "investigated"
+   },
+   {
+    "t": 5825,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "exposed"
+   },
+   {
+    "t": 5831,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "exposed"
+   },
+   {
+    "t": 5831,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "investigated"
+   },
+   {
+    "t": 5890,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "understood"
+   },
+   {
+    "t": 5890,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "understood"
+   },
+   {
+    "t": 5890,
+    "kind": "mystery",
+    "id": "five-dots",
+    "title": "Five dots in a ring"
+   },
+   {
+    "t": 5898,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "investigated"
+   },
+   {
+    "t": 5898,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "understood"
+   },
+   {
+    "t": 5898,
+    "kind": "mystery",
+    "id": "the-river",
+    "title": "A ship in the desert"
+   },
+   {
+    "t": 5913,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "investigated"
+   },
+   {
+    "t": 5913,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "understood"
+   },
+   {
+    "t": 5913,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "exposed"
+   },
+   {
+    "t": 5913,
+    "kind": "mystery",
+    "id": "the-lens",
+    "title": "The lens and the key"
+   },
+   {
+    "t": 6025,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "investigated"
+   },
+   {
+    "t": 6026,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "understood"
+   },
+   {
+    "t": 6026,
+    "kind": "mystery",
+    "id": "the-furnace",
+    "title": "The cold hearth"
+   },
+   {
+    "t": 6026,
+    "kind": "victory",
+    "id": "sandwrights",
+    "title": "Understand the Sandwrights"
+   },
+   {
+    "t": 6205,
+    "kind": "victory",
+    "id": "one-trillion",
+    "title": "Deliver one trillion grains"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 15,
+    "incomePerMin": 45.99250889552592,
+    "extractedPerMin": 50.79172721505906,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.3518520464449466e-10,
+    "techs": 4
+   },
+   {
+    "t": 600,
+    "balance": 920,
+    "incomePerMin": 223.9539481393364,
+    "extractedPerMin": 251.1483561276844,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 1.3981481528091422e-9,
+    "techs": 7
+   },
+   {
+    "t": 900,
+    "balance": 2248,
+    "incomePerMin": 319.9161011859604,
+    "extractedPerMin": 319.9161011859604,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.8796296458466486e-9,
+    "techs": 8
+   },
+   {
+    "t": 1200,
+    "balance": 1674,
+    "incomePerMin": 651.6070010625341,
+    "extractedPerMin": 611.6311114267958,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 5.712962991566428e-9,
+    "techs": 11
+   },
+   {
+    "t": 1501,
+    "balance": 4655,
+    "incomePerMin": 3378.3519081015606,
+    "extractedPerMin": 3828.1324875825376,
+    "agents": 2,
+    "agentShare": 0.1066350710900474,
+    "metric": 2.3444444496867334e-8,
+    "techs": 16
+   },
+   {
+    "t": 1801,
+    "balance": 29522.519999999997,
+    "incomePerMin": 15735.90776693148,
+    "extractedPerMin": 15256.33724451071,
+    "agents": 6,
+    "agentShare": 0.4426084390675716,
+    "metric": 9.413888890641431e-8,
+    "techs": 21
+   },
+   {
+    "t": 2101,
+    "balance": 76564.41,
+    "incomePerMin": 19470.170257001228,
+    "extractedPerMin": 20458.655823895137,
+    "agents": 7,
+    "agentShare": 0.564373897707231,
+    "metric": 1.8899999998378547e-7,
+    "techs": 24
+   },
+   {
+    "t": 2402,
+    "balance": 68664.41,
+    "incomePerMin": 25278.148956737565,
+    "extractedPerMin": 24140.033245415256,
+    "agents": 7,
+    "agentShare": 0.606424220047997,
+    "metric": 3.009444444757037e-7,
+    "techs": 26
+   },
+   {
+    "t": 2702,
+    "balance": 188464.41,
+    "incomePerMin": 30996.445839869157,
+    "extractedPerMin": 31086.377500913262,
+    "agents": 7,
+    "agentShare": 0.6161433297958674,
+    "metric": 4.4497222217998456e-7,
+    "techs": 28
+   },
+   {
+    "t": 3002,
+    "balance": 378864.41000000003,
+    "incomePerMin": 48225.897684844545,
+    "extractedPerMin": 48555.80121378316,
+    "agents": 7,
+    "agentShare": 0.5424234884299577,
+    "metric": 6.698333333554629e-7,
+    "techs": 29
+   },
+   {
+    "t": 3302,
+    "balance": 529848.8400000001,
+    "incomePerMin": 52919.43104243756,
+    "extractedPerMin": 50796.41669644675,
+    "agents": 8,
+    "agentShare": 0.5137490793027253,
+    "metric": 9.051111110602861e-7,
+    "techs": 31
+   },
+   {
+    "t": 3602,
+    "balance": 747208.8400000001,
+    "incomePerMin": 58853.58449161904,
+    "extractedPerMin": 53503.25862874458,
+    "agents": 8,
+    "agentShare": 0.4944101773323053,
+    "metric": 0.0000011528888889111855,
+    "techs": 32
+   },
+   {
+    "t": 3902,
+    "balance": 1260568.84,
+    "incomePerMin": 145953.17642406008,
+    "extractedPerMin": 132834.66595063332,
+    "agents": 8,
+    "agentShare": 0.3798959920815724,
+    "metric": 0.0000017680277777376574,
+    "techs": 34
+   },
+   {
+    "t": 4203,
+    "balance": 2241328.84,
+    "incomePerMin": 195947.6035388706,
+    "extractedPerMin": 177684.6539492787,
+    "agents": 8,
+    "agentShare": 0.2990546015820953,
+    "metric": 0.0000025915000000376054,
+    "techs": 34
+   },
+   {
+    "t": 4503,
+    "balance": 2830888.84,
+    "incomePerMin": 195881.54074977318,
+    "extractedPerMin": 177984.25204857494,
+    "agents": 8,
+    "agentShare": 0.25707526077447784,
+    "metric": 0.000003416638888920076,
+    "techs": 35
+   },
+   {
+    "t": 4803,
+    "balance": 3936718.84,
+    "incomePerMin": 221000.9116316494,
+    "extractedPerMin": 200999.85248503962,
+    "agents": 8,
+    "agentShare": 0.2246300886764969,
+    "metric": 0.000004347888888922569,
+    "techs": 35
+   },
+   {
+    "t": 5103,
+    "balance": 12210963172.34,
+    "incomePerMin": 4663779078.190438,
+    "extractedPerMin": 4779983255.820747,
+    "agents": 19,
+    "agentShare": 0.9262959499530918,
+    "metric": 0.022144004917233118,
+    "techs": 63
+   },
+   {
+    "t": 5404,
+    "balance": 20746414935.839996,
+    "incomePerMin": 20192444415.30577,
+    "extractedPerMin": 18021386068.40772,
+    "agents": 23,
+    "agentShare": 0.9397363778483884,
+    "metric": 0.10569282198935082,
+    "techs": 70
+   },
+   {
+    "t": 5704,
+    "balance": 157569847893.24,
+    "incomePerMin": 209314217307.8185,
+    "extractedPerMin": 40512060121.51471,
+    "agents": 24,
+    "agentShare": 0.6655901545644549,
+    "metric": 0.29342679628042767,
+    "techs": 80
+   },
+   {
+    "t": 6004,
+    "balance": 12047293382028.74,
+    "incomePerMin": 2376389294153.638,
+    "extractedPerMin": 79985226069.21617,
+    "agents": 24,
+    "agentShare": 0.4080994038252887,
+    "metric": 0.6639711420416214,
+    "techs": 81
+   },
+   {
+    "t": 6266,
+    "balance": 15468243445246.615,
+    "incomePerMin": 786640882752.5956,
+    "extractedPerMin": 83341095383.80687,
+    "agents": 28,
+    "agentShare": 0.40119366568531023,
+    "metric": 1,
+    "techs": 82
+   }
+  ],
+  "revenue": {
+   "sales": 1257456612205.375,
+   "finds": 3389719904690,
+   "discovery": 11840000000000
+  },
+  "expenditure": {
+   "tech": 1018433071648.76,
+   "discovery": 500000000
+  },
+  "totals": {
+   "earned": 16487176516895.375,
+   "spent": 1018933071648.76,
+   "balance": 15468243445246.615,
+   "extracted": 1080000000000.0138,
+   "agents": 28,
+   "worldMetric": 1
+  },
+  "facilities": {
+   "kiln": {
+    "batches": 211918383568,
+    "busy": 0,
+    "idle": 6266,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 4154.529436809182,
+    "to": 4837.643272173889,
+    "id": "camel-caravan",
+    "waited": 683.1138353647075,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "11m 23s saving for Camel Caravan (short of dollars)"
+   },
+   {
+    "from": 292.024142818836,
+    "to": 925.6948495435329,
+    "id": "epigraphy",
+    "waited": 633.6707067246969,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "10m 33s saving for Epigraphy (short of dollars)"
+   },
+   {
+    "from": 1823.3977253368994,
+    "to": 2283.881312453968,
+    "id": "foreman",
+    "waited": 460.4835871170685,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "7m 40s saving for Foreman (short of dollars)"
+   },
+   {
+    "from": 925.6948495435329,
+    "to": 1112.695846752817,
+    "id": "carry-fanny-pack",
+    "waited": 187.00099720928415,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 7s saving for Fanny Pack (short of dollars)"
+   },
+   {
+    "from": 1146.0304306915746,
+    "to": 1317.6359071961424,
+    "id": "carry-burlap-sack",
+    "waited": 171.60547650456783,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "2m 51s saving for Burlap Sack (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "sun-lens-kiln",
+    "name": "Sun-Lens Kiln",
+    "status": "excluded",
+    "why": "excluded"
+   }
+  ],
+  "notes": [],
+  "systems": {}
+ },
+ {
+  "game": "trillion-grains",
+  "title": "One Trillion Grains",
+  "strategy": "exploration-first",
+  "description": "Scanners, research and mystery prerequisites first; digs out discovery sites.",
+  "seed": 1337,
+  "simulated": 8978,
+  "wallMs": 1451,
+  "completed": true,
+  "completionTime": 8935.2794411715,
+  "assumptions": {
+   "travelEfficiency": 0.85,
+   "aimOverhead": 0.6,
+   "dockOverhead": 5,
+   "actionEfficiency": 0.92,
+   "oxygenMargin": 1.3,
+   "dt": 0.5,
+   "reserveTop": 3,
+   "sampleEvery": 300,
+   "idleStep": 20,
+   "notes": [
+    "The bot plays the real engine: same extraction, inventories, processing, research, discoveries and machines as the browser.",
+    "Travel at 85% of top speed in straight lines; 0.6s to line up each target; 5s at home per visit.",
+    "Tool cooldowns used at 92% efficiency; heads home when a gauge has less than 1.3x the return time left.",
+    "Sells everything except resources needed by the next few upgrades and inputs of profitable multi-input recipes; buys a missing material at the market (3x price) when money is not the problem.",
+    "Uses discovery interactions when they are ready and in range; flies to ready sites after each new purchase and digs out found sites every fourth trip (exploration-first: every other trip); saves for research a found site waits on once it costs under half an hour of income (except cheapest).",
+    "Collectibles are found only by chance while digging, never by deliberate searching."
+   ]
+  },
+  "timeline": [
+   {
+    "t": 100,
+    "id": "tool-pinch",
+    "name": "Pinch",
+    "level": 1
+   },
+   {
+    "t": 562,
+    "id": "tool-cupped-hand",
+    "name": "Cupped Hand",
+    "level": 1
+   },
+   {
+    "t": 717,
+    "id": "field-journal",
+    "name": "Field Journal",
+    "level": 1
+   },
+   {
+    "t": 804,
+    "id": "carry-deep-pockets",
+    "name": "Deep Pockets",
+    "level": 1
+   },
+   {
+    "t": 1159,
+    "id": "sight-sunglasses",
+    "name": "Sunglasses",
+    "level": 1
+   },
+   {
+    "t": 1337,
+    "id": "carry-cargo-pants",
+    "name": "Cargo Pants",
+    "level": 1
+   },
+   {
+    "t": 1434,
+    "id": "feet-flip-flops",
+    "name": "Flip-Flops",
+    "level": 1
+   },
+   {
+    "t": 1520,
+    "id": "gloves-work-gloves",
+    "name": "Work Gloves",
+    "level": 1
+   },
+   {
+    "t": 2020,
+    "id": "epigraphy",
+    "name": "Epigraphy",
+    "level": 1
+   },
+   {
+    "t": 2187,
+    "id": "tool-two-hands",
+    "name": "Two Hands",
+    "level": 1
+   },
+   {
+    "t": 2360,
+    "id": "carry-fanny-pack",
+    "name": "Fanny Pack",
+    "level": 1
+   },
+   {
+    "t": 2597,
+    "id": "tool-spade",
+    "name": "Spade",
+    "level": 1
+   },
+   {
+    "t": 2771,
+    "id": "feet-running-shoes",
+    "name": "Running Shoes",
+    "level": 1
+   },
+   {
+    "t": 3090,
+    "id": "sight-metal-detector",
+    "name": "Metal Detector",
+    "level": 1
+   },
+   {
+    "t": 3290,
+    "id": "carry-burlap-sack",
+    "name": "Burlap Sack",
+    "level": 1
+   },
+   {
+    "t": 3465,
+    "id": "tool-big-spade",
+    "name": "Big Spade",
+    "level": 1
+   },
+   {
+    "t": 3651,
+    "id": "gloves-leather-gloves",
+    "name": "Leather Gloves",
+    "level": 1
+   },
+   {
+    "t": 3718,
+    "id": "carry-hiking-backpack",
+    "name": "Hiking Backpack",
+    "level": 1
+   },
+   {
+    "t": 3793,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 1
+   },
+   {
+    "t": 3812,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 2
+   },
+   {
+    "t": 3886,
+    "id": "feet-desert-boots",
+    "name": "Desert Boots",
+    "level": 1
+   },
+   {
+    "t": 3886,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 3
+   },
+   {
+    "t": 3935,
+    "id": "glass-analysis",
+    "name": "Glass Analysis",
+    "level": 1
+   },
+   {
+    "t": 4085,
+    "id": "tool-shovel",
+    "name": "Shovel",
+    "level": 1
+   },
+   {
+    "t": 4203,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 4
+   },
+   {
+    "t": 4305,
+    "id": "carry-wheelbarrow",
+    "name": "Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 4374,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 5
+   },
+   {
+    "t": 4374,
+    "id": "glass-contract",
+    "name": "Glass Merchant Contract",
+    "level": 1
+   },
+   {
+    "t": 4394,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 6
+   },
+   {
+    "t": 4462,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 7
+   },
+   {
+    "t": 4531,
+    "id": "tool-big-shovel",
+    "name": "Big Shovel",
+    "level": 1
+   },
+   {
+    "t": 4694,
+    "id": "gloves-grip-gloves",
+    "name": "Grip Gloves",
+    "level": 1
+   },
+   {
+    "t": 4709,
+    "id": "hire-digger",
+    "name": "Hire a Digger",
+    "level": 8
+   },
+   {
+    "t": 4886,
+    "id": "feet-sand-skis",
+    "name": "Sand Skis",
+    "level": 1
+   },
+   {
+    "t": 4975,
+    "id": "foreman",
+    "name": "Foreman",
+    "level": 1
+   },
+   {
+    "t": 5092,
+    "id": "stratigraphy",
+    "name": "Stratigraphy",
+    "level": 1
+   },
+   {
+    "t": 5504,
+    "id": "sight-pro-detector",
+    "name": "Pro Detector",
+    "level": 1
+   },
+   {
+    "t": 6907,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 1
+   },
+   {
+    "t": 6961,
+    "id": "tool-grain-scoop",
+    "name": "Grain Scoop",
+    "level": 1
+   },
+   {
+    "t": 6961,
+    "id": "tool-shop-vac",
+    "name": "Shop Vac",
+    "level": 1
+   },
+   {
+    "t": 6961,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 2
+   },
+   {
+    "t": 6961,
+    "id": "carry-big-wheelbarrow",
+    "name": "Big Wheelbarrow",
+    "level": 1
+   },
+   {
+    "t": 6961,
+    "id": "carry-mine-cart",
+    "name": "Mine Cart",
+    "level": 1
+   },
+   {
+    "t": 6961,
+    "id": "feet-camel",
+    "name": "Camel",
+    "level": 1
+   },
+   {
+    "t": 6961,
+    "id": "gloves-power-gloves",
+    "name": "Power Gloves",
+    "level": 1
+   },
+   {
+    "t": 7006,
+    "id": "tool-industrial-vacuum",
+    "name": "Industrial Vacuum",
+    "level": 1
+   },
+   {
+    "t": 7006,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 3
+   },
+   {
+    "t": 7019,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 4
+   },
+   {
+    "t": 7050,
+    "id": "sight-ground-radar",
+    "name": "Ground Radar",
+    "level": 1
+   },
+   {
+    "t": 7050,
+    "id": "carry-vacuum-bag",
+    "name": "Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 7065,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 5
+   },
+   {
+    "t": 7096,
+    "id": "tool-backhoe",
+    "name": "Backhoe",
+    "level": 1
+   },
+   {
+    "t": 7096,
+    "id": "water-wells",
+    "name": "Water Wells",
+    "level": 1
+   },
+   {
+    "t": 7141,
+    "id": "camel-caravan",
+    "name": "Camel Caravan",
+    "level": 6
+   },
+   {
+    "t": 7154,
+    "id": "feet-dune-buggy",
+    "name": "Dune Buggy",
+    "level": 1
+   },
+   {
+    "t": 7179,
+    "id": "carry-bigger-vacuum-bag",
+    "name": "Bigger Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 7190,
+    "id": "gloves-hydraulic-arms",
+    "name": "Hydraulic Arms",
+    "level": 1
+   },
+   {
+    "t": 7370,
+    "id": "tool-excavator",
+    "name": "Excavator",
+    "level": 1
+   },
+   {
+    "t": 7423,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 1
+   },
+   {
+    "t": 7484,
+    "id": "carry-industrial-vacuum-bag",
+    "name": "Industrial Vacuum Bag",
+    "level": 1
+   },
+   {
+    "t": 7559,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 2
+   },
+   {
+    "t": 7602,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 3
+   },
+   {
+    "t": 7615,
+    "id": "feet-sand-rail",
+    "name": "Sand Rail",
+    "level": 1
+   },
+   {
+    "t": 7666,
+    "id": "tool-bucket-wheel-excavator",
+    "name": "Bucket-Wheel Excavator",
+    "level": 1
+   },
+   {
+    "t": 7796,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 4
+   },
+   {
+    "t": 7809,
+    "id": "carry-dump-truck",
+    "name": "Dump Truck",
+    "level": 1
+   },
+   {
+    "t": 7829,
+    "id": "sight-satellite-survey",
+    "name": "Satellite Survey",
+    "level": 1
+   },
+   {
+    "t": 7900,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 5
+   },
+   {
+    "t": 7922,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 6
+   },
+   {
+    "t": 7978,
+    "id": "gloves-exosuit",
+    "name": "Exosuit",
+    "level": 1
+   },
+   {
+    "t": 8094,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 7
+   },
+   {
+    "t": 8205,
+    "id": "lens-array-drones",
+    "name": "Lens-Array Drones",
+    "level": 1
+   },
+   {
+    "t": 8205,
+    "id": "carry-mining-haul-truck",
+    "name": "Mining Haul Truck",
+    "level": 1
+   },
+   {
+    "t": 8229,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 8
+   },
+   {
+    "t": 8333,
+    "id": "tool-gravity-well",
+    "name": "Gravity Well",
+    "level": 1
+   },
+   {
+    "t": 8333,
+    "id": "swarm-control",
+    "name": "Swarm Control",
+    "level": 1
+   },
+   {
+    "t": 8333,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 9
+   },
+   {
+    "t": 8360,
+    "id": "carry-cargo-zeppelin",
+    "name": "Cargo Zeppelin",
+    "level": 1
+   },
+   {
+    "t": 8526,
+    "id": "sandwright-numerals",
+    "name": "Sandwright Numerals",
+    "level": 1
+   },
+   {
+    "t": 8526,
+    "id": "carry-pocket-dimension",
+    "name": "Pocket Dimension",
+    "level": 1
+   },
+   {
+    "t": 8526,
+    "id": "feet-hoverboard",
+    "name": "Hoverboard",
+    "level": 1
+   },
+   {
+    "t": 8526,
+    "id": "dredge-drone",
+    "name": "Dredge Drone",
+    "level": 10
+   }
+  ],
+  "firstBought": {
+   "tool-pinch": 100.31069596690409,
+   "tool-cupped-hand": 561.943465686973,
+   "field-journal": 717.0598691123326,
+   "carry-deep-pockets": 803.7150303854662,
+   "sight-sunglasses": 1159.4661093966533,
+   "carry-cargo-pants": 1337.3416482105715,
+   "feet-flip-flops": 1433.8881130864079,
+   "gloves-work-gloves": 1519.7639645750621,
+   "epigraphy": 2020.269901122588,
+   "tool-two-hands": 2187.105210078318,
+   "carry-fanny-pack": 2360.3102192640117,
+   "tool-spade": 2596.668388905138,
+   "feet-running-shoes": 2770.7095029098773,
+   "sight-metal-detector": 3089.660216024631,
+   "carry-burlap-sack": 3290.466403600429,
+   "tool-big-spade": 3464.5199897597104,
+   "gloves-leather-gloves": 3651.4810989546227,
+   "carry-hiking-backpack": 3718.2836652937976,
+   "hire-digger": 3792.5670438500974,
+   "feet-desert-boots": 3886.25066157162,
+   "glass-analysis": 3934.518121183555,
+   "tool-shovel": 4085.374180183868,
+   "carry-wheelbarrow": 4305.463102685346,
+   "glass-contract": 4374.267156544242,
+   "tool-big-shovel": 4531.196667427879,
+   "gloves-grip-gloves": 4694.308907460311,
+   "feet-sand-skis": 4885.658972793592,
+   "foreman": 4975.491614825249,
+   "stratigraphy": 5091.701159273708,
+   "sight-pro-detector": 5503.783036355934,
+   "camel-caravan": 6907.480068787147,
+   "tool-grain-scoop": 6960.730643534366,
+   "tool-shop-vac": 6960.730643534366,
+   "carry-big-wheelbarrow": 6960.730643534366,
+   "carry-mine-cart": 6960.730643534366,
+   "feet-camel": 6960.730643534366,
+   "gloves-power-gloves": 6960.730643534366,
+   "tool-industrial-vacuum": 7005.806806395948,
+   "sight-ground-radar": 7050.445963714889,
+   "carry-vacuum-bag": 7050.445963714889,
+   "tool-backhoe": 7096.1532011956515,
+   "water-wells": 7096.1532011956515,
+   "feet-dune-buggy": 7153.998924790376,
+   "carry-bigger-vacuum-bag": 7178.772096448045,
+   "gloves-hydraulic-arms": 7190.456892229625,
+   "tool-excavator": 7370.445168811057,
+   "dredge-drone": 7422.649325217359,
+   "carry-industrial-vacuum-bag": 7483.985357653445,
+   "feet-sand-rail": 7615.4568608888385,
+   "tool-bucket-wheel-excavator": 7666.409354233799,
+   "carry-dump-truck": 7808.845450903326,
+   "sight-satellite-survey": 7828.693943087151,
+   "gloves-exosuit": 7977.864796503414,
+   "lens-array-drones": 8204.608240000387,
+   "carry-mining-haul-truck": 8204.608240000387,
+   "tool-gravity-well": 8332.751049942457,
+   "swarm-control": 8332.751049942457,
+   "carry-cargo-zeppelin": 8359.51892933554,
+   "sandwright-numerals": 8525.605603654118,
+   "carry-pocket-dimension": 8525.605603654118,
+   "feet-hoverboard": 8525.605603654118
+  },
+  "milestones": [
+   {
+    "t": 22,
+    "kind": "objective",
+    "id": "first-pane",
+    "title": "Make your first pane of glass"
+   },
+   {
+    "t": 4375,
+    "kind": "objective",
+    "id": "crew",
+    "title": "Hire a crew"
+   },
+   {
+    "t": 7532,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "exposed"
+   },
+   {
+    "t": 7532,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "investigated"
+   },
+   {
+    "t": 7816,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "exposed"
+   },
+   {
+    "t": 7816,
+    "kind": "objective",
+    "id": "first-ruin",
+    "title": "Uncover something old"
+   },
+   {
+    "t": 7837,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "investigated"
+   },
+   {
+    "t": 7837,
+    "kind": "discovery",
+    "id": "sunken-obelisk",
+    "state": "understood"
+   },
+   {
+    "t": 7909,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "exposed"
+   },
+   {
+    "t": 7932,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "investigated"
+   },
+   {
+    "t": 8080,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "exposed"
+   },
+   {
+    "t": 8118,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "exposed"
+   },
+   {
+    "t": 8118,
+    "kind": "discovery",
+    "id": "glass-tablet-1",
+    "state": "investigated"
+   },
+   {
+    "t": 8156,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "exposed"
+   },
+   {
+    "t": 8156,
+    "kind": "discovery",
+    "id": "lens-key",
+    "state": "investigated"
+   },
+   {
+    "t": 8180,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "investigated"
+   },
+   {
+    "t": 8312,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "exposed"
+   },
+   {
+    "t": 8312,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "exposed"
+   },
+   {
+    "t": 8312,
+    "kind": "discovery",
+    "id": "glass-tablet-3",
+    "state": "investigated"
+   },
+   {
+    "t": 8314,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "investigated"
+   },
+   {
+    "t": 8501,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "exposed"
+   },
+   {
+    "t": 8501,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "exposed"
+   },
+   {
+    "t": 8501,
+    "kind": "discovery",
+    "id": "glass-tablet-2",
+    "state": "investigated"
+   },
+   {
+    "t": 8502,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "investigated"
+   },
+   {
+    "t": 8503,
+    "kind": "discovery",
+    "id": "buried-colonnade",
+    "state": "understood"
+   },
+   {
+    "t": 8503,
+    "kind": "mystery",
+    "id": "spire-builders",
+    "title": "Who built the spire?"
+   },
+   {
+    "t": 8526,
+    "kind": "discovery",
+    "id": "stone-giant",
+    "state": "understood"
+   },
+   {
+    "t": 8526,
+    "kind": "discovery",
+    "id": "desert-ship",
+    "state": "understood"
+   },
+   {
+    "t": 8526,
+    "kind": "discovery",
+    "id": "golden-pyramid",
+    "state": "understood"
+   },
+   {
+    "t": 8526,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "exposed"
+   },
+   {
+    "t": 8526,
+    "kind": "discovery",
+    "id": "five-grain-seal",
+    "state": "understood"
+   },
+   {
+    "t": 8526,
+    "kind": "mystery",
+    "id": "five-dots",
+    "title": "Five dots in a ring"
+   },
+   {
+    "t": 8526,
+    "kind": "mystery",
+    "id": "the-river",
+    "title": "A ship in the desert"
+   },
+   {
+    "t": 8526,
+    "kind": "mystery",
+    "id": "the-lens",
+    "title": "The lens and the key"
+   },
+   {
+    "t": 8592,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "investigated"
+   },
+   {
+    "t": 8593,
+    "kind": "discovery",
+    "id": "great-furnace",
+    "state": "understood"
+   },
+   {
+    "t": 8593,
+    "kind": "mystery",
+    "id": "the-furnace",
+    "title": "The cold hearth"
+   },
+   {
+    "t": 8593,
+    "kind": "victory",
+    "id": "sandwrights",
+    "title": "Understand the Sandwrights"
+   },
+   {
+    "t": 8935,
+    "kind": "victory",
+    "id": "one-trillion",
+    "title": "Deliver one trillion grains"
+   }
+  ],
+  "samples": [
+   {
+    "t": 0,
+    "balance": 0,
+    "incomePerMin": 0,
+    "extractedPerMin": 0,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 0,
+    "techs": 0
+   },
+   {
+    "t": 300,
+    "balance": 54,
+    "incomePerMin": 13.979752503819624,
+    "extractedPerMin": 13.979752503819624,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 6.481482017761664e-11,
+    "techs": 1
+   },
+   {
+    "t": 601,
+    "balance": 8,
+    "incomePerMin": 11.992024683001974,
+    "extractedPerMin": 13.990695463502304,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 1.2962964035523328e-10,
+    "techs": 2
+   },
+   {
+    "t": 901,
+    "balance": 81,
+    "incomePerMin": 25.96049287902016,
+    "extractedPerMin": 31.95137585110174,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.7777780076121417e-10,
+    "techs": 4
+   },
+   {
+    "t": 1201,
+    "balance": 89,
+    "incomePerMin": 55.96068412754684,
+    "extractedPerMin": 47.966300680754436,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 5.000000413701855e-10,
+    "techs": 5
+   },
+   {
+    "t": 1502,
+    "balance": 503,
+    "incomePerMin": 119.85079765314272,
+    "extractedPerMin": 151.81101036064743,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 1.2037036922762923e-9,
+    "techs": 7
+   },
+   {
+    "t": 1802,
+    "balance": 1718,
+    "incomePerMin": 255.9933258628544,
+    "extractedPerMin": 223.9941601299976,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.240740704095856e-9,
+    "techs": 8
+   },
+   {
+    "t": 2102,
+    "balance": 338,
+    "incomePerMin": 223.99631792264222,
+    "extractedPerMin": 223.99631792264222,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 3.2777778269377222e-9,
+    "techs": 9
+   },
+   {
+    "t": 2402,
+    "balance": 124,
+    "incomePerMin": 223.97039983885233,
+    "extractedPerMin": 363.95189973813507,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 4.96296292951115e-9,
+    "techs": 11
+   },
+   {
+    "t": 2702,
+    "balance": 2732,
+    "incomePerMin": 1119.0726638746019,
+    "extractedPerMin": 979.1885808902765,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 9.500000008877407e-9,
+    "techs": 12
+   },
+   {
+    "t": 3002,
+    "balance": 7860,
+    "incomePerMin": 1119.5642378211794,
+    "extractedPerMin": 1259.5097675488269,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 1.5333333380773695e-8,
+    "techs": 13
+   },
+   {
+    "t": 3302,
+    "balance": 1390,
+    "incomePerMin": 1408.7335543838349,
+    "extractedPerMin": 1718.4551159859548,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 2.3296296336461353e-8,
+    "techs": 15
+   },
+   {
+    "t": 3602,
+    "balance": 13890,
+    "incomePerMin": 5399.3973153728175,
+    "extractedPerMin": 4799.464280331394,
+    "agents": 0,
+    "agentShare": 0,
+    "metric": 4.5518518509979344e-8,
+    "techs": 16
+   },
+   {
+    "t": 3903,
+    "balance": 47488.75,
+    "incomePerMin": 14862.417482272613,
+    "extractedPerMin": 15281.92120153031,
+    "agents": 3,
+    "agentShare": 0.050135285691548626,
+    "metric": 1.1635185181990693e-7,
+    "techs": 22
+   },
+   {
+    "t": 4203,
+    "balance": 70979.06,
+    "incomePerMin": 33929.30521226825,
+    "extractedPerMin": 29852.992925281957,
+    "agents": 4,
+    "agentShare": 0.1341525485348651,
+    "metric": 2.5468518516369443e-7,
+    "techs": 25
+   },
+   {
+    "t": 4503,
+    "balance": 297794.41000000003,
+    "incomePerMin": 84162.52571784276,
+    "extractedPerMin": 89013.44359371442,
+    "agents": 7,
+    "agentShare": 0.11618383975791563,
+    "metric": 6.6704629630987e-7,
+    "techs": 30
+   },
+   {
+    "t": 4804,
+    "balance": 584248.8400000001,
+    "incomePerMin": 156232.6418564022,
+    "extractedPerMin": 134912.6656463351,
+    "agents": 8,
+    "agentShare": 0.11218890146576305,
+    "metric": 0.0000012924629629873507,
+    "techs": 33
+   },
+   {
+    "t": 5104,
+    "balance": 52388.840000000084,
+    "incomePerMin": 179331.71685717424,
+    "extractedPerMin": 150732.69264234358,
+    "agents": 8,
+    "agentShare": 0.11722238761536172,
+    "metric": 0.0000019905185185686847,
+    "techs": 36
+   },
+   {
+    "t": 5404,
+    "balance": 968138.8400000001,
+    "incomePerMin": 183112.3363919346,
+    "extractedPerMin": 166165.8220493559,
+    "agents": 8,
+    "agentShare": 0.12228424965445055,
+    "metric": 0.0000027599629629504463,
+    "techs": 36
+   },
+   {
+    "t": 5704,
+    "balance": 614878.8400000001,
+    "incomePerMin": 183051.0745422163,
+    "extractedPerMin": 166529.8734299893,
+    "agents": 8,
+    "agentShare": 0.12527655737189233,
+    "metric": 0.0000035321851852287978,
+    "techs": 37
+   },
+   {
+    "t": 6005,
+    "balance": 1462648.84,
+    "incomePerMin": 169304.0548154427,
+    "extractedPerMin": 153762.99822493142,
+    "agents": 8,
+    "agentShare": 0.12838325652004162,
+    "metric": 0.000004245101851818589,
+    "techs": 37
+   },
+   {
+    "t": 6305,
+    "balance": 2307448.84,
+    "incomePerMin": 168880.3425644779,
+    "extractedPerMin": 165461.95494864864,
+    "agents": 8,
+    "agentShare": 0.12870421863827758,
+    "metric": 0.000005011490740725044,
+    "techs": 37
+   },
+   {
+    "t": 6605,
+    "balance": 3211318.84,
+    "incomePerMin": 180730.84493808652,
+    "extractedPerMin": 152693.5397092168,
+    "agents": 8,
+    "agentShare": 0.12925716395242273,
+    "metric": 0.0000057185740740539615,
+    "techs": 37
+   },
+   {
+    "t": 6905,
+    "balance": 4052158.84,
+    "incomePerMin": 168126.22314361986,
+    "extractedPerMin": 153051.96887075284,
+    "agents": 8,
+    "agentShare": 0.13004375128754406,
+    "metric": 0.000006427324074076424,
+    "techs": 37
+   },
+   {
+    "t": 7205,
+    "balance": 1110628050.3400002,
+    "incomePerMin": 451952541.78782994,
+    "extractedPerMin": 439506275.7279971,
+    "agents": 14,
+    "agentShare": 0.9001836199715025,
+    "metric": 0.002044330205325462,
+    "techs": 57
+   },
+   {
+    "t": 7505,
+    "balance": 5109674398.34,
+    "incomePerMin": 1639158608.09909,
+    "extractedPerMin": 1477192455.4343743,
+    "agents": 15,
+    "agentShare": 0.9218050386835176,
+    "metric": 0.008883896195046037,
+    "techs": 60
+   },
+   {
+    "t": 7806,
+    "balance": 21498254862.84,
+    "incomePerMin": 8923445956.128435,
+    "extractedPerMin": 8293114784.061674,
+    "agents": 18,
+    "agentShare": 0.9136054765848963,
+    "metric": 0.047325232322347754,
+    "techs": 65
+   },
+   {
+    "t": 8106,
+    "balance": 104322988793.84,
+    "incomePerMin": 28478674488.922142,
+    "extractedPerMin": 12177746797.41095,
+    "agents": 21,
+    "agentShare": 0.8608499320015089,
+    "metric": 0.10375330312399678,
+    "techs": 71
+   },
+   {
+    "t": 8406,
+    "balance": 82794086086.83997,
+    "incomePerMin": 68083963703.32226,
+    "extractedPerMin": 34991353029.54138,
+    "agents": 27,
+    "agentShare": 0.7467986970612114,
+    "metric": 0.26590125989992075,
+    "techs": 78
+   },
+   {
+    "t": 8707,
+    "balance": 6554050320745.865,
+    "incomePerMin": 1405421169284.7349,
+    "extractedPerMin": 89870660265.52429,
+    "agents": 28,
+    "agentShare": 0.49119489919170134,
+    "metric": 0.6824121381865677,
+    "techs": 82
+   },
+   {
+    "t": 8978,
+    "balance": 8156094718755.865,
+    "incomePerMin": 354533919625.01086,
+    "extractedPerMin": 75905089261.58235,
+    "agents": 28,
+    "agentShare": 0.4619989042470371,
+    "metric": 0.9999999999999991,
+    "techs": 82
+   }
+  ],
+  "revenue": {
+   "sales": 1253487742854.625,
+   "finds": 2129540047550,
+   "discovery": 5792000000000
+  },
+  "expenditure": {
+   "tech": 1018433071648.76,
+   "discovery": 500000000
+  },
+  "totals": {
+   "earned": 9175027790404.625,
+   "spent": 1018933071648.76,
+   "balance": 8156094718755.865,
+   "extracted": 1080000000000.012,
+   "agents": 28,
+   "worldMetric": 0.9999999999999991
+  },
+  "facilities": {
+   "kiln": {
+    "batches": 204269615155,
+    "busy": 0,
+    "idle": 8978,
+    "starved": 0
+   }
+  },
+  "bottlenecks": [
+   {
+    "from": 6147.7278474409595,
+    "to": 6907.480068787147,
+    "id": "camel-caravan",
+    "waited": 759.7522213461871,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "12m 39s saving for Camel Caravan (short of dollars)"
+   },
+   {
+    "from": 1337.3416482105715,
+    "to": 2020.269901122588,
+    "id": "epigraphy",
+    "waited": 682.9282529120164,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "11m 22s saving for Epigraphy (short of dollars)"
+   },
+   {
+    "from": 4531.196667427879,
+    "to": 5091.701159273708,
+    "id": "stratigraphy",
+    "waited": 560.5044918458289,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "9m 20s saving for Stratigraphy (short of dollars)"
+   },
+   {
+    "from": 2596.668388905138,
+    "to": 3089.660216024631,
+    "id": "sight-metal-detector",
+    "waited": 492.99182711949334,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "8m 12s saving for Metal Detector (short of dollars)"
+   },
+   {
+    "from": 100.31069596690409,
+    "to": 561.943465686973,
+    "id": "tool-cupped-hand",
+    "waited": 461.63276972006895,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "7m 41s saving for Cupped Hand (short of dollars)"
+   },
+   {
+    "from": 5091.701159273708,
+    "to": 5503.783036355934,
+    "id": "sight-pro-detector",
+    "waited": 412.08187708222613,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 52s saving for Pro Detector (short of dollars)"
+   },
+   {
+    "from": 7828.693943087151,
+    "to": 8204.608240000387,
+    "id": "tool-gravity-well",
+    "waited": 375.9142969132363,
+    "bought": false,
+    "short": [
+     "dollars"
+    ],
+    "text": "6m 15s saving for Gravity Well (short of dollars)"
+   },
+   {
+    "from": 7096.1532011956515,
+    "to": 7370.445168811057,
+    "id": "tool-excavator",
+    "waited": 274.29196761540516,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 34s saving for Excavator (short of dollars)"
+   },
+   {
+    "from": 3464.5199897597104,
+    "to": 3718.2836652937976,
+    "id": "carry-hiking-backpack",
+    "waited": 253.76367553408727,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 13s saving for Hiking Backpack (short of dollars)"
+   },
+   {
+    "from": 7422.649325217359,
+    "to": 7666.409354233799,
+    "id": "tool-bucket-wheel-excavator",
+    "waited": 243.76002901644006,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "4m 3s saving for Bucket-Wheel Excavator (short of dollars)"
+   },
+   {
+    "from": 2360.3102192640117,
+    "to": 2596.668388905138,
+    "id": "tool-spade",
+    "waited": 236.3581696411261,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 56s saving for Spade (short of dollars)"
+   },
+   {
+    "from": 4305.463102685346,
+    "to": 4531.196667427879,
+    "id": "tool-big-shovel",
+    "waited": 225.73356474253342,
+    "bought": true,
+    "short": [
+     "dollars"
+    ],
+    "text": "3m 45s saving for Big Shovel (short of dollars)"
+   }
+  ],
+  "neverBought": [
+   {
+    "id": "sun-lens-kiln",
+    "name": "Sun-Lens Kiln",
+    "status": "excluded",
+    "why": "excluded"
+   }
+  ],
+  "notes": [],
+  "systems": {}
+ }
+]

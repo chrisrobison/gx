@@ -1,0 +1,71 @@
+{
+ "discoveries": [
+  {
+   "id": "frozen-giant",
+   "name": "The frozen giant",
+   "unknownName": "A hump under the drift",
+   "type": "structure",
+   "identifyAt": "exposed",
+   "map": true,
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     38,
+     0,
+     -30
+    ],
+    "radius": 3,
+    "exposureRadius": 7,
+    "mound": {
+     "height": 4.5,
+     "radius": 10
+    }
+   },
+   "asset": "mammoth",
+   "stages": {
+    "detect": {
+     "type": "scan"
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.6
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Brush off the frost"
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "paleontology"
+     }
+    }
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "journal-entry",
+      "id": "hump"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "grant-resource",
+      "resource": "mammoth-hair",
+      "amount": 3
+     },
+     {
+      "type": "journal-entry",
+      "id": "tusks"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "mammoth"
+     }
+    ]
+   }
+  }
+ ]
+}

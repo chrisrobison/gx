@@ -1,0 +1,1443 @@
+{
+ "tracks": [
+  {
+   "id": "collection",
+   "name": "Collection equipment",
+   "ladder": true,
+   "icon": "tool"
+  },
+  {
+   "id": "transport",
+   "name": "Transport & storage",
+   "ladder": true,
+   "icon": "ship"
+  },
+  {
+   "id": "scanning",
+   "name": "Scanners",
+   "ladder": true,
+   "icon": "scan"
+  },
+  {
+   "id": "processing",
+   "name": "Processing",
+   "branch": true
+  },
+  {
+   "id": "analysis",
+   "name": "Analysis",
+   "branch": true
+  },
+  {
+   "id": "automation",
+   "name": "Automation",
+   "branch": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "collection-manual-grabber",
+   "name": "Manual grabber",
+   "description": "A pole with a claw on the end. One piece at a time.",
+   "track": "collection",
+   "tier": 0,
+   "cost": {},
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "manual-grabber"
+    }
+   ]
+  },
+  {
+   "id": "collection-extended-grabber",
+   "name": "Extended grabber",
+   "description": "A telescoping arm with a better grip.",
+   "track": "collection",
+   "tier": 1,
+   "cost": {
+    "credits": 20
+   },
+   "requires": [
+    "collection-manual-grabber"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "extended-grabber"
+    }
+   ]
+  },
+  {
+   "id": "collection-magnetic-collector",
+   "name": "Magnetic collector",
+   "description": "Pulls ferrous scrap from a few meters away.",
+   "track": "collection",
+   "tier": 2,
+   "cost": {
+    "credits": 180,
+    "aluminum": 15
+   },
+   "requires": [
+    "collection-extended-grabber"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "magnetic-collector"
+    }
+   ]
+  },
+  {
+   "id": "collection-electrostatic-array",
+   "name": "Electrostatic array",
+   "description": "Charged plates that sweep up whole drifts of small debris.",
+   "track": "collection",
+   "tier": 3,
+   "cost": {
+    "credits": 1800,
+    "copper": 40
+   },
+   "requires": [
+    "collection-magnetic-collector"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "electrostatic-array"
+    }
+   ]
+  },
+  {
+   "id": "collection-cutting-laser",
+   "name": "Cutting laser",
+   "description": "Cuts hulls and tanks open. Required for rocket stages and station modules.",
+   "track": "collection",
+   "tier": 4,
+   "cost": {
+    "credits": 9000,
+    "rare-metals": 10
+   },
+   "requires": [
+    "collection-electrostatic-array"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "cutting-laser"
+    }
+   ]
+  },
+  {
+   "id": "collection-wide-area-tractor-beam",
+   "name": "Wide-area tractor beam",
+   "description": "Pulls in everything inside a 25 m cone.",
+   "track": "collection",
+   "tier": 5,
+   "cost": {
+    "credits": 45000,
+    "components": 20
+   },
+   "requires": [
+    "collection-cutting-laser"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "wide-area-tractor-beam"
+    }
+   ]
+  },
+  {
+   "id": "collection-industrial-salvage-field",
+   "name": "Industrial salvage field",
+   "description": "A field that dismantles anything it touches, even armored modules.",
+   "track": "collection",
+   "tier": 6,
+   "cost": {
+    "credits": 330000,
+    "components": 120
+   },
+   "requires": [
+    "collection-wide-area-tractor-beam"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "industrial-salvage-field"
+    }
+   ]
+  },
+  {
+   "id": "collection-autonomous-collection-swarm",
+   "name": "Autonomous collection swarm",
+   "description": "A cloud of tiny drones that does the grabbing for you.",
+   "track": "collection",
+   "tier": 7,
+   "cost": {
+    "credits": 1350000,
+    "components": 400
+   },
+   "requires": [
+    "collection-industrial-salvage-field"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "autonomous-collection-swarm"
+    }
+   ]
+  },
+  {
+   "id": "transport-suit-pockets",
+   "name": "Suit pockets",
+   "description": "Velcro pockets on an EVA suit.",
+   "track": "transport",
+   "tier": 0,
+   "cost": {},
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "suit-pockets"
+    }
+   ]
+  },
+  {
+   "id": "transport-cargo-backpack",
+   "name": "Cargo backpack",
+   "description": "A rigid pack with a spare oxygen bottle.",
+   "track": "transport",
+   "tier": 1,
+   "cost": {
+    "credits": 12
+   },
+   "requires": [
+    "transport-suit-pockets"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "cargo-backpack"
+    }
+   ]
+  },
+  {
+   "id": "transport-detachable-cargo-pod",
+   "name": "Detachable cargo pod",
+   "description": "Clip it on, fill it, drag it home.",
+   "track": "transport",
+   "tier": 2,
+   "cost": {
+    "credits": 150
+   },
+   "requires": [
+    "transport-cargo-backpack"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "detachable-cargo-pod"
+    }
+   ]
+  },
+  {
+   "id": "transport-personal-maneuvering-vehicle",
+   "name": "Personal maneuvering vehicle",
+   "description": "A small open frame with thrusters and a long-life oxygen supply.",
+   "track": "transport",
+   "tier": 3,
+   "cost": {
+    "credits": 2000,
+    "aluminum": 150
+   },
+   "requires": [
+    "transport-detachable-cargo-pod"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "personal-maneuvering-vehicle"
+    }
+   ]
+  },
+  {
+   "id": "transport-salvage-shuttle",
+   "name": "Salvage shuttle",
+   "description": "Pressurised cabin, big hold, real engines.",
+   "track": "transport",
+   "tier": 4,
+   "cost": {
+    "credits": 14000,
+    "steel": 300,
+    "propellant": 100
+   },
+   "requires": [
+    "transport-personal-maneuvering-vehicle"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "salvage-shuttle"
+    }
+   ]
+  },
+  {
+   "id": "transport-cargo-tug",
+   "name": "Cargo tug",
+   "description": "Built to haul. Slow to turn, fast in a straight line.",
+   "track": "transport",
+   "tier": 5,
+   "cost": {
+    "credits": 90000,
+    "steel": 1000,
+    "components": 40
+   },
+   "requires": [
+    "transport-salvage-shuttle"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "cargo-tug"
+    }
+   ]
+  },
+  {
+   "id": "transport-industrial-salvage-ship",
+   "name": "Industrial salvage ship",
+   "description": "A flying scrapyard with a bridge on top.",
+   "track": "transport",
+   "tier": 6,
+   "cost": {
+    "credits": 900000,
+    "components": 300
+   },
+   "requires": [
+    "transport-cargo-tug"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "industrial-salvage-ship"
+    }
+   ]
+  },
+  {
+   "id": "scanning-visual-identification",
+   "name": "Visual identification",
+   "description": "Your eyes and a helmet lamp.",
+   "track": "scanning",
+   "tier": 0,
+   "cost": {},
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "visual-identification"
+    }
+   ]
+  },
+  {
+   "id": "scanning-short-range-radar",
+   "name": "Short-range radar",
+   "description": "Pings debris within 300 m and listens on every band.",
+   "track": "scanning",
+   "tier": 1,
+   "cost": {
+    "credits": 80
+   },
+   "requires": [
+    "scanning-visual-identification"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "short-range-radar"
+    }
+   ]
+  },
+  {
+   "id": "scanning-multispectral-scanner",
+   "name": "Multispectral scanner",
+   "description": "Sees materials, not just shapes, out to 900 m.",
+   "track": "scanning",
+   "tier": 2,
+   "cost": {
+    "credits": 1500
+   },
+   "requires": [
+    "scanning-short-range-radar"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "multispectral-scanner"
+    }
+   ]
+  },
+  {
+   "id": "scanning-deep-structural-scanner",
+   "name": "Deep structural scanner",
+   "description": "Sees inside hulls: hidden compartments show up.",
+   "track": "scanning",
+   "tier": 3,
+   "cost": {
+    "credits": 30000,
+    "components": 20
+   },
+   "requires": [
+    "scanning-multispectral-scanner"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "deep-structural-scanner"
+    }
+   ]
+  },
+  {
+   "id": "scanning-long-range-anomaly-detection",
+   "name": "Long-range anomaly detection",
+   "description": "Six kilometers of sensitivity to anything that does not belong.",
+   "track": "scanning",
+   "tier": 4,
+   "cost": {
+    "credits": 450000,
+    "components": 100
+   },
+   "requires": [
+    "scanning-deep-structural-scanner"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "long-range-anomaly-detection"
+    }
+   ]
+  },
+  {
+   "id": "materials-separator",
+   "name": "Materials separator",
+   "track": "processing",
+   "description": "Strips insulation off cable looms. Unlocks copper wiring processing.",
+   "cost": {
+    "credits": 200,
+    "aluminum": 25
+   },
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "strip-wiring"
+    },
+    {
+     "type": "set-flag",
+     "flag": "mod-separator",
+     "label": "Separator module built"
+    }
+   ],
+   "requires": []
+  },
+  {
+   "id": "processing-bays",
+   "name": "Processing bays",
+   "track": "processing",
+   "description": "Another bay on the station. Processing runs 50% faster each time.",
+   "cost": {
+    "credits": 1000
+   },
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "processingSpeed",
+     "value": 1.5
+    },
+    {
+     "type": "add-stat",
+     "stat": "bays",
+     "value": 1
+    }
+   ],
+   "requires": [
+    "materials-separator"
+   ],
+   "repeatable": true,
+   "maxLevel": 5,
+   "costScale": 1.6
+  },
+  {
+   "id": "solar-wings",
+   "name": "Solar wings",
+   "track": "processing",
+   "description": "More panels, more batteries. Processing needs power.",
+   "cost": {
+    "credits": 500,
+    "aluminum": 40
+   },
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "energyGeneration",
+     "value": 4
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyCapacity",
+     "value": 150
+    },
+    {
+     "type": "add-stat",
+     "stat": "wings",
+     "value": 1
+    }
+   ],
+   "requires": [],
+   "repeatable": true,
+   "maxLevel": 6,
+   "costScale": 1.5
+  },
+  {
+   "id": "electronic-recycler",
+   "name": "Electronic scrap recycler",
+   "track": "processing",
+   "description": "Recovers copper, aluminum and a little gold from dead electronics.",
+   "cost": {
+    "credits": 1500,
+    "steel": 100
+   },
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "recycle-electronics"
+    },
+    {
+     "type": "set-flag",
+     "flag": "mod-recycler"
+    }
+   ],
+   "requires": [
+    "materials-separator"
+   ]
+  },
+  {
+   "id": "metal-refinery",
+   "name": "Metal refinery",
+   "track": "processing",
+   "description": "Breaks solar cells down into silicon and aluminum. Its reactor adds power to the station.",
+   "cost": {
+    "credits": 5000,
+    "aluminum": 300
+   },
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "refine-solar"
+    },
+    {
+     "type": "set-flag",
+     "flag": "mod-refinery"
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyGeneration",
+     "value": 10
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyCapacity",
+     "value": 200
+    }
+   ],
+   "requires": [
+    "electronic-recycler"
+   ]
+  },
+  {
+   "id": "component-manufacturing",
+   "name": "Component manufacturing",
+   "track": "processing",
+   "description": "Turns reclaimed metal into parts that sell, and that better equipment needs. Comes with its own generator.",
+   "cost": {
+    "credits": 18000,
+    "rare-metals": 50
+   },
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "manufacture-components"
+    },
+    {
+     "type": "set-flag",
+     "flag": "mod-fab"
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyGeneration",
+     "value": 25
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyCapacity",
+     "value": 500
+    }
+   ],
+   "requires": [
+    "metal-refinery"
+   ]
+  },
+  {
+   "id": "advanced-fabrication",
+   "name": "Advanced materials fabrication",
+   "track": "processing",
+   "description": "With the alloy understood, you can make dense power cells, and the station runs on a few of them.",
+   "cost": {
+    "credits": 225000,
+    "components": 150
+   },
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "fabricate-power-cell"
+    },
+    {
+     "type": "set-flag",
+     "flag": "mod-advfab"
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyGeneration",
+     "value": 80
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyCapacity",
+     "value": 1600
+    }
+   ],
+   "requires": [
+    "component-manufacturing"
+   ],
+   "conditions": {
+    "discovery": "odd-alloy",
+    "state": "understood"
+   }
+  },
+  {
+   "id": "automated-recycling-complex",
+   "name": "Automated recycling complex",
+   "track": "processing",
+   "description": "Even the waste gets reclaimed, everything runs three times faster, and a ring of reactors powers it all.",
+   "cost": {
+    "credits": 600000,
+    "components": 200
+   },
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "reclaim-waste"
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "processingSpeed",
+     "value": 3
+    },
+    {
+     "type": "set-flag",
+     "flag": "mod-complex"
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyGeneration",
+     "value": 250
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyCapacity",
+     "value": 5000
+    }
+   ],
+   "requires": [
+    "component-manufacturing",
+    "automated-sorting-station"
+   ]
+  },
+  {
+   "id": "material-spectroscopy",
+   "name": "Material spectroscopy",
+   "track": "analysis",
+   "description": "Tells you exactly what something is made of. Better grading sells for a little more.",
+   "cost": {
+    "credits": 2000,
+    "unknown-alloy": 1
+   },
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "spectroscopy",
+     "label": "Analyse samples"
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "sellPrice",
+     "value": 1.05
+    }
+   ],
+   "requires": [],
+   "conditions": {
+    "discovery": "odd-alloy",
+    "state": "investigated"
+   }
+  },
+  {
+   "id": "signal-decoding",
+   "name": "Signal decoding",
+   "track": "analysis",
+   "description": "Software to pull structure out of strange transmissions.",
+   "cost": {
+    "credits": 3000,
+    "copper": 100
+   },
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "decoding"
+    }
+   ],
+   "requires": [
+    "scanning-short-range-radar"
+   ]
+  },
+  {
+   "id": "advanced-signal-decoding",
+   "name": "Advanced signal decoding",
+   "track": "analysis",
+   "description": "The transponder speaks a cleaner version of the same code. Now you can read all of it.",
+   "cost": {
+    "credits": 15000,
+    "rare-metals": 40
+   },
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "advanced-decoding"
+    }
+   ],
+   "requires": [
+    "signal-decoding"
+   ],
+   "locked": true
+  },
+  {
+   "id": "unknown-technology-analysis",
+   "name": "Unknown technology analysis",
+   "track": "analysis",
+   "description": "Take the lattice apart without breaking it. Machines learn from it: +50% drone speed.",
+   "cost": {
+    "credits": 60000,
+    "ancient-fragment": 2
+   },
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentSpeed",
+     "value": 1.5
+    }
+   ],
+   "requires": [
+    "material-spectroscopy"
+   ],
+   "conditions": {
+    "discovery": "hollow-component",
+    "state": "investigated"
+   }
+  },
+  {
+   "id": "custodian-swarm",
+   "name": "Custodian swarm",
+   "track": "analysis",
+   "description": "The ring gives you its drone designs. Six ancient collectors join your fleet and every machine digs three times as hard.",
+   "cost": {
+    "credits": 600000
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "custodian-drone",
+     "count": 6
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentYield",
+     "value": 3
+    }
+   ],
+   "requires": [],
+   "locked": true
+  },
+  {
+   "id": "collection-drone",
+   "name": "Collection drone",
+   "track": "automation",
+   "description": "A small drone that collects light debris and brings it home.",
+   "cost": {
+    "credits": 900,
+    "aluminum": 30
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "collector-drone",
+     "count": 1
+    }
+   ],
+   "requires": [],
+   "conditions": {
+    "tech": "collection-magnetic-collector"
+   },
+   "repeatable": true,
+   "maxLevel": 10,
+   "costScale": 1.4
+  },
+  {
+   "id": "automated-sorting-station",
+   "name": "Automated sorting station",
+   "track": "automation",
+   "description": "The station processes whatever is in the hold without being asked.",
+   "cost": {
+    "credits": 4000,
+    "steel": 200
+   },
+   "effects": [
+    {
+     "type": "set-facility",
+     "facility": "salvage-station",
+     "prop": "auto",
+     "value": true,
+     "label": "Processing runs automatically"
+    },
+    {
+     "type": "set-flag",
+     "flag": "mod-sorter"
+    }
+   ],
+   "requires": [
+    "materials-separator"
+   ]
+  },
+  {
+   "id": "trade-contract",
+   "name": "Trade contract",
+   "track": "automation",
+   "description": "The exchange buys your processed metals as soon as they come out.",
+   "cost": {
+    "credits": 8000
+   },
+   "effects": [
+    {
+     "type": "set-facility",
+     "facility": "exchange",
+     "prop": "autoSellPeriodic",
+     "value": true,
+     "label": "Processed materials sell automatically"
+    }
+   ],
+   "requires": [
+    "automated-sorting-station"
+   ]
+  },
+  {
+   "id": "cargo-drone",
+   "name": "Cargo drone",
+   "track": "automation",
+   "description": "A bigger, faster drone with a proper hold.",
+   "cost": {
+    "credits": 10000,
+    "components": 5
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "cargo-drone",
+     "count": 1
+    }
+   ],
+   "requires": [
+    "collection-drone"
+   ],
+   "repeatable": true,
+   "maxLevel": 8,
+   "costScale": 1.4
+  },
+  {
+   "id": "autonomous-salvage-tug",
+   "name": "Autonomous salvage tug",
+   "track": "automation",
+   "description": "A tug with its own cutting laser. Strips rocket stages without you.",
+   "cost": {
+    "credits": 60000,
+    "components": 30
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "salvage-tug",
+     "count": 1
+    }
+   ],
+   "requires": [
+    "cargo-drone"
+   ],
+   "repeatable": true,
+   "maxLevel": 6,
+   "costScale": 1.45
+  },
+  {
+   "id": "mobile-refinery",
+   "name": "Mobile refinery",
+   "track": "automation",
+   "description": "A refinery barge that pre-sorts as it collects. Station processing 50% faster, and the barge shares its power.",
+   "cost": {
+    "credits": 375000,
+    "components": 120
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "refinery-barge",
+     "count": 1
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "processingSpeed",
+     "value": 1.5
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyGeneration",
+     "value": 40
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyCapacity",
+     "value": 800
+    }
+   ],
+   "requires": [
+    "autonomous-salvage-tug"
+   ],
+   "repeatable": true,
+   "maxLevel": 3,
+   "costScale": 1.6
+  },
+  {
+   "id": "coordinated-drone-fleet",
+   "name": "Coordinated drone fleet",
+   "track": "automation",
+   "description": "The fleet shares one map. Faster, bigger loads, quicker scoops.",
+   "cost": {
+    "credits": 750000,
+    "components": 300
+   },
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentSpeed",
+     "value": 1.5
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentRate",
+     "value": 2
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentCapacity",
+     "value": 1.5
+    }
+   ],
+   "requires": [
+    "autonomous-salvage-tug"
+   ]
+  },
+  {
+   "id": "autonomous-transport-fleet",
+   "name": "Autonomous transport fleet",
+   "track": "automation",
+   "description": "Every machine carries twice as much, and two cargo drones join for free.",
+   "cost": {
+    "credits": 1800000,
+    "components": 400
+   },
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentCapacity",
+     "value": 2
+    },
+    {
+     "type": "add-agent",
+     "agent": "cargo-drone",
+     "count": 2
+    }
+   ],
+   "requires": [
+    "coordinated-drone-fleet"
+   ]
+  },
+  {
+   "id": "orbital-reclamation-network",
+   "name": "Orbital reclamation network",
+   "track": "automation",
+   "description": "Four reclamation platforms sweep the far shells. Every machine digs twice as hard.",
+   "cost": {
+    "credits": 4000000,
+    "components": 1000
+   },
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "reclaimer",
+     "count": 4
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentYield",
+     "value": 2
+    },
+    {
+     "type": "set-flag",
+     "flag": "mod-network"
+    }
+   ],
+   "requires": [
+    "autonomous-transport-fleet"
+   ]
+  }
+ ],
+ "equipment": [
+  {
+   "stats": {
+    "extractionAmount": 0.5,
+    "extractionInterval": 0.6,
+    "extractionRadius": 0.5,
+    "reach": 3.5,
+    "cuttingPower": 0
+   },
+   "visual": {
+    "viewmodel": "vm-grabber",
+    "tool": 0,
+    "sound": "grab",
+    "loop": null,
+    "loopGain": 0.12,
+    "particles": "drift",
+    "particleCount": 4,
+    "particleScale": 0.028,
+    "color": [
+     0.75,
+     0.8,
+     0.88
+    ]
+   },
+   "id": "manual-grabber",
+   "name": "Manual grabber",
+   "slot": "tool",
+   "tier": 0,
+   "description": "A pole with a claw on the end. One piece at a time."
+  },
+  {
+   "stats": {
+    "extractionAmount": 2,
+    "extractionInterval": 0.5,
+    "extractionRadius": 0.6,
+    "reach": 7,
+    "cuttingPower": 0
+   },
+   "visual": {
+    "viewmodel": "vm-grabber",
+    "tool": 1,
+    "sound": "grab",
+    "loop": null,
+    "loopGain": 0.12,
+    "particles": "drift",
+    "particleCount": 6,
+    "particleScale": 0.045,
+    "color": [
+     0.75,
+     0.8,
+     0.88
+    ]
+   },
+   "id": "extended-grabber",
+   "name": "Extended grabber",
+   "slot": "tool",
+   "tier": 1,
+   "description": "A telescoping arm with a better grip."
+  },
+  {
+   "stats": {
+    "extractionAmount": 8,
+    "extractionInterval": 0.4,
+    "extractionRadius": 3,
+    "reach": 14,
+    "cuttingPower": 0
+   },
+   "visual": {
+    "viewmodel": "vm-grabber",
+    "tool": 2,
+    "sound": "zap",
+    "loop": null,
+    "loopGain": 0.12,
+    "particles": "suck",
+    "particleCount": 8,
+    "particleScale": 0.063,
+    "color": [
+     0.75,
+     0.8,
+     0.88
+    ]
+   },
+   "id": "magnetic-collector",
+   "name": "Magnetic collector",
+   "slot": "tool",
+   "tier": 2,
+   "description": "Pulls ferrous scrap from a few meters away."
+  },
+  {
+   "stats": {
+    "extractionAmount": 30,
+    "extractionInterval": 0.3,
+    "extractionRadius": 8,
+    "reach": 22,
+    "cuttingPower": 0
+   },
+   "visual": {
+    "viewmodel": "vm-grabber",
+    "tool": 3,
+    "sound": "zap",
+    "loop": null,
+    "loopGain": 0.12,
+    "particles": "suck",
+    "particleCount": 10,
+    "particleScale": 0.081,
+    "color": [
+     0.75,
+     0.8,
+     0.88
+    ]
+   },
+   "id": "electrostatic-array",
+   "name": "Electrostatic array",
+   "slot": "tool",
+   "tier": 3,
+   "description": "Charged plates that sweep up whole drifts of small debris."
+  },
+  {
+   "stats": {
+    "extractionAmount": 90,
+    "extractionInterval": 0.4,
+    "extractionRadius": 3,
+    "reach": 28,
+    "cuttingPower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-grabber",
+    "tool": 4,
+    "sound": "laser",
+    "loop": null,
+    "loopGain": 0.12,
+    "particles": "suck",
+    "particleCount": 12,
+    "particleScale": 0.098,
+    "color": [
+     0.75,
+     0.8,
+     0.88
+    ]
+   },
+   "id": "cutting-laser",
+   "name": "Cutting laser",
+   "slot": "tool",
+   "tier": 4,
+   "description": "Cuts hulls and tanks open. Required for rocket stages and station modules."
+  },
+  {
+   "stats": {
+    "extractionAmount": 500,
+    "extractionInterval": 0.4,
+    "extractionRadius": 25,
+    "reach": 70,
+    "cuttingPower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-grabber",
+    "tool": 5,
+    "sound": null,
+    "loop": "beam",
+    "loopGain": 0.12,
+    "particles": "suck",
+    "particleCount": 14,
+    "particleScale": 0.115,
+    "color": [
+     0.75,
+     0.8,
+     0.88
+    ]
+   },
+   "id": "wide-area-tractor-beam",
+   "name": "Wide-area tractor beam",
+   "slot": "tool",
+   "tier": 5,
+   "description": "Pulls in everything inside a 25 m cone."
+  },
+  {
+   "stats": {
+    "extractionAmount": 3000,
+    "extractionInterval": 0.4,
+    "extractionRadius": 60,
+    "reach": 140,
+    "cuttingPower": 2
+   },
+   "visual": {
+    "viewmodel": "vm-grabber",
+    "tool": 6,
+    "sound": null,
+    "loop": "beam",
+    "loopGain": 0.12,
+    "particles": "suck",
+    "particleCount": 16,
+    "particleScale": 0.133,
+    "color": [
+     0.75,
+     0.8,
+     0.88
+    ]
+   },
+   "id": "industrial-salvage-field",
+   "name": "Industrial salvage field",
+   "slot": "tool",
+   "tier": 6,
+   "description": "A field that dismantles anything it touches, even armored modules."
+  },
+  {
+   "stats": {
+    "extractionAmount": 15000,
+    "extractionInterval": 0.5,
+    "extractionRadius": 120,
+    "reach": 260,
+    "cuttingPower": 2
+   },
+   "visual": {
+    "viewmodel": "vm-grabber",
+    "tool": 7,
+    "sound": null,
+    "loop": "beam",
+    "loopGain": 0.12,
+    "particles": "suck",
+    "particleCount": 18,
+    "particleScale": 0.15,
+    "color": [
+     0.75,
+     0.8,
+     0.88
+    ]
+   },
+   "id": "autonomous-collection-swarm",
+   "name": "Autonomous collection swarm",
+   "slot": "tool",
+   "tier": 7,
+   "description": "A cloud of tiny drones that does the grabbing for you."
+  },
+  {
+   "stats": {
+    "cargoMass": 10,
+    "movementSpeed": 6,
+    "acceleration": 3,
+    "oxygenCapacity": 240,
+    "operatingRange": 900
+   },
+   "visual": {
+    "cockpit": null,
+    "loop": null
+   },
+   "id": "suit-pockets",
+   "name": "Suit pockets",
+   "slot": "transport",
+   "tier": 0,
+   "description": "Velcro pockets on an EVA suit."
+  },
+  {
+   "stats": {
+    "cargoMass": 40,
+    "movementSpeed": 7,
+    "acceleration": 4,
+    "oxygenCapacity": 360,
+    "operatingRange": 1100
+   },
+   "visual": {
+    "cockpit": null,
+    "loop": null
+   },
+   "id": "cargo-backpack",
+   "name": "Cargo backpack",
+   "slot": "transport",
+   "tier": 1,
+   "description": "A rigid pack with a spare oxygen bottle."
+  },
+  {
+   "stats": {
+    "cargoMass": 200,
+    "movementSpeed": 9,
+    "acceleration": 4,
+    "oxygenCapacity": 480,
+    "operatingRange": 1400
+   },
+   "visual": {
+    "cockpit": null,
+    "loop": null
+   },
+   "id": "detachable-cargo-pod",
+   "name": "Detachable cargo pod",
+   "slot": "transport",
+   "tier": 2,
+   "description": "Clip it on, fill it, drag it home."
+  },
+  {
+   "stats": {
+    "cargoMass": 1000,
+    "movementSpeed": 14,
+    "acceleration": 8,
+    "oxygenCapacity": 900,
+    "operatingRange": 2000
+   },
+   "visual": {
+    "cockpit": "cockpit-pmv",
+    "loop": "engine"
+   },
+   "id": "personal-maneuvering-vehicle",
+   "name": "Personal maneuvering vehicle",
+   "slot": "transport",
+   "tier": 3,
+   "description": "A small open frame with thrusters and a long-life oxygen supply."
+  },
+  {
+   "stats": {
+    "cargoMass": 6000,
+    "movementSpeed": 30,
+    "acceleration": 14,
+    "oxygenCapacity": 1000000000.0,
+    "operatingRange": 3200
+   },
+   "visual": {
+    "cockpit": "cockpit-shuttle",
+    "loop": "engine"
+   },
+   "id": "salvage-shuttle",
+   "name": "Salvage shuttle",
+   "slot": "transport",
+   "tier": 4,
+   "description": "Pressurised cabin, big hold, real engines."
+  },
+  {
+   "stats": {
+    "cargoMass": 40000,
+    "movementSpeed": 55,
+    "acceleration": 22,
+    "oxygenCapacity": 1000000000.0,
+    "operatingRange": 4500
+   },
+   "visual": {
+    "cockpit": "cockpit-tug",
+    "loop": "engine"
+   },
+   "id": "cargo-tug",
+   "name": "Cargo tug",
+   "slot": "transport",
+   "tier": 5,
+   "description": "Built to haul. Slow to turn, fast in a straight line."
+  },
+  {
+   "stats": {
+    "cargoMass": 250000,
+    "movementSpeed": 110,
+    "acceleration": 40,
+    "oxygenCapacity": 1000000000.0,
+    "operatingRange": 7000
+   },
+   "visual": {
+    "cockpit": "cockpit-ship",
+    "loop": "engine"
+   },
+   "id": "industrial-salvage-ship",
+   "name": "Industrial salvage ship",
+   "slot": "transport",
+   "tier": 6,
+   "description": "A flying scrapyard with a bridge on top."
+  },
+  {
+   "stats": {
+    "scanRange": 60,
+    "detector": 0,
+    "mapFinds": 0,
+    "collectibleSlots": 6
+   },
+   "id": "visual-identification",
+   "name": "Visual identification",
+   "slot": "scanner",
+   "tier": 0,
+   "description": "Your eyes and a helmet lamp."
+  },
+  {
+   "stats": {
+    "scanRange": 300,
+    "detector": 1,
+    "mapFinds": 1,
+    "collectibleSlots": 8
+   },
+   "id": "short-range-radar",
+   "name": "Short-range radar",
+   "slot": "scanner",
+   "tier": 1,
+   "description": "Pings debris within 300 m and listens on every band."
+  },
+  {
+   "stats": {
+    "scanRange": 900,
+    "detector": 2,
+    "mapFinds": 1,
+    "collectibleSlots": 10
+   },
+   "id": "multispectral-scanner",
+   "name": "Multispectral scanner",
+   "slot": "scanner",
+   "tier": 2,
+   "description": "Sees materials, not just shapes, out to 900 m."
+  },
+  {
+   "stats": {
+    "scanRange": 2000,
+    "detector": 2,
+    "mapFinds": 1,
+    "collectibleSlots": 12
+   },
+   "id": "deep-structural-scanner",
+   "name": "Deep structural scanner",
+   "slot": "scanner",
+   "tier": 3,
+   "description": "Sees inside hulls: hidden compartments show up."
+  },
+  {
+   "stats": {
+    "scanRange": 6000,
+    "detector": 2,
+    "mapFinds": 1,
+    "collectibleSlots": 14
+   },
+   "id": "long-range-anomaly-detection",
+   "name": "Long-range anomaly detection",
+   "slot": "scanner",
+   "tier": 4,
+   "description": "Six kilometers of sensitivity to anything that does not belong."
+  }
+ ]
+}

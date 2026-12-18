@@ -1,0 +1,391 @@
+[
+ {
+  "id": "goal-first-colour",
+  "title": "First colour",
+  "kind": "goal",
+  "description": "Pan some gravel and see gold in the pan.",
+  "when": {
+   "counter": "produced:gold-dust",
+   "gte": 0.05
+  }
+ },
+ {
+  "id": "goal-first-sale",
+  "title": "Cash in",
+  "kind": "goal",
+  "description": "Sell your first gold at the Assay office.",
+  "when": {
+   "counter": "revenue",
+   "gte": 1
+  }
+ },
+ {
+  "id": "goal-first-tool",
+  "title": "Better kit",
+  "kind": "goal",
+  "description": "Buy your first upgrade at the Outfitter.",
+  "when": {
+   "counter": "tech:bought",
+   "gte": 4,
+   "label": "Buy something at the Outfitter"
+  }
+ },
+ {
+  "id": "goal-samples",
+  "title": "Read the ground",
+  "kind": "goal",
+  "description": "Inspect or test-pan the ground in five places (Q).",
+  "when": {
+   "counter": "survey:samples",
+   "gte": 5
+  }
+ },
+ {
+  "id": "goal-pay-dirt",
+  "title": "Pay dirt",
+  "kind": "goal",
+  "description": "Find rich ground with a test pan: an orange or red square on your map.",
+  "when": {
+   "counter": "survey:rich",
+   "gte": 1
+  }
+ },
+ {
+  "id": "goal-rich-gravel",
+  "title": "Working the pay streak",
+  "kind": "goal",
+  "description": "Dig 100 kg of high-grade gravel.",
+  "when": {
+   "counter": "extracted:gravel-high",
+   "gte": 100
+  }
+ },
+ {
+  "id": "goal-sluice",
+  "title": "Running water",
+  "kind": "goal",
+  "description": "Build a sluice box at the wash station.",
+  "when": {
+   "tech": "processing-sluice-box"
+  }
+ },
+ {
+  "id": "goal-old-claim",
+  "title": "The wrecked claim",
+  "kind": "goal",
+  "description": "Search the wreckage on the bank upstream of camp.",
+  "when": {
+   "discovery": "broken-sluice",
+   "state": "investigated"
+  }
+ },
+ {
+  "id": "goal-100g",
+  "title": "Four ounces",
+  "kind": "goal",
+  "description": "Recover 100 grams of gold.",
+  "when": {
+   "counter": "gold:recovered",
+   "gte": 100
+  }
+ },
+ {
+  "id": "goal-crew",
+  "title": "A crew of your own",
+  "kind": "goal",
+  "description": "Hire a miner.",
+  "when": {
+   "agents": "hired-miner",
+   "gte": 1
+  }
+ },
+ {
+  "id": "goal-cabin",
+  "title": "Hartley's cabin",
+  "kind": "goal",
+  "description": "Find the cabin from the map fragment.",
+  "when": {
+   "discovery": "alder-cabin",
+   "state": "investigated"
+  }
+ },
+ {
+  "id": "goal-hard-rock",
+  "title": "Hard rock",
+  "kind": "goal",
+  "description": "Buy a pickaxe and break into quartz.",
+  "when": {
+   "tech": "extraction-pickaxe-shovel"
+  }
+ },
+ {
+  "id": "goal-1kg",
+  "title": "A kilo of gold",
+  "kind": "goal",
+  "description": "Recover 1,000 grams of gold.",
+  "when": {
+   "counter": "gold:recovered",
+   "gte": 1000
+  }
+ },
+ {
+  "id": "goal-settlement",
+  "title": "The lost settlement",
+  "kind": "goal",
+  "description": "Find the Alder Creek settlement.",
+  "when": {
+   "discovery": "settlement-ruins",
+   "state": "investigated"
+  }
+ },
+ {
+  "id": "goal-mill",
+  "title": "Stamps thundering",
+  "kind": "goal",
+  "description": "Build a stamp mill and crush quartz ore.",
+  "when": {
+   "counter": "produced:gold-concentrate",
+   "gte": 1
+  }
+ },
+ {
+  "id": "goal-10kg",
+  "title": "Ten kilos",
+  "kind": "goal",
+  "description": "Recover 10 kg of gold.",
+  "when": {
+   "counter": "gold:recovered",
+   "gte": 10000
+  }
+ },
+ {
+  "id": "goal-vein",
+  "title": "The impossible vein",
+  "kind": "goal",
+  "description": "Find out what is wrong with the quartz at the head of Alder Creek.",
+  "when": {
+   "discovery": "impossible-vein",
+   "state": "understood"
+  }
+ },
+ {
+  "id": "goal-100kg",
+  "title": "A hundred kilos",
+  "kind": "goal",
+  "description": "Recover 100 kg of gold.",
+  "when": {
+   "counter": "gold:recovered",
+   "gte": 100000
+  }
+ },
+ {
+  "id": "economic-victory",
+  "title": "The Mother Lode Company",
+  "kind": "victory",
+  "description": "Recover 700 kg of gold in all.",
+  "winTitle": "The Mother Lode Company",
+  "winText": "Seven hundred kilos of gold. The San Francisco papers call you the luckiest prospector since 1849. You know it was not luck: it was reading the river.",
+  "when": {
+   "counter": "gold:recovered",
+   "gte": 700000
+  },
+  "hud": {
+   "counter": "gold:recovered",
+   "target": 700000,
+   "label": "Gold recovered (g)",
+   "ticks": [
+    "0",
+    "175 kg",
+    "350 kg",
+    "525 kg",
+    "700 kg"
+   ]
+  }
+ },
+ {
+  "id": "geological-victory",
+  "title": "The source",
+  "kind": "victory",
+  "description": "Find, reach and enter the mother lode.",
+  "winTitle": "The source of the gold",
+  "winText": "Every flake in Alder Creek came from here. The mother lode is not a vein: it is a husk of gold grown around something that was here first.",
+  "when": {
+   "discovery": "mother-lode",
+   "state": "investigated"
+  }
+ },
+ {
+  "id": "industrial-victory",
+  "title": "The machine",
+  "kind": "victory",
+  "description": "Run an integrated autonomous operation: at least 12 machines that have delivered 400 tonnes between them.",
+  "winTitle": "An operation that runs itself",
+  "winText": "Your machines dig, haul and wash around the clock. The valley hums like a factory. Somewhere under the mountain, something hums back.",
+  "when": {
+   "all": [
+    {
+     "flag": "integrated-operation",
+     "label": "Integrated autonomous operation"
+    },
+    {
+     "agents": "*",
+     "gte": 12
+    },
+    {
+     "counter": "automation:delivered",
+     "gte": 400000,
+     "label": "400 t delivered by machines"
+    }
+   ]
+  }
+ },
+ {
+  "id": "narrative-victory",
+  "title": "What happened at Alder Creek",
+  "kind": "victory",
+  "description": "Learn what the miners of 1854 found, and why they left.",
+  "winTitle": "The truth about Alder Creek",
+  "winText": "The camp did not die. It fled, sealed the mountain and buried itself. Your great-great-grandfather kept the deed, and you finished what he left.",
+  "when": {
+   "all": [
+    {
+     "mystery": "alder-creek"
+    },
+    {
+     "mystery": "under-the-mountain"
+    }
+   ]
+  }
+ },
+ {
+  "id": "optional-relics",
+  "title": "Every relic",
+  "kind": "optional",
+  "description": "Collect every relic of the Alder Creek Company.",
+  "when": {
+   "set": "relics"
+  }
+ },
+ {
+  "id": "optional-nugget",
+  "title": "The Hartley Nugget",
+  "kind": "optional",
+  "description": "Recover a single nugget of 250 grams or more.",
+  "when": {
+   "counter": "record:nugget",
+   "gte": 250
+  }
+ },
+ {
+  "id": "optional-survey",
+  "title": "Surveyor of the valley",
+  "kind": "optional",
+  "description": "Survey a third of every major region: the lower river, the canyon, Alder Creek, Mill Creek and the mountain.",
+  "when": {
+   "all": [
+    {
+     "flag": "surveyed:lower-river",
+     "label": "Survey the lower river"
+    },
+    {
+     "flag": "surveyed:canyon",
+     "label": "Survey the canyon"
+    },
+    {
+     "flag": "surveyed:alder-creek",
+     "label": "Survey Alder Creek"
+    },
+    {
+     "flag": "surveyed:mill-creek",
+     "label": "Survey Mill Creek"
+    },
+    {
+     "flag": "surveyed:mountain",
+     "label": "Survey the mountain"
+    }
+   ]
+  }
+ },
+ {
+  "id": "optional-gems",
+  "title": "A jeweller's tray",
+  "kind": "optional",
+  "description": "Recover garnets, sapphires, quartz crystals and tourmaline.",
+  "when": {
+   "all": [
+    {
+     "counter": "produced:gem-garnet",
+     "gte": 0.1,
+     "label": "Garnets"
+    },
+    {
+     "counter": "produced:gem-sapphire",
+     "gte": 0.1,
+     "label": "Sapphires"
+    },
+    {
+     "counter": "produced:gem-quartz",
+     "gte": 0.1,
+     "label": "Quartz crystals"
+    },
+    {
+     "counter": "produced:gem-tourmaline",
+     "gte": 0.1,
+     "label": "Tourmaline"
+    }
+   ]
+  }
+ },
+ {
+  "id": "optional-efficiency",
+  "title": "Nothing slips through",
+  "kind": "optional",
+  "description": "Recover at least 95% of the gold you wash, over a run of more than a kilogram of gold.",
+  "when": {
+   "counter": "record:efficiency",
+   "gte": 0.95,
+   "label": "95% recovery"
+  }
+ },
+ {
+  "id": "optional-settlement",
+  "title": "Alder Creek reborn",
+  "kind": "optional",
+  "description": "Rebuild the settlement on the bench above the cabin.",
+  "when": {
+   "flag": "settlement-restored",
+   "label": "Rebuild the settlement"
+  }
+ },
+ {
+  "id": "optional-branches",
+  "title": "Every trade",
+  "kind": "optional",
+  "description": "Own the best tool, transport, instrument, processing plant and machine.",
+  "when": {
+   "all": [
+    {
+     "tech": "extraction-autonomous-rig"
+    },
+    {
+     "tech": "transport-autonomous-hauler"
+    },
+    {
+     "tech": "survey-survey-drone"
+    },
+    {
+     "tech": "processing-centrifugal-concentrator"
+    },
+    {
+     "tech": "automation-integrated-operation"
+    },
+    {
+     "tech": "power-grid"
+    },
+    {
+     "tech": "camp-mint-contract"
+    }
+   ]
+  }
+ }
+]

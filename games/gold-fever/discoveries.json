@@ -1,0 +1,708 @@
+{
+ "discoveries": [
+  {
+   "id": "broken-sluice",
+   "name": "The wrecked claim",
+   "unknownName": "Wreckage on the river bank",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "pan",
+   "description": "A smashed sluice, a rusted pan and a collapsed tent frame: someone left this claim in a hurry, a long time ago.",
+   "placement": {
+    "strategy": "site",
+    "site": "old-claim",
+    "radius": 3
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 55
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Search the wreckage",
+     "range": 8
+    }
+   },
+   "hints": {
+    "detected": "Old timbers on the bank upstream.",
+    "investigated": "An old coin, and a scrap of oilcloth half-buried by the frame."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "broken-equipment"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "historical-coin",
+      "amount": 1,
+      "to": "storage"
+     },
+     {
+      "type": "journal-entry",
+      "id": "old-coin"
+     },
+     {
+      "type": "reveal-location",
+      "id": "map-fragment"
+     }
+    ]
+   }
+  },
+  {
+   "id": "map-fragment",
+   "name": "Fragment of a handwritten map",
+   "unknownName": "Oilcloth in the sand",
+   "type": "artifact",
+   "map": true,
+   "glyph": "map",
+   "description": "Pencil on waxed paper, folded in oilcloth.",
+   "placement": {
+    "strategy": "site",
+    "site": "old-claim",
+    "offset": [
+     3.5,
+     0,
+     2.5
+    ],
+    "radius": 1.5,
+    "exposureRadius": 3.6
+   },
+   "stages": {
+    "detect": {
+     "type": "reveal"
+    },
+    "expose": {
+     "type": "dig",
+     "hits": 6
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Unfold the oilcloth",
+     "range": 5
+    }
+   },
+   "hints": {
+    "detected": "Something is buried by the old frame. Dig on the glint.",
+    "exposed": "A bundle of oilcloth."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "map-fragment"
+     },
+     {
+      "type": "reveal-location",
+      "id": "alder-cabin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "alder-cabin",
+   "name": "Hartley's cabin",
+   "unknownName": "A cabin up the creek",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "cabin",
+   "description": "A log cabin on Alder Creek, roof fallen in, door still barred from the inside.",
+   "placement": {
+    "strategy": "site",
+    "site": "cabin",
+    "radius": 4,
+    "colliders": []
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 45
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Search the cabin",
+     "range": 9
+    }
+   },
+   "hints": {
+    "detected": "A cabin beside the creek, half-swallowed by brush.",
+    "investigated": "A miner's journal, wrapped in a shirt under the bunk."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "hartley-journal-1"
+     },
+     {
+      "type": "journal-entry",
+      "id": "hartley-journal-2"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "claim-documents",
+      "amount": 1,
+      "to": "storage"
+     },
+     {
+      "type": "journal-entry",
+      "id": "claim-papers"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "science-reading-the-river"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "survey-core-drill"
+     },
+     {
+      "type": "reveal-location",
+      "id": "cabin-strongbox"
+     },
+     {
+      "type": "reveal-location",
+      "id": "settlement-ruins"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cabin-strongbox",
+   "name": "Hartley's strongbox",
+   "unknownName": "A loose floorboard",
+   "type": "artifact",
+   "glyph": "coin",
+   "description": "An iron box under the cabin floor.",
+   "placement": {
+    "strategy": "site",
+    "site": "cabin",
+    "offset": [
+     1.6,
+     0,
+     -1.4
+    ],
+    "radius": 1.5,
+    "exposureRadius": 3.6
+   },
+   "stages": {
+    "detect": {
+     "type": "reveal"
+    },
+    "expose": {
+     "type": "dig",
+     "hits": 5
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Pry open the strongbox",
+     "range": 5
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "strongbox"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "historical-coin",
+      "amount": 6,
+      "to": "storage"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "mineral-specimen",
+      "amount": 1,
+      "to": "storage"
+     }
+    ]
+   }
+  },
+  {
+   "id": "old-adit",
+   "name": "The Hartley adit",
+   "unknownName": "A dark opening in the mountainside",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "mountain",
+   "description": "A timbered tunnel driven straight into the mountain, then abandoned.",
+   "placement": {
+    "strategy": "site",
+    "site": "mine-adit",
+    "radius": 3
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 50
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Look inside the adit",
+     "range": 8
+    }
+   },
+   "hints": {
+    "detected": "Timbers frame a black hole in the mountainside."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "the-adit"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "mineral-specimen",
+      "amount": 1,
+      "to": "storage"
+     }
+    ]
+   }
+  },
+  {
+   "id": "settlement-ruins",
+   "name": "The Alder Creek settlement",
+   "unknownName": "A long hump of clay with straight edges",
+   "type": "structure",
+   "identifyAt": "exposed",
+   "map": true,
+   "glyph": "cabin",
+   "description": "Stone foundations of a dozen houses, a store and a smithy, sealed under clay.",
+   "placement": {
+    "strategy": "site",
+    "site": "settlement",
+    "radius": 6,
+    "exposureRadius": 6,
+    "mound": {
+     "height": 1.6,
+     "radius": 11,
+     "material": "clay"
+    }
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 38
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.3
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Search the foundations",
+     "range": 13
+    }
+   },
+   "hints": {
+    "detected": "The clay here lies in a long, straight-edged hump. Landslides are not tidy. Clay wants a shovel.",
+    "exposed": "Stone foundations under the clay!"
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "journal-entry",
+      "id": "the-foundations"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "left-in-a-hurry"
+     },
+     {
+      "type": "journal-entry",
+      "id": "survey-ledger"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "survey-records",
+      "amount": 1,
+      "to": "storage"
+     },
+     {
+      "type": "reveal-location",
+      "id": "impossible-vein"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "science-microscopy"
+     }
+    ]
+   },
+   "interactRange": 13
+  },
+  {
+   "id": "impossible-vein",
+   "name": "The impossible vein",
+   "unknownName": "A white quartz face",
+   "type": "anomaly",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "quartz",
+   "description": "A quartz face at the head of Alder Creek, threaded with gold in lines too straight to be wires.",
+   "placement": {
+    "strategy": "site",
+    "site": "vein",
+    "radius": 3,
+    "exposureRadius": 4
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 30
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.1
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Chip off a specimen",
+     "range": 8
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "flag": "microscopy",
+      "label": "Needs ore microscopy"
+     }
+    }
+   },
+   "hints": {
+    "detected": "Gold glitters in a white quartz face. You need a pickaxe to break into it.",
+    "exposed": "Under the weathered skin, the gold runs in straight, repeating lines."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "impossible-vein"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "engraved-quartz",
+      "amount": 1,
+      "to": "storage"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "not-natural"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "metallic-artifact",
+      "amount": 1,
+      "to": "storage"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "science-crystallography"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mother-lode",
+   "name": "The Mother Lode",
+   "unknownName": "Something under the mountain",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "glyph": "five-dots",
+   "labelHeight": 9,
+   "description": "A dome of dark metal, older than the mountain, with the richest ore in the valley grown around it.",
+   "placement": {
+    "strategy": "site",
+    "site": "mother-lode",
+    "radius": 8,
+    "exposureRadius": 8,
+    "mound": {
+     "height": 4,
+     "radius": 18,
+     "material": "rock"
+    }
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": "gprRange"
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.28
+    },
+    "access": {
+     "type": "when",
+     "when": {
+      "any": [
+       {
+        "tech": "extraction-industrial-rock-drill"
+       },
+       {
+        "stat": "rockPower",
+        "gte": 2
+       }
+      ],
+      "label": "Needs an industrial rock drill to break the seal"
+     }
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Enter the chamber",
+     "range": 15
+    },
+    "understand": {
+     "type": "interact",
+     "verb": "Read the walls",
+     "range": 15,
+     "when": {
+      "all": [
+       {
+        "flag": "crystallography",
+        "label": "Needs X-ray crystallography"
+       },
+       {
+        "discovery": "chamber-relief",
+        "state": "investigated",
+        "label": "Needs the relief cleaned"
+       }
+      ]
+     }
+    }
+   },
+   "hints": {
+    "detected": "The radar shows a perfect dome under the rock, thirty metres across.",
+    "exposed": "Dark metal under the rock. It is warm.",
+    "accessible": "The drill bites. There is a seam in the metal."
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "journal-entry",
+      "id": "the-dome"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "the-chamber"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "metallic-artifact",
+      "amount": 2,
+      "to": "storage"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "what-they-found"
+     },
+     {
+      "type": "journal-entry",
+      "id": "the-five-points"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chamber-relief",
+   "name": "The five-point relief",
+   "unknownName": "A carved panel in the chamber",
+   "type": "artifact",
+   "glyph": "five-dots",
+   "description": "Five points in a ring, cut into the metal wall.",
+   "placement": {
+    "strategy": "site",
+    "site": "mother-lode",
+    "offset": [
+     3,
+     0,
+     2
+    ],
+    "radius": 2
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "discovery": "mother-lode",
+      "state": "investigated"
+     }
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Brush off the relief",
+     "range": 14
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "the-relief"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "engraved-quartz",
+      "amount": 2,
+      "to": "storage"
+     }
+    ]
+   }
+  }
+ ],
+ "collectibles": {
+  "spawn": {
+   "interval": 9,
+   "near": [
+    12,
+    70
+   ],
+   "nearChance": 0.75,
+   "exclusionRadius": 0,
+   "minPlayerDistance": 10,
+   "minDepth": 0.3,
+   "despawnAfter": 300,
+   "despawnDistance": 110
+  },
+  "hit": {
+   "base": 1.4,
+   "radiusFactor": 0.6
+  },
+  "lucky": {
+   "chance": 0.003,
+   "types": [
+    "square-nail",
+    "bottle",
+    "clay-pipe"
+   ]
+  },
+  "types": [
+   {
+    "id": "square-nail",
+    "name": "Square nails",
+    "weight": 30,
+    "value": {
+     "stat": "capacity",
+     "factor": 0.2,
+     "min": 1,
+     "max": 400
+    },
+    "need": 1,
+    "height": 0.3,
+    "asset": "relic-nails",
+    "rarity": 1,
+    "description": "Hand-forged, from a long-gone sluice."
+   },
+   {
+    "id": "bottle",
+    "name": "Bitters bottle",
+    "weight": 18,
+    "value": {
+     "stat": "capacity",
+     "factor": 0.4,
+     "min": 3,
+     "max": 900
+    },
+    "need": 2,
+    "height": 0.35,
+    "asset": "relic-bottle",
+    "rarity": 1,
+    "description": "\"Dr. Hostetter's Celebrated Stomach Bitters.\" Collectors love them."
+   },
+   {
+    "id": "clay-pipe",
+    "name": "Clay pipe",
+    "weight": 14,
+    "value": {
+     "stat": "capacity",
+     "factor": 0.5,
+     "min": 4,
+     "max": 1100
+    },
+    "need": 2,
+    "height": 0.3,
+    "asset": "relic-pipe",
+    "rarity": 1,
+    "description": "Its bowl is carved like a bearded face."
+   },
+   {
+    "id": "horseshoe",
+    "name": "Mule shoe",
+    "weight": 12,
+    "value": {
+     "stat": "capacity",
+     "factor": 0.6,
+     "min": 5,
+     "max": 1400
+    },
+    "need": 2,
+    "height": 0.3,
+    "asset": "relic-horseshoe",
+    "rarity": 1,
+    "description": "Narrow and long: a mule's, not a horse's."
+   },
+   {
+    "id": "pocket-watch",
+    "name": "Pocket watch",
+    "weight": 5,
+    "value": {
+     "stat": "capacity",
+     "factor": 2.5,
+     "min": 25,
+     "max": 6000
+    },
+    "need": 3,
+    "height": 0.4,
+    "asset": "relic-watch",
+    "rarity": 3,
+    "description": "Stopped at ten past four. Engraved: \"To E. from M.\""
+   },
+   {
+    "id": "jade-coin",
+    "name": "Cash coin",
+    "weight": 6,
+    "value": {
+     "stat": "capacity",
+     "factor": 1.6,
+     "min": 15,
+     "max": 4000
+    },
+    "need": 2,
+    "height": 0.3,
+    "asset": "relic-cash-coin",
+    "rarity": 2,
+    "description": "A square-holed coin carried across the Pacific by a Cantonese miner."
+   },
+   {
+    "id": "pick-head",
+    "name": "Pick head",
+    "weight": 10,
+    "value": {
+     "stat": "capacity",
+     "factor": 0.8,
+     "min": 6,
+     "max": 1800
+    },
+    "need": 3,
+    "height": 0.4,
+    "asset": "relic-pick-head",
+    "rarity": 1,
+    "description": "Worn to a stub on Sierra granite."
+   }
+  ]
+ }
+}

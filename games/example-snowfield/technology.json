@@ -1,0 +1,268 @@
+{
+ "tracks": [
+  {
+   "id": "carry",
+   "name": "Carrying",
+   "ladder": true
+  },
+  {
+   "id": "tool",
+   "name": "Tools",
+   "ladder": true
+  },
+  {
+   "id": "research",
+   "name": "Research"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "carry-hands",
+   "name": "Cupped hands",
+   "track": "carry",
+   "tier": 0,
+   "cost": {},
+   "effects": [
+    {
+     "type": "equip",
+     "item": "hands"
+    }
+   ]
+  },
+  {
+   "id": "carry-bucket",
+   "name": "Bucket",
+   "track": "carry",
+   "tier": 1,
+   "requires": [
+    "carry-hands"
+   ],
+   "cost": {
+    "coins": 12
+   },
+   "effects": [
+    {
+     "type": "equip",
+     "item": "bucket"
+    }
+   ]
+  },
+  {
+   "id": "carry-sled",
+   "name": "Sled",
+   "track": "carry",
+   "tier": 2,
+   "requires": [
+    "carry-bucket"
+   ],
+   "cost": {
+    "coins": 150
+   },
+   "effects": [
+    {
+     "type": "equip",
+     "item": "sled"
+    }
+   ]
+  },
+  {
+   "id": "carry-snowcat",
+   "name": "Snowcat",
+   "track": "carry",
+   "tier": 3,
+   "requires": [
+    "carry-sled"
+   ],
+   "cost": {
+    "coins": 2500
+   },
+   "effects": [
+    {
+     "type": "equip",
+     "item": "snowcat"
+    }
+   ]
+  },
+  {
+   "id": "tool-mittens",
+   "name": "Mittens",
+   "track": "tool",
+   "tier": 0,
+   "cost": {},
+   "effects": [
+    {
+     "type": "equip",
+     "item": "mittens"
+    }
+   ]
+  },
+  {
+   "id": "tool-shovel",
+   "name": "Snow shovel",
+   "track": "tool",
+   "tier": 1,
+   "requires": [
+    "tool-mittens"
+   ],
+   "cost": {
+    "coins": 20
+   },
+   "effects": [
+    {
+     "type": "equip",
+     "item": "shovel"
+    }
+   ]
+  },
+  {
+   "id": "tool-blower",
+   "name": "Snow blower",
+   "track": "tool",
+   "tier": 2,
+   "requires": [
+    "tool-shovel"
+   ],
+   "cost": {
+    "coins": 400
+   },
+   "effects": [
+    {
+     "type": "equip",
+     "item": "blower"
+    }
+   ]
+  },
+  {
+   "id": "tool-plow",
+   "name": "Snow plow",
+   "track": "tool",
+   "tier": 3,
+   "requires": [
+    "tool-blower"
+   ],
+   "cost": {
+    "coins": 6000
+   },
+   "effects": [
+    {
+     "type": "equip",
+     "item": "plow"
+    }
+   ]
+  },
+  {
+   "id": "paleontology",
+   "name": "Paleontology",
+   "track": "research",
+   "description": "Learn what the frozen thing is.",
+   "conditions": {
+    "discovery": "frozen-giant",
+    "state": "investigated",
+    "label": "Something to study"
+   },
+   "cost": {
+    "coins": 300
+   },
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "sellPrice",
+     "value": 1.5
+    }
+   ]
+  }
+ ],
+ "equipment": [
+  {
+   "id": "hands",
+   "name": "Cupped hands",
+   "slot": "carry",
+   "tier": 0,
+   "stats": {
+    "capacity": 20
+   }
+  },
+  {
+   "id": "bucket",
+   "name": "Bucket",
+   "slot": "carry",
+   "tier": 1,
+   "stats": {
+    "capacity": 120
+   }
+  },
+  {
+   "id": "sled",
+   "name": "Sled",
+   "slot": "carry",
+   "tier": 2,
+   "stats": {
+    "capacity": 900,
+    "movementSpeed": 6
+   }
+  },
+  {
+   "id": "snowcat",
+   "name": "Snowcat",
+   "slot": "carry",
+   "tier": 3,
+   "stats": {
+    "capacity": 12000,
+    "movementSpeed": 11
+   }
+  },
+  {
+   "id": "mittens",
+   "name": "Mittens",
+   "slot": "tool",
+   "tier": 0,
+   "stats": {
+    "extractionAmount": 2
+   },
+   "visual": {
+    "viewmodel": "vm-mitten"
+   }
+  },
+  {
+   "id": "shovel",
+   "name": "Snow shovel",
+   "slot": "tool",
+   "tier": 1,
+   "stats": {
+    "extractionAmount": 12,
+    "extractionRadius": 0.9
+   },
+   "visual": {
+    "viewmodel": "vm-shovel"
+   }
+  },
+  {
+   "id": "blower",
+   "name": "Snow blower",
+   "slot": "tool",
+   "tier": 2,
+   "stats": {
+    "extractionAmount": 90,
+    "extractionInterval": 0.25,
+    "extractionRadius": 1.4
+   },
+   "visual": {
+    "viewmodel": "vm-shovel"
+   }
+  },
+  {
+   "id": "plow",
+   "name": "Snow plow",
+   "slot": "tool",
+   "tier": 3,
+   "stats": {
+    "extractionAmount": 1500,
+    "extractionInterval": 0.25,
+    "extractionRadius": 2.5
+   },
+   "visual": {
+    "viewmodel": "vm-shovel"
+   }
+  }
+ ]
+}

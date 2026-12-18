@@ -1,0 +1,336 @@
+{
+ "entries": [
+  {
+   "id": "halcyon-found",
+   "title": "DS-07 Halcyon",
+   "category": "landmark",
+   "glyph": "pulse",
+   "text": "An old weather satellite, tumbling slowly, panels half gone. Your radio picks up a faint, regular pulse from it."
+  },
+  {
+   "id": "odd-alloy",
+   "title": "Odd alloy",
+   "category": "artifact",
+   "glyph": "ring",
+   "text": "A palm-sized flake tumbling inside a cloud of ordinary scrap. Too heavy for its size, and it never showed up on the magnetic sweep."
+  },
+  {
+   "id": "alloy-analysis",
+   "title": "Grown, not cast",
+   "category": "clue",
+   "glyph": "lattice",
+   "text": "Spectroscopy reads iron, nickel and something the database lists as unassigned. The grain is perfect, as if the metal was grown rather than cast. Cosmic-ray tracks put it in orbit for tens of thousands of years, at least."
+  },
+  {
+   "id": "impossible-signal",
+   "title": "An impossible signal",
+   "category": "transmission",
+   "glyph": "pulse",
+   "text": "Halcyon's batteries died decades ago. It is still transmitting: a slow pulse in a band nobody has licensed. Five beats, then silence."
+  },
+  {
+   "id": "signal-decoded",
+   "title": "Not Halcyon\u2019s voice",
+   "category": "clue",
+   "glyph": "pulse",
+   "text": "The pulse is not coming from Halcyon's own electronics. Something inside the satellite is borrowing its antenna. The five beats carry numbers."
+  },
+  {
+   "id": "transponder",
+   "title": "The transponder",
+   "category": "artifact",
+   "glyph": "ring",
+   "text": "Behind Halcyon's battery bay: a disc of the same impossible alloy, warm to the touch and wired into nothing. When you pull it free, the pulse stops."
+  },
+  {
+   "id": "glyph-one",
+   "title": "A mark under the paint",
+   "category": "clue",
+   "glyph": "ring",
+   "text": "Stripping the paint from rocket stage RS-3 reveals a mark etched into the metal: a ring, a line through it, and five dots."
+  },
+  {
+   "id": "glyph-two",
+   "title": "The same mark again",
+   "category": "clue",
+   "glyph": "ring",
+   "text": "The same mark, etched under the cells of solar array SA-12. A different country, a different decade, the same glyph at the same depth."
+  },
+  {
+   "id": "no-electronics",
+   "title": "No electronics",
+   "category": "artifact",
+   "glyph": "lattice",
+   "text": "Inside Persephone's hull: a sealed box the size of a suitcase. No wiring, no chips. Inside is a lattice of the same alloy, folded like coral."
+  },
+  {
+   "id": "impossible-manufacture",
+   "title": "Nobody made this",
+   "category": "record",
+   "glyph": "lattice",
+   "text": "Nothing people build looks like this. The lattice is one continuous piece. It was grown, in orbit, by something that knew exactly what it was doing."
+  },
+  {
+   "id": "coordinates",
+   "title": "Coordinates",
+   "category": "record",
+   "glyph": "target",
+   "text": "The five-beat pulses, the transponder's last packet and the dots on both glyphs are one set of numbers: a position. Far out, past the outer clouds, in a cluster nobody ever bothered to log.",
+   "when": {
+    "all": [
+     {
+      "entry": "signal-decoded"
+     },
+     {
+      "entry": "transponder"
+     },
+     {
+      "entry": "glyph-one"
+     },
+     {
+      "entry": "glyph-two"
+     },
+     {
+      "tech": "advanced-signal-decoding"
+     }
+    ]
+   },
+   "rewards": [
+    {
+     "type": "reveal-location",
+     "id": "quiet-cluster"
+    }
+   ]
+  },
+  {
+   "id": "coordinates-located",
+   "title": "The quiet cluster",
+   "category": "landmark",
+   "glyph": "target",
+   "text": "At the coordinates: a dense, ordinary-looking debris cloud. Radar returns from its middle are strange, as if something large is absorbing them."
+  },
+  {
+   "id": "structure-revealed",
+   "title": "Something under the debris",
+   "category": "landmark",
+   "glyph": "ring",
+   "text": "Under the quiet cluster there is a shape: a broken ring, dark as soot, close to a kilometer around. Much of the debris around it was its own skin, peeled off and drifting."
+  },
+  {
+   "id": "custodian-mapped",
+   "title": "Three chambers and a core",
+   "category": "record",
+   "glyph": "ring",
+   "text": "Deep scans show three sealed chambers in the ring and a hub at its center. The hub draws no power at all. The chambers are armored."
+  },
+  {
+   "id": "record-1",
+   "title": "The first record",
+   "category": "record",
+   "glyph": "planet",
+   "text": "The chamber holds a record made to be read: pictures first, words after. It shows Earth from orbit, with the continents in the wrong places."
+  },
+  {
+   "id": "record-2",
+   "title": "The second record",
+   "category": "record",
+   "glyph": "ring",
+   "text": "The same orbit, crowded with debris. Not ours. Theirs. Then a ring of drones, sweeping it clean, for a very long time."
+  },
+  {
+   "id": "record-3",
+   "title": "The third record",
+   "category": "record",
+   "glyph": "ring",
+   "text": "The builders leave. The ring stays. Its instructions are a single glyph repeated: the ring with five dots. The nearest translation is \u2018keep\u2019."
+  },
+  {
+   "id": "three-records",
+   "title": "What the records say",
+   "category": "clue",
+   "glyph": "ring",
+   "text": "Three chambers, three records: a planet, a mess, a job. The core still needs power."
+  },
+  {
+   "id": "custodian-awakens",
+   "title": "The ring wakes",
+   "category": "record",
+   "glyph": "ring",
+   "text": "Twenty power cells into the core and light runs along every seam of the ring. Your radio fills with the five-beat pulse, then with something that sounds like a question."
+  },
+  {
+   "id": "the-question",
+   "title": "A question",
+   "category": "transmission",
+   "glyph": "pulse",
+   "text": "It is asking whether you are the ones who will keep the orbit clean now. Your answer is everything you have hauled back to the station so far."
+  },
+  {
+   "id": "not-the-first",
+   "title": "You are not the first",
+   "category": "revelation",
+   "glyph": "ring",
+   "text": "The Custodian has kept this orbit for sixty-six million years. The odd alloy, the transponder and the glyphs were its own drones, smashed by our satellites and painted over by our rockets. It went quiet when our junk outnumbered its fleet. It was waiting for someone to take over. You are not the first janitor of this orbit. You are the second."
+  },
+  {
+   "id": "not-from-here",
+   "title": "Made by someone",
+   "category": "revelation",
+   "glyph": "lattice",
+   "text": "The alloy is neither human nor natural. Somebody made it, a very long time ago, and left it up here."
+  },
+  {
+   "id": "a-place",
+   "title": "A place, on purpose",
+   "category": "revelation",
+   "glyph": "target",
+   "text": "The numbers lead somewhere. Whoever left them wanted the place found by someone patient enough to clean up the mess around it."
+  },
+  {
+   "id": "epilogue",
+   "title": "Keep",
+   "category": "revelation",
+   "glyph": "ring",
+   "text": "It hands over its drone designs and goes back to sleep. Whatever lived here before people left one instruction, and you have been following it since the first bolt: keep the sky clean."
+  },
+  {
+   "id": "signal-pattern",
+   "title": "One pattern",
+   "category": "clue",
+   "glyph": "pulse",
+   "text": "Two glyphs, one transponder and one decoded signal all repeat the same five-part pattern. It is not a coincidence.",
+   "when": {
+    "all": [
+     {
+      "entry": "glyph-one"
+     },
+     {
+      "entry": "glyph-two"
+     },
+     {
+      "entry": "transponder"
+     }
+    ]
+   }
+  }
+ ],
+ "connections": [
+  {
+   "id": "c-glyphs",
+   "a": "glyph-one",
+   "b": "glyph-two",
+   "text": "Identical glyphs on two unrelated pieces of hardware."
+  },
+  {
+   "id": "c-alloy",
+   "a": "odd-alloy",
+   "b": "transponder",
+   "text": "The transponder is made of the same alloy as the fragment."
+  },
+  {
+   "id": "c-lattice",
+   "a": "no-electronics",
+   "b": "alloy-analysis",
+   "text": "The lattice and the flake are the same material, grown the same way."
+  },
+  {
+   "id": "c-records",
+   "a": "record-2",
+   "b": "odd-alloy",
+   "text": "The drones in the record are made of the alloy you found first."
+  }
+ ],
+ "mysteries": [
+  {
+   "id": "impossible-metal",
+   "title": "The impossible metal",
+   "question": "What is the dense, dark alloy turning up in the debris?",
+   "clues": [
+    "odd-alloy",
+    "alloy-analysis",
+    "no-electronics",
+    "impossible-manufacture"
+   ],
+   "resolvedWhen": {
+    "entry": "impossible-manufacture"
+   },
+   "resolution": "not-from-here"
+  },
+  {
+   "id": "the-signal",
+   "title": "The pulse",
+   "question": "Who is transmitting from a dead satellite, and what are the marks?",
+   "clues": [
+    "impossible-signal",
+    "signal-decoded",
+    "transponder",
+    "glyph-one",
+    "glyph-two"
+   ],
+   "resolvedWhen": {
+    "entry": "coordinates"
+   },
+   "resolution": "a-place"
+  },
+  {
+   "id": "the-structure",
+   "title": "The ring",
+   "question": "What is the dark ring under the quiet cluster, and what does it want?",
+   "clues": [
+    "structure-revealed",
+    "record-1",
+    "record-2",
+    "record-3",
+    "custodian-awakens"
+   ],
+   "resolvedWhen": {
+    "discovery": "custodian-core",
+    "state": "understood"
+   },
+   "resolution": "epilogue"
+  }
+ ],
+ "sets": [
+  {
+   "id": "lost-property",
+   "name": "Lost property",
+   "description": "Recover one of every kind of lost object.",
+   "items": [
+    {
+     "collectible": "lost-wrench"
+    },
+    {
+     "collectible": "mission-patch"
+    },
+    {
+     "collectible": "camera"
+    },
+    {
+     "collectible": "flight-recorder"
+    },
+    {
+     "collectible": "gyro"
+    },
+    {
+     "collectible": "sample-capsule"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "grant-currency",
+     "scale": {
+      "stat": "cargoMass",
+      "factor": 20,
+      "min": 2000,
+      "max": 150000
+     }
+    },
+    {
+     "type": "message",
+     "title": "Lost property complete",
+     "text": "The agencies pay a finder\u2019s fee."
+    }
+   ]
+  }
+ ]
+}

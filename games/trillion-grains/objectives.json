@@ -1,0 +1,7 @@
+[
+ { "id": "first-pane", "title": "Make your first pane of glass", "kind": "optional", "description": "Carry sand to the kiln.", "when": { "counter": "produced:glass-pane", "gte": 1 } },
+ { "id": "first-ruin", "title": "Uncover something old", "kind": "optional", "description": "Dig until something buried shows itself.", "when": { "any": [ { "discovery": "sunken-obelisk", "state": "exposed" }, { "discovery": "buried-colonnade", "state": "exposed" }, { "discovery": "stone-giant", "state": "exposed" }, { "discovery": "desert-ship", "state": "exposed" }, { "discovery": "golden-pyramid", "state": "exposed" } ] } },
+ { "id": "crew", "title": "Hire a crew", "kind": "optional", "description": "Have five workers or machines hauling sand.", "when": { "agents": "*", "gte": 5 } },
+ { "id": "one-trillion", "title": "Deliver one trillion grains", "kind": "victory", "description": "The original goal: clear the desert, grain by grain.", "when": { "counter": "delivered:sand", "gte": 1e12, "label": "Grains delivered" }, "hud": { "counter": "delivered:sand", "target": 1e12, "label": "Grains delivered to the kiln", "log": true } },
+ { "id": "sandwrights", "title": "Understand the Sandwrights", "kind": "victory", "description": "Find out who lived here, what they built, and what they left for you.", "visibleWhen": { "entry": "seal-found" }, "when": { "all": [ { "mystery": "five-dots" }, { "mystery": "spire-builders" }, { "mystery": "the-river" }, { "mystery": "the-lens" }, { "mystery": "the-furnace" } ] } }
+]

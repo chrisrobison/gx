@@ -1,0 +1,24 @@
+[
+ {
+  "id": "snow",
+  "name": "Snow",
+  "unit": "kg",
+  "value": 0,
+  "category": "raw",
+  "sellable": false
+ },
+ {
+  "id": "snow-brick",
+  "name": "Snow brick",
+  "unit": "bricks",
+  "value": 3,
+  "category": "product"
+ },
+ {
+  "id": "mammoth-hair",
+  "name": "Mammoth hair",
+  "unit": "tufts",
+  "value": 40,
+  "category": "anomalous"
+ }
+]

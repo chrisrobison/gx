@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc
+tests/browser/shots/
+.claude/settings.local.json

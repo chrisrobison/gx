@@ -1,0 +1,1490 @@
+{
+ "id": "orbital-janitor",
+ "version": "1.0.0",
+ "title": "Orbital Janitor",
+ "tagline": "Clean up a crowded orbit, one bolt at a time. Process the scrap, sell the metal, build a fleet, and find out why some of the junk is older than spaceflight.",
+ "description": "A first-person orbital salvage game: fly, grab, process and automate, and investigate an ancient installation hidden in the debris.",
+ "seed": 2077,
+ "extensions": [
+  "./extensions/orbital.js"
+ ],
+ "definitions": {
+  "resources": "./resources.json",
+  "technology": "./technology.json",
+  "recipes": "./recipes.json",
+  "discoveries": "./discoveries.json",
+  "narrative": "./narrative.json",
+  "objectives": "./objectives.json",
+  "automation": "./automation.json"
+ },
+ "economy": {
+  "currency": "credits",
+  "symbol": " cr",
+  "symbolAfter": true,
+  "startingBalance": 0
+ },
+ "world": {
+  "adapter": "free-space",
+  "gravity": 0,
+  "bounds": 9000,
+  "cellSize": 150,
+  "orbit": {
+   "drift": 0.0007,
+   "refRadius": 1800
+  },
+  "populations": [
+   {
+    "id": "scrap",
+    "kind": "piece",
+    "count": 70,
+    "distance": [
+     70,
+     650
+    ],
+    "height": [
+     -90,
+     90
+    ],
+    "mass": [
+     0.5,
+     6
+    ],
+    "radius": [
+     0.5,
+     1.4
+    ],
+    "assets": [
+     "debris-bolt",
+     "debris-panel",
+     "debris-tank",
+     "debris-strut",
+     "debris-box"
+    ],
+    "composition": {
+     "aluminum-scrap": 0.55,
+     "steel-scrap": 0.3,
+     "copper-wiring": 0.1,
+     "electronic-scrap": 0.05
+    },
+    "spin": 2,
+    "group": {
+     "size": [
+      5,
+      10
+     ],
+     "spread": 9
+    }
+   },
+   {
+    "id": "scrap-outer",
+    "kind": "piece",
+    "count": 60,
+    "distance": [
+     650,
+     1600
+    ],
+    "height": [
+     -220,
+     220
+    ],
+    "mass": [
+     1,
+     12
+    ],
+    "radius": [
+     0.5,
+     1.4
+    ],
+    "assets": [
+     "debris-bolt",
+     "debris-panel",
+     "debris-tank",
+     "debris-strut",
+     "debris-box"
+    ],
+    "composition": {
+     "aluminum-scrap": 0.55,
+     "steel-scrap": 0.3,
+     "copper-wiring": 0.1,
+     "electronic-scrap": 0.05
+    },
+    "spin": 2,
+    "group": {
+     "size": [
+      4,
+      8
+     ],
+     "spread": 14
+    }
+   },
+   {
+    "id": "near-cloud",
+    "kind": "cluster",
+    "count": 90,
+    "distance": [
+     250,
+     1500
+    ],
+    "height": [
+     -300,
+     300
+    ],
+    "mass": [
+     120,
+     1800
+    ],
+    "radius": [
+     8,
+     20
+    ],
+    "fragments": [
+     24,
+     70
+    ],
+    "composition": {
+     "aluminum-scrap": 0.45,
+     "steel-scrap": 0.3,
+     "copper-wiring": 0.12,
+     "electronic-scrap": 0.1,
+     "solar-cells": 0.03
+    }
+   },
+   {
+    "id": "far-cloud",
+    "kind": "cluster",
+    "count": 90,
+    "distance": [
+     1500,
+     3800
+    ],
+    "height": [
+     -700,
+     700
+    ],
+    "mass": [
+     8000,
+     60000
+    ],
+    "radius": [
+     24,
+     55
+    ],
+    "fragments": [
+     60,
+     140
+    ],
+    "composition": {
+     "aluminum-scrap": 0.35,
+     "steel-scrap": 0.35,
+     "copper-wiring": 0.1,
+     "electronic-scrap": 0.12,
+     "solar-cells": 0.08
+    }
+   },
+   {
+    "id": "satellite",
+    "kind": "salvage",
+    "count": 28,
+    "distance": [
+     400,
+     3200
+    ],
+    "height": [
+     -400,
+     400
+    ],
+    "assets": [
+     "satellite-box",
+     "satellite-dish"
+    ],
+    "radius": 4,
+    "layers": [
+     {
+      "resource": "solar-cells",
+      "mass": [
+       60,
+       240
+      ]
+     },
+     {
+      "resource": "electronic-scrap",
+      "mass": [
+       80,
+       300
+      ]
+     },
+     {
+      "resource": "aluminum-scrap",
+      "mass": [
+       300,
+       1400
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rocket-stage",
+    "kind": "salvage",
+    "count": 14,
+    "distance": [
+     800,
+     3500
+    ],
+    "height": [
+     -500,
+     500
+    ],
+    "assets": [
+     "rocket-stage"
+    ],
+    "radius": 7,
+    "layers": [
+     {
+      "resource": "copper-wiring",
+      "mass": [
+       100,
+       400
+      ]
+     },
+     {
+      "resource": "propellant",
+      "mass": [
+       300,
+       1200
+      ]
+     },
+     {
+      "resource": "steel-scrap",
+      "mass": [
+       2000,
+       7000
+      ],
+      "requires": {
+       "cuttingPower": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "solar-array",
+    "kind": "salvage",
+    "count": 16,
+    "distance": [
+     500,
+     2800
+    ],
+    "height": [
+     -400,
+     400
+    ],
+    "assets": [
+     "solar-array"
+    ],
+    "radius": 6,
+    "layers": [
+     {
+      "resource": "solar-cells",
+      "mass": [
+       200,
+       700
+      ]
+     },
+     {
+      "resource": "aluminum-scrap",
+      "mass": [
+       150,
+       500
+      ]
+     }
+    ]
+   },
+   {
+    "id": "station-fragment",
+    "kind": "salvage",
+    "count": 8,
+    "distance": [
+     2000,
+     4200
+    ],
+    "height": [
+     -600,
+     600
+    ],
+    "assets": [
+     "station-module"
+    ],
+    "radius": 10,
+    "layers": [
+     {
+      "resource": "aluminum-scrap",
+      "mass": [
+       3000,
+       9000
+      ],
+      "requires": {
+       "cuttingPower": 1
+      }
+     },
+     {
+      "resource": "electronic-scrap",
+      "mass": [
+       1000,
+       3000
+      ],
+      "requires": {
+       "cuttingPower": 1
+      }
+     },
+     {
+      "resource": "steel-scrap",
+      "mass": [
+       6000,
+       15000
+      ],
+      "requires": {
+       "cuttingPower": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "quiet-cover",
+    "kind": "cluster",
+    "count": 30,
+    "center": [
+     2600,
+     650,
+     -2400
+    ],
+    "spread": 300,
+    "flatten": 0.6,
+    "mass": [
+     8000,
+     20000
+    ],
+    "radius": [
+     28,
+     46
+    ],
+    "fragments": [
+     90,
+     150
+    ],
+    "composition": {
+     "aluminum-scrap": 0.3,
+     "steel-scrap": 0.36,
+     "copper-wiring": 0.08,
+     "electronic-scrap": 0.1,
+     "solar-cells": 0.05,
+     "unknown-alloy": 0.008,
+     "ancient-fragment": 0.002
+    },
+    "tags": [
+     "quiet"
+    ]
+   }
+  ],
+  "fixed": [
+   {
+    "id": "halcyon",
+    "kind": "salvage",
+    "asset": "satellite-halcyon",
+    "position": [
+     520,
+     60,
+     -380
+    ],
+    "radius": 5,
+    "label": "DS-07 Halcyon",
+    "layers": [
+     {
+      "resource": "solar-cells",
+      "mass": 120
+     },
+     {
+      "resource": "electronic-scrap",
+      "mass": 260
+     },
+     {
+      "resource": "aluminum-scrap",
+      "mass": 900
+     }
+    ],
+    "designated": true
+   },
+   {
+    "id": "rs-3",
+    "kind": "salvage",
+    "asset": "rocket-stage-glyph",
+    "position": [
+     -950,
+     -120,
+     420
+    ],
+    "radius": 7,
+    "label": "RS-3",
+    "layers": [
+     {
+      "resource": "copper-wiring",
+      "mass": 320
+     },
+     {
+      "resource": "propellant",
+      "mass": 600
+     },
+     {
+      "resource": "steel-scrap",
+      "mass": 4000,
+      "requires": {
+       "cuttingPower": 1
+      }
+     }
+    ],
+    "designated": true
+   },
+   {
+    "id": "sa-12",
+    "kind": "salvage",
+    "asset": "solar-array-glyph",
+    "position": [
+     1300,
+     240,
+     900
+    ],
+    "radius": 6,
+    "label": "SA-12",
+    "layers": [
+     {
+      "resource": "solar-cells",
+      "mass": 300
+     },
+     {
+      "resource": "aluminum-scrap",
+      "mass": 200
+     }
+    ],
+    "designated": true
+   },
+   {
+    "id": "persephone",
+    "kind": "salvage",
+    "asset": "lander",
+    "position": [
+     -1500,
+     300,
+     -900
+    ],
+    "radius": 8,
+    "label": "Persephone",
+    "layers": [
+     {
+      "resource": "aluminum-scrap",
+      "mass": 1500,
+      "requires": {
+       "cuttingPower": 1
+      }
+     },
+     {
+      "resource": "electronic-scrap",
+      "mass": 600
+     },
+     {
+      "resource": "steel-scrap",
+      "mass": 2000
+     }
+    ],
+    "designated": true
+   },
+   {
+    "id": "c-04",
+    "kind": "cluster",
+    "asset": "cluster",
+    "position": [
+     180,
+     -30,
+     220
+    ],
+    "radius": 10,
+    "fragments": 40,
+    "mass": 300,
+    "composition": {
+     "aluminum-scrap": 0.5,
+     "steel-scrap": 0.35,
+     "copper-wiring": 0.1,
+     "electronic-scrap": 0.05
+    },
+    "designated": true
+   },
+   {
+    "id": "custodian-ring",
+    "kind": "structure",
+    "asset": "custodian",
+    "position": [
+     2600,
+     650,
+     -2400
+    ],
+    "radius": 170,
+    "solid": 0.16,
+    "designated": false,
+    "spinRate": 0,
+    "showWhen": {
+     "discovery": "quiet-cluster",
+     "state": "detected"
+    },
+    "showWithin": 900
+   }
+  ],
+  "colliders": [
+   {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "radius": 24
+   }
+  ],
+  "influx": {
+   "interval": 10,
+   "maxActive": 40,
+   "distance": [
+    400,
+    2600
+   ],
+   "height": [
+    -300,
+    300
+   ],
+   "mass": [
+    500,
+    3000
+   ],
+   "radius": [
+    8,
+    16
+   ],
+   "fragments": [
+    18,
+    40
+   ],
+   "composition": {
+    "aluminum-scrap": 0.42,
+    "steel-scrap": 0.32,
+    "copper-wiring": 0.11,
+    "electronic-scrap": 0.1,
+    "solar-cells": 0.05
+   }
+  }
+ },
+ "player": {
+  "controller": "flight",
+  "spawn": [
+   0,
+   -4,
+   48
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "stats": {
+   "cargoMass": 10,
+   "extractionAmount": 0.5,
+   "extractionInterval": 0.6,
+   "extractionRadius": 0.5,
+   "reach": 3.5,
+   "movementSpeed": 4,
+   "acceleration": 3,
+   "scanRange": 60,
+   "oxygenCapacity": 240,
+   "operatingRange": 900,
+   "cuttingPower": 0,
+   "collectibleSlots": 6,
+   "energyCapacity": 60,
+   "energyGeneration": 1.5,
+   "detector": 0,
+   "mapFinds": 0,
+   "bays": 0,
+   "wings": 0
+  },
+  "inventory": {
+   "rules": [
+    {
+     "type": "mass",
+     "stat": "cargoMass"
+    }
+   ]
+  },
+  "gauges": [
+   {
+    "id": "oxygen",
+    "label": "Oxygen",
+    "max": "oxygenCapacity",
+    "drain": 1,
+    "warnAt": 0.25,
+    "warnText": "Head back to the station.",
+    "refill": {
+     "facility": "salvage-station",
+     "radius": 60,
+     "rate": 80
+    },
+    "onEmpty": [
+     {
+      "type": "recall",
+      "dropFraction": 0.5,
+      "message": "Oxygen exhausted"
+     }
+    ]
+   }
+  ],
+  "startingTech": [
+   "collection-manual-grabber",
+   "transport-suit-pockets",
+   "scanning-visual-identification"
+  ]
+ },
+ "stats": {
+  "cargoMass": {
+   "label": "Cargo",
+   "unit": "kg"
+  },
+  "extractionAmount": {
+   "label": "Per grab",
+   "unit": "kg"
+  },
+  "movementSpeed": {
+   "label": "Top speed",
+   "unit": "m/s"
+  },
+  "scanRange": {
+   "label": "Scan range",
+   "unit": "m"
+  },
+  "oxygenCapacity": {
+   "label": "Oxygen",
+   "unit": "s"
+  },
+  "operatingRange": {
+   "label": "Range",
+   "unit": "m"
+  },
+  "cuttingPower": {
+   "label": "Cutting power"
+  },
+  "processingSpeed": {
+   "label": "Processing speed"
+  },
+  "energyGeneration": {
+   "label": "Power",
+   "unit": "/s"
+  },
+  "energyCapacity": {
+   "label": "Battery"
+  },
+  "sellPrice": {
+   "label": "Prices"
+  },
+  "agentSpeed": {
+   "label": "Drone speed"
+  },
+  "agentRate": {
+   "label": "Drone grab rate"
+  },
+  "agentCapacity": {
+   "label": "Drone hold"
+  },
+  "agentYield": {
+   "label": "Drone grab size"
+  }
+ },
+ "presentation": {
+  "environment": "space",
+  "sun": [
+   0.75,
+   0.35,
+   0.55
+  ],
+  "sunColor": [
+   1.3,
+   1.24,
+   1.12
+  ],
+  "ambientSky": [
+   0.1,
+   0.12,
+   0.18
+  ],
+  "ambientGround": [
+   0.22,
+   0.32,
+   0.5
+  ],
+  "ambientStrength": 1.0,
+  "fog": [
+   0,
+   0,
+   0
+  ],
+  "fogDensity": 0,
+  "clear": [
+   0,
+   0,
+   0
+  ],
+  "far": 14000,
+  "near": 0.08,
+  "fov": 70,
+  "sky": {
+   "type": "space",
+   "planet": {
+    "direction": [
+     0.25,
+     -0.42,
+     -0.87
+    ],
+    "angularRadius": 0.95
+   }
+  },
+  "titleCamera": {
+   "center": [
+    0,
+    0,
+    0
+   ],
+   "radius": 75,
+   "height": 14,
+   "speed": 0.035,
+   "pitch": -0.12,
+   "look": [
+    0,
+    -6,
+    0
+   ]
+  },
+  "glints": {
+   "collectible": [
+    0.9,
+    0.95,
+    1
+   ],
+   "rare": [
+    1,
+    0.85,
+    0.4
+   ],
+   "artifact": [
+    0.55,
+    1,
+    0.95
+   ]
+  },
+  "particles": {
+   "sand": [
+    0.8,
+    0.84,
+    0.9
+   ]
+  },
+  "markers": {
+   "structure": "#0f3a48",
+   "artifact": "#2aa198"
+  },
+  "emitters": [
+   {
+    "kind": "smoke",
+    "position": [
+     0,
+     22,
+     -6
+    ],
+    "interval": 0.35,
+    "color": [
+     0.9
+    ],
+    "alpha": 0.25,
+    "size": 0.6,
+    "spread": 1,
+    "when": {
+     "flag": "mod-refinery"
+    }
+   }
+  ]
+ },
+ "buildings": [
+  {
+   "asset": "station-core",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "asset": "station-lights",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "pulse": {
+    "speed": 2
+   },
+   "emissive": [
+    0.3,
+    0.9,
+    1.2
+   ]
+  },
+  {
+   "asset": "mod-separator",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "flag": "mod-separator"
+   }
+  },
+  {
+   "asset": "mod-recycler",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "flag": "mod-recycler"
+   }
+  },
+  {
+   "asset": "mod-refinery",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "flag": "mod-refinery"
+   }
+  },
+  {
+   "asset": "mod-fab",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "flag": "mod-fab"
+   }
+  },
+  {
+   "asset": "mod-advfab",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "flag": "mod-advfab"
+   },
+   "emissive": [
+    0.2,
+    0.6,
+    0.7
+   ]
+  },
+  {
+   "asset": "mod-sorter",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "flag": "mod-sorter"
+   }
+  },
+  {
+   "asset": "mod-complex",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "flag": "mod-complex"
+   }
+  },
+  {
+   "asset": "mod-hangar",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "agents": "*",
+    "gte": 1
+   }
+  },
+  {
+   "asset": "mod-network",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "flag": "mod-network"
+   },
+   "pulse": {
+    "speed": 1
+   },
+   "emissive": [
+    0.5,
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "asset": "solar-wing-1",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "tech": "solar-wings",
+    "level": 1
+   }
+  },
+  {
+   "asset": "solar-wing-2",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "tech": "solar-wings",
+    "level": 2
+   }
+  },
+  {
+   "asset": "solar-wing-3",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "tech": "solar-wings",
+    "level": 3
+   }
+  },
+  {
+   "asset": "solar-wing-4",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "tech": "solar-wings",
+    "level": 4
+   }
+  },
+  {
+   "asset": "bay-1",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "tech": "processing-bays",
+    "level": 1
+   }
+  },
+  {
+   "asset": "bay-2",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "tech": "processing-bays",
+    "level": 3
+   }
+  },
+  {
+   "asset": "bay-3",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "tech": "processing-bays",
+    "level": 5
+   }
+  },
+  {
+   "asset": "custodian-wake",
+   "position": [
+    2600,
+    650,
+    -2400
+   ],
+   "when": {
+    "flag": "custodian-awake"
+   },
+   "pulse": {
+    "speed": 1.3
+   },
+   "emissive": [
+    0.3,
+    1.2,
+    1.3
+   ],
+   "alpha": 0.35
+  }
+ ],
+ "ui": {
+  "theme": {
+   "accent": "#2b6fd6",
+   "accentDark": "#173e7c",
+   "panel": "rgba(8,18,38,.66)",
+   "ink": "#e8f2ff",
+   "card": "#eef4fb",
+   "cardInk": "#0f1d33",
+   "soft": "#dde8f5",
+   "line": "#b9cde6",
+   "gold": "#ffcf5c",
+   "glass": "#8fe0ff",
+   "good": "#1f7a52",
+   "font": "Nunito",
+   "display": "Chakra Petch",
+   "fontsUrl": "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap",
+   "titleGradient": "linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,6,22,.78))",
+   "titleShadow": "0 4px 0 #173e7c,0 10px 30px rgba(0,0,0,.6)",
+   "titleColor": "#e8f2ff",
+   "titleAccent": "#8fe0ff"
+  },
+  "title": {
+   "heading": [
+    "Orbital",
+    "Janitor"
+   ],
+   "button": "Suit up",
+   "continue": "Back to work"
+  },
+  "terms": {
+   "perAction": "per grab",
+   "cargo": "Cargo",
+   "full": "{carry} full! Fly back to the {home}",
+   "aim": "Aim at a piece of debris",
+   "empty": "Nothing left to grab there",
+   "blocked": "Too tough for your equipment",
+   "journal": "Logbook",
+   "shop": "Station terminal",
+   "walletLabel": "Credits",
+   "touchPrimary": "GRAB",
+   "upgradesTab": "Equipment",
+   "researchTab": "Research",
+   "processingTab": "Processing",
+   "marketTab": "Exchange",
+   "outOfRange": "Beyond your operating range: upgrade your craft to go further out",
+   "revealed": "Something was hidden inside",
+   "revealedSub": "Look closely at what you just exposed.",
+   "glint": "A recoverable object is glinting nearby. Grab right at it.",
+   "floaterUnit": " kg"
+  },
+  "hud": {
+   "carrySlot": "transport",
+   "toolSlot": "tool",
+   "storage": [
+    {
+     "resource": "components",
+     "label": "Components"
+    },
+    {
+     "resource": "rare-metals",
+     "label": "Rare metals"
+    },
+    {
+     "resource": "aluminum",
+     "label": "Aluminum"
+    }
+   ],
+   "goal": "clean-orbit",
+   "home": "salvage-station",
+   "homeLabel": "Station",
+   "homeArrowDistance": 90,
+   "labels": [
+    {
+     "facility": "salvage-station",
+     "text": "Salvage station",
+     "height": 34
+    }
+   ],
+   "siteLabelRange": 1500
+  },
+  "itemStats": {
+   "tool": [
+    "extractionAmount",
+    "reach"
+   ],
+   "transport": [
+    "cargoMass",
+    "movementSpeed"
+   ],
+   "scanner": [
+    "scanRange"
+   ]
+  },
+  "tabs": [
+   "upgrades",
+   "research",
+   "processing",
+   "market",
+   "journal",
+   "goals",
+   "stats",
+   "settings"
+  ],
+  "pauseText": "The debris keeps drifting. You can wait.",
+  "glyphs": {
+   "ring": "M12 3a9 9 0 1 0 .01 0M3 12h18M12 5.5a1.2 1.2 0 1 0 .01 0M18 10a1.2 1.2 0 1 0 .01 0M16 17.5a1.2 1.2 0 1 0 .01 0M8 17.5a1.2 1.2 0 1 0 .01 0M6 10a1.2 1.2 0 1 0 .01 0",
+   "pulse": "M2 12h4l2-6 3 12 3-9 2 3h6",
+   "lattice": "M4 4l8 4 8-4M4 12l8 4 8-4M4 20l8-4 8 4M4 4v16M12 8v16M20 4v16",
+   "target": "M12 2v6M12 16v6M2 12h6M16 12h6M12 8a4 4 0 1 0 .01 0",
+   "planet": "M12 3a9 9 0 1 0 .01 0M3.5 9c5 2 12 2 17 0M5 16c4-1 10-1 14 0"
+  },
+  "tutorial": [
+   {
+    "when": {
+     "not": {
+      "counter": "extracted",
+      "gte": 0.1
+     }
+    },
+    "text": "Fly to a piece of junk (W A S D, Space and C), aim at it and hold the mouse button to grab it",
+    "textTouch": "Fly to a piece of junk, aim at it and hold GRAB"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "not": {
+        "counter": "trips",
+        "gte": 1
+       }
+      }
+     ]
+    },
+    "text": "Fill your pockets, then fly back to the station to unload"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "counter": "trips",
+       "gte": 1
+      },
+      {
+       "not": {
+        "counter": "produced:aluminum",
+        "gte": 1
+       }
+      },
+      {
+       "not": {
+        "counter": "revenue",
+        "gte": 1
+       }
+      }
+     ]
+    },
+    "text": "Press E at the station: process your scrap, then sell it on the Exchange",
+    "textTouch": "Tap USE at the station to process and sell your scrap"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "counter": "revenue",
+       "gte": 1
+      },
+      {
+       "not": {
+        "counter": "tech:bought",
+        "gte": 4
+       }
+      }
+     ]
+    },
+    "text": "Press E at the station to buy better equipment"
+   }
+  ]
+ },
+ "audio": {
+  "sounds": {
+   "grab": [
+    {
+     "tone": 420,
+     "dur": 0.06,
+     "wave": "square",
+     "gain": 0.04
+    },
+    {
+     "burst": 2200,
+     "q": 3,
+     "dur": 0.05,
+     "gain": 0.06,
+     "delay": 0.03
+    }
+   ],
+   "zap": [
+    {
+     "tone": 900,
+     "dur": 0.12,
+     "wave": "sawtooth",
+     "gain": 0.04,
+     "to": 300
+    },
+    {
+     "burst": 4000,
+     "q": 2,
+     "dur": 0.08,
+     "gain": 0.05
+    }
+   ],
+   "laser": [
+    {
+     "tone": 1400,
+     "dur": 0.18,
+     "wave": "sawtooth",
+     "gain": 0.035,
+     "to": 900
+    }
+   ],
+   "step": [],
+   "deposit": [
+    {
+     "tone": 180,
+     "dur": 0.5,
+     "wave": "sine",
+     "gain": 0.12,
+     "to": 90
+    },
+    {
+     "burst": 800,
+     "q": 1,
+     "dur": 0.6,
+     "gain": 0.12,
+     "filter": "lowpass",
+     "to": 200
+    }
+   ],
+   "sell": [
+    {
+     "tone": 988,
+     "dur": 0.1,
+     "wave": "sine",
+     "gain": 0.08
+    },
+    {
+     "tone": 1319,
+     "dur": 0.25,
+     "wave": "sine",
+     "gain": 0.08,
+     "delay": 0.07
+    }
+   ],
+   "buy": [
+    {
+     "tone": 440,
+     "dur": 0.15,
+     "wave": "triangle",
+     "gain": 0.12
+    },
+    {
+     "tone": 660,
+     "dur": 0.15,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.07
+    },
+    {
+     "tone": 880,
+     "dur": 0.2,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.14
+    }
+   ],
+   "find": [
+    {
+     "tone": 784,
+     "dur": 0.2,
+     "wave": "sine",
+     "gain": 0.1
+    },
+    {
+     "tone": 1175,
+     "dur": 0.3,
+     "wave": "sine",
+     "gain": 0.1,
+     "delay": 0.09
+    }
+   ],
+   "find-rare": [
+    {
+     "tone": 523,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.12
+    },
+    {
+     "tone": 784,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.1
+    },
+    {
+     "tone": 1047,
+     "dur": 0.4,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.2
+    }
+   ],
+   "full": [
+    {
+     "tone": 160,
+     "dur": 0.2,
+     "wave": "square",
+     "gain": 0.04,
+     "to": 110
+    }
+   ],
+   "beep": [
+    {
+     "tone": 1250,
+     "dur": 0.05,
+     "wave": "sine",
+     "gain": 0.05
+    }
+   ],
+   "discovery": [
+    {
+     "tone": 220,
+     "dur": 0.6,
+     "wave": "sine",
+     "gain": 0.12
+    },
+    {
+     "tone": 277,
+     "dur": 0.6,
+     "wave": "sine",
+     "gain": 0.1,
+     "delay": 0.2
+    },
+    {
+     "tone": 330,
+     "dur": 0.6,
+     "wave": "sine",
+     "gain": 0.1,
+     "delay": 0.4
+    },
+    {
+     "tone": 440,
+     "dur": 1.2,
+     "wave": "sine",
+     "gain": 0.1,
+     "delay": 0.6
+    }
+   ],
+   "journal": [
+    {
+     "tone": 660,
+     "dur": 0.12,
+     "wave": "sine",
+     "gain": 0.07
+    },
+    {
+     "tone": 990,
+     "dur": 0.25,
+     "wave": "sine",
+     "gain": 0.06,
+     "delay": 0.1
+    }
+   ]
+  },
+  "loops": {
+   "hiss": {
+    "noise": "bandpass",
+    "f": 3200,
+    "q": 0.4,
+    "gain": 0.012
+   },
+   "engine": {
+    "osc": "sawtooth",
+    "f": 55,
+    "lowpass": 300
+   },
+   "beam": {
+    "osc": "sine",
+    "f": 180,
+    "lowpass": 900
+   }
+  },
+  "ambient": "hiss"
+ },
+ "controls": [
+  [
+   "W A S D",
+   "fly"
+  ],
+  [
+   "Space C",
+   "up / down"
+  ],
+  [
+   "Mouse",
+   "look"
+  ],
+  [
+   "Hold click",
+   "grab"
+  ],
+  [
+   "X",
+   "brake"
+  ],
+  [
+   "F",
+   "flight assist"
+  ],
+  [
+   "V",
+   "free rotation"
+  ],
+  [
+   "E",
+   "station / use"
+  ],
+  [
+   "J",
+   "logbook"
+  ],
+  [
+   "M",
+   "mute"
+  ]
+ ]
+}

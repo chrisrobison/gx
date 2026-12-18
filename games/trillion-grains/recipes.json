@@ -1,0 +1,10 @@
+{
+ "facilities": [
+  { "id": "kiln", "name": "Kiln", "kind": "processor", "position": [0, 0, -12], "dock": [0, 0, -7.5], "radius": 7.6, "auto": true, "autoDeposit": true, "accepts": ["sand"], "description": "Every five grains of sand you bring become one pane of glass." },
+  { "id": "glass-gear", "name": "Glass & Gear", "kind": "market", "position": [9.5, 0, -2.3], "radius": 5.2, "sells": "all", "autoSell": ["glass-pane", "sun-glass"], "opensPanel": "shop", "description": "Buys your glass. Sells everything else." }
+ ],
+ "recipes": [
+  { "id": "smelt-glass", "name": "Smelt glass", "facility": "kiln", "inputs": { "sand": 5 }, "outputs": { "glass-pane": 1 }, "duration": 0, "priority": 0 },
+  { "id": "smelt-sunglass", "name": "Smelt sun-glass", "facility": "kiln", "inputs": { "sand": 5 }, "outputs": { "sun-glass": 1 }, "duration": 0, "priority": 10, "locked": true }
+ ]
+}

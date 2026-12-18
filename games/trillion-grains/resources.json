@@ -1,0 +1,5 @@
+[
+ { "id": "sand", "name": "Sand", "unit": "grains", "description": "Fine golden quartz. A trillion of them, give or take.", "mass": 1, "volume": 1, "value": 0, "sellable": false, "category": "raw", "color": [0.93, 0.76, 0.5] },
+ { "id": "glass-pane", "name": "Glass pane", "unit": "panes", "description": "Five grains, melted and flattened. Sells for $5.", "value": 5, "category": "product", "color": [0.62, 0.9, 1] },
+ { "id": "sun-glass", "name": "Sun-glass pane", "unit": "panes", "description": "Gold-tinted glass from the lens-fed kiln. Sells for $9.", "value": 9, "category": "product", "color": [1, 0.85, 0.45] }
+]

@@ -1,0 +1,974 @@
+{
+ "discoveries": [
+  {
+   "id": "sunken-obelisk",
+   "name": "The Sunken Obelisk",
+   "unknownName": "A stone spire in the dunes",
+   "type": "structure",
+   "identifyAt": "exposed",
+   "map": true,
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     128,
+     0,
+     -96
+    ],
+    "radius": 3,
+    "exposureRadius": 12,
+    "mound": {
+     "height": 11.5,
+     "radius": 16
+    },
+    "colliders": [
+     {
+      "r": 1.9,
+      "top": 16.6
+     }
+    ]
+   },
+   "stages": {
+    "detect": {
+     "type": "visible"
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.55
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Read the inscription"
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "epigraphy"
+     }
+    }
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "grant-currency",
+      "scale": {
+       "stat": "capacity",
+       "factor": 30,
+       "min": 500
+      }
+     },
+     {
+      "type": "journal-entry",
+      "id": "obelisk-uncovered"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "obelisk-inscription"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "obelisk-translated"
+     },
+     {
+      "type": "reveal-location",
+      "id": "stone-giant"
+     }
+    ]
+   },
+   "interactRange": 11
+  },
+  {
+   "id": "buried-colonnade",
+   "name": "The Buried Colonnade",
+   "unknownName": "A ring of low mounds",
+   "type": "structure",
+   "identifyAt": "exposed",
+   "map": true,
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     -150,
+     0,
+     112
+    ],
+    "radius": 10,
+    "exposureRadius": 14,
+    "mound": {
+     "height": 8.5,
+     "radius": 24
+    },
+    "colliders": [
+     {
+      "r": 0.8,
+      "top": 6,
+      "dx": 8.5,
+      "dz": 0
+     },
+     {
+      "r": 0.8,
+      "top": 6,
+      "dx": -8.5,
+      "dz": 0
+     },
+     {
+      "r": 0.8,
+      "top": 6,
+      "dx": 0,
+      "dz": 8.5
+     },
+     {
+      "r": 0.8,
+      "top": 6,
+      "dx": 0,
+      "dz": -8.5
+     }
+    ]
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 60
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.55
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Study the mural"
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "glass-analysis"
+     }
+    }
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "grant-currency",
+      "scale": {
+       "stat": "capacity",
+       "factor": 30,
+       "min": 500
+      }
+     },
+     {
+      "type": "journal-entry",
+      "id": "colonnade-uncovered"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "colonnade-mural"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "mural-translated"
+     },
+     {
+      "type": "reveal-location",
+      "id": "desert-ship"
+     }
+    ]
+   },
+   "interactRange": 18
+  },
+  {
+   "id": "stone-giant",
+   "name": "The Stone Giant",
+   "unknownName": "A large, rounded mound",
+   "type": "structure",
+   "identifyAt": "exposed",
+   "map": true,
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     96,
+     0,
+     156
+    ],
+    "radius": 5,
+    "exposureRadius": 10,
+    "mound": {
+     "height": 10.5,
+     "radius": 18
+    },
+    "colliders": [
+     {
+      "r": 3.9,
+      "top": 9.5
+     }
+    ]
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 55
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.5
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Enter the chamber"
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "sandwright-numerals"
+     }
+    }
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "grant-currency",
+      "scale": {
+       "stat": "capacity",
+       "factor": 30,
+       "min": 500
+      }
+     },
+     {
+      "type": "journal-entry",
+      "id": "giant-uncovered"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "giant-chamber"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "giant-translated"
+     }
+    ]
+   },
+   "interactRange": 13
+  },
+  {
+   "id": "desert-ship",
+   "name": "The Desert Ship",
+   "unknownName": "A long, low ridge",
+   "type": "structure",
+   "identifyAt": "exposed",
+   "map": true,
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     -128,
+     0,
+     -150
+    ],
+    "radius": 8,
+    "exposureRadius": 12,
+    "mound": {
+     "height": 6.2,
+     "radius": 22
+    },
+    "colliders": []
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 55
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.5
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Search the hull"
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "sandwright-numerals"
+     }
+    }
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "grant-currency",
+      "scale": {
+       "stat": "capacity",
+       "factor": 30,
+       "min": 500
+      }
+     },
+     {
+      "type": "journal-entry",
+      "id": "ship-uncovered"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "ship-log"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "ship-log-translated"
+     }
+    ]
+   },
+   "interactRange": 16
+  },
+  {
+   "id": "golden-pyramid",
+   "name": "The Golden Pyramid",
+   "unknownName": "A golden glint on a tall dune",
+   "type": "structure",
+   "identifyAt": "exposed",
+   "map": true,
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     176,
+     0,
+     44
+    ],
+    "radius": 9,
+    "exposureRadius": 14,
+    "mound": {
+     "height": 10.4,
+     "radius": 24
+    },
+    "colliders": [
+     {
+      "r": 9,
+      "top": 11
+     }
+    ]
+   },
+   "stages": {
+    "detect": {
+     "type": "visible"
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.5
+    },
+    "access": {
+     "type": "interact",
+     "verb": "Fit the Lens Key",
+     "when": {
+      "discovery": "lens-key",
+      "state": "investigated"
+     }
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Climb to the lens chamber"
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "sandwright-numerals"
+     }
+    }
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "grant-currency",
+      "scale": {
+       "stat": "capacity",
+       "factor": 30,
+       "min": 500
+      }
+     },
+     {
+      "type": "journal-entry",
+      "id": "pyramid-uncovered"
+     }
+    ],
+    "accessible": [
+     {
+      "type": "journal-entry",
+      "id": "pyramid-door"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "great-lens"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "sun-lens-kiln"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "lens-array-drones"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "pyramid-translated"
+     },
+     {
+      "type": "reveal-location",
+      "id": "great-furnace"
+     }
+    ]
+   },
+   "interactRange": 17
+  },
+  {
+   "id": "great-furnace",
+   "name": "The Great Furnace",
+   "unknownName": "Five stumps north of the oasis",
+   "type": "structure",
+   "identifyAt": "exposed",
+   "map": true,
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     0,
+     0,
+     -80
+    ],
+    "radius": 7,
+    "exposureRadius": 11,
+    "mound": {
+     "height": 9,
+     "radius": 20
+    },
+    "colliders": [
+     {
+      "r": 4.5,
+      "top": 5
+     }
+    ]
+   },
+   "stages": {
+    "detect": {
+     "type": "reveal"
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.6
+    },
+    "access": {
+     "type": "interact",
+     "verb": "Relight the furnace",
+     "when": {
+      "any": [
+       {
+        "tech": "sun-lens-kiln"
+       },
+       {
+        "tech": "lens-array-drones"
+       }
+      ]
+     },
+     "cost": {
+      "dollars": 500000000.0
+     }
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Read the walls"
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "all": [
+       {
+        "mystery": "five-dots"
+       },
+       {
+        "mystery": "spire-builders"
+       },
+       {
+        "mystery": "the-river"
+       },
+       {
+        "mystery": "the-lens"
+       }
+      ]
+     }
+    }
+   },
+   "rewards": {
+    "exposed": [
+     {
+      "type": "grant-currency",
+      "scale": {
+       "stat": "capacity",
+       "factor": 50,
+       "min": 2000
+      }
+     },
+     {
+      "type": "journal-entry",
+      "id": "furnace-uncovered"
+     }
+    ],
+    "accessible": [
+     {
+      "type": "journal-entry",
+      "id": "furnace-relit"
+     },
+     {
+      "type": "set-flag",
+      "flag": "furnace-lit",
+      "label": "The Great Furnace burns again"
+     },
+     {
+      "type": "multiply-stat",
+      "stat": "sellPrice",
+      "value": 1.25
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "last-message"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "the-cycle"
+     }
+    ]
+   },
+   "interactRange": 15
+  },
+  {
+   "id": "five-grain-seal",
+   "name": "Five-Grain Seal",
+   "unknownName": "Something glinting in the sand",
+   "type": "artifact",
+   "identifyAt": "investigated",
+   "finalState": "understood",
+   "placement": {
+    "strategy": "buried",
+    "position": [
+     36,
+     0,
+     -34
+    ],
+    "radius": 2.2
+   },
+   "stages": {
+    "detect": {
+     "type": "scan"
+    },
+    "expose": {
+     "type": "dig",
+     "hits": 2
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "sandwright-numerals"
+     }
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "seal-found"
+     }
+    ]
+   }
+  },
+  {
+   "id": "glass-tablet-1",
+   "name": "Glass Tablet (first piece)",
+   "unknownName": "A glint at the obelisk's foot",
+   "type": "artifact",
+   "identifyAt": "investigated",
+   "finalState": "investigated",
+   "placement": {
+    "strategy": "buried",
+    "position": [
+     124,
+     0,
+     -89
+    ],
+    "radius": 2.2
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "discovery": "sunken-obelisk",
+      "state": "exposed"
+     }
+    },
+    "expose": {
+     "type": "dig",
+     "hits": 2
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "tablet-1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "glass-tablet-2",
+   "name": "Glass Tablet (second piece)",
+   "unknownName": "A glint among the columns",
+   "type": "artifact",
+   "identifyAt": "investigated",
+   "finalState": "investigated",
+   "placement": {
+    "strategy": "buried",
+    "position": [
+     -146,
+     0,
+     106
+    ],
+    "radius": 2.2
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "discovery": "buried-colonnade",
+      "state": "exposed"
+     }
+    },
+    "expose": {
+     "type": "dig",
+     "hits": 2
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "tablet-2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "glass-tablet-3",
+   "name": "Glass Tablet (third piece)",
+   "unknownName": "A glint by the hull",
+   "type": "artifact",
+   "identifyAt": "investigated",
+   "finalState": "investigated",
+   "placement": {
+    "strategy": "buried",
+    "position": [
+     -122,
+     0,
+     -146
+    ],
+    "radius": 2.2
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "discovery": "desert-ship",
+      "state": "exposed"
+     }
+    },
+    "expose": {
+     "type": "dig",
+     "hits": 2
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "tablet-3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lens-key",
+   "name": "The Lens Key",
+   "unknownName": "Something in the giant's niche",
+   "type": "artifact",
+   "identifyAt": "investigated",
+   "finalState": "investigated",
+   "placement": {
+    "strategy": "buried",
+    "position": [
+     98,
+     0,
+     161
+    ],
+    "radius": 2.2
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "discovery": "stone-giant",
+      "state": "investigated"
+     }
+    },
+    "expose": {
+     "type": "dig",
+     "hits": 3
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "lens-key-found"
+     }
+    ]
+   }
+  }
+ ],
+ "collectibles": {
+  "spawn": {
+   "interval": 6,
+   "near": [
+    22,
+    92
+   ],
+   "nearChance": 0.7,
+   "exclusionRadius": 44,
+   "minPlayerDistance": 16,
+   "minDepth": 0.4,
+   "despawnAfter": 300,
+   "despawnDistance": 120
+  },
+  "hit": {
+   "base": 1.3,
+   "radiusFactor": 0.6
+  },
+  "lucky": {
+   "chance": 0.004,
+   "types": [
+    "coin",
+    "bone",
+    "bottle"
+   ]
+  },
+  "types": [
+   {
+    "id": "coin",
+    "name": "Old Coin",
+    "weight": 30,
+    "value": {
+     "factor": 0.25,
+     "stat": "capacity",
+     "min": 4
+    },
+    "need": 1,
+    "height": 0.46,
+    "asset": "treasure-coin",
+    "rarity": 1,
+    "description": "A worn coin from a long-gone caravan."
+   },
+   {
+    "id": "bone",
+    "name": "Camel Bone",
+    "weight": 22,
+    "value": {
+     "factor": 0.15,
+     "stat": "capacity",
+     "min": 3
+    },
+    "need": 2,
+    "height": 0.24,
+    "asset": "treasure-bone",
+    "rarity": 1,
+    "description": "Sun-bleached and surprisingly heavy."
+   },
+   {
+    "id": "bottle",
+    "name": "Message in a Bottle",
+    "weight": 10,
+    "value": {
+     "factor": 0.4,
+     "stat": "capacity",
+     "min": 8
+    },
+    "need": 2,
+    "height": 0.5,
+    "asset": "treasure-bottle",
+    "rarity": 1,
+    "description": "The note inside just says \"so much sand\"."
+   },
+   {
+    "id": "pot",
+    "name": "Clay Pot",
+    "weight": 12,
+    "value": {
+     "factor": 0.5,
+     "stat": "capacity",
+     "min": 10
+    },
+    "need": 3,
+    "height": 0.62,
+    "asset": "treasure-pot",
+    "rarity": 1,
+    "description": "Painted with tiny camels."
+   },
+   {
+    "id": "skull",
+    "name": "Ox Skull",
+    "weight": 9,
+    "value": {
+     "factor": 0.6,
+     "stat": "capacity",
+     "min": 12
+    },
+    "need": 3,
+    "height": 0.45,
+    "asset": "treasure-skull",
+    "rarity": 1,
+    "description": "Horns intact. Spooky and valuable."
+   },
+   {
+    "id": "fossil",
+    "name": "Ammonite Fossil",
+    "weight": 7,
+    "value": {
+     "factor": 1,
+     "stat": "capacity",
+     "min": 20
+    },
+    "need": 3,
+    "height": 0.72,
+    "asset": "treasure-fossil",
+    "rarity": 2,
+    "description": "This desert was once a sea."
+   },
+   {
+    "id": "ring",
+    "name": "Gold Ring",
+    "weight": 6,
+    "value": {
+     "factor": 1.5,
+     "stat": "capacity",
+     "min": 30
+    },
+    "need": 2,
+    "height": 0.42,
+    "asset": "treasure-ring",
+    "rarity": 2,
+    "description": "Someone is still looking for this."
+   },
+   {
+    "id": "scarab",
+    "name": "Jade Scarab",
+    "weight": 4,
+    "value": {
+     "factor": 2.5,
+     "stat": "capacity",
+     "min": 50
+    },
+    "need": 3,
+    "height": 0.28,
+    "asset": "treasure-scarab",
+    "rarity": 2,
+    "description": "A carved beetle charm, cool to the touch."
+   },
+   {
+    "id": "gem",
+    "name": "Desert Ruby",
+    "weight": 3,
+    "value": {
+     "factor": 4,
+     "stat": "capacity",
+     "min": 80
+    },
+    "need": 3,
+    "height": 0.5,
+    "asset": "treasure-gem",
+    "rarity": 3,
+    "description": "Glows red in the sunset."
+   },
+   {
+    "id": "chest",
+    "name": "Treasure Chest",
+    "weight": 4,
+    "value": {
+     "factor": 8,
+     "stat": "capacity",
+     "min": 150
+    },
+    "need": 6,
+    "height": 0.8,
+    "asset": "treasure-chest",
+    "rarity": 3,
+    "description": "Heavy, locked and full of coins."
+   },
+   {
+    "id": "meteor",
+    "name": "Meteorite",
+    "weight": 1.5,
+    "value": {
+     "factor": 10,
+     "stat": "capacity",
+     "min": 200
+    },
+    "need": 5,
+    "height": 0.7,
+    "asset": "treasure-meteor",
+    "rarity": 3,
+    "description": "Iron from another world."
+   },
+   {
+    "id": "idol",
+    "name": "Golden Idol",
+    "weight": 0.8,
+    "value": {
+     "factor": 20,
+     "stat": "capacity",
+     "min": 400
+    },
+    "need": 5,
+    "height": 0.9,
+    "asset": "treasure-idol",
+    "rarity": 3,
+    "description": "Probably not cursed."
+   },
+   {
+    "id": "mask",
+    "name": "Funerary Mask",
+    "weight": 0.4,
+    "value": {
+     "factor": 35,
+     "stat": "capacity",
+     "min": 800
+    },
+    "need": 6,
+    "height": 0.9,
+    "asset": "treasure-mask",
+    "rarity": 3,
+    "description": "Solid gold. A king wore this."
+   }
+  ]
+ }
+}

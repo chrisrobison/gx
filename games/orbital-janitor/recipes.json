@@ -1,0 +1,189 @@
+{
+ "facilities": [
+  {
+   "id": "salvage-station",
+   "name": "Salvage station",
+   "kind": "processor",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "dock": [
+    0,
+    -6,
+    34
+   ],
+   "radius": 45,
+   "autoDeposit": true,
+   "auto": false,
+   "queue": 10,
+   "parallel": 2,
+   "speedStat": "processingSpeed",
+   "opensPanel": "shop",
+   "accepts": [
+    "aluminum-scrap",
+    "steel-scrap",
+    "copper-wiring",
+    "electronic-scrap",
+    "solar-cells",
+    "propellant",
+    "intact-equipment",
+    "unknown-alloy",
+    "ancient-fragment"
+   ],
+   "description": "Everything you bring back goes into the hold. Processing turns scrap into materials worth far more.",
+   "parallelStat": "bays"
+  },
+  {
+   "id": "exchange",
+   "name": "Exchange terminal",
+   "kind": "market",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "radius": 45,
+   "sells": "all",
+   "description": "Sells processed materials, and raw scrap straight from the hold at scrap prices.",
+   "buys": "all",
+   "buyMarkup": 3
+  }
+ ],
+ "recipes": [
+  {
+   "id": "sort-aluminum",
+   "name": "Sort aluminum",
+   "facility": "salvage-station",
+   "inputs": {
+    "aluminum-scrap": 10
+   },
+   "outputs": {
+    "aluminum": 8,
+    "waste": 2
+   },
+   "duration": 0.8,
+   "energy": 0.5,
+   "locked": false,
+   "priority": 1
+  },
+  {
+   "id": "sort-steel",
+   "name": "Sort steel",
+   "facility": "salvage-station",
+   "inputs": {
+    "steel-scrap": 10
+   },
+   "outputs": {
+    "steel": 9,
+    "waste": 1
+   },
+   "duration": 0.8,
+   "energy": 0.5,
+   "locked": false,
+   "priority": 0
+  },
+  {
+   "id": "strip-wiring",
+   "name": "Strip wiring",
+   "facility": "salvage-station",
+   "inputs": {
+    "copper-wiring": 10
+   },
+   "outputs": {
+    "copper": 7,
+    "waste": 3
+   },
+   "duration": 2,
+   "energy": 1,
+   "locked": true,
+   "priority": 3
+  },
+  {
+   "id": "recycle-electronics",
+   "name": "Recycle electronics",
+   "facility": "salvage-station",
+   "inputs": {
+    "electronic-scrap": 10
+   },
+   "outputs": {
+    "copper": 3,
+    "aluminum": 4,
+    "rare-metals": 1.2,
+    "waste": 2.5
+   },
+   "duration": 5,
+   "energy": 2,
+   "locked": true,
+   "priority": 10
+  },
+  {
+   "id": "refine-solar",
+   "name": "Refine solar cells",
+   "facility": "salvage-station",
+   "inputs": {
+    "solar-cells": 10
+   },
+   "outputs": {
+    "silicon": 6,
+    "aluminum": 2,
+    "waste": 2
+   },
+   "duration": 4,
+   "energy": 3,
+   "locked": true,
+   "priority": 5
+  },
+  {
+   "id": "manufacture-components",
+   "name": "Manufacture components",
+   "facility": "salvage-station",
+   "inputs": {
+    "copper": 40,
+    "aluminum": 60,
+    "rare-metals": 1
+   },
+   "outputs": {
+    "components": 10
+   },
+   "duration": 6,
+   "energy": 20,
+   "locked": true,
+   "priority": 20
+  },
+  {
+   "id": "fabricate-power-cell",
+   "name": "Fabricate power cells",
+   "facility": "salvage-station",
+   "inputs": {
+    "rare-metals": 2,
+    "silicon": 5,
+    "unknown-alloy": 0.2
+   },
+   "outputs": {
+    "power-cell": 1
+   },
+   "duration": 10,
+   "energy": 20,
+   "locked": true,
+   "priority": 30
+  },
+  {
+   "id": "reclaim-waste",
+   "name": "Reclaim waste",
+   "facility": "salvage-station",
+   "inputs": {
+    "waste": 20
+   },
+   "outputs": {
+    "steel": 2,
+    "aluminum": 1
+   },
+   "duration": 3,
+   "energy": 1,
+   "locked": true,
+   "priority": -1
+  }
+ ]
+}

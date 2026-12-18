@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>One Trillion Grains, Orbital Janitor and Gold Fever</title>
+<meta name="claude:search" content="Three first-person incremental collection games running on one data-driven WebGL engine. One Trillion Grains: dig a desert grain by grain, smelt glass, buy bigger tools and uncover a buried city. Orbital Janitor: fly through a debris field in orbit, salvage spacecraft, process scrap, build drone fleets and investigate an ancient non-human installation. Gold Fever: prospect a Sierra Nevada river valley, survey for rich gravel, build a mining operation and uncover a lost 1854 mining camp. Includes upgrade trees, automation, a discovery journal and saves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e0b040%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&family=Chakra+Petch:wght@500;600;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine/ui/ui.css">
+<style>
+#launcher{position:fixed;inset:0;overflow:auto;display:grid;grid-template-rows:auto 1fr auto;background:#140d08;color:#fff6e6;font-family:Nunito,system-ui,sans-serif}
+#launcher[hidden]{display:none}
+#launcher header{padding:clamp(18px,4vw,40px) clamp(18px,4vw,48px) 8px}
+#launcher h1{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:clamp(34px,6vw,64px);line-height:1;margin:0}
+#launcher header p{margin:10px 0 0;font-size:17px;max-width:640px;opacity:.9}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;padding:18px clamp(18px,4vw,48px) 28px}
+.game{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(62vh,520px);border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45);isolation:isolate}
+.game svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.game .txt{padding:24px 26px 26px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 40%)}
+.game h2{margin:0;font-weight:400;font-size:clamp(32px,4.5vw,48px);line-height:1}
+.game p{margin:8px 0 14px;font-size:17px;font-weight:700;max-width:520px}
+.game .go{display:inline-block;padding:11px 22px;border-radius:14px;font-weight:900;font-size:18px}
+.desert h2{font-family:"Lilita One",system-ui,sans-serif;color:#ffe08a;text-shadow:0 3px 0 #b4532e}
+.desert .go{background:#b4532e;box-shadow:0 4px 0 #7a3216}
+.orbit h2{font-family:"Chakra Petch",system-ui,sans-serif;font-weight:700;letter-spacing:.02em;color:#bfe9ff}
+.orbit .go{background:#2b6fd6;box-shadow:0 4px 0 #173e7c}
+.gold h2{font-family:"IM Fell English SC",Georgia,serif;color:#f5d27a;text-shadow:0 3px 0 #4a2e14}
+.gold .go{background:#2f5e3b;box-shadow:0 4px 0 #1d3a25}
+.game:hover .go,.game:focus-visible .go{filter:brightness(1.12)}
+.game:focus-visible{outline:4px solid #7fd6ff;outline-offset:3px}
+#launcher footer{padding:0 clamp(18px,4vw,48px) 22px;font-size:14px;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="launcher" hidden>
+  <header><h1>Three games, one engine</h1><p>Each game is a folder of definition files on the same engine: start with almost nothing, collect, process, upgrade, automate, and dig up something nobody was supposed to find.</p></header>
+  <div class="games">
+    <a class="game desert" href="#trillion-grains">
+      <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="ds" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86c6"/><stop offset=".55" stop-color="#f6cf9a"/><stop offset="1" stop-color="#f2b979"/></linearGradient></defs>
+        <rect width="800" height="520" fill="url(#ds)"/><circle cx="610" cy="190" r="46" fill="#fff3d6"/><circle cx="610" cy="190" r="90" fill="#fff3d6" opacity=".25"/>
+        <path d="M0 330 Q140 270 260 320 T520 300 T800 310 V520 H0Z" fill="#e7a868"/><path d="M0 380 Q170 330 330 380 T640 360 T800 380 V520 H0Z" fill="#dc9655"/>
+        <path d="M430 300 l14 -120 l14 120z" fill="#e8d5b0"/><path d="M444 180 l7 -14 l7 14z" fill="#ffc94a"/>
+        <path d="M560 360 l60 -54 l60 54z" fill="#d9b884"/><path d="M612 312 l8 -8 l8 8z" fill="#ffc94a"/>
+        <g fill="#b4532e"><path d="M120 400 q38 -60 76 0z"/><rect x="162" y="330" width="14" height="44"/></g>
+        <g fill="#8a4a1a" opacity=".45"><circle cx="300" cy="455" r="5"/><circle cx="316" cy="444" r="5"/><circle cx="332" cy="455" r="5"/><circle cx="326" cy="472" r="5"/><circle cx="306" cy="472" r="5"/></g>
+      </svg>
+      <div class="txt"><h2>One Trillion Grains</h2><p></p><span class="go">Play</span></div>
+    </a>
+    <a class="game orbit" href="#orbital-janitor">
+      <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><radialGradient id="earth" cx=".5" cy="0" r="1"><stop offset=".6" stop-color="#1e5aa8"/><stop offset=".95" stop-color="#0c2a5c"/></radialGradient><radialGradient id="atm" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#7fc3ff" stop-opacity="0"/><stop offset=".93" stop-color="#9fd6ff" stop-opacity=".8"/><stop offset="1" stop-color="#9fd6ff" stop-opacity="0"/></radialGradient></defs>
+        <rect width="800" height="520" fill="#03060f"/>
+        <g fill="#fff"><circle cx="80" cy="60" r="1.6"/><circle cx="200" cy="120" r="1.2"/><circle cx="320" cy="40" r="1.8"/><circle cx="460" cy="90" r="1.1"/><circle cx="700" cy="50" r="1.5"/><circle cx="760" cy="150" r="1"/><circle cx="560" cy="170" r="1.3"/><circle cx="130" cy="200" r="1"/><circle cx="40" cy="150" r="1.2"/><circle cx="620" cy="110" r="1"/></g>
+        <circle cx="400" cy="1160" r="900" fill="url(#atm)"/><circle cx="400" cy="1160" r="860" fill="url(#earth)"/>
+        <path d="M250 330 q60 -20 120 10 t140 -10" stroke="#e8f2ff" stroke-width="14" fill="none" opacity=".35" stroke-linecap="round"/>
+        <g transform="translate(520 170) rotate(-18)"><rect x="-70" y="-10" width="56" height="20" fill="#2b4f86"/><rect x="14" y="-10" width="56" height="20" fill="#2b4f86"/><rect x="-14" y="-16" width="28" height="32" fill="#c9ced8"/></g>
+        <g fill="#a9b2c4"><rect x="220" y="150" width="8" height="5" transform="rotate(30 224 152)"/><rect x="300" y="210" width="6" height="6"/><rect x="380" y="140" width="10" height="4" transform="rotate(-20 385 142)"/><rect x="640" y="260" width="7" height="7"/><rect x="170" y="260" width="5" height="9"/></g>
+        <g transform="translate(150 110)" fill="none" stroke="#8ff5e6" stroke-width="2.5" opacity=".9"><circle r="16"/><circle cx="0" cy="-30" r="3" fill="#8ff5e6"/></g>
+      </svg>
+      <div class="txt"><h2>Orbital Janitor</h2><p></p><span class="go">Play</span></div>
+    </a>
+    <a class="game gold" href="#gold-fever">
+      <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fc9"/><stop offset=".6" stop-color="#cfe0e8"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9a96"/><stop offset="1" stop-color="#1d5b66"/></linearGradient></defs>
+        <rect width="800" height="520" fill="url(#gs)"/>
+        <path d="M0 250 L120 150 L210 220 L330 110 L450 210 L560 140 L680 220 L800 170 V520 H0Z" fill="#6f7f8c"/><path d="M300 125 l30 -15 l24 20 l-20 6z" fill="#eef3f6"/>
+        <path d="M0 300 Q200 240 400 290 T800 280 V520 H0Z" fill="#3f6b3c"/>
+        <g fill="#24452b"><path d="M70 300 l22 -70 l22 70z"/><path d="M110 310 l18 -56 l18 56z"/><path d="M640 290 l24 -76 l24 76z"/><path d="M690 300 l18 -60 l18 60z"/><path d="M590 300 l16 -50 l16 50z"/></g>
+        <path d="M330 520 C360 430 470 400 430 330 C410 300 470 290 520 285" stroke="url(#gr)" stroke-width="70" fill="none" stroke-linecap="round"/>
+        <path d="M250 520 C300 450 330 420 360 380" stroke="#8c877d" stroke-width="40" fill="none" opacity=".7"/>
+        <g transform="translate(170 420)"><ellipse rx="70" ry="22" fill="#5a5853"/><ellipse rx="56" ry="15" fill="#3a3936"/><g fill="#ffd24a"><circle cx="-12" cy="-2" r="4"/><circle cx="8" cy="3" r="2.5"/><circle cx="20" cy="-4" r="2"/><ellipse cx="-2" cy="6" rx="7" ry="4.5"/></g></g>
+        <g transform="translate(600 330)" fill="#6b4a2b"><rect x="-30" y="-24" width="60" height="30"/><path d="M-36 -24 L0 -46 L36 -24z" fill="#4a3220"/></g>
+      </svg>
+      <div class="txt"><h2>Gold Fever</h2><p></p><span class="go">Play</span></div>
+    </a>
+  </div>
+  <footer>Desktop: mouse and keyboard. Phones and tablets get touch controls. Progress saves in this browser.<br><a href="#example-snowfield" style="color:inherit;opacity:.8">First Snow</a>: a tiny example game built only from definition files.</footer>
+</main>
+<div id="game"></div>
+<div id="gx-err" hidden></div>
+<script type="module">
+{
+  const show = msg => { const el = document.getElementById('gx-err'); el.textContent = msg; el.hidden = false; };
+  try {
+    const games = await (await fetch('games/index.json')).json();
+    const id = location.hash.slice(1), game = games.find(g => g.id === id);
+    addEventListener('hashchange', () => location.reload());
+    if (game) {
+      const { bootGame } = await import('./engine/Game.js');
+      await bootGame(`games/${game.id}/`, document.getElementById('game'));
+    } else {
+      document.querySelectorAll('.game').forEach(a => { const g = games.find(x => '#' + x.id === a.getAttribute('href')); if (g) a.querySelector('p').textContent = g.tagline; });
+      document.getElementById('launcher').hidden = false;
+    }
+  } catch (err) {
+    console.error(err);
+    show('The game could not start: ' + err.message);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+// Strata: optional geological layers for a HeightfieldWorld.
+//
+// A plain heightfield holds one material (sand) as a depth over bedrock. With `materials` in the
+// world definition, every vertex instead holds a short stack of slots, top to bottom, each a
+// material (a resource id) and an amount. The heightfield's `sand` array stays the total of the
+// stack, so terrain deformation, rendering and saving of heights work unchanged.
+//
+//   "world": { "adapter": "heightfield", "generator": "my-geology",
+//              "materials": ["topsoil", "gravel-low", "clay", "quartz-ore"],
+//              "layers": 6, "amountPerMeter": 16000, ... }
+//
+// The generator then provides `column(x, z, params, seed, world)` returning [[resourceId,
+// thicknessInMeters], ...] from the top down (at most `layers` entries). Extraction digs from the
+// top: a slot whose resource has `requires` (e.g. { "rockPower": 1 }) stops the dig at that
+// vertex unless the digger's capabilities meet it, so tools decide which materials are reachable.
+// Everything removed is reported per resource; nothing is created or lost.
+
+import { Accumulator } from '../core/Quantity.js';
+
+export class Strata {
+  constructor(world, def, catalog) {
+    this.w = world; this.L = Math.max(1, Math.min(12, def.layers ?? 6));
+    this.materials = def.materials.slice(); this.index = new Map(this.materials.map((r, i) => [r, i]));
+    if (this.materials.length > 250) throw new Error('A heightfield supports at most 250 materials');
+    const n = world.NV * this.L;
+    this.amt = new Float64Array(n); this.mat = new Uint8Array(n); this.amt0 = null; this.mat0 = null;
+    this.req = this.materials.map(r => catalog.get(r)?.requires || null);
+    this.remaining = new Float64Array(this.materials.length);
+  }
+  id(midx) { return this.materials[midx]; }
+  meets(req, caps) { if (!req) return true; for (const [k, v] of Object.entries(req)) if (!(caps(k) >= v)) return false; return true; }
+  static caps(c) { return typeof c === 'function' ? c : (k => c?.[k] ?? 0); }
+
+  // build the initial stacks; mounds (buried structures) add a cover slot of their material
+  build(mounds) {
+    const w = this.w, { N, CELL, HALF, L } = w.strataDims(), gen = w.gen, K = w.K;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const idx = j * N + i, x = -HALF + i * CELL, z = -HALF + j * CELL;
+      const col = gen.column(x, z, w.params, w.seed, w) || [];
+      let k = 0;
+      for (const [rid, th] of col) {
+        if (k >= L) break;
+        const m = this.index.get(rid); if (m === undefined) throw new Error(`Generator produced unknown material "${rid}"`);
+        if (!(th > 0)) continue;
+        this.mat[idx * L + k] = m + 1; this.amt[idx * L + k] = th * K; k++;
+      }
+      for (const md of mounds) {
+        const t = Math.max(0, Math.min(1, 1 - Math.hypot(x - md.x, z - md.z) / md.r)); if (t <= 0) continue;
+        const h = md.h * t * t * (3 - 2 * t), m = this.index.get(md.material ?? this.materials[0]) ?? 0;
+        this.cover(idx, m, h * K);
+      }
+    }
+    this.amt0 = this.amt.slice(); this.mat0 = this.mat.slice();
+    this.recount();
+  }
+  // put an amount of material on top of a vertex's stack
+  cover(idx, m, amount) {
+    const L = this.L, b = idx * L;
+    if (this.mat[b] === m + 1 || this.amt[b] <= 0) { this.mat[b] = m + 1; this.amt[b] += amount; return amount; }
+    if (this.amt[b + L - 1] > 0) return 0;           // stack full: nothing deposited here
+    for (let k = L - 1; k > 0; k--) { this.amt[b + k] = this.amt[b + k - 1]; this.mat[b + k] = this.mat[b + k - 1]; }
+    this.mat[b] = m + 1; this.amt[b] = amount; return amount;
+  }
+  total(idx) { let s = 0; const b = idx * this.L; for (let k = 0; k < this.L; k++) s += this.amt[b + k]; return s; }
+  recount() {
+    const w = this.w; this.remaining.fill(0);
+    const acc = this.materials.map(() => new Accumulator());
+    for (let idx = 0; idx < w.NV; idx++) {
+      w.sand[idx] = this.total(idx);
+      if (w.isEdge(idx)) continue;
+      const b = idx * this.L; for (let k = 0; k < this.L; k++) if (this.amt[b + k] > 0) acc[this.mat[b + k] - 1].add(this.amt[b + k]);
+    }
+    acc.forEach((a, i) => { this.remaining[i] = a.value; });
+  }
+  // what a digger with these capabilities can reach at a vertex, from the top down; materials in
+  // `skip` (overburden) can be dug through but do not count towards the amount
+  accessible(idx, caps, filter, skip = null) {
+    const L = this.L, b = idx * L; let s = 0, blocked = null;
+    for (let k = 0; k < L; k++) {
+      const a = this.amt[b + k]; if (a <= 0) continue;
+      const m = this.mat[b + k] - 1;
+      if (!this.meets(this.req[m], caps)) { blocked = this.req[m]; break; }
+      if (filter && !filter.includes(this.materials[m])) break;
+      if (!skip || !skip.includes(this.materials[m])) s += a;
+    }
+    return { amount: s, blocked };
+  }
+  // remove up to `amount` from the top of a vertex; tallies what was removed
+  take(idx, amount, caps, filter, removed) {
+    const L = this.L, b = idx * L; let left = amount;
+    for (let k = 0; k < L && left > 0; k++) {
+      const a = this.amt[b + k]; if (a <= 0) continue;
+      const m = this.mat[b + k] - 1;
+      if (!this.meets(this.req[m], caps) || (filter && !filter.includes(this.materials[m]))) break;
+      let t = Math.min(a, left); const nv = a - t < 1e-7 ? 0 : a - t; t = a - nv;
+      this.amt[b + k] = nv; if (nv === 0) this.mat[b + k] = 0;
+      left -= t; this.remaining[m] -= t;
+      const rid = this.materials[m]; removed[rid] = (removed[rid] || 0) + t;
+    }
+    // keep the stack packed so slot 0 is always the surface
+    if (this.amt[b] <= 0) this.pack(idx);
+    return amount - left;
+  }
+  pack(idx) {
+    const L = this.L, b = idx * L; let w = 0;
+    for (let k = 0; k < L; k++) if (this.amt[b + k] > 0) { if (w !== k) { this.amt[b + w] = this.amt[b + k]; this.mat[b + w] = this.mat[b + k]; } w++; }
+    for (let k = w; k < L; k++) { this.amt[b + k] = 0; this.mat[b + k] = 0; }
+  }
+  top(idx) { const b = idx * this.L; for (let k = 0; k < this.L; k++) if (this.amt[b + k] > 0) return { slot: k, resource: this.materials[this.mat[b + k] - 1], amount: this.amt[b + k], material: this.mat[b + k] - 1 }; return null; }
+  // the stack at a vertex as [{ resource, top, thickness }] in metres below the surface
+  column(idx) {
+    const out = [], b = idx * this.L, K = this.w.K; let d = 0;
+    for (let k = 0; k < this.L; k++) { const a = this.amt[b + k]; if (a <= 0) continue; const th = a / K; out.push({ resource: this.materials[this.mat[b + k] - 1], top: d, thickness: th }); d += th; }
+    return out;
+  }
+  // persistence: changed slots only
+  serialize() {
+    const ix = [], am = [], mt = [];
+    for (let s = 0; s < this.amt.length; s++) if (this.amt[s] !== this.amt0[s] || this.mat[s] !== this.mat0[s]) { ix.push(s); am.push(this.amt[s]); mt.push(this.mat[s]); }
+    return { slots: this.L, materials: this.materials.length, ix, am, mt };
+  }
+  restore(s, unpack) {
+    if (!s) return;
+    if (s.slots !== this.L || s.materials !== this.materials.length) throw new Error('Saved geology does not match this world');
+    this.amt.set(this.amt0); this.mat.set(this.mat0);
+    const ix = new Uint32Array(unpack(s.ix)), am = new Float64Array(unpack(s.am)), mt = new Uint8Array(unpack(s.mt));
+    for (let k = 0; k < ix.length; k++) { this.amt[ix[k]] = am[k]; this.mat[ix[k]] = mt[k]; }
+    this.recount();
+  }
+}

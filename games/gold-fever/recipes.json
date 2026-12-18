@@ -1,0 +1,1079 @@
+{
+ "facilities": [
+  {
+   "id": "wash-station",
+   "name": "Wash station",
+   "kind": "processor",
+   "position": [
+    -11,
+    0,
+    226
+   ],
+   "radius": 7,
+   "label": "Wash station",
+   "accepts": [
+    "river-sand",
+    "gravel-low",
+    "gravel-medium",
+    "gravel-high",
+    "black-sand",
+    "clay",
+    "tailings",
+    "rich-tailings"
+   ],
+   "autoDeposit": true,
+   "auto": true,
+   "autoFromStorage": true,
+   "queue": 40,
+   "parallel": 1,
+   "parallelStat": "washLines",
+   "speedStat": "processingSpeed",
+   "sellFromHold": false,
+   "description": "Where the camp washes gravel for gold. Walk in with anything that might hold colour."
+  },
+  {
+   "id": "pan",
+   "name": "Your gold pan",
+   "kind": "processor",
+   "accepts": [
+    "river-sand",
+    "gravel-low",
+    "gravel-medium",
+    "gravel-high",
+    "black-sand"
+   ],
+   "auto": true,
+   "queue": 8,
+   "speedStat": "panSpeed",
+   "sellFromHold": false,
+   "description": "Pan right in the creek: stand by the water and press R. Quick, but what the pan misses washes away."
+  },
+  {
+   "id": "ore-bin",
+   "name": "Ore bin",
+   "kind": "processor",
+   "position": [
+    -4,
+    0,
+    252
+   ],
+   "radius": 7,
+   "accepts": [
+    "quartz-ore",
+    "high-grade-ore"
+   ],
+   "autoDeposit": true,
+   "auto": true,
+   "queue": 10,
+   "parallel": 1,
+   "parallelStat": "millLines",
+   "speedStat": "processingSpeed",
+   "sellFromHold": true,
+   "description": "Hard-rock ore waits here. Once you build a stamp mill it is crushed and the gold caught on shaking tables; until then the assayer buys it raw."
+  },
+  {
+   "id": "spoil-heap",
+   "name": "Spoil heap",
+   "kind": "processor",
+   "position": [
+    30,
+    0,
+    252
+   ],
+   "radius": 7,
+   "accepts": [
+    "topsoil",
+    "rock",
+    "waste-rock"
+   ],
+   "autoDeposit": true,
+   "auto": true,
+   "queue": 6,
+   "drawFromStorage": true,
+   "autoFromStorage": true,
+   "sellFromHold": false,
+   "description": "Dump topsoil and waste rock here."
+  },
+  {
+   "id": "refinery",
+   "name": "Refinery",
+   "kind": "processor",
+   "position": [
+    38,
+    0,
+    206
+   ],
+   "radius": 7,
+   "locked": true,
+   "accepts": [
+    "gold-dust",
+    "gold-concentrate"
+   ],
+   "auto": true,
+   "autoFromStorage": true,
+   "queue": 6,
+   "speedStat": "processingSpeed",
+   "sellFromHold": false,
+   "description": "Turns dust and concentrate into assay bars."
+  },
+  {
+   "id": "assay-office",
+   "name": "Assay office",
+   "kind": "market",
+   "position": [
+    6,
+    0,
+    207
+   ],
+   "radius": 6,
+   "label": "Assay office",
+   "sells": "all",
+   "autoSell": [
+    "gold-dust",
+    "gold-nuggets",
+    "gold-concentrate",
+    "refined-gold",
+    "silver",
+    "copper",
+    "iron-concentrate",
+    "gem-garnet",
+    "gem-sapphire",
+    "gem-quartz",
+    "gem-tourmaline"
+   ],
+   "autoSellKeepInputs": true,
+   "description": "Weighs your gold and pays cash on the spot."
+  },
+  {
+   "id": "outfitter",
+   "name": "Outfitter",
+   "kind": "processor",
+   "position": [
+    24,
+    0,
+    214
+   ],
+   "radius": 5,
+   "opensPanel": "shop",
+   "label": "Outfitter",
+   "description": "Tools, transport and instruments."
+  },
+  {
+   "id": "noticeboard",
+   "name": "Noticeboard",
+   "kind": "processor",
+   "position": [
+    12,
+    0,
+    226
+   ],
+   "radius": 3.5,
+   "opensPanel": "goals",
+   "description": "Notices, claims and wanted posters."
+  },
+  {
+   "id": "map-table",
+   "name": "Map table",
+   "kind": "processor",
+   "position": [
+    21,
+    0,
+    230
+   ],
+   "radius": 3.5,
+   "opensPanel": "survey",
+   "description": "Your survey map and sample log."
+  }
+ ],
+ "recipes": [
+  {
+   "id": "wash-pan-river-sand",
+   "name": "Pan: river sand",
+   "facility": "wash-station",
+   "inputs": {
+    "river-sand": 2
+   },
+   "outputs": {
+    "gold-dust": 0.024,
+    "tailings": 0.008,
+    "waste-rock": 1.992
+   },
+   "duration": 0.5,
+   "energy": 0,
+   "priority": 1
+  },
+  {
+   "id": "wash-pan-gravel-low",
+   "name": "Pan: low-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-low": 2
+   },
+   "outputs": {
+    "gold-dust": 0.06,
+    "tailings": 0.02,
+    "waste-rock": 1.98
+   },
+   "duration": 0.5,
+   "energy": 0,
+   "priority": 1
+  },
+  {
+   "id": "wash-pan-gravel-medium",
+   "name": "Pan: medium-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-medium": 2
+   },
+   "outputs": {
+    "gold-dust": 0.291,
+    "gold-nuggets": 0.009,
+    "tailings": 0.1,
+    "waste-rock": 1.9
+   },
+   "duration": 0.5,
+   "energy": 0,
+   "priority": 1
+  },
+  {
+   "id": "wash-pan-gravel-high",
+   "name": "Pan: high-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-high": 2
+   },
+   "outputs": {
+    "gold-dust": 1.2384,
+    "gold-nuggets": 0.2016,
+    "tailings": 0.48,
+    "gem-sapphire": 0.0032,
+    "waste-rock": 1.52
+   },
+   "duration": 0.5,
+   "energy": 0,
+   "priority": 1
+  },
+  {
+   "id": "wash-pan-black-sand",
+   "name": "Pan: black sand",
+   "facility": "wash-station",
+   "inputs": {
+    "black-sand": 2
+   },
+   "outputs": {
+    "gold-dust": 3.312,
+    "gold-nuggets": 0.288,
+    "tailings": 1.2,
+    "iron-concentrate": 0.56,
+    "gem-garnet": 0.096,
+    "waste-rock": 0.24
+   },
+   "duration": 0.5,
+   "energy": 0,
+   "priority": 1
+  },
+  {
+   "id": "wash-rocker-river-sand",
+   "name": "Rocker box: river sand",
+   "facility": "wash-station",
+   "inputs": {
+    "river-sand": 8
+   },
+   "outputs": {
+    "gold-dust": 0.112,
+    "tailings": 0.024,
+    "waste-rock": 7.976
+   },
+   "duration": 1.0,
+   "energy": 0,
+   "priority": 2,
+   "locked": true
+  },
+  {
+   "id": "wash-rocker-gravel-low",
+   "name": "Rocker box: low-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-low": 8
+   },
+   "outputs": {
+    "gold-dust": 0.28,
+    "tailings": 0.06,
+    "waste-rock": 7.94
+   },
+   "duration": 1.0,
+   "energy": 0,
+   "priority": 2,
+   "locked": true
+  },
+  {
+   "id": "wash-rocker-gravel-medium",
+   "name": "Rocker box: medium-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-medium": 8
+   },
+   "outputs": {
+    "gold-dust": 1.358,
+    "gold-nuggets": 0.042,
+    "tailings": 0.3,
+    "waste-rock": 7.7
+   },
+   "duration": 1.0,
+   "energy": 0,
+   "priority": 2,
+   "locked": true
+  },
+  {
+   "id": "wash-rocker-gravel-high",
+   "name": "Rocker box: high-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-high": 8
+   },
+   "outputs": {
+    "gold-dust": 5.7792,
+    "gold-nuggets": 0.9408,
+    "tailings": 1.44,
+    "gem-sapphire": 0.0136,
+    "waste-rock": 6.56
+   },
+   "duration": 1.0,
+   "energy": 0,
+   "priority": 2,
+   "locked": true
+  },
+  {
+   "id": "wash-rocker-black-sand",
+   "name": "Rocker box: black sand",
+   "facility": "wash-station",
+   "inputs": {
+    "black-sand": 8
+   },
+   "outputs": {
+    "gold-dust": 15.456,
+    "gold-nuggets": 1.344,
+    "tailings": 3.6,
+    "iron-concentrate": 3.08,
+    "gem-garnet": 0.408,
+    "waste-rock": 1.32
+   },
+   "duration": 1.0,
+   "energy": 0,
+   "priority": 2,
+   "locked": true
+  },
+  {
+   "id": "wash-sluice-river-sand",
+   "name": "Sluice box: river sand",
+   "facility": "wash-station",
+   "inputs": {
+    "river-sand": 40
+   },
+   "outputs": {
+    "gold-dust": 0.64,
+    "tailings": 0.08,
+    "waste-rock": 39.92
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 3,
+   "locked": true
+  },
+  {
+   "id": "wash-sluice-gravel-low",
+   "name": "Sluice box: low-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-low": 40
+   },
+   "outputs": {
+    "gold-dust": 1.6,
+    "tailings": 0.2,
+    "waste-rock": 39.8
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 3,
+   "locked": true
+  },
+  {
+   "id": "wash-sluice-gravel-medium",
+   "name": "Sluice box: medium-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-medium": 40
+   },
+   "outputs": {
+    "gold-dust": 7.76,
+    "gold-nuggets": 0.24,
+    "tailings": 1.0,
+    "waste-rock": 39.0
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 3,
+   "locked": true
+  },
+  {
+   "id": "wash-sluice-gravel-high",
+   "name": "Sluice box: high-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-high": 40
+   },
+   "outputs": {
+    "gold-dust": 33.024,
+    "gold-nuggets": 5.376,
+    "tailings": 4.8,
+    "gem-sapphire": 0.072,
+    "waste-rock": 35.2
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 3,
+   "locked": true
+  },
+  {
+   "id": "wash-sluice-black-sand",
+   "name": "Sluice box: black sand",
+   "facility": "wash-station",
+   "inputs": {
+    "black-sand": 40
+   },
+   "outputs": {
+    "gold-dust": 88.32,
+    "gold-nuggets": 7.68,
+    "tailings": 12.0,
+    "iron-concentrate": 19.6,
+    "gem-garnet": 2.16,
+    "waste-rock": 8.4
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 3,
+   "locked": true
+  },
+  {
+   "id": "wash-longtom-river-sand",
+   "name": "Long tom: river sand",
+   "facility": "wash-station",
+   "inputs": {
+    "river-sand": 120
+   },
+   "outputs": {
+    "gold-dust": 2.04,
+    "tailings": 0.18,
+    "waste-rock": 119.82
+   },
+   "duration": 2.0,
+   "energy": 0,
+   "priority": 4,
+   "locked": true
+  },
+  {
+   "id": "wash-longtom-gravel-low",
+   "name": "Long tom: low-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-low": 120
+   },
+   "outputs": {
+    "gold-dust": 5.1,
+    "tailings": 0.45,
+    "waste-rock": 119.55
+   },
+   "duration": 2.0,
+   "energy": 0,
+   "priority": 4,
+   "locked": true
+  },
+  {
+   "id": "wash-longtom-gravel-medium",
+   "name": "Long tom: medium-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-medium": 120
+   },
+   "outputs": {
+    "gold-dust": 24.735,
+    "gold-nuggets": 0.765,
+    "tailings": 2.25,
+    "waste-rock": 117.75
+   },
+   "duration": 2.0,
+   "energy": 0,
+   "priority": 4,
+   "locked": true
+  },
+  {
+   "id": "wash-longtom-gravel-high",
+   "name": "Long tom: high-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-high": 120
+   },
+   "outputs": {
+    "gold-dust": 105.264,
+    "gold-nuggets": 17.136,
+    "tailings": 10.8,
+    "gem-sapphire": 0.222,
+    "waste-rock": 109.2
+   },
+   "duration": 2.0,
+   "energy": 0,
+   "priority": 4,
+   "locked": true
+  },
+  {
+   "id": "wash-longtom-black-sand",
+   "name": "Long tom: black sand",
+   "facility": "wash-station",
+   "inputs": {
+    "black-sand": 120
+   },
+   "outputs": {
+    "gold-dust": 281.52,
+    "gold-nuggets": 24.48,
+    "tailings": 27.0,
+    "iron-concentrate": 65.1,
+    "gem-garnet": 6.66,
+    "waste-rock": 27.9
+   },
+   "duration": 2.0,
+   "energy": 0,
+   "priority": 4,
+   "locked": true
+  },
+  {
+   "id": "wash-longtom-clay",
+   "name": "Long tom: clay",
+   "facility": "wash-station",
+   "inputs": {
+    "clay": 120
+   },
+   "outputs": {
+    "gold-dust": 3.9984,
+    "gold-nuggets": 0.0816,
+    "tailings": 0.36,
+    "waste-rock": 119.64
+   },
+   "duration": 2.0,
+   "energy": 0,
+   "priority": 4,
+   "locked": true
+  },
+  {
+   "id": "wash-trommel-river-sand",
+   "name": "Trommel: river sand",
+   "facility": "wash-station",
+   "inputs": {
+    "river-sand": 500
+   },
+   "outputs": {
+    "gold-dust": 9.0,
+    "tailings": 0.5,
+    "waste-rock": 499.5
+   },
+   "duration": 2.5,
+   "energy": 5,
+   "priority": 5,
+   "locked": true
+  },
+  {
+   "id": "wash-trommel-gravel-low",
+   "name": "Trommel: low-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-low": 500
+   },
+   "outputs": {
+    "gold-dust": 22.5,
+    "tailings": 1.25,
+    "waste-rock": 498.75
+   },
+   "duration": 2.5,
+   "energy": 5,
+   "priority": 5,
+   "locked": true
+  },
+  {
+   "id": "wash-trommel-gravel-medium",
+   "name": "Trommel: medium-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-medium": 500
+   },
+   "outputs": {
+    "gold-dust": 109.125,
+    "gold-nuggets": 3.375,
+    "tailings": 6.25,
+    "waste-rock": 493.75
+   },
+   "duration": 2.5,
+   "energy": 5,
+   "priority": 5,
+   "locked": true
+  },
+  {
+   "id": "wash-trommel-gravel-high",
+   "name": "Trommel: high-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-high": 500
+   },
+   "outputs": {
+    "gold-dust": 464.4,
+    "gold-nuggets": 75.6,
+    "tailings": 30.0,
+    "gem-sapphire": 0.95,
+    "waste-rock": 470.0
+   },
+   "duration": 2.5,
+   "energy": 5,
+   "priority": 5,
+   "locked": true
+  },
+  {
+   "id": "wash-trommel-black-sand",
+   "name": "Trommel: black sand",
+   "facility": "wash-station",
+   "inputs": {
+    "black-sand": 500
+   },
+   "outputs": {
+    "gold-dust": 1242.0,
+    "gold-nuggets": 108.0,
+    "tailings": 75.0,
+    "iron-concentrate": 297.5,
+    "gem-garnet": 28.5,
+    "waste-rock": 127.5
+   },
+   "duration": 2.5,
+   "energy": 5,
+   "priority": 5,
+   "locked": true
+  },
+  {
+   "id": "wash-trommel-clay",
+   "name": "Trommel: clay",
+   "facility": "wash-station",
+   "inputs": {
+    "clay": 500
+   },
+   "outputs": {
+    "gold-dust": 17.64,
+    "gold-nuggets": 0.36,
+    "tailings": 1.0,
+    "waste-rock": 499.0
+   },
+   "duration": 2.5,
+   "energy": 5,
+   "priority": 5,
+   "locked": true
+  },
+  {
+   "id": "wash-centrifuge-river-sand",
+   "name": "Centrifugal concentrator: river sand",
+   "facility": "wash-station",
+   "inputs": {
+    "river-sand": 2000
+   },
+   "outputs": {
+    "gold-dust": 38.4,
+    "tailings": 0.8,
+    "waste-rock": 1999.2
+   },
+   "duration": 3.0,
+   "energy": 16,
+   "priority": 6,
+   "locked": true
+  },
+  {
+   "id": "wash-centrifuge-gravel-low",
+   "name": "Centrifugal concentrator: low-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-low": 2000
+   },
+   "outputs": {
+    "gold-dust": 96.0,
+    "tailings": 2.0,
+    "waste-rock": 1998.0
+   },
+   "duration": 3.0,
+   "energy": 16,
+   "priority": 6,
+   "locked": true
+  },
+  {
+   "id": "wash-centrifuge-gravel-medium",
+   "name": "Centrifugal concentrator: medium-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-medium": 2000
+   },
+   "outputs": {
+    "gold-dust": 465.6,
+    "gold-nuggets": 14.4,
+    "tailings": 10.0,
+    "waste-rock": 1990.0
+   },
+   "duration": 3.0,
+   "energy": 16,
+   "priority": 6,
+   "locked": true
+  },
+  {
+   "id": "wash-centrifuge-gravel-high",
+   "name": "Centrifugal concentrator: high-grade gravel",
+   "facility": "wash-station",
+   "inputs": {
+    "gravel-high": 2000
+   },
+   "outputs": {
+    "gold-dust": 1981.44,
+    "gold-nuggets": 322.56,
+    "tailings": 48.0,
+    "gem-sapphire": 3.92,
+    "waste-rock": 1952.0
+   },
+   "duration": 3.0,
+   "energy": 16,
+   "priority": 6,
+   "locked": true
+  },
+  {
+   "id": "wash-centrifuge-black-sand",
+   "name": "Centrifugal concentrator: black sand",
+   "facility": "wash-station",
+   "inputs": {
+    "black-sand": 2000
+   },
+   "outputs": {
+    "gold-dust": 5299.2,
+    "gold-nuggets": 460.8,
+    "tailings": 120.0,
+    "iron-concentrate": 1316.0,
+    "gem-garnet": 117.6,
+    "waste-rock": 564.0
+   },
+   "duration": 3.0,
+   "energy": 16,
+   "priority": 6,
+   "locked": true
+  },
+  {
+   "id": "wash-centrifuge-clay",
+   "name": "Centrifugal concentrator: clay",
+   "facility": "wash-station",
+   "inputs": {
+    "clay": 2000
+   },
+   "outputs": {
+    "gold-dust": 75.264,
+    "gold-nuggets": 1.536,
+    "tailings": 1.6,
+    "waste-rock": 1998.4
+   },
+   "duration": 3.0,
+   "energy": 16,
+   "priority": 6,
+   "locked": true
+  },
+  {
+   "id": "creek-pan-river-sand",
+   "name": "Pan in the creek: river sand",
+   "facility": "pan",
+   "inputs": {
+    "river-sand": 2
+   },
+   "outputs": {
+    "gold-dust": 0.024
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 1,
+   "losses": {
+    "gold": 0.016
+   }
+  },
+  {
+   "id": "creek-pan-gravel-low",
+   "name": "Pan in the creek: low-grade gravel",
+   "facility": "pan",
+   "inputs": {
+    "gravel-low": 2
+   },
+   "outputs": {
+    "gold-dust": 0.06
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 1,
+   "losses": {
+    "gold": 0.04
+   }
+  },
+  {
+   "id": "creek-pan-gravel-medium",
+   "name": "Pan in the creek: medium-grade gravel",
+   "facility": "pan",
+   "inputs": {
+    "gravel-medium": 2
+   },
+   "outputs": {
+    "gold-dust": 0.291,
+    "gold-nuggets": 0.009
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 1,
+   "losses": {
+    "gold": 0.2
+   }
+  },
+  {
+   "id": "creek-pan-gravel-high",
+   "name": "Pan in the creek: high-grade gravel",
+   "facility": "pan",
+   "inputs": {
+    "gravel-high": 2
+   },
+   "outputs": {
+    "gold-dust": 1.2384,
+    "gold-nuggets": 0.2016,
+    "gem-sapphire": 0.0032
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 1,
+   "losses": {
+    "gold": 0.96
+   }
+  },
+  {
+   "id": "creek-pan-black-sand",
+   "name": "Pan in the creek: black sand",
+   "facility": "pan",
+   "inputs": {
+    "black-sand": 2
+   },
+   "outputs": {
+    "gold-dust": 3.312,
+    "gold-nuggets": 0.288,
+    "iron-concentrate": 1.4,
+    "gem-garnet": 0.096
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 1,
+   "losses": {
+    "gold": 2.4
+   }
+  },
+  {
+   "id": "rewash-sluice-tailings",
+   "name": "Sluice box: rewash tailings",
+   "facility": "wash-station",
+   "inputs": {
+    "tailings": 40
+   },
+   "outputs": {
+    "gold-dust": 40.0,
+    "waste-rock": 40
+   },
+   "losses": {
+    "gold": 40.0
+   },
+   "duration": 1.6,
+   "energy": 0,
+   "priority": 2.5,
+   "locked": true
+  },
+  {
+   "id": "rewash-centrifuge-tailings",
+   "name": "Centrifugal concentrator: rewash tailings",
+   "facility": "wash-station",
+   "inputs": {
+    "tailings": 1000
+   },
+   "outputs": {
+    "gold-dust": 1700.0,
+    "waste-rock": 1000
+   },
+   "losses": {
+    "gold": 300.0
+   },
+   "duration": 3.0,
+   "energy": 12,
+   "priority": 5.5,
+   "locked": true
+  },
+  {
+   "id": "rewash-centrifuge-rich-tailings",
+   "name": "Centrifugal concentrator: rewash rich tailings",
+   "facility": "wash-station",
+   "inputs": {
+    "rich-tailings": 1000
+   },
+   "outputs": {
+    "gold-dust": 8500.0,
+    "waste-rock": 1000
+   },
+   "losses": {
+    "gold": 1500.0
+   },
+   "duration": 3.0,
+   "energy": 12,
+   "priority": 5.5,
+   "locked": true
+  },
+  {
+   "id": "mill-quartz",
+   "name": "Stamp mill: quartz ore",
+   "facility": "ore-bin",
+   "inputs": {
+    "quartz-ore": 25
+   },
+   "outputs": {
+    "gold-concentrate": 0.375,
+    "tailings": 6.25,
+    "silver": 3.75,
+    "copper": 0.075,
+    "gem-quartz": 0.25,
+    "waste-rock": 18.3
+   },
+   "duration": 0.4,
+   "energy": 0.8,
+   "priority": 2,
+   "locked": true
+  },
+  {
+   "id": "mill-high-grade",
+   "name": "Stamp mill: high-grade ore",
+   "facility": "ore-bin",
+   "inputs": {
+    "high-grade-ore": 10
+   },
+   "outputs": {
+    "gold-nuggets": 50.0,
+    "gold-concentrate": 1.5,
+    "rich-tailings": 5.0,
+    "silver": 8,
+    "gem-tourmaline": 0.05,
+    "waste-rock": 3.5
+   },
+   "duration": 0.5,
+   "energy": 1.2,
+   "priority": 3,
+   "locked": true
+  },
+  {
+   "id": "mill-quartz-fine",
+   "name": "Concentrator mill: quartz ore",
+   "facility": "ore-bin",
+   "inputs": {
+    "quartz-ore": 100
+   },
+   "outputs": {
+    "gold-concentrate": 1.86,
+    "tailings": 7.0,
+    "silver": 15,
+    "copper": 0.3,
+    "gem-quartz": 1,
+    "waste-rock": 90.84
+   },
+   "duration": 0.3,
+   "energy": 1.8,
+   "priority": 4,
+   "locked": true
+  },
+  {
+   "id": "mill-high-grade-fine",
+   "name": "Concentrator mill: high-grade ore",
+   "facility": "ore-bin",
+   "inputs": {
+    "high-grade-ore": 40
+   },
+   "outputs": {
+    "gold-nuggets": 192.0,
+    "gold-concentrate": 7.68,
+    "rich-tailings": 4.0,
+    "silver": 32,
+    "gem-tourmaline": 0.2,
+    "waste-rock": 28.32
+   },
+   "duration": 0.6,
+   "energy": 3.6,
+   "priority": 5,
+   "locked": true
+  },
+  {
+   "id": "refine-concentrate",
+   "name": "Refine concentrate",
+   "facility": "refinery",
+   "inputs": {
+    "gold-concentrate": 10
+   },
+   "outputs": {
+    "refined-gold": 992,
+    "silver": 60,
+    "waste-rock": 9
+   },
+   "losses": {
+    "gold": 8
+   },
+   "duration": 2,
+   "energy": 10,
+   "priority": 2
+  },
+  {
+   "id": "refine-dust",
+   "name": "Refine gold dust",
+   "facility": "refinery",
+   "inputs": {
+    "gold-dust": 200
+   },
+   "outputs": {
+    "refined-gold": 199
+   },
+   "losses": {
+    "gold": 1
+   },
+   "duration": 1.5,
+   "energy": 6,
+   "priority": 1
+  },
+  {
+   "id": "spoil-topsoil",
+   "name": "Spread topsoil",
+   "facility": "spoil-heap",
+   "inputs": {
+    "topsoil": 1
+   },
+   "outputs": {},
+   "duration": 0
+  },
+  {
+   "id": "spoil-rock",
+   "name": "Tip waste rock",
+   "facility": "spoil-heap",
+   "inputs": {
+    "rock": 1
+   },
+   "outputs": {},
+   "duration": 0
+  },
+  {
+   "id": "spoil-waste",
+   "name": "Tip washed waste",
+   "facility": "spoil-heap",
+   "inputs": {
+    "waste-rock": 1
+   },
+   "outputs": {},
+   "duration": 0
+  }
+ ]
+}

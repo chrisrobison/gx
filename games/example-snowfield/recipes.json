@@ -1,0 +1,49 @@
+{
+ "facilities": [
+  {
+   "id": "snow-press",
+   "name": "Snow press",
+   "kind": "processor",
+   "position": [
+    0,
+    0,
+    -8
+   ],
+   "radius": 5,
+   "accepts": [
+    "snow"
+   ],
+   "autoDeposit": true,
+   "auto": true
+  },
+  {
+   "id": "trading-post",
+   "name": "Trading post",
+   "kind": "market",
+   "position": [
+    7,
+    0,
+    -6
+   ],
+   "radius": 4,
+   "sells": "all",
+   "autoSell": "all",
+   "opensPanel": "shop",
+   "description": "Buys snow bricks for igloos."
+  }
+ ],
+ "recipes": [
+  {
+   "id": "press-brick",
+   "name": "Press a brick",
+   "facility": "snow-press",
+   "inputs": {
+    "snow": 10
+   },
+   "outputs": {
+    "snow-brick": 1
+   },
+   "duration": 0
+  }
+ ]
+}

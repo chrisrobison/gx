@@ -1,0 +1,321 @@
+{
+ "entries": [
+  {
+   "id": "the-deed",
+   "title": "The deed in the tin box",
+   "category": "record",
+   "glyph": "ledger",
+   "when": {
+    "counter": "trips",
+    "gte": 0
+   },
+   "text": "Grandmother's tin box held two things. A claim deed: \"Alder Creek Company, 1853. Thomas Calloway, one share.\" And a yellowed clipping from the Placer Times, August 1854: \"LANDSLIDE BURIES ALDER CREEK CAMP. All souls believed lost.\"\n\nThe valley is still there. So, it seems, is the claim. You have a pan, a sack, and nothing to lose."
+  },
+  {
+   "id": "first-colour",
+   "title": "First colour",
+   "category": "clue",
+   "glyph": "pan",
+   "when": {
+    "counter": "produced:gold-dust",
+    "gte": 0.01
+   },
+   "text": "Swirl, tilt, dip, swirl. The sand slides away and there, in the black streak at the bottom of the pan, a few specks of yellow that do not move. Gold does not shine like brass. It glows."
+  },
+  {
+   "id": "reading-ground",
+   "title": "Reading the ground",
+   "category": "research",
+   "glyph": "eye",
+   "when": {
+    "counter": "survey:samples",
+    "gte": 6
+   },
+   "text": "Gold is heavy. Water drops it where it slows down: on the inside of bends, at the head of gravel bars, in cracks in the bedrock, below a waterfall. Two shovels of gravel can look the same and differ a hundredfold. A test pan costs a minute. Digging the wrong bar costs a day."
+  },
+  {
+   "id": "broken-equipment",
+   "title": "The wrecked claim",
+   "category": "landmark",
+   "glyph": "pan",
+   "text": "A sluice box, split down its length as though something had stepped on it. A pan rusted through. Tent pegs still in the ground, the canvas long gone. The riffles in the sluice are packed with gravel: whoever worked here never cleaned up the last run. Nobody walks away from a full sluice."
+  },
+  {
+   "id": "old-coin",
+   "title": "A coin of 1854",
+   "category": "record",
+   "glyph": "coin",
+   "text": "A silver half dollar, dated 1854, wedged under the sluice frame. It is the newest thing here. Under the frame, the sand is mounded as if something was buried on purpose."
+  },
+  {
+   "id": "map-fragment",
+   "title": "Fragment of a map",
+   "category": "clue",
+   "glyph": "map",
+   "text": "Pencil on waxed paper: the river, the falls drawn as little ladders, and a creek coming in from the east marked \"Alder\". A cabin is drawn halfway up it, with \"E.H.\" beside it. The rest is torn away, except for a line of writing along the edge: \"...follow the white quartz up to where it sings.\""
+  },
+  {
+   "id": "hartley-journal-1",
+   "title": "Hartley's journal: the gravels",
+   "category": "record",
+   "glyph": "ledger",
+   "text": "\"June 3rd 1854. Two ounces to the pan on the bench above the cabin. Tom says he never saw the like in all of Placer County. The gold is coarse and bright and comes down Alder Creek from the north, more of it the higher we go. Strand the surveyor has laid out a town on the bench. We are to be rich men, all of us.\""
+  },
+  {
+   "id": "hartley-journal-2",
+   "title": "Hartley's journal: the markings",
+   "category": "record",
+   "glyph": "ledger",
+   "text": "\"July 19th. Found a quartz face at the head of the creek with the gold in it in lines, ruled straight as a ledger, a hand apart, over and over. Tom swears they are Indian work. Wen, who has seen more rock than any of us, says no man made them.\n\nJuly 30th. The ringing again tonight, from under the mountain. Like a wet finger round a glass, but so low you feel it in your teeth.\""
+  },
+  {
+   "id": "claim-papers",
+   "title": "Your name on the claim",
+   "category": "record",
+   "glyph": "ledger",
+   "text": "Folded inside the journal: the Alder Creek Company register. Thomas Calloway, your great-great-grandfather, held share number four. Beside his name, in Hartley's hand: \"Gone down to Sacramento with the dust, 2nd August.\" He left before whatever happened here. That is why there was anyone left to keep the deed."
+  },
+  {
+   "id": "strongbox",
+   "title": "Hartley's strongbox",
+   "category": "record",
+   "glyph": "coin",
+   "text": "Six coins, a crystal no assayer in your books can name, and a note: \"If anyone finds this, the claim is good and the gold is real. Do not dig into the mountain. E.H.\""
+  },
+  {
+   "id": "the-adit",
+   "title": "The adit",
+   "category": "landmark",
+   "glyph": "mountain",
+   "text": "Someone drove a tunnel forty feet straight into solid granite in a few weeks, which is fast. The last timbers are scorched in a ring, though there is no soot. At the face, the drill holes have been plugged with clay. From the inside."
+  },
+  {
+   "id": "the-foundations",
+   "title": "Foundations under the clay",
+   "category": "landmark",
+   "glyph": "cabin",
+   "text": "Stone footings for a dozen houses, a store, a smithy. The clay over them is not landslide debris: there are no boulders in it, no broken trees, and it lies in layers, as if carried in by the barrow-load and tamped down."
+  },
+  {
+   "id": "left-in-a-hurry",
+   "title": "They left in a hurry",
+   "category": "clue",
+   "glyph": "eye",
+   "text": "Plates still on a table. Boots by a door. A rocker box with gravel in it. No graves, no bones, nothing a landslide leaves behind. The people of Alder Creek walked away from their gold in one night, then came back and buried their own town."
+  },
+  {
+   "id": "survey-ledger",
+   "title": "Strand's survey ledger",
+   "category": "record",
+   "glyph": "map",
+   "text": "\"Head of Alder Creek. The quartz veins strike N 30 E without deviation for 600 feet and stand exactly 5 feet apart. Dip readings are identical to the minute. I have surveyed in four counties and this is not how rock behaves. The formation continues under the mountain to the southwest. I recommend the Company proceed no further. A. Strand.\""
+  },
+  {
+   "id": "impossible-vein",
+   "title": "The impossible vein",
+   "category": "clue",
+   "glyph": "quartz",
+   "text": "Under a skin of weathered quartz, the gold is not in wires and leaves but in a lattice: thin straight threads a hand apart, crossing at the same angle every time, repeating into the rock as far as you can chip. Gold does not grow like this. Nothing grows like this."
+  },
+  {
+   "id": "not-natural",
+   "title": "Not natural",
+   "category": "research",
+   "glyph": "quartz",
+   "text": "Under the microscope the threads are not pure gold. Each one has a core of a silvery alloy no reference book lists, and the gold has grown on it the way frost grows on a wire. The spacing between threads is the same to a thousandth of an inch, everywhere. Whatever laid out this lattice, it was not heat, water or time."
+  },
+  {
+   "id": "lattice",
+   "title": "The lattice points home",
+   "category": "research",
+   "glyph": "five-dots",
+   "when": {
+    "flag": "crystallography"
+   },
+   "text": "X-ray photographs of the core metal show order all the way down: a crystal that is not a mineral, and an orientation that never changes. Plot every sample you have and the lattice lines converge on one point, under the mountain, south-west of the vein. Strand was right. Ground radar should see it."
+  },
+  {
+   "id": "the-dome",
+   "title": "The dome",
+   "category": "landmark",
+   "glyph": "five-dots",
+   "text": "Under the rock, a curve of dark metal, smooth and seamless, thirty metres across. The richest ore in the valley wraps it like a husk. Your hand on it: warm. Your ear on it: the faintest ringing, so low you feel it in your teeth."
+  },
+  {
+   "id": "the-chamber",
+   "title": "Inside",
+   "category": "landmark",
+   "glyph": "five-dots",
+   "text": "The drill opened a seam and the seam opened itself. Inside is a round room with no corners, lit from nowhere, and walls of the same lattice you found in the vein. Clay plugs the seam on this side too: old clay, from 1854, packed in by hand. They were here. They sealed it from both sides."
+  },
+  {
+   "id": "the-relief",
+   "title": "Five points in a ring",
+   "category": "clue",
+   "glyph": "five-dots",
+   "text": "Cut into the wall: five points in a ring, and lines running out from each to the edges of the room. One of the lines is worn bright, as if many hands had touched it. Beside it, scratched into the metal with a knife: \"E.H. T.C. W.L. A.S. 1854\"."
+  },
+  {
+   "id": "what-they-found",
+   "title": "What happened at Alder Creek",
+   "category": "record",
+   "glyph": "five-dots",
+   "text": "They dug toward the ringing and found the chamber. The lattice in the walls was the source of every ounce in the valley: gold grown slowly on it for longer than the mountain has stood. When they opened the seam, the ringing stopped, and the creek ran clear and silent for three days. On the third night it started again, louder, and every lamp in the town went out at once.\n\nThey did not die. They left: the Company scattered to San Francisco and the East and never spoke of it, but first they sealed the chamber, buried the town under clay so no one would come looking, and let the newspapers print a landslide. Strand filed the report. Tom Calloway kept the deed."
+  },
+  {
+   "id": "the-five-points",
+   "title": "An open question",
+   "category": "clue",
+   "glyph": "five-dots",
+   "text": "The five-point ring is not only here. Hartley's last page has it, drawn from memory with a note: \"Wen says the old people of his country cut this same sign into a cliff above a dry sea, very far from here.\" Whatever built the dome built others. Somewhere, under some other sky, a line from one of those five points ends."
+  }
+ ],
+ "connections": [
+  {
+   "a": "the-deed",
+   "b": "left-in-a-hurry",
+   "text": "The newspapers said a landslide killed everyone. There are no bodies and the \"slide\" was tamped down by hand."
+  },
+  {
+   "a": "broken-equipment",
+   "b": "left-in-a-hurry",
+   "text": "Full sluices, plates on tables: nobody here planned to leave."
+  },
+  {
+   "a": "hartley-journal-2",
+   "b": "impossible-vein",
+   "text": "The lines Hartley saw \"ruled straight as a ledger\" are the lattice."
+  },
+  {
+   "a": "survey-ledger",
+   "b": "lattice",
+   "text": "Strand traced the formation to the southwest by compass; the crystal lattice points to the same place."
+  },
+  {
+   "a": "the-adit",
+   "b": "the-chamber",
+   "text": "Clay plugs in the adit and in the chamber seam: the miners sealed it from both sides."
+  },
+  {
+   "a": "claim-papers",
+   "b": "the-relief",
+   "text": "T.C. scratched his initials in the chamber before he went down to Sacramento."
+  }
+ ],
+ "mysteries": [
+  {
+   "id": "alder-creek",
+   "title": "The vanished camp",
+   "question": "What really happened to the miners of Alder Creek in 1854?",
+   "clues": [
+    "the-deed",
+    "broken-equipment",
+    "left-in-a-hurry",
+    "the-foundations",
+    "hartley-journal-2",
+    "what-they-found"
+   ],
+   "resolvedWhen": {
+    "entry": "what-they-found"
+   },
+   "resolution": "what-they-found"
+  },
+  {
+   "id": "under-the-mountain",
+   "title": "The ringing under the mountain",
+   "question": "What lies beneath the mountain at the head of Alder Creek?",
+   "clues": [
+    "hartley-journal-2",
+    "the-adit",
+    "survey-ledger",
+    "impossible-vein",
+    "not-natural",
+    "the-dome",
+    "the-chamber"
+   ],
+   "resolvedWhen": {
+    "discovery": "mother-lode",
+    "state": "understood"
+   },
+   "resolution": "the-chamber"
+  },
+  {
+   "id": "five-points",
+   "title": "The five points",
+   "question": "Who made the five-point ring, and where do its lines lead?",
+   "clues": [
+    "the-relief",
+    "the-five-points"
+   ],
+   "resolvedWhen": {
+    "flag": "five-points-answered",
+    "label": "Not in this valley"
+   }
+  }
+ ],
+ "sets": [
+  {
+   "id": "relics",
+   "name": "Relics of Alder Creek",
+   "description": "Every trace the Company left behind.",
+   "items": [
+    {
+     "discovery": "broken-sluice"
+    },
+    {
+     "discovery": "map-fragment"
+    },
+    {
+     "discovery": "alder-cabin"
+    },
+    {
+     "discovery": "cabin-strongbox"
+    },
+    {
+     "discovery": "old-adit"
+    },
+    {
+     "discovery": "settlement-ruins"
+    },
+    {
+     "discovery": "impossible-vein"
+    },
+    {
+     "discovery": "chamber-relief"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "message",
+     "title": "Relics of Alder Creek",
+     "text": "The county historical society would give a great deal for this collection. You would rather keep it."
+    }
+   ]
+  },
+  {
+   "id": "oddities",
+   "name": "Cabinet of curiosities",
+   "description": "Old bottles, pipes and keepsakes dug out of the valley floor.",
+   "items": [
+    {
+     "collectible": "bottle"
+    },
+    {
+     "collectible": "clay-pipe"
+    },
+    {
+     "collectible": "horseshoe"
+    },
+    {
+     "collectible": "pocket-watch"
+    },
+    {
+     "collectible": "jade-coin"
+    },
+    {
+     "collectible": "pick-head"
+    }
+   ]
+  }
+ ]
+}

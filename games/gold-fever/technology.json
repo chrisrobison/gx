@@ -1,0 +1,1919 @@
+{
+ "tracks": [
+  {
+   "id": "extraction",
+   "name": "Digging tools",
+   "ladder": true,
+   "icon": "tool"
+  },
+  {
+   "id": "transport",
+   "name": "Hauling",
+   "ladder": true,
+   "icon": "carry"
+  },
+  {
+   "id": "survey",
+   "name": "Prospecting instruments",
+   "ladder": true,
+   "icon": "sight"
+  },
+  {
+   "id": "processing",
+   "name": "Processing",
+   "branch": true,
+   "icon": "gear"
+  },
+  {
+   "id": "power",
+   "name": "Power",
+   "branch": true,
+   "icon": "gear"
+  },
+  {
+   "id": "automation",
+   "name": "Crews and machines",
+   "branch": true,
+   "icon": "scan"
+  },
+  {
+   "id": "camp",
+   "name": "Camp and trade",
+   "branch": true,
+   "icon": "feet"
+  },
+  {
+   "id": "science",
+   "name": "Field science",
+   "branch": true,
+   "icon": "glyph"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "extraction-gold-pan",
+   "name": "Gold pan",
+   "description": "A steel pan. You can scoop loose gravel and sand with it.",
+   "track": "extraction",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "gold-pan"
+    }
+   ]
+  },
+  {
+   "id": "extraction-hand-trowel",
+   "name": "Hand trowel",
+   "description": "A proper scoop: twice the gravel per dig.",
+   "track": "extraction",
+   "tier": 1,
+   "cost": {
+    "dollars": 12
+   },
+   "requires": [
+    "extraction-gold-pan"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "hand-trowel"
+    }
+   ]
+  },
+  {
+   "id": "extraction-prospector-shovel",
+   "name": "Prospector's shovel",
+   "description": "A long-handled shovel. Digs five kilos at a time and cuts through clay.",
+   "track": "extraction",
+   "tier": 2,
+   "cost": {
+    "dollars": 110
+   },
+   "requires": [
+    "extraction-hand-trowel"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "prospector-shovel"
+    }
+   ]
+  },
+  {
+   "id": "extraction-pickaxe-shovel",
+   "name": "Pickaxe and shovel",
+   "description": "Breaks weathered rock and quartz: your first hard-rock tool.",
+   "track": "extraction",
+   "tier": 3,
+   "cost": {
+    "dollars": 1400
+   },
+   "requires": [
+    "extraction-prospector-shovel"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "pickaxe-shovel"
+    }
+   ]
+  },
+  {
+   "id": "extraction-powered-auger",
+   "name": "Powered auger",
+   "description": "A petrol auger that chews 25 kg a bite out of anything short of solid ore.",
+   "track": "extraction",
+   "tier": 4,
+   "cost": {
+    "dollars": 9800
+   },
+   "requires": [
+    "extraction-pickaxe-shovel"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "powered-auger"
+    }
+   ]
+  },
+  {
+   "id": "extraction-hydraulic-excavator",
+   "name": "Hydraulic excavator",
+   "description": "You sit in a cab now. A bucket the size of a bathtub.",
+   "track": "extraction",
+   "tier": 5,
+   "cost": {
+    "dollars": 42000
+   },
+   "requires": [
+    "extraction-powered-auger"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "hydraulic-excavator"
+    }
+   ]
+  },
+  {
+   "id": "extraction-industrial-rock-drill",
+   "name": "Industrial rock drill",
+   "description": "A tracked drill rig with a breaker: opens up high-grade ore.",
+   "track": "extraction",
+   "tier": 6,
+   "cost": {
+    "dollars": 210000
+   },
+   "requires": [
+    "extraction-hydraulic-excavator"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "industrial-rock-drill"
+    }
+   ]
+  },
+  {
+   "id": "extraction-heavy-mining-excavator",
+   "name": "Heavy mining excavator",
+   "description": "A forty-tonne shovel that takes a tonne a scoop, rock and all.",
+   "track": "extraction",
+   "tier": 7,
+   "cost": {
+    "dollars": 560000
+   },
+   "requires": [
+    "extraction-industrial-rock-drill"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "heavy-mining-excavator"
+    }
+   ]
+  },
+  {
+   "id": "extraction-autonomous-rig",
+   "name": "Autonomous excavation rig",
+   "description": "You point; it digs. Three tonnes a bite, guided by your survey.",
+   "track": "extraction",
+   "tier": 8,
+   "cost": {
+    "dollars": 2100000
+   },
+   "requires": [
+    "extraction-heavy-mining-excavator"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "autonomous-rig"
+    }
+   ]
+  },
+  {
+   "id": "transport-small-sack",
+   "name": "Small sack",
+   "description": "A canvas sack. Holds 8 kg of gravel.",
+   "track": "transport",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "small-sack"
+    }
+   ]
+  },
+  {
+   "id": "transport-bucket",
+   "name": "Bucket",
+   "description": "A tin bucket: 20 kg.",
+   "track": "transport",
+   "tier": 1,
+   "cost": {
+    "dollars": 18
+   },
+   "requires": [
+    "transport-small-sack"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "bucket"
+    }
+   ]
+  },
+  {
+   "id": "transport-backpack",
+   "name": "Pack frame",
+   "description": "A pack frame with two canvas bags: 45 kg, hands free.",
+   "track": "transport",
+   "tier": 2,
+   "cost": {
+    "dollars": 85
+   },
+   "requires": [
+    "transport-bucket"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "backpack"
+    }
+   ]
+  },
+  {
+   "id": "transport-wheelbarrow",
+   "name": "Wheelbarrow",
+   "description": "120 kg in an iron barrow. A little slower on rough ground.",
+   "track": "transport",
+   "tier": 3,
+   "cost": {
+    "dollars": 150
+   },
+   "requires": [
+    "transport-backpack"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "wheelbarrow"
+    }
+   ]
+  },
+  {
+   "id": "transport-handcart",
+   "name": "Handcart",
+   "description": "Two big wheels and a tray: 300 kg.",
+   "track": "transport",
+   "tier": 4,
+   "cost": {
+    "dollars": 660
+   },
+   "requires": [
+    "transport-wheelbarrow"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "handcart"
+    }
+   ]
+  },
+  {
+   "id": "transport-mule-cart",
+   "name": "Mule and cart",
+   "description": "Jenny the mule pulls 900 kg and walks faster than you.",
+   "track": "transport",
+   "tier": 5,
+   "cost": {
+    "dollars": 2980
+   },
+   "requires": [
+    "transport-handcart"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "mule-cart"
+    }
+   ]
+  },
+  {
+   "id": "transport-minecart",
+   "name": "Minecart",
+   "description": "A steel minecart on a portable track: three tonnes.",
+   "track": "transport",
+   "tier": 6,
+   "cost": {
+    "dollars": 11900
+   },
+   "requires": [
+    "transport-mule-cart"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "minecart"
+    }
+   ]
+  },
+  {
+   "id": "transport-utility-vehicle",
+   "name": "Utility vehicle",
+   "description": "A six-wheeled runabout with a tipping bed: eight tonnes, and quick.",
+   "track": "transport",
+   "tier": 7,
+   "cost": {
+    "dollars": 52500
+   },
+   "requires": [
+    "transport-minecart"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "utility-vehicle"
+    }
+   ]
+  },
+  {
+   "id": "transport-dump-truck",
+   "name": "Dump truck",
+   "description": "Twenty-five tonnes and a view from the cab.",
+   "track": "transport",
+   "tier": 8,
+   "cost": {
+    "dollars": 227500
+   },
+   "requires": [
+    "transport-utility-vehicle"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "dump-truck"
+    }
+   ]
+  },
+  {
+   "id": "transport-autonomous-hauler",
+   "name": "Autonomous haul truck",
+   "description": "Eighty tonnes that follow you around and never complain.",
+   "track": "transport",
+   "tier": 9,
+   "cost": {
+    "dollars": 910000
+   },
+   "requires": [
+    "transport-dump-truck"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "autonomous-hauler"
+    }
+   ]
+  },
+  {
+   "id": "survey-visual-inspection",
+   "name": "Visual inspection",
+   "description": "Your own eyes. Press Q to look closely at the ground: you will learn the material, and guess at the gold.",
+   "track": "survey",
+   "tier": 0,
+   "cost": {
+    "dollars": 0
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "visual-inspection"
+    }
+   ]
+  },
+  {
+   "id": "survey-test-pan",
+   "name": "Test pan",
+   "description": "Swirl a handful of ground in your pan: a fair idea of the grade of the top layer.",
+   "track": "survey",
+   "tier": 1,
+   "cost": {
+    "dollars": 8
+   },
+   "requires": [
+    "survey-visual-inspection"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "test-pan"
+    }
+   ]
+  },
+  {
+   "id": "survey-sample-kit",
+   "name": "Geological sample kit",
+   "description": "Bags, a hand auger and a sieve: samples a metre deep and three cells wide, and tells you how thick the pay layer is.",
+   "track": "survey",
+   "tier": 2,
+   "cost": {
+    "dollars": 55
+   },
+   "requires": [
+    "survey-test-pan"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "sample-kit"
+    }
+   ]
+  },
+  {
+   "id": "survey-assay-kit",
+   "name": "Assay equipment",
+   "description": "Scales, a blowpipe and acids: grades you can trust, and the minerals in the sample.",
+   "track": "survey",
+   "tier": 3,
+   "cost": {
+    "dollars": 110
+   },
+   "requires": [
+    "survey-sample-kit"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "assay-kit"
+    }
+   ]
+  },
+  {
+   "id": "survey-metal-detector",
+   "name": "Metal detector",
+   "description": "Sweeps the ground as you walk and chirps over coarse gold. Everything you walk over is logged.",
+   "track": "survey",
+   "tier": 4,
+   "cost": {
+    "dollars": 490
+   },
+   "requires": [
+    "survey-assay-kit"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "metal-detector"
+    }
+   ]
+  },
+  {
+   "id": "survey-core-drill",
+   "name": "Core sampling drill",
+   "description": "Pulls a four-metre core: every layer down to bedrock, measured.",
+   "track": "survey",
+   "tier": 5,
+   "cost": {
+    "dollars": 2620
+   },
+   "requires": [
+    "survey-metal-detector"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "core-drill"
+    }
+   ],
+   "locked": true
+  },
+  {
+   "id": "survey-survey-instruments",
+   "name": "Geological survey instruments",
+   "description": "Theodolite, soil geochemistry and a plane table: each survey covers a 20-metre square.",
+   "track": "survey",
+   "tier": 6,
+   "cost": {
+    "dollars": 21000
+   },
+   "requires": [
+    "survey-core-drill"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "survey-instruments"
+    }
+   ]
+  },
+  {
+   "id": "survey-ground-radar",
+   "name": "Ground-penetrating radar",
+   "description": "Sees six metres down, through rock, and shows what does not belong there.",
+   "track": "survey",
+   "tier": 7,
+   "cost": {
+    "dollars": 77000
+   },
+   "requires": [
+    "survey-survey-instruments"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "ground-radar"
+    }
+   ]
+  },
+  {
+   "id": "survey-survey-drone",
+   "name": "Automated survey drone",
+   "description": "Two drones that map the valley on their own, cell by cell.",
+   "track": "survey",
+   "tier": 8,
+   "cost": {
+    "dollars": 147000
+   },
+   "requires": [
+    "survey-ground-radar"
+   ],
+   "effects": [
+    {
+     "type": "equip",
+     "item": "survey-drone"
+    },
+    {
+     "type": "add-agent",
+     "agent": "survey-drone",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "processing-rocker-box",
+   "name": "Rocker box",
+   "description": "A cradle you rock by hand: 70% of the gold instead of 60%, and four times the throughput of a pan.",
+   "track": "processing",
+   "cost": {
+    "dollars": 55
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "wash-rocker-river-sand"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-rocker-gravel-low"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-rocker-gravel-medium"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-rocker-gravel-high"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-rocker-black-sand"
+    }
+   ],
+   "tier": 1
+  },
+  {
+   "id": "processing-sluice-box",
+   "name": "Sluice box",
+   "description": "Riffles and a stream of water: 80% recovery, 25 kg a second, and it can rewash your old tailings once.",
+   "track": "processing",
+   "cost": {
+    "dollars": 150
+   },
+   "requires": [
+    "processing-rocker-box"
+   ],
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "wash-sluice-river-sand"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-sluice-gravel-low"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-sluice-gravel-medium"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-sluice-gravel-high"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-sluice-black-sand"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "rewash-sluice-tailings"
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "id": "processing-long-tom",
+   "name": "Long tom",
+   "description": "A long trough that breaks up clay: 85% recovery and clay is worth washing.",
+   "track": "processing",
+   "cost": {
+    "dollars": 980
+   },
+   "requires": [
+    "processing-sluice-box"
+   ],
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "wash-longtom-river-sand"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-longtom-gravel-low"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-longtom-gravel-medium"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-longtom-gravel-high"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-longtom-black-sand"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-longtom-clay"
+    }
+   ],
+   "tier": 3
+  },
+  {
+   "id": "processing-stamp-mill",
+   "name": "Stamp mill",
+   "description": "Iron stamps crush quartz ore; shaking tables catch the gold. Needs steam power.",
+   "track": "processing",
+   "cost": {
+    "dollars": 4900
+   },
+   "requires": [
+    "processing-long-tom",
+    "power-steam-engine"
+   ],
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "mill-quartz"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "mill-high-grade"
+    }
+   ],
+   "tier": 4
+  },
+  {
+   "id": "processing-mechanical-trommel",
+   "name": "Mechanical trommel",
+   "description": "A rotating screen drum: 90% recovery at 200 kg a second. Needs steam power.",
+   "track": "processing",
+   "cost": {
+    "dollars": 8400
+   },
+   "requires": [
+    "processing-long-tom",
+    "power-steam-engine"
+   ],
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "wash-trommel-river-sand"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-trommel-gravel-low"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-trommel-gravel-medium"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-trommel-gravel-high"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-trommel-black-sand"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-trommel-clay"
+    }
+   ],
+   "tier": 4
+  },
+  {
+   "id": "processing-refinery",
+   "name": "Industrial refinery",
+   "description": "Turns dust and concentrate into assay bars worth half again as much.",
+   "track": "processing",
+   "cost": {
+    "dollars": 26200
+   },
+   "requires": [
+    "processing-stamp-mill"
+   ],
+   "effects": [
+    {
+     "type": "unlock-facility",
+     "id": "refinery"
+    }
+   ],
+   "tier": 5
+  },
+  {
+   "id": "processing-centrifugal-concentrator",
+   "name": "Centrifugal concentrator",
+   "description": "96% recovery at two tonnes a batch; also mills ore finer and rewashes rich tailings.",
+   "track": "processing",
+   "cost": {
+    "dollars": 91000
+   },
+   "requires": [
+    "processing-mechanical-trommel",
+    "power-hydro-plant"
+   ],
+   "effects": [
+    {
+     "type": "unlock-recipe",
+     "id": "wash-centrifuge-river-sand"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-centrifuge-gravel-low"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-centrifuge-gravel-medium"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-centrifuge-gravel-high"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-centrifuge-black-sand"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "wash-centrifuge-clay"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "rewash-centrifuge-tailings"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "rewash-centrifuge-rich-tailings"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "mill-quartz-fine"
+    },
+    {
+     "type": "unlock-recipe",
+     "id": "mill-high-grade-fine"
+    }
+   ],
+   "tier": 6
+  },
+  {
+   "id": "processing-wash-line",
+   "name": "Another wash line",
+   "description": "One more line at the wash station, so two kinds of gravel wash at once.",
+   "track": "processing",
+   "cost": {
+    "dollars": 840
+   },
+   "requires": [
+    "processing-sluice-box"
+   ],
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "washLines",
+     "value": 1
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 4,
+   "costScale": 3.2,
+   "tier": 3
+  },
+  {
+   "id": "processing-mill-line",
+   "name": "Another battery of stamps",
+   "description": "Mill quartz and high-grade ore at the same time.",
+   "track": "processing",
+   "cost": {
+    "dollars": 10500
+   },
+   "requires": [
+    "processing-stamp-mill"
+   ],
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "millLines",
+     "value": 1
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 2,
+   "costScale": 4,
+   "tier": 5
+  },
+  {
+   "id": "power-steam-engine",
+   "name": "Steam engine",
+   "description": "A wood-fired engine shed: power for machinery.",
+   "track": "power",
+   "cost": {
+    "dollars": 2450
+   },
+   "requires": [
+    "processing-sluice-box"
+   ],
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "energyGeneration",
+     "value": 12
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyCapacity",
+     "value": 300
+    }
+   ],
+   "tier": 1
+  },
+  {
+   "id": "power-hydro-plant",
+   "name": "Water wheel and dynamo",
+   "description": "A flume from the falls turns a great wheel: five times the power.",
+   "track": "power",
+   "cost": {
+    "dollars": 29700
+   },
+   "requires": [
+    "power-steam-engine"
+   ],
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "energyGeneration",
+     "value": 60
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyCapacity",
+     "value": 1500
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "id": "power-grid",
+   "name": "Electric grid",
+   "description": "A power line over the pass: power for every machine you can build.",
+   "track": "power",
+   "cost": {
+    "dollars": 245000
+   },
+   "requires": [
+    "power-hydro-plant"
+   ],
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "energyGeneration",
+     "value": 400
+    },
+    {
+     "type": "add-stat",
+     "stat": "energyCapacity",
+     "value": 8000
+    }
+   ],
+   "tier": 3
+  },
+  {
+   "id": "automation-hired-prospector",
+   "name": "Hire a prospector",
+   "description": "Old Wen test-pans the valley for you and logs every result on your survey map.",
+   "track": "automation",
+   "cost": {
+    "dollars": 180
+   },
+   "requires": [
+    "survey-test-pan"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "hired-prospector"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 3,
+   "costScale": 3,
+   "tier": 1
+  },
+  {
+   "id": "automation-hired-miner",
+   "name": "Hire a miner",
+   "description": "A miner digs placer gravel, strips the topsoil off it and carries 80 kg a trip to the wash station.",
+   "track": "automation",
+   "cost": {
+    "dollars": 260
+   },
+   "requires": [
+    "transport-bucket"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "hired-miner"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 8,
+   "costScale": 1.55,
+   "tier": 1
+  },
+  {
+   "id": "automation-pack-mule",
+   "name": "Mule team",
+   "description": "A muleskinner and his mule: digs and hauls 400 kg a trip.",
+   "track": "automation",
+   "cost": {
+    "dollars": 1470
+   },
+   "requires": [
+    "automation-hired-miner",
+    "transport-wheelbarrow"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "pack-mule"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 6,
+   "costScale": 1.6,
+   "tier": 2
+  },
+  {
+   "id": "automation-survey-office",
+   "name": "Survey office",
+   "description": "Your crews read your survey map: send them to the richest ground you know of, or to an area you choose.",
+   "track": "automation",
+   "cost": {
+    "dollars": 880
+   },
+   "requires": [
+    "automation-hired-miner",
+    "survey-sample-kit"
+   ],
+   "effects": [
+    {
+     "type": "ability",
+     "id": "survey-office",
+     "label": "Crews can target known deposits"
+    },
+    {
+     "type": "add-stat",
+     "stat": "agentSurvey",
+     "value": 1
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "id": "automation-mechanical-sluice",
+   "name": "Mechanical sluice",
+   "description": "A pump-fed sluice that never stops: the wash station works half again as fast.",
+   "track": "automation",
+   "cost": {
+    "dollars": 2280
+   },
+   "requires": [
+    "processing-sluice-box",
+    "power-steam-engine"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "processingSpeed",
+     "value": 1.5
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "id": "automation-dredge",
+   "name": "Automated dredge",
+   "description": "A floating dredge that sucks gravel off the river bed, a tonne and a half a trip.",
+   "track": "automation",
+   "cost": {
+    "dollars": 15700
+   },
+   "requires": [
+    "automation-mechanical-sluice",
+    "processing-long-tom"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "dredge"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 4,
+   "costScale": 1.7,
+   "tier": 3
+  },
+  {
+   "id": "automation-excavator",
+   "name": "Automated excavator",
+   "description": "A self-driving excavator: digs anything short of high-grade ore, four tonnes a trip.",
+   "track": "automation",
+   "cost": {
+    "dollars": 49000
+   },
+   "requires": [
+    "automation-dredge",
+    "extraction-hydraulic-excavator"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "auto-excavator"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 6,
+   "costScale": 1.6,
+   "tier": 4
+  },
+  {
+   "id": "automation-haul-trucks",
+   "name": "Haul trucks",
+   "description": "Trucks shuttle for every machine: they carry 2.5 times as much and travel faster.",
+   "track": "automation",
+   "cost": {
+    "dollars": 77000
+   },
+   "requires": [
+    "automation-excavator"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentCapacity",
+     "value": 2.5
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentSpeed",
+     "value": 1.3
+    }
+   ],
+   "tier": 4
+  },
+  {
+   "id": "automation-mobile-plant",
+   "name": "Mobile processing plant",
+   "description": "A plant on tracks beside the wash station: two more lines and twice the speed.",
+   "track": "automation",
+   "cost": {
+    "dollars": 182000
+   },
+   "requires": [
+    "processing-centrifugal-concentrator",
+    "automation-haul-trucks"
+   ],
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "washLines",
+     "value": 2
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "processingSpeed",
+     "value": 2
+    }
+   ],
+   "tier": 5
+  },
+  {
+   "id": "automation-ore-drills",
+   "name": "Autonomous ore drills",
+   "description": "Drill rigs that mine quartz and high-grade ore for the stamp mill on their own.",
+   "track": "automation",
+   "cost": {
+    "dollars": 315000
+   },
+   "requires": [
+    "automation-excavator",
+    "extraction-industrial-rock-drill"
+   ],
+   "effects": [
+    {
+     "type": "add-agent",
+     "agent": "ore-drill"
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 3,
+   "costScale": 1.5,
+   "tier": 5
+  },
+  {
+   "id": "automation-integrated-operation",
+   "name": "Integrated autonomous operation",
+   "description": "One control room for every machine: they dig, haul and process twice as fast, day and night.",
+   "track": "automation",
+   "cost": {
+    "dollars": 910000
+   },
+   "requires": [
+    "automation-mobile-plant",
+    "automation-ore-drills",
+    "power-grid"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentRate",
+     "value": 2
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentYield",
+     "value": 1.5
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentSpeed",
+     "value": 1.4
+    },
+    {
+     "type": "set-flag",
+     "flag": "integrated-operation",
+     "label": "Machines run themselves"
+    }
+   ],
+   "tier": 6
+  },
+  {
+   "id": "camp-tin-roof",
+   "name": "Better scales",
+   "description": "The assayer re-weighs fairly once you know the trade: +10% on everything you sell.",
+   "track": "camp",
+   "cost": {
+    "dollars": 140
+   },
+   "requires": [
+    "transport-bucket"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "sellPrice",
+     "value": 1.1
+    }
+   ],
+   "tier": 1
+  },
+  {
+   "id": "camp-boots",
+   "name": "Hobnail boots",
+   "description": "Sure footing on wet stones: walk 15% faster.",
+   "track": "camp",
+   "cost": {
+    "dollars": 260
+   },
+   "requires": [
+    "transport-bucket"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "movementSpeed",
+     "value": 1.15
+    }
+   ],
+   "tier": 1
+  },
+  {
+   "id": "camp-cookhouse",
+   "name": "Cookhouse",
+   "description": "Fed crews work harder: machines and crews dig 25% faster.",
+   "track": "camp",
+   "cost": {
+    "dollars": 1120
+   },
+   "requires": [
+    "automation-hired-miner"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentRate",
+     "value": 1.25
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "id": "camp-bunkhouse",
+   "name": "Bunkhouse",
+   "description": "Room for a bigger crew: every crew member carries 50% more.",
+   "track": "camp",
+   "cost": {
+    "dollars": 4200
+   },
+   "requires": [
+    "camp-cookhouse"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "agentCapacity",
+     "value": 1.5
+    }
+   ],
+   "tier": 3
+  },
+  {
+   "id": "camp-mint-contract",
+   "name": "Mint contract",
+   "description": "The San Francisco mint takes your bars direct: +25% on everything you sell.",
+   "track": "camp",
+   "cost": {
+    "dollars": 31500
+   },
+   "requires": [
+    "processing-refinery"
+   ],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "sellPrice",
+     "value": 1.25
+    }
+   ],
+   "tier": 4
+  },
+  {
+   "id": "camp-restore-settlement",
+   "name": "Rebuild Alder Creek",
+   "description": "Carpenters, lumber and a wagon road: raise the settlement on its old foundations, for your crews and their families.",
+   "track": "camp",
+   "cost": {
+    "dollars": 84000
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "settlement-restored",
+     "label": "The settlement lives again"
+    },
+    {
+     "type": "multiply-stat",
+     "stat": "agentRate",
+     "value": 1.2
+    }
+   ],
+   "conditions": {
+    "discovery": "settlement-ruins",
+    "state": "investigated",
+    "label": "Find the lost settlement"
+   },
+   "tier": 4
+  },
+  {
+   "id": "science-reading-the-river",
+   "name": "Reading the river",
+   "description": "Hartley's notes on where gold settles: your samples are 25% more accurate and cover more ground.",
+   "track": "science",
+   "cost": {
+    "dollars": 210
+   },
+   "requires": [],
+   "effects": [
+    {
+     "type": "multiply-stat",
+     "stat": "surveyAccuracy",
+     "value": 0.75
+    },
+    {
+     "type": "add-stat",
+     "stat": "surveyRadius",
+     "value": 1
+    }
+   ],
+   "locked": true,
+   "tier": 1
+  },
+  {
+   "id": "science-microscopy",
+   "name": "Ore microscopy",
+   "description": "Polished sections and a good microscope: what is the metal in the white quartz?",
+   "track": "science",
+   "cost": {
+    "dollars": 21000
+   },
+   "requires": [
+    "survey-assay-kit"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "microscopy",
+     "label": "Analyse the vein samples"
+    }
+   ],
+   "locked": true,
+   "tier": 2
+  },
+  {
+   "id": "science-crystallography",
+   "name": "X-ray crystallography",
+   "description": "A diffraction camera from Berkeley. The lattice in the vein metal is not a mineral.",
+   "track": "science",
+   "cost": {
+    "dollars": 87500
+   },
+   "requires": [
+    "science-microscopy"
+   ],
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "crystallography",
+     "label": "Read the lattice"
+    }
+   ],
+   "locked": true,
+   "tier": 3
+  }
+ ],
+ "equipment": [
+  {
+   "id": "gold-pan",
+   "name": "Gold pan",
+   "slot": "tool",
+   "tier": 0,
+   "description": "A steel pan. You can scoop loose gravel and sand with it.",
+   "stats": {
+    "extractionAmount": 1,
+    "extractionInterval": 0.42,
+    "extractionRadius": 0.6,
+    "reach": 3.3,
+    "digPower": 0,
+    "rockPower": 0
+   },
+   "visual": {
+    "viewmodel": "vm-gf-tool",
+    "tool": 0,
+    "sound": "scoop",
+    "particleCount": 6,
+    "particleScale": 0.05
+   }
+  },
+  {
+   "id": "hand-trowel",
+   "name": "Hand trowel",
+   "slot": "tool",
+   "tier": 1,
+   "description": "A proper scoop: twice the gravel per dig.",
+   "stats": {
+    "extractionAmount": 2,
+    "extractionInterval": 0.4,
+    "extractionRadius": 0.6,
+    "reach": 3.3,
+    "digPower": 1,
+    "rockPower": 0
+   },
+   "visual": {
+    "viewmodel": "vm-gf-tool",
+    "tool": 1,
+    "sound": "scoop",
+    "particleCount": 8,
+    "particleScale": 0.05
+   }
+  },
+  {
+   "id": "prospector-shovel",
+   "name": "Prospector's shovel",
+   "slot": "tool",
+   "tier": 2,
+   "description": "A long-handled shovel. Digs five kilos at a time and cuts through clay.",
+   "stats": {
+    "extractionAmount": 5,
+    "extractionInterval": 0.5,
+    "extractionRadius": 0.8,
+    "reach": 3.6,
+    "digPower": 2,
+    "rockPower": 0
+   },
+   "visual": {
+    "viewmodel": "vm-gf-tool",
+    "tool": 2,
+    "sound": "shovel",
+    "particleCount": 10,
+    "particleScale": 0.06
+   }
+  },
+  {
+   "id": "pickaxe-shovel",
+   "name": "Pickaxe and shovel",
+   "slot": "tool",
+   "tier": 3,
+   "description": "Breaks weathered rock and quartz: your first hard-rock tool.",
+   "stats": {
+    "extractionAmount": 9,
+    "extractionInterval": 0.55,
+    "extractionRadius": 0.9,
+    "reach": 3.6,
+    "digPower": 3,
+    "rockPower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-gf-tool",
+    "tool": 3,
+    "sound": "pick",
+    "particleCount": 12,
+    "particleScale": 0.07
+   }
+  },
+  {
+   "id": "powered-auger",
+   "name": "Powered auger",
+   "slot": "tool",
+   "tier": 4,
+   "description": "A petrol auger that chews 25 kg a bite out of anything short of solid ore.",
+   "stats": {
+    "extractionAmount": 25,
+    "extractionInterval": 0.4,
+    "extractionRadius": 1.2,
+    "reach": 4,
+    "digPower": 3,
+    "rockPower": 1
+   },
+   "visual": {
+    "viewmodel": "vm-gf-tool",
+    "tool": 4,
+    "sound": "auger",
+    "loop": "motor",
+    "loopGain": 0.12,
+    "particleCount": 16,
+    "particleScale": 0.07
+   }
+  },
+  {
+   "id": "hydraulic-excavator",
+   "name": "Hydraulic excavator",
+   "slot": "tool",
+   "tier": 5,
+   "description": "You sit in a cab now. A bucket the size of a bathtub.",
+   "stats": {
+    "extractionAmount": 120,
+    "extractionInterval": 0.7,
+    "extractionRadius": 2.4,
+    "reach": 7.5,
+    "digPower": 4,
+    "rockPower": 1,
+    "eyeHeight": 2.7
+   },
+   "visual": {
+    "viewmodel": "vm-gf-tool",
+    "tool": 5,
+    "sound": "bucket",
+    "loop": "diesel",
+    "loopGain": 0.14,
+    "particleCount": 22,
+    "particleScale": 0.12
+   }
+  },
+  {
+   "id": "industrial-rock-drill",
+   "name": "Industrial rock drill",
+   "slot": "tool",
+   "tier": 6,
+   "description": "A tracked drill rig with a breaker: opens up high-grade ore.",
+   "stats": {
+    "extractionAmount": 220,
+    "extractionInterval": 0.5,
+    "extractionRadius": 2.4,
+    "reach": 7.5,
+    "digPower": 4,
+    "rockPower": 2,
+    "eyeHeight": 2.9
+   },
+   "visual": {
+    "viewmodel": "vm-gf-tool",
+    "tool": 6,
+    "sound": "drill",
+    "loop": "drill",
+    "loopGain": 0.12,
+    "particleCount": 24,
+    "particleScale": 0.1
+   }
+  },
+  {
+   "id": "heavy-mining-excavator",
+   "name": "Heavy mining excavator",
+   "slot": "tool",
+   "tier": 7,
+   "description": "A forty-tonne shovel that takes a tonne a scoop, rock and all.",
+   "stats": {
+    "extractionAmount": 900,
+    "extractionInterval": 0.8,
+    "extractionRadius": 3.8,
+    "reach": 10,
+    "digPower": 5,
+    "rockPower": 2,
+    "eyeHeight": 3.6
+   },
+   "visual": {
+    "viewmodel": "vm-gf-tool",
+    "tool": 7,
+    "sound": "bucket",
+    "loop": "diesel",
+    "loopGain": 0.16,
+    "particleCount": 30,
+    "particleScale": 0.16
+   }
+  },
+  {
+   "id": "autonomous-rig",
+   "name": "Autonomous excavation rig",
+   "slot": "tool",
+   "tier": 8,
+   "description": "You point; it digs. Three tonnes a bite, guided by your survey.",
+   "stats": {
+    "extractionAmount": 3000,
+    "extractionInterval": 0.8,
+    "extractionRadius": 5.5,
+    "reach": 13,
+    "digPower": 6,
+    "rockPower": 3,
+    "eyeHeight": 4.2
+   },
+   "visual": {
+    "viewmodel": "vm-gf-tool",
+    "tool": 8,
+    "sound": "bucket",
+    "loop": "hum",
+    "loopGain": 0.12,
+    "particleCount": 34,
+    "particleScale": 0.2
+   }
+  },
+  {
+   "id": "small-sack",
+   "name": "Small sack",
+   "slot": "carry",
+   "tier": 0,
+   "description": "A canvas sack. Holds 8 kg of gravel.",
+   "stats": {
+    "capacity": 8,
+    "movementSpeed": 5
+   }
+  },
+  {
+   "id": "bucket",
+   "name": "Bucket",
+   "slot": "carry",
+   "tier": 1,
+   "description": "A tin bucket: 20 kg.",
+   "stats": {
+    "capacity": 20,
+    "movementSpeed": 5
+   },
+   "visual": {
+    "ride": "carry-bucket"
+   }
+  },
+  {
+   "id": "backpack",
+   "name": "Pack frame",
+   "slot": "carry",
+   "tier": 2,
+   "description": "A pack frame with two canvas bags: 45 kg, hands free.",
+   "stats": {
+    "capacity": 45,
+    "movementSpeed": 5.2
+   },
+   "visual": {
+    "ride": "carry-backpack"
+   }
+  },
+  {
+   "id": "wheelbarrow",
+   "name": "Wheelbarrow",
+   "slot": "carry",
+   "tier": 3,
+   "description": "120 kg in an iron barrow. A little slower on rough ground.",
+   "stats": {
+    "capacity": 120,
+    "movementSpeed": 4.9
+   },
+   "visual": {
+    "ride": "carry-wheelbarrow"
+   }
+  },
+  {
+   "id": "handcart",
+   "name": "Handcart",
+   "slot": "carry",
+   "tier": 4,
+   "description": "Two big wheels and a tray: 300 kg.",
+   "stats": {
+    "capacity": 300,
+    "movementSpeed": 5.2
+   },
+   "visual": {
+    "ride": "carry-handcart"
+   }
+  },
+  {
+   "id": "mule-cart",
+   "name": "Mule and cart",
+   "slot": "carry",
+   "tier": 5,
+   "description": "Jenny the mule pulls 900 kg and walks faster than you.",
+   "stats": {
+    "capacity": 900,
+    "movementSpeed": 6.5
+   },
+   "visual": {
+    "ride": "carry-mule-cart",
+    "footsteps": true
+   }
+  },
+  {
+   "id": "minecart",
+   "name": "Minecart",
+   "slot": "carry",
+   "tier": 6,
+   "description": "A steel minecart on a portable track: three tonnes.",
+   "stats": {
+    "capacity": 3000,
+    "movementSpeed": 7
+   },
+   "visual": {
+    "ride": "carry-minecart",
+    "loop": "rails"
+   }
+  },
+  {
+   "id": "utility-vehicle",
+   "name": "Utility vehicle",
+   "slot": "carry",
+   "tier": 7,
+   "description": "A six-wheeled runabout with a tipping bed: eight tonnes, and quick.",
+   "stats": {
+    "capacity": 8000,
+    "movementSpeed": 11,
+    "vehicle": 1
+   },
+   "visual": {
+    "ride": "carry-utility",
+    "loop": "engine",
+    "bob": 0
+   }
+  },
+  {
+   "id": "dump-truck",
+   "name": "Dump truck",
+   "slot": "carry",
+   "tier": 8,
+   "description": "Twenty-five tonnes and a view from the cab.",
+   "stats": {
+    "capacity": 25000,
+    "movementSpeed": 13,
+    "vehicle": 1
+   },
+   "visual": {
+    "ride": "carry-dump-truck",
+    "loop": "diesel",
+    "bob": 0
+   }
+  },
+  {
+   "id": "autonomous-hauler",
+   "name": "Autonomous haul truck",
+   "slot": "carry",
+   "tier": 9,
+   "description": "Eighty tonnes that follow you around and never complain.",
+   "stats": {
+    "capacity": 80000,
+    "movementSpeed": 16,
+    "vehicle": 1
+   },
+   "visual": {
+    "ride": "carry-hauler",
+    "loop": "hum",
+    "bob": 0
+   }
+  },
+  {
+   "id": "visual-inspection",
+   "name": "Visual inspection",
+   "slot": "survey",
+   "tier": 0,
+   "description": "Your own eyes. Press Q to look closely at the ground: you will learn the material, and guess at the gold.",
+   "stats": {
+    "surveyAccuracy": 1.1,
+    "surveyRadius": 0,
+    "surveyDepth": 0.25,
+    "sampleTime": 1.0,
+    "surveyReport": 0
+   }
+  },
+  {
+   "id": "test-pan",
+   "name": "Test pan",
+   "slot": "survey",
+   "tier": 1,
+   "description": "Swirl a handful of ground in your pan: a fair idea of the grade of the top layer.",
+   "stats": {
+    "surveyAccuracy": 0.5,
+    "surveyRadius": 0,
+    "surveyDepth": 0.45,
+    "sampleTime": 1.6,
+    "surveyReport": 1
+   }
+  },
+  {
+   "id": "sample-kit",
+   "name": "Geological sample kit",
+   "slot": "survey",
+   "tier": 2,
+   "description": "Bags, a hand auger and a sieve: samples a metre deep and three cells wide, and tells you how thick the pay layer is.",
+   "stats": {
+    "surveyAccuracy": 0.4,
+    "surveyRadius": 1,
+    "surveyDepth": 1.0,
+    "sampleTime": 1.4,
+    "surveyReport": 2
+   }
+  },
+  {
+   "id": "assay-kit",
+   "name": "Assay equipment",
+   "slot": "survey",
+   "tier": 3,
+   "description": "Scales, a blowpipe and acids: grades you can trust, and the minerals in the sample.",
+   "stats": {
+    "surveyAccuracy": 0.22,
+    "surveyRadius": 1,
+    "surveyDepth": 1.0,
+    "sampleTime": 1.2,
+    "surveyReport": 3
+   }
+  },
+  {
+   "id": "metal-detector",
+   "name": "Metal detector",
+   "slot": "survey",
+   "tier": 4,
+   "description": "Sweeps the ground as you walk and chirps over coarse gold. Everything you walk over is logged.",
+   "stats": {
+    "surveyAccuracy": 0.22,
+    "surveyRadius": 1,
+    "surveyDepth": 1.0,
+    "sampleTime": 1.1,
+    "surveyReport": 3,
+    "detector": 1
+   }
+  },
+  {
+   "id": "core-drill",
+   "name": "Core sampling drill",
+   "slot": "survey",
+   "tier": 5,
+   "description": "Pulls a four-metre core: every layer down to bedrock, measured.",
+   "stats": {
+    "surveyAccuracy": 0.18,
+    "surveyRadius": 1,
+    "surveyDepth": 4,
+    "sampleTime": 1.4,
+    "surveyReport": 4,
+    "detector": 1
+   }
+  },
+  {
+   "id": "survey-instruments",
+   "name": "Geological survey instruments",
+   "slot": "survey",
+   "tier": 6,
+   "description": "Theodolite, soil geochemistry and a plane table: each survey covers a 20-metre square.",
+   "stats": {
+    "surveyAccuracy": 0.18,
+    "surveyRadius": 3,
+    "surveyDepth": 3,
+    "sampleTime": 1.4,
+    "surveyReport": 4,
+    "detector": 1
+   }
+  },
+  {
+   "id": "ground-radar",
+   "name": "Ground-penetrating radar",
+   "slot": "survey",
+   "tier": 7,
+   "description": "Sees six metres down, through rock, and shows what does not belong there.",
+   "stats": {
+    "surveyAccuracy": 0.15,
+    "surveyRadius": 5,
+    "surveyDepth": 6,
+    "sampleTime": 1.2,
+    "surveyReport": 4,
+    "detector": 2,
+    "gpr": 1,
+    "gprRange": 90
+   }
+  },
+  {
+   "id": "survey-drone",
+   "name": "Automated survey drone",
+   "slot": "survey",
+   "tier": 8,
+   "description": "Two drones that map the valley on their own, cell by cell.",
+   "stats": {
+    "surveyAccuracy": 0.15,
+    "surveyRadius": 5,
+    "surveyDepth": 6,
+    "sampleTime": 1.0,
+    "surveyReport": 4,
+    "detector": 2,
+    "gpr": 1,
+    "gprRange": 90
+   }
+  }
+ ]
+}

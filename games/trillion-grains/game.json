@@ -1,0 +1,960 @@
+{
+ "id": "trillion-grains",
+ "version": "2.0.0",
+ "title": "One Trillion Grains",
+ "tagline": "Clear the desert, one grain at a time. Five grains make a pane of glass, a pane sells for $5, and every dollar buys you a bigger way to dig.",
+ "description": "A first-person desert digging game. Haul sand to a kiln, sell glass, buy bigger tools, and uncover the buried city of the Sandwrights.",
+ "seed": 1337,
+ "extensions": [
+  "./extensions/desert.js"
+ ],
+ "definitions": {
+  "resources": "./resources.json",
+  "technology": "./technology.json",
+  "recipes": "./recipes.json",
+  "discoveries": "./discoveries.json",
+  "narrative": "./narrative.json",
+  "objectives": "./objectives.json",
+  "automation": "./automation.json"
+ },
+ "economy": {
+  "currency": "dollars",
+  "symbol": "$",
+  "startingBalance": 0
+ },
+ "world": {
+  "adapter": "heightfield",
+  "generator": "sand-dunes",
+  "resource": "sand",
+  "size": 161,
+  "cell": 3,
+  "total": 1080000000000.0,
+  "edgeMargin": 4,
+  "params": {
+   "oasisInner": 30,
+   "oasisOuter": 54,
+   "pond": {
+    "x": -14,
+    "z": 3,
+    "r": 6.5
+   }
+  },
+  "colliders": [
+   {
+    "x": 0,
+    "z": -12,
+    "r": 3.9
+   },
+   {
+    "x": -14,
+    "z": 3,
+    "r": 6.1
+   },
+   {
+    "x": -5.6,
+    "z": -8.6,
+    "r": 1.4
+   },
+   {
+    "x": -4.6,
+    "z": -11.6,
+    "r": 1.0
+   },
+   {
+    "box": [
+     7.15,
+     -6.15,
+     11.85,
+     -2.7
+    ]
+   }
+  ]
+ },
+ "player": {
+  "controller": "ground",
+  "spawn": [
+   0,
+   0,
+   9
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "stats": {
+   "capacity": 10,
+   "extractionAmount": 1,
+   "extractionInterval": 0.3,
+   "extractionRadius": 0.55,
+   "reach": 3.79,
+   "movementSpeed": 6,
+   "scanRange": 16,
+   "collectibleSlots": 10,
+   "eyeHeight": 1.65,
+   "detector": 0,
+   "mapFinds": 0,
+   "hover": 0,
+   "vehicle": 0
+  },
+  "inventory": {
+   "rules": [
+    {
+     "type": "quantity",
+     "stat": "capacity"
+    }
+   ]
+  },
+  "startingTech": [
+   "carry-tiny-pockets",
+   "tool-fingertips",
+   "gloves-bare-hands",
+   "feet-bare-feet",
+   "sight-squinting"
+  ]
+ },
+ "stats": {
+  "capacity": {
+   "label": "Carry",
+   "unit": "grains"
+  },
+  "extractionAmount": {
+   "label": "Grains per scoop"
+  },
+  "extractionSpeed": {
+   "label": "Scoop speed"
+  },
+  "movementSpeed": {
+   "label": "Speed",
+   "unit": "m/s"
+  },
+  "scanRange": {
+   "label": "Sight",
+   "unit": "m"
+  },
+  "extractionRadius": {
+   "label": "Dig radius",
+   "unit": "m"
+  },
+  "sellPrice": {
+   "label": "Glass price"
+  },
+  "agentSpeed": {
+   "label": "Crew speed"
+  },
+  "agentRate": {
+   "label": "Crew dig rate"
+  },
+  "agentCapacity": {
+   "label": "Crew carry"
+  },
+  "agentYield": {
+   "label": "Machine scoop size"
+  }
+ },
+ "presentation": {
+  "environment": "desert",
+  "sun": [
+   0.58,
+   0.4,
+   0.71
+  ],
+  "sunColor": [
+   1,
+   0.9,
+   0.74
+  ],
+  "ambientSky": [
+   0.58,
+   0.68,
+   0.86
+  ],
+  "ambientGround": [
+   0.78,
+   0.56,
+   0.38
+  ],
+  "fog": [
+   0.96,
+   0.8,
+   0.62
+  ],
+  "fogDensity": 0.00238,
+  "far": 2600,
+  "fov": 72,
+  "sky": {
+   "type": "gradient",
+   "zenith": [
+    0.27,
+    0.5,
+    0.8
+   ],
+   "clouds": true
+  },
+  "terrain": {
+   "sand": [
+    0.91,
+    0.73,
+    0.49
+   ],
+   "rock": [
+    0.84,
+    0.64,
+    0.47
+   ],
+   "rock2": [
+    0.74,
+    0.54,
+    0.4
+   ],
+   "grass": [
+    0.5,
+    0.6,
+    0.3
+   ],
+   "grassCenter": [
+    -14,
+    3
+   ],
+   "grassRadius": 6.5,
+   "outerRing": true
+  },
+  "glints": {
+   "collectible": [
+    1,
+    0.95,
+    0.7
+   ],
+   "rare": [
+    1,
+    0.75,
+    0.35
+   ],
+   "artifact": [
+    0.55,
+    1,
+    0.95
+   ]
+  },
+  "emitters": [
+   {
+    "kind": "smoke",
+    "position": [
+     0.9,
+     8.9,
+     -13.5
+    ],
+    "interval": 0.09,
+    "heatFacility": "kiln"
+   },
+   {
+    "kind": "embers",
+    "position": [
+     0,
+     1.2,
+     -8.4
+    ],
+    "heatFacility": "kiln"
+   },
+   {
+    "kind": "smoke",
+    "position": [
+     0,
+     7.2,
+     -80
+    ],
+    "interval": 0.12,
+    "when": {
+     "flag": "furnace-lit"
+    },
+    "spread": 4
+   }
+  ],
+  "particles": {
+   "sand": [
+    0.93,
+    0.78,
+    0.5
+   ],
+   "treasure": [
+    1,
+    0.85,
+    0.35
+   ]
+  },
+  "markers": {
+   "structure": "#3d220e",
+   "artifact": "#2aa198"
+  }
+ },
+ "buildings": [
+  {
+   "asset": "kiln",
+   "position": [
+    0,
+    0,
+    -12
+   ]
+  },
+  {
+   "asset": "kiln-mouth",
+   "position": [
+    0,
+    0,
+    -12
+   ],
+   "glow": {
+    "facility": "kiln",
+    "color": [
+     1,
+     0.42,
+     0.1
+    ]
+   }
+  },
+  {
+   "asset": "stall",
+   "position": [
+    9.5,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "asset": "glass-rack",
+   "position": [
+    -5.6,
+    0,
+    -8.6
+   ],
+   "stock": {
+    "resources": [
+     "glass-pane",
+     "sun-glass"
+    ],
+    "asset": "pane",
+    "max": 9
+   }
+  },
+  {
+   "asset": "oasis",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "asset": "pond",
+   "position": [
+    -14,
+    -0.42,
+    3
+   ],
+   "material": "water"
+  },
+  {
+   "asset": "ruin-obelisk",
+   "discovery": "sunken-obelisk",
+   "onBedrock": true
+  },
+  {
+   "asset": "ruin-colonnade",
+   "discovery": "buried-colonnade",
+   "onBedrock": true
+  },
+  {
+   "asset": "ruin-giant",
+   "discovery": "stone-giant",
+   "onBedrock": true
+  },
+  {
+   "asset": "ruin-ship",
+   "discovery": "desert-ship",
+   "onBedrock": true
+  },
+  {
+   "asset": "ruin-pyramid",
+   "discovery": "golden-pyramid",
+   "onBedrock": true
+  },
+  {
+   "asset": "ruin-furnace",
+   "discovery": "great-furnace",
+   "onBedrock": true
+  },
+  {
+   "asset": "sandwright-roads",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "params": {
+    "paths": [
+     [
+      [
+       0,
+       -26
+      ],
+      [
+       0,
+       -80
+      ],
+      [
+       128,
+       -96
+      ]
+     ],
+     [
+      [
+       0,
+       -80
+      ],
+      [
+       -128,
+       -150
+      ]
+     ],
+     [
+      [
+       -26,
+       4
+      ],
+      [
+       -150,
+       112
+      ]
+     ],
+     [
+      [
+       26,
+       8
+      ],
+      [
+       176,
+       44
+      ],
+      [
+       96,
+       156
+      ]
+     ],
+     [
+      [
+       -150,
+       112
+      ],
+      [
+       -128,
+       -150
+      ]
+     ]
+    ]
+   },
+   "map": {
+    "when": {
+     "flag": "map-roads"
+    },
+    "color": "rgba(80,45,20,.8)"
+   }
+  },
+  {
+   "asset": "sandwright-district",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "asset": "furnace-fire",
+   "discovery": "great-furnace",
+   "onBedrock": true,
+   "when": {
+    "flag": "furnace-lit"
+   },
+   "emissive": [
+    1.4,
+    0.6,
+    0.15
+   ]
+  },
+  {
+   "asset": "lens-beam",
+   "discovery": "golden-pyramid",
+   "onBedrock": true,
+   "when": {
+    "discovery": "golden-pyramid",
+    "state": "investigated"
+   },
+   "emissive": [
+    1.2,
+    1.1,
+    0.8
+   ],
+   "alpha": 0.28
+  }
+ ],
+ "ui": {
+  "theme": {
+   "accent": "#b4532e",
+   "accentDark": "#7a3216",
+   "panel": "rgba(52,28,12,.62)",
+   "ink": "#fff6e6",
+   "card": "#fff5e5",
+   "cardInk": "#3d220e",
+   "gold": "#ffd25e",
+   "glass": "#9be9ff",
+   "soft": "#f6e7cf",
+   "line": "#e2c9a3",
+   "font": "Nunito",
+   "display": "Lilita One",
+   "fontsUrl": "https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap",
+   "titleGradient": "linear-gradient(180deg,rgba(255,220,170,0) 30%,rgba(70,30,8,.55))",
+   "titleShadow": "0 4px 0 #b4532e,0 10px 30px rgba(80,30,0,.45)",
+   "titleColor": "#fff7e8",
+   "titleAccent": "#ffe08a"
+  },
+  "title": {
+   "heading": [
+    "One Trillion",
+    "Grains"
+   ],
+   "button": "Start digging",
+   "continue": "Continue digging"
+  },
+  "terms": {
+   "extract": "scoop",
+   "full": "{carry} full! Haul it back to the {home}",
+   "aim": "Aim at the sand at your feet",
+   "empty": "Nothing but bare clay here. Find some sand.",
+   "blocked": "Too hard to dig with this tool",
+   "storage": "Glass panes",
+   "journal": "Field journal",
+   "shop": "Glass & Gear",
+   "returnHome": "Kiln",
+   "perAction": "grains per scoop",
+   "cargo": "Pockets"
+  },
+  "hud": {
+   "carrySlot": "carry",
+   "toolSlot": "tool",
+   "storage": [
+    {
+     "resource": "glass-pane",
+     "label": "Glass panes"
+    },
+    {
+     "resource": "sun-glass",
+     "label": "Sun-glass panes"
+    }
+   ],
+   "goal": "one-trillion",
+   "home": "kiln",
+   "homeLabel": "Kiln",
+   "labels": [
+    {
+     "facility": "kiln",
+     "text": "Kiln",
+     "height": 9.6
+    },
+    {
+     "facility": "glass-gear",
+     "text": "Glass & Gear",
+     "height": 3.7
+    }
+   ],
+   "minimapScale": 1
+  },
+  "tabs": [
+   "upgrades",
+   "research",
+   "journal",
+   "goals",
+   "stats",
+   "settings"
+  ],
+  "glyphs": {
+   "five-dots": "M12 4a1.6 1.6 0 1 0 0.01 0M19.6 9.5a1.6 1.6 0 1 0 0.01 0M16.7 18.5a1.6 1.6 0 1 0 0.01 0M7.3 18.5a1.6 1.6 0 1 0 0.01 0M4.4 9.5a1.6 1.6 0 1 0 0.01 0",
+   "eye": "M3 12c3-5 15-5 18 0c-3 5-15 5-18 0zM12 9.5a2.5 2.5 0 1 0 0.01 0",
+   "wave": "M2 10c3-3 5 3 8 0s5 3 8 0 4 2 4 2M2 15c3-3 5 3 8 0s5 3 8 0 4 2 4 2",
+   "lens": "M12 3c5 4 5 14 0 18c-5-4-5-14 0-18zM12 7v10",
+   "pane": "M5 5h14v14H5zM12 5v14M5 12h14",
+   "furnace": "M4 20h16M6 20V9l3-4h6l3 4v11M9 20v-6h6v6M7 5V2M12 5V1M17 5V2"
+  },
+  "tutorial": [
+   {
+    "when": {
+     "not": {
+      "counter": "extracted",
+      "gte": 1
+     }
+    },
+    "text": "Walk out to the dunes, look down at the sand and hold the mouse button to scoop",
+    "textTouch": "Walk out to the dunes, look down and hold DIG"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "not": {
+        "counter": "trips",
+        "gte": 1
+       }
+      },
+      {
+       "not": {
+        "counter": "extracted",
+        "gte": 10
+       }
+      }
+     ]
+    },
+    "text": "Keep scooping until you are full"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "counter": "trips",
+       "gte": 1
+      },
+      {
+       "not": {
+        "counter": "sold:glass-pane",
+        "gte": 1
+       }
+      }
+     ]
+    },
+    "text": "Your glass is ready. Walk to the Glass & Gear stall to sell it"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "counter": "sold:glass-pane",
+       "gte": 1
+      },
+      {
+       "not": {
+        "counter": "tech:bought",
+        "gte": 6
+       }
+      }
+     ]
+    },
+    "text": "Press E at the stall to spend your money",
+    "textTouch": "Tap SHOP at the stall to spend your money"
+   }
+  ],
+  "itemStats": {
+   "carry": [
+    "capacity"
+   ],
+   "tool": [
+    "extractionAmount"
+   ],
+   "gloves": [
+    "extractionSpeed"
+   ],
+   "feet": [
+    "movementSpeed"
+   ],
+   "sight": [
+    "scanRange"
+   ]
+  }
+ },
+ "audio": {
+  "sounds": {
+   "dig-hand": [
+    {
+     "burst": 2600,
+     "q": 1.2,
+     "dur": 0.09,
+     "gain": 0.12
+    }
+   ],
+   "dig-tool": [
+    {
+     "burst": 1100,
+     "q": 1.2,
+     "dur": 0.16,
+     "gain": 0.25
+    }
+   ],
+   "dig-machine": [
+    {
+     "burst": 180,
+     "q": 0.8,
+     "dur": 0.35,
+     "gain": 0.35,
+     "filter": "lowpass",
+     "to": 60
+    },
+    {
+     "tone": 70,
+     "dur": 0.25,
+     "wave": "square",
+     "gain": 0.04
+    }
+   ],
+   "step": [
+    {
+     "burst": 650,
+     "jitter": 150,
+     "q": 1,
+     "dur": 0.07,
+     "gain": 0.05,
+     "filter": "lowpass"
+    }
+   ],
+   "deposit": [
+    {
+     "burst": 300,
+     "q": 0.6,
+     "dur": 1.1,
+     "gain": 0.35,
+     "filter": "lowpass",
+     "to": 1800
+    },
+    {
+     "burst": 2500,
+     "q": 2,
+     "dur": 0.5,
+     "gain": 0.06
+    }
+   ],
+   "sell": [
+    {
+     "tone": 1320,
+     "dur": 0.12,
+     "wave": "square",
+     "gain": 0.06
+    },
+    {
+     "tone": 1980,
+     "dur": 0.35,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.08
+    },
+    {
+     "burst": 6000,
+     "q": 3,
+     "dur": 0.15,
+     "gain": 0.05,
+     "filter": "highpass"
+    }
+   ],
+   "buy": [
+    {
+     "tone": 523,
+     "dur": 0.18,
+     "wave": "triangle",
+     "gain": 0.14
+    },
+    {
+     "tone": 659,
+     "dur": 0.18,
+     "wave": "triangle",
+     "gain": 0.14,
+     "delay": 0.07
+    },
+    {
+     "tone": 784,
+     "dur": 0.18,
+     "wave": "triangle",
+     "gain": 0.14,
+     "delay": 0.14
+    }
+   ],
+   "find": [
+    {
+     "tone": 659,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.14
+    },
+    {
+     "tone": 880,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.14,
+     "delay": 0.08
+    },
+    {
+     "tone": 1175,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.14,
+     "delay": 0.16
+    }
+   ],
+   "find-rare": [
+    {
+     "tone": 523,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.14
+    },
+    {
+     "tone": 659,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.14,
+     "delay": 0.08
+    },
+    {
+     "tone": 784,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.14,
+     "delay": 0.16
+    },
+    {
+     "tone": 1047,
+     "dur": 0.25,
+     "wave": "triangle",
+     "gain": 0.14,
+     "delay": 0.24
+    },
+    {
+     "tone": 2093,
+     "dur": 0.6,
+     "wave": "sine",
+     "gain": 0.06,
+     "delay": 0.4
+    }
+   ],
+   "full": [
+    {
+     "tone": 180,
+     "dur": 0.18,
+     "wave": "square",
+     "gain": 0.05,
+     "to": 120
+    }
+   ],
+   "beep": [
+    {
+     "tone": 1500,
+     "dur": 0.06,
+     "wave": "sine",
+     "gain": 0.05
+    }
+   ],
+   "discovery": [
+    {
+     "tone": 262,
+     "dur": 0.4,
+     "wave": "triangle",
+     "gain": 0.12
+    },
+    {
+     "tone": 330,
+     "dur": 0.4,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.13
+    },
+    {
+     "tone": 392,
+     "dur": 0.4,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.26
+    },
+    {
+     "tone": 523,
+     "dur": 0.4,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.39
+    },
+    {
+     "tone": 659,
+     "dur": 0.6,
+     "wave": "triangle",
+     "gain": 0.12,
+     "delay": 0.52
+    }
+   ],
+   "journal": [
+    {
+     "tone": 880,
+     "dur": 0.15,
+     "wave": "sine",
+     "gain": 0.08
+    },
+    {
+     "tone": 1320,
+     "dur": 0.3,
+     "wave": "sine",
+     "gain": 0.06,
+     "delay": 0.1
+    }
+   ]
+  },
+  "loops": {
+   "wind": {
+    "noise": "lowpass",
+    "f": 420,
+    "q": 0.6,
+    "gain": 0.05
+   },
+   "vac": {
+    "noise": "bandpass",
+    "f": 1500,
+    "q": 0.7
+   },
+   "engine": {
+    "osc": "sawtooth",
+    "f": 48,
+    "lowpass": 260
+   },
+   "hum": {
+    "osc": "sine",
+    "f": 110,
+    "lowpass": 2000
+   }
+  },
+  "ambient": "wind"
+ },
+ "controls": [
+  [
+   "W A S D",
+   "move"
+  ],
+  [
+   "Mouse",
+   "look"
+  ],
+  [
+   "Hold click",
+   "dig"
+  ],
+  [
+   "E",
+   "shop / use"
+  ],
+  [
+   "J",
+   "journal"
+  ],
+  [
+   "Shift",
+   "run"
+  ],
+  [
+   "Space",
+   "jump"
+  ],
+  [
+   "M",
+   "mute"
+  ]
+ ],
+ "legacySaves": [
+  "one-trillion-grains-v1"
+ ]
+}

@@ -1,0 +1,116 @@
+# GX: an incremental exploration engine
+
+A small, data-driven 3D engine for games about collecting things, getting better at collecting
+them, building machines that collect for you, and digging up secrets along the way. Vanilla
+JavaScript, native ES modules and raw WebGL. No dependencies, no build step.
+
+Three games ship with it:
+
+- **One Trillion Grains**: the original desert game, rebuilt on the engine. Scoop sand one grain
+  at a time, turn it into glass at the kiln, buy bigger pockets and better tools, and keep going
+  until a trillion grains are gone. Digging now uncovers a lost civilisation: an obelisk, a
+  colonnade, a stone giant, a ship, a pyramid and the roads and houses between them.
+- **Orbital Janitor**: a first-person salvage game in Earth orbit. Fly with six degrees of freedom,
+  grab debris, strip satellites and rocket stages layer by layer, process scrap into metal and
+  parts, and build up to a reclamation network. Some of the junk is much older than spaceflight.
+- **Gold Fever: The Mother Lode**: a Gold Rush prospecting game in a Sierra river valley. Sample
+  the ground before you dig (rich and poor gravel look the same), pan your first flakes in the
+  creek, work up from a pan to rock drills and autonomous haul trucks, run crews and machines on
+  the ground your survey says is rich, and follow a vanished mining camp's trail up Alder Creek
+  to what is under the mountain. See [games/gold-fever/README.md](games/gold-fever/README.md).
+
+## Running
+
+Any static file server works:
+
+```sh
+cd gx
+python3 -m http.server 8765        # or: npm start
+# open http://localhost:8765/
+```
+
+The launcher lists the games. `#trillion-grains`, `#orbital-janitor` and `#gold-fever` open one
+directly.
+`#example-snowfield` opens **First Snow**, a tiny third game made only from definition files
+(no JavaScript): it is the starting point for [docs/AUTHORING.md](docs/AUTHORING.md).
+
+Controls are shown on each title screen. On desktop: WASD to move, the mouse to look, hold the
+mouse button to dig or grab, E to use the kiln or station, J for the journal. Orbital Janitor adds
+Space and C for up and down, X to brake, F to toggle flight assist and V for free rotation. Gold
+Fever adds Q to sample the ground, R to pan at the water, G to dump a load and H for the survey
+heatmap. Touch devices get a stick and buttons.
+
+## Tests, validation and balancing
+
+Node 20 or later, with no packages to install:
+
+```sh
+npm test                                     # node --test tests/*.test.mjs (37 tests)
+node tools/validate.mjs games/gold-fever
+node tools/simulate.mjs games/gold-fever --strategy all --hours 6
+python3 tests/browser/run.py steps.json      # Playwright screenshots (optional)
+```
+
+## Layout
+
+```text
+index.html                launcher; boots games/<id>/ from the URL hash
+engine/
+  core/                   Engine (simulation root), EventBus, Random, Quantity, Registry,
+                          Conditions, Effects, GameLoader, SaveManager
+  simulation/             Stats, Inventory, Economy (wallet), Recipes (processing + markets),
+                          Technology (+ equipment), Discovery (+ collectibles), Narrative
+                          (+ objectives), Automation
+  world/                  WorldContract, HeightfieldWorld (+ Strata: geological layers),
+                          FreeSpaceWorld, SpatialHash
+  rendering/              Renderer, Geometry, Assets, Particles, Viewmodel,
+                          HeightfieldView, FreeSpaceView, SceneCommon
+  input/                  Input, GroundController, FlightController
+  audio/                  AudioEngine
+  ui/                     <gx-hud>, <gx-minimap>, panels (upgrades, research, processing,
+                          market, journal, goals, stats, settings), ui.css
+  tools/                  GameValidator, EconomySimulator
+  Game.js                 browser shell: wires the engine to rendering, input, audio and UI
+games/
+  trillion-grains/        game.json + resources, technology, recipes, discoveries, narrative,
+                          objectives, automation (.json) + extensions/desert.js
+  orbital-janitor/        same files + extensions/orbital.js
+  gold-fever/             same files + assets.json + extensions/geology.js, prospecting.js,
+                          assets.js, and its own README
+  example-snowfield/      definitions and assets.json only
+reference/                the original One Trillion Grains, unmodified
+tests/                    node:test suites, terrain fixture, browser runner
+tools/                    simulate.mjs, validate.mjs; dev/ holds the scripts that write
+                          Gold Fever's definition files
+docs/                     architecture, schemas, authoring guide, balancing notes
+```
+
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the engine fits together, the world adapter
+  contract, numbers, saves, performance, the debugging interface.
+- [docs/SCHEMAS.md](docs/SCHEMAS.md): every definition file and field.
+- [docs/AUTHORING.md](docs/AUTHORING.md): making a new game, world adapters, custom assets and
+  behaviours, technology trees, discoveries and narratives.
+- [docs/BALANCE.md](docs/BALANCE.md): the economy simulator, its assumptions, the hooks games use
+  to teach it their rules, and the results it produced for every game.
+- [docs/ENGINE-CHANGES.md](docs/ENGINE-CHANGES.md): what Gold Fever added to the engine and what
+  that means for the other games.
+- [docs/BASELINE.md](docs/BASELINE.md): the original game's structure and where each part went.
+
+## Debugging and development mode
+
+The browser exposes `window.ENGINE` (and, in One Trillion Grains, the original `window.OTG`
+names). Development tools stay out of the normal interface: run
+`localStorage.setItem('gx-dev', '1')`, reload, and press the backtick key for a console panel, or
+call `ENGINE.dev()` from the browser console. See ARCHITECTURE.md for the full list.
+
+## Contributing
+
+Run `npm test` and `node tools/validate.mjs games/<id>` before opening a pull request. New games
+should follow [docs/AUTHORING.md](docs/AUTHORING.md).
+
+## License
+
+[MIT](LICENSE) © Christopher Robison. `reference/` holds the original One Trillion Grains
+page, kept unmodified for comparison.

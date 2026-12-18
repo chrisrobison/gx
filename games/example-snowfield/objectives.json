@@ -1,0 +1,34 @@
+[
+ {
+  "id": "first-brick",
+  "title": "Press your first snow brick",
+  "kind": "goal",
+  "when": {
+   "counter": "produced:snow-brick",
+   "gte": 1
+  }
+ },
+ {
+  "id": "clear-the-field",
+  "title": "Clear the whole snowfield",
+  "kind": "victory",
+  "when": {
+   "world": "removedFraction",
+   "gte": 0.95
+  },
+  "hud": {
+   "world": "removedFraction",
+   "target": 1,
+   "percent": true,
+   "label": "Snowfield cleared"
+  }
+ },
+ {
+  "id": "the-giant",
+  "title": "Find out what is frozen under the drift",
+  "kind": "victory",
+  "when": {
+   "mystery": "the-hump"
+  }
+ }
+]

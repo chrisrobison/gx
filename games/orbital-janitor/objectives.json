@@ -1,0 +1,83 @@
+[
+ {
+  "id": "first-bolt",
+  "title": "Grab your first piece of junk",
+  "kind": "optional",
+  "when": {
+   "counter": "extracted",
+   "gte": 0.1
+  }
+ },
+ {
+  "id": "first-sale",
+  "title": "Get paid",
+  "kind": "optional",
+  "when": {
+   "counter": "revenue",
+   "gte": 1
+  }
+ },
+ {
+  "id": "clean-orbit",
+  "title": "Clear 95% of the designated debris",
+  "kind": "victory",
+  "description": "The contract: leave the orbit cleaner than you found it.",
+  "when": {
+   "world": "removedFraction",
+   "gte": 0.95,
+   "label": "95% removed"
+  },
+  "hud": {
+   "world": "removedFraction",
+   "target": 1,
+   "percent": true,
+   "label": "Designated debris removed"
+  },
+  "winText": "Ninety-five percent of the designated debris is gone. The orbit is safe to fly again. Keep going if you like: there is always more."
+ },
+ {
+  "id": "reclamation-network",
+  "title": "Build an autonomous reclamation network",
+  "kind": "victory",
+  "description": "Twenty machines and the reclamation network, working without you.",
+  "when": {
+   "all": [
+    {
+     "tech": "orbital-reclamation-network"
+    },
+    {
+     "agents": "*",
+     "gte": 20
+    }
+   ]
+  },
+  "winText": "Twenty machines sweep the orbit on their own. The station has become an industry."
+ },
+ {
+  "id": "investigate-installation",
+  "title": "Investigate the ancient installation",
+  "kind": "victory",
+  "description": "Find out what is under the quiet cluster and get inside.",
+  "visibleWhen": {
+   "entry": "coordinates"
+  },
+  "when": {
+   "discovery": "custodian-core",
+   "state": "investigated"
+  },
+  "winText": "You woke something that has been waiting for sixty-six million years."
+ },
+ {
+  "id": "resolve-mystery",
+  "title": "Resolve the mystery",
+  "kind": "victory",
+  "description": "Understand who built the ring, and why.",
+  "visibleWhen": {
+   "entry": "impossible-signal"
+  },
+  "when": {
+   "mystery": "the-structure"
+  },
+  "winText": "You are the second janitor of this orbit. The first one approves."
+ }
+]

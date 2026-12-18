@@ -1,0 +1,7 @@
+{
+ "agents": [
+  { "id": "digger", "name": "Digger", "description": "Walks out with a spade and a wheelbarrow.", "asset": "agent-digger", "movement": "ground", "speed": 3.6, "capacity": 900, "extraction": { "amount": 150, "interval": 0.8, "radius": 1.2 }, "home": "kiln", "range": 260 },
+  { "id": "caravan", "name": "Camel caravan", "description": "Five camels, ten panniers, one song.", "asset": "agent-caravan", "movement": "ground", "speed": 7, "capacity": 30000000, "extraction": { "amount": 2500000, "interval": 1.0, "radius": 4 }, "home": "kiln" },
+  { "id": "dredge-drone", "name": "Dredge drone", "description": "Hovers, sucks, returns, repeats.", "asset": "agent-drone", "movement": "air", "cruise": 9, "speed": 22, "capacity": 1500000000, "extraction": { "amount": 90000000, "interval": 0.6, "radius": 7 }, "energy": { "capacity": 120, "drain": 1, "recharge": 30 }, "home": "kiln" }
+ ]
+}

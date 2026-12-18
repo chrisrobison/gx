@@ -1,0 +1,746 @@
+{
+ "discoveries": [
+  {
+   "id": "odd-alloy",
+   "name": "Odd alloy fragment",
+   "unknownName": "A glint inside a debris cloud",
+   "type": "artifact",
+   "asset": "artifact-alloy",
+   "glyph": "ring",
+   "placement": {
+    "strategy": "inside-entity",
+    "target": "c-04",
+    "revealAt": 0.5,
+    "radius": 2
+   },
+   "stages": {
+    "detect": {
+     "type": "material-removed",
+     "fraction": 0.5
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Pick it up",
+     "range": 18
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "material-spectroscopy"
+     }
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "odd-alloy"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "unknown-alloy",
+      "amount": 1
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "alloy-analysis"
+     }
+    ]
+   }
+  },
+  {
+   "id": "halcyon-signal",
+   "name": "DS-07 Halcyon",
+   "unknownName": "A dead satellite that is not quite dead",
+   "type": "transmission",
+   "identifyAt": "detected",
+   "glyph": "pulse",
+   "map": true,
+   "placement": {
+    "strategy": "entity",
+    "target": "halcyon"
+   },
+   "stages": {
+    "detect": {
+     "type": "scan"
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Listen to the signal",
+     "when": {
+      "tech": "scanning-short-range-radar"
+     },
+     "range": 40
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "signal-decoding"
+     }
+    }
+   },
+   "rewards": {
+    "detected": [
+     {
+      "type": "journal-entry",
+      "id": "halcyon-found"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "impossible-signal"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "signal-decoded"
+     }
+    ]
+   }
+  },
+  {
+   "id": "unknown-transponder",
+   "name": "Unknown transponder",
+   "unknownName": "Something wired into Halcyon",
+   "type": "artifact",
+   "asset": "artifact-transponder",
+   "glyph": "ring",
+   "placement": {
+    "strategy": "inside-entity",
+    "target": "halcyon",
+    "revealAt": 0.65,
+    "radius": 2
+   },
+   "stages": {
+    "detect": {
+     "type": "material-removed",
+     "fraction": 0.65
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Pull the transponder",
+     "when": {
+      "tech": "signal-decoding"
+     },
+     "range": 18
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "transponder"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "advanced-signal-decoding"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "ancient-fragment",
+      "amount": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "glyph-rs3",
+   "name": "Marking on RS-3",
+   "unknownName": "Something under the paint of RS-3",
+   "type": "anomaly",
+   "identifyAt": "detected",
+   "glyph": "ring",
+   "placement": {
+    "strategy": "entity",
+    "target": "rs-3"
+   },
+   "stages": {
+    "detect": {
+     "type": "material-removed",
+     "fraction": 0.05
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Photograph the marking",
+     "range": 40
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "glyph-one"
+     }
+    ]
+   }
+  },
+  {
+   "id": "glyph-sa12",
+   "name": "Marking on SA-12",
+   "unknownName": "Something under the cells of SA-12",
+   "type": "anomaly",
+   "identifyAt": "detected",
+   "glyph": "ring",
+   "placement": {
+    "strategy": "entity",
+    "target": "sa-12"
+   },
+   "stages": {
+    "detect": {
+     "type": "material-removed",
+     "fraction": 0.3
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Photograph the marking",
+     "range": 40
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "glyph-two"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hollow-component",
+   "name": "Hollow component",
+   "unknownName": "A sealed box inside Persephone",
+   "type": "artifact",
+   "asset": "artifact-component",
+   "glyph": "lattice",
+   "placement": {
+    "strategy": "inside-entity",
+    "target": "persephone",
+    "revealAt": 0.5,
+    "radius": 3
+   },
+   "stages": {
+    "detect": {
+     "type": "material-removed",
+     "fraction": 0.5
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Cut it free",
+     "when": {
+      "stat": "cuttingPower",
+      "gte": 1,
+      "label": "a cutting laser"
+     },
+     "range": 20
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "tech": "unknown-technology-analysis"
+     }
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "no-electronics"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "ancient-fragment",
+      "amount": 2
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "impossible-manufacture"
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiet-cluster",
+   "name": "The quiet cluster",
+   "unknownName": "Coordinates",
+   "type": "location",
+   "identifyAt": "detected",
+   "glyph": "target",
+   "map": true,
+   "placement": {
+    "strategy": "region",
+    "position": [
+     2600,
+     650,
+     -2400
+    ],
+    "radius": 460
+   },
+   "stages": {
+    "detect": {
+     "type": "reveal"
+    },
+    "expose": {
+     "type": "material-removed",
+     "fraction": 0.6
+    }
+   },
+   "rewards": {
+    "detected": [
+     {
+      "type": "journal-entry",
+      "id": "coordinates-located"
+     }
+    ],
+    "exposed": [
+     {
+      "type": "journal-entry",
+      "id": "structure-revealed"
+     },
+     {
+      "type": "reveal-location",
+      "id": "custodian"
+     }
+    ]
+   }
+  },
+  {
+   "id": "custodian",
+   "name": "The Custodian",
+   "unknownName": "A dark shape under the debris",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "glyph": "ring",
+   "map": true,
+   "labelHeight": 180,
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     2600,
+     650,
+     -2400
+    ],
+    "radius": 170
+   },
+   "stages": {
+    "detect": {
+     "type": "reveal"
+    },
+    "access": {
+     "type": "interact",
+     "verb": "Map the interior",
+     "when": {
+      "tech": "scanning-deep-structural-scanner"
+     },
+     "range": 260
+    },
+    "investigate": {
+     "type": "when",
+     "when": {
+      "all": [
+       {
+        "discovery": "compartment-1",
+        "state": "investigated"
+       },
+       {
+        "discovery": "compartment-2",
+        "state": "investigated"
+       },
+       {
+        "discovery": "compartment-3",
+        "state": "investigated"
+       }
+      ]
+     }
+    }
+   },
+   "rewards": {
+    "accessible": [
+     {
+      "type": "journal-entry",
+      "id": "custodian-mapped"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "three-records"
+     }
+    ]
+   }
+  },
+  {
+   "id": "compartment-1",
+   "name": "Sealed chamber one",
+   "unknownName": "A sealed chamber",
+   "type": "structure",
+   "identifyAt": "accessible",
+   "glyph": "ring",
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     2750,
+     660,
+     -2400
+    ],
+    "radius": 12
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "discovery": "custodian",
+      "state": "accessible"
+     }
+    },
+    "access": {
+     "type": "interact",
+     "verb": "Cut it open",
+     "when": {
+      "stat": "cuttingPower",
+      "gte": 2,
+      "label": "an industrial salvage field"
+     },
+     "range": 60
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Read the record",
+     "range": 60
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "record-1"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "ancient-fragment",
+      "amount": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "compartment-2",
+   "name": "Sealed chamber two",
+   "unknownName": "A sealed chamber",
+   "type": "structure",
+   "identifyAt": "accessible",
+   "glyph": "ring",
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     2520,
+     720,
+     -2305
+    ],
+    "radius": 12
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "discovery": "custodian",
+      "state": "accessible"
+     }
+    },
+    "access": {
+     "type": "interact",
+     "verb": "Cut it open",
+     "when": {
+      "stat": "cuttingPower",
+      "gte": 2,
+      "label": "an industrial salvage field"
+     },
+     "range": 60
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Read the record",
+     "range": 60
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "record-2"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "ancient-fragment",
+      "amount": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "compartment-3",
+   "name": "Sealed chamber three",
+   "unknownName": "A sealed chamber",
+   "type": "structure",
+   "identifyAt": "accessible",
+   "glyph": "ring",
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     2580,
+     575,
+     -2530
+    ],
+    "radius": 12
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "discovery": "custodian",
+      "state": "accessible"
+     }
+    },
+    "access": {
+     "type": "interact",
+     "verb": "Cut it open",
+     "when": {
+      "stat": "cuttingPower",
+      "gte": 2,
+      "label": "an industrial salvage field"
+     },
+     "range": 60
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Read the record",
+     "range": 60
+    }
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "record-3"
+     },
+     {
+      "type": "grant-resource",
+      "resource": "ancient-fragment",
+      "amount": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "custodian-core",
+   "name": "The core",
+   "unknownName": "A cold hub",
+   "type": "structure",
+   "identifyAt": "accessible",
+   "glyph": "ring",
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     2600,
+     650,
+     -2400
+    ],
+    "radius": 24
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "discovery": "custodian",
+      "state": "accessible"
+     }
+    },
+    "access": {
+     "type": "interact",
+     "verb": "Restore power",
+     "when": {
+      "discovery": "custodian",
+      "state": "investigated"
+     },
+     "cost": {
+      "power-cell": 20
+     },
+     "range": 80
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Answer it",
+     "range": 80
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "all": [
+       {
+        "tech": "unknown-technology-analysis"
+       },
+       {
+        "mystery": "impossible-metal"
+       },
+       {
+        "mystery": "the-signal"
+       }
+      ]
+     }
+    }
+   },
+   "rewards": {
+    "accessible": [
+     {
+      "type": "journal-entry",
+      "id": "custodian-awakens"
+     },
+     {
+      "type": "set-flag",
+      "flag": "custodian-awake",
+      "label": "The Custodian is awake"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "the-question"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "not-the-first"
+     },
+     {
+      "type": "unlock-technology",
+      "id": "custodian-swarm"
+     }
+    ]
+   }
+  }
+ ],
+ "collectibles": {
+  "spawn": {
+   "interval": 10,
+   "near": [
+    60,
+    600
+   ]
+  },
+  "hit": {
+   "base": 22,
+   "radiusFactor": 1
+  },
+  "lucky": {
+   "chance": 0.0008,
+   "types": [
+    "lost-wrench",
+    "mission-patch"
+   ]
+  },
+  "types": [
+   {
+    "id": "lost-wrench",
+    "name": "Lost wrench",
+    "weight": 30,
+    "value": {
+     "factor": 0.16,
+     "stat": "cargoMass",
+     "min": 15,
+     "max": 1500
+    },
+    "need": 1,
+    "rarity": 1,
+    "description": "Someone dropped this on a spacewalk. It still works.",
+    "rewards": []
+   },
+   {
+    "id": "mission-patch",
+    "name": "Mission patch",
+    "weight": 24,
+    "value": {
+     "factor": 0.24,
+     "stat": "cargoMass",
+     "min": 20,
+     "max": 2500
+    },
+    "need": 1,
+    "rarity": 1,
+    "description": "Embroidered, sun-faded, a long way from home.",
+    "rewards": []
+   },
+   {
+    "id": "camera",
+    "name": "Helmet camera",
+    "weight": 12,
+    "value": {
+     "factor": 0.6,
+     "stat": "cargoMass",
+     "min": 40,
+     "max": 6000
+    },
+    "need": 1,
+    "rarity": 2,
+    "description": "The memory card is intact. The view is spectacular.",
+    "rewards": []
+   },
+   {
+    "id": "flight-recorder",
+    "name": "Flight recorder",
+    "weight": 8,
+    "value": {
+     "factor": 1.2,
+     "stat": "cargoMass",
+     "min": 80,
+     "max": 20000
+    },
+    "need": 1,
+    "rarity": 3,
+    "description": "A data recorder from a lost probe. The agency wants it back.",
+    "rewards": []
+   },
+   {
+    "id": "gyro",
+    "name": "Intact gyroscope",
+    "weight": 6,
+    "value": {
+     "factor": 0.8,
+     "stat": "cargoMass",
+     "min": 60,
+     "max": 10000
+    },
+    "need": 1,
+    "rarity": 2,
+    "description": "A working gyroscope. Worth more as equipment than as metal.",
+    "rewards": [
+     {
+      "type": "grant-resource",
+      "resource": "intact-equipment",
+      "amount": 5
+     }
+    ]
+   },
+   {
+    "id": "sample-capsule",
+    "name": "Sample capsule",
+    "weight": 2,
+    "value": {
+     "factor": 4.0,
+     "stat": "cargoMass",
+     "min": 250,
+     "max": 50000
+    },
+    "need": 1,
+    "rarity": 3,
+    "description": "A sealed return capsule from an old science mission.",
+    "rewards": []
+   }
+  ]
+ }
+}

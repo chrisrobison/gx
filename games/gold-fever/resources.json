@@ -1,0 +1,434 @@
+[
+ {
+  "id": "topsoil",
+  "name": "Topsoil",
+  "unit": "kg",
+  "category": "overburden",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.36,
+   0.5,
+   0.22
+  ],
+  "description": "Meadow turf and dark earth. Nothing in it but roots: dump it (G) or take it to the spoil heap.",
+  "mass": 1
+ },
+ {
+  "id": "river-sand",
+  "name": "River sand",
+  "unit": "kg",
+  "category": "raw",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.84,
+   0.76,
+   0.56
+  ],
+  "description": "Fine sand from the banks. A few specks of flour gold, about 0.02 g per kg.",
+  "contains": {
+   "gold": 0.02
+  },
+  "mass": 1
+ },
+ {
+  "id": "river-gravel",
+  "name": "River gravel",
+  "unit": "kg",
+  "category": "appearance",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.55,
+   0.54,
+   0.5
+  ],
+  "description": "Rounded stones and grit. Only a test pan or an assay can tell you what it holds.",
+  "mass": 1
+ },
+ {
+  "id": "gravel-low",
+  "name": "Low-grade gravel",
+  "looksLike": "river-gravel",
+  "unit": "kg",
+  "category": "raw",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.55,
+   0.54,
+   0.5
+  ],
+  "description": "Gravel with a little fine gold, about 0.05 g per kg. Barely worth the washing.",
+  "contains": {
+   "gold": 0.05
+  },
+  "mass": 1
+ },
+ {
+  "id": "gravel-medium",
+  "name": "Medium-grade gravel",
+  "looksLike": "river-gravel",
+  "unit": "kg",
+  "category": "raw",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.55,
+   0.54,
+   0.5
+  ],
+  "description": "Pay dirt: steady colour in every pan, about 0.25 g per kg.",
+  "contains": {
+   "gold": 0.25
+  },
+  "mass": 1
+ },
+ {
+  "id": "gravel-high",
+  "name": "High-grade gravel",
+  "looksLike": "river-gravel",
+  "unit": "kg",
+  "category": "raw",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.55,
+   0.54,
+   0.5
+  ],
+  "description": "Rich placer gravel: flakes, pickers and the odd nugget, about 1.2 g per kg.",
+  "contains": {
+   "gold": 1.2
+  },
+  "mass": 1
+ },
+ {
+  "id": "black-sand",
+  "name": "Black sand",
+  "unit": "kg",
+  "category": "raw",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.22,
+   0.21,
+   0.23
+  ],
+  "description": "Heavy magnetite and garnet sand that settles where gold settles: about 3 g per kg, plus iron and garnets.",
+  "contains": {
+   "gold": 3.0
+  },
+  "mass": 1
+ },
+ {
+  "id": "clay",
+  "name": "Clay",
+  "unit": "kg",
+  "category": "raw",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.66,
+   0.44,
+   0.32
+  ],
+  "requires": {
+   "digPower": 2
+  },
+  "description": "Sticky blue-grey clay: needs a shovel to dig and a long tom or trommel to break up. It often hides richer gravel beneath.",
+  "contains": {
+   "gold": 0.04
+  },
+  "mass": 1
+ },
+ {
+  "id": "rock",
+  "name": "Rock",
+  "unit": "kg",
+  "category": "overburden",
+  "value": 0,
+  "sellable": false,
+  "color": [
+   0.48,
+   0.47,
+   0.46
+  ],
+  "requires": {
+   "rockPower": 1
+  },
+  "description": "Weathered granite. Waste, unless it is in the way.",
+  "mass": 1
+ },
+ {
+  "id": "quartz-ore",
+  "name": "Quartz ore",
+  "unit": "kg",
+  "category": "raw",
+  "value": 1,
+  "color": [
+   0.88,
+   0.87,
+   0.82
+  ],
+  "requires": {
+   "rockPower": 1
+  },
+  "description": "White quartz threaded with gold, about 2 g per kg. Needs a stamp mill.",
+  "contains": {
+   "gold": 2.0
+  },
+  "mass": 1
+ },
+ {
+  "id": "high-grade-ore",
+  "name": "High-grade ore",
+  "unit": "kg",
+  "category": "raw",
+  "value": 30,
+  "color": [
+   0.9,
+   0.8,
+   0.55
+  ],
+  "requires": {
+   "rockPower": 2
+  },
+  "description": "Quartz so rich the gold shows in wires and leaves: about 25 g per kg. Needs a rock drill.",
+  "contains": {
+   "gold": 25.0
+  },
+  "mass": 1
+ },
+ {
+  "id": "gold-dust",
+  "name": "Gold dust",
+  "unit": "g",
+  "mass": 0.001,
+  "volume": 0.0001,
+  "category": "product",
+  "value": 5,
+  "color": [
+   1,
+   0.82,
+   0.3
+  ],
+  "description": "Flakes and flour gold, cleaned and dried.",
+  "contains": {
+   "gold": 1
+  }
+ },
+ {
+  "id": "gold-nuggets",
+  "name": "Gold nuggets",
+  "unit": "g",
+  "mass": 0.001,
+  "volume": 0.0001,
+  "category": "product",
+  "value": 9,
+  "color": [
+   1,
+   0.78,
+   0.22
+  ],
+  "description": "Coarse gold. Collectors pay more than the assay weight.",
+  "contains": {
+   "gold": 1
+  }
+ },
+ {
+  "id": "gold-concentrate",
+  "name": "Gold concentrate",
+  "unit": "kg",
+  "category": "product",
+  "value": 350,
+  "color": [
+   0.6,
+   0.5,
+   0.3
+  ],
+  "description": "Milled ore concentrate, about 100 g of gold per kilogram. Refining it pays twice as much.",
+  "contains": {
+   "gold": 100
+  },
+  "mass": 1
+ },
+ {
+  "id": "refined-gold",
+  "name": "Refined gold",
+  "unit": "g",
+  "mass": 0.001,
+  "volume": 0.0001,
+  "category": "product",
+  "value": 7.5,
+  "color": [
+   1,
+   0.85,
+   0.35
+  ],
+  "description": "Assay-grade bars, stamped with your mark.",
+  "contains": {
+   "gold": 1
+  }
+ },
+ {
+  "id": "silver",
+  "name": "Silver",
+  "unit": "g",
+  "mass": 0.001,
+  "category": "product",
+  "value": 0.12,
+  "description": "Parted from the gold at the mill and the refinery."
+ },
+ {
+  "id": "copper",
+  "name": "Copper",
+  "unit": "kg",
+  "category": "product",
+  "value": 2,
+  "description": "From the sulphides in the quartz.",
+  "mass": 1
+ },
+ {
+  "id": "iron-concentrate",
+  "name": "Iron concentrate",
+  "unit": "kg",
+  "category": "product",
+  "value": 0.05,
+  "description": "Magnetite from black sand. The blacksmith in town buys it.",
+  "mass": 1
+ },
+ {
+  "id": "gem-garnet",
+  "name": "Garnets",
+  "unit": "ct",
+  "mass": 0.0002,
+  "category": "product",
+  "value": 1,
+  "description": "Little wine-red crystals from black sand."
+ },
+ {
+  "id": "gem-sapphire",
+  "name": "Sapphires",
+  "unit": "ct",
+  "mass": 0.0002,
+  "category": "product",
+  "value": 20,
+  "description": "Blue pebbles at the bottom of the richest pans."
+ },
+ {
+  "id": "gem-quartz",
+  "name": "Quartz crystals",
+  "unit": "ct",
+  "mass": 0.0002,
+  "category": "product",
+  "value": 0.5,
+  "description": "Clear points from the veins."
+ },
+ {
+  "id": "gem-tourmaline",
+  "name": "Tourmaline",
+  "unit": "ct",
+  "mass": 0.0002,
+  "category": "product",
+  "value": 40,
+  "description": "Green and pink pencils, only in the richest ore."
+ },
+ {
+  "id": "tailings",
+  "name": "Tailings",
+  "unit": "kg",
+  "category": "byproduct",
+  "value": 0,
+  "sellable": false,
+  "description": "What the washing left behind: about 2 g of gold per kilogram that a sluice can still catch, once.",
+  "contains": {
+   "gold": 2.0
+  },
+  "mass": 1
+ },
+ {
+  "id": "rich-tailings",
+  "name": "Rich tailings",
+  "unit": "kg",
+  "category": "byproduct",
+  "value": 0,
+  "sellable": false,
+  "description": "Mill tailings from high-grade ore, about 10 g per kilogram.",
+  "contains": {
+   "gold": 10.0
+  },
+  "mass": 1
+ },
+ {
+  "id": "waste-rock",
+  "name": "Washed waste",
+  "unit": "kg",
+  "category": "byproduct",
+  "value": 0,
+  "sellable": false,
+  "description": "Clean gravel and crushed rock, tipped on the spoil heap.",
+  "mass": 1
+ },
+ {
+  "id": "historical-coin",
+  "name": "Coins of 1854",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "Coins dated 1853 and 1854, from the Alder Creek camp."
+ },
+ {
+  "id": "claim-documents",
+  "name": "Claim documents",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "The Alder Creek claim, and your family name on it."
+ },
+ {
+  "id": "mineral-specimen",
+  "name": "Rare mineral specimens",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "Crystals no assayer can name."
+ },
+ {
+  "id": "metallic-artifact",
+  "name": "Unusual metallic artifacts",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "Regular, woven, and warm to the touch."
+ },
+ {
+  "id": "engraved-quartz",
+  "name": "Engraved quartz fragments",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "Quartz with a pattern no chisel made."
+ },
+ {
+  "id": "survey-records",
+  "name": "Historical survey records",
+  "unit": "",
+  "category": "artifact",
+  "value": 0,
+  "sellable": false,
+  "keep": true,
+  "description": "The company surveyor's ledger, 1853 to 1854."
+ }
+]
