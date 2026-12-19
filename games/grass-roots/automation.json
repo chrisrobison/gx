@@ -1,0 +1,33 @@
+{
+  "agents": [
+    {
+      "id": "crew-member",
+      "name": "Neighborhood mowing crew",
+      "description": "Works active lawns, bags clippings and returns them to the yard.",
+      "home": "yard",
+      "movement": "ground",
+      "speed": 5,
+      "capacityMass": 120,
+      "extraction": { "amount": 7, "interval": 0.55, "radius": 1.1 },
+      "resources": ["grass-clippings"],
+      "range": 180,
+      "targeting": "richest",
+      "asset": "agent-walk-mower"
+    },
+    {
+      "id": "robot-mower",
+      "name": "Autonomous mower",
+      "description": "Quietly patrols contracted lawns and returns to the yard to unload and charge.",
+      "home": "yard",
+      "movement": "ground",
+      "speed": 7,
+      "capacityMass": 240,
+      "extraction": { "amount": 18, "interval": 0.35, "radius": 1.8 },
+      "resources": ["grass-clippings"],
+      "range": 260,
+      "targeting": "richest",
+      "energy": { "capacity": 360, "drain": 1, "recharge": 30 },
+      "asset": "agent-robot-mower"
+    }
+  ]
+}

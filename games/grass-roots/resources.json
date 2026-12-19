@@ -1,0 +1,43 @@
+[
+  {
+    "id": "grass-clippings",
+    "name": "Grass clippings",
+    "unit": "kg",
+    "mass": 1,
+    "category": "raw",
+    "value": 0,
+    "sellable": false,
+    "color": [0.18, 0.5, 0.12],
+    "description": "Freshly cut grass. Compost it, mulch it, or turn it into fuel."
+  },
+  {
+    "id": "compost",
+    "name": "Compost",
+    "unit": "bags",
+    "mass": 12,
+    "category": "product",
+    "value": 18,
+    "color": [0.24, 0.14, 0.07],
+    "description": "Finished local compost, bagged and ready for gardens."
+  },
+  {
+    "id": "mulch",
+    "name": "Grass mulch",
+    "unit": "bales",
+    "mass": 8,
+    "category": "product",
+    "value": 15,
+    "color": [0.36, 0.48, 0.12],
+    "description": "Dried clippings sold as garden mulch."
+  },
+  {
+    "id": "biofuel",
+    "name": "Grass biofuel",
+    "unit": "litres",
+    "mass": 0.8,
+    "category": "product",
+    "value": 28,
+    "color": [0.78, 0.67, 0.12],
+    "description": "Late-game fuel refined from a frankly unreasonable amount of lawn."
+  }
+]

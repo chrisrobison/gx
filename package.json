@@ -1,7 +1,7 @@
 {
   "name": "gx-incremental-engine",
   "version": "1.1.0",
-  "description": "Data-driven 3D incremental exploration engine (vanilla JS, raw WebGL) with five games: One Trillion Grains, Orbital Janitor, Gold Fever, Snowbound and First Snow",
+  "description": "Data-driven 3D incremental exploration engine (vanilla JS, raw WebGL) with six games: One Trillion Grains, Orbital Janitor, Gold Fever, Snowbound, Grass Roots and First Snow",
   "type": "module",
   "private": true,
   "license": "MIT",

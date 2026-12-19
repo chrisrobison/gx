@@ -1,0 +1,59 @@
+[
+  {
+    "id": "first-cut",
+    "title": "The first stripe",
+    "kind": "goal",
+    "description": "Mow 20 kg of grass on the starter lawn.",
+    "when": { "counter": "grass:mowed", "gte": 20 }
+  },
+  {
+    "id": "first-contract-pay",
+    "title": "Paid to touch grass",
+    "kind": "goal",
+    "description": "Earn $25 from lawn contracts.",
+    "when": { "counter": "contracts:earned", "gte": 25 }
+  },
+  {
+    "id": "first-upgrade",
+    "title": "Internal combustion",
+    "kind": "goal",
+    "description": "Buy the gas push mower.",
+    "when": { "tech": "mower-gas" }
+  },
+  {
+    "id": "first-perfect-lawn",
+    "title": "Curb appeal",
+    "kind": "goal",
+    "description": "Bring the starter lawn to 90% freshly cut.",
+    "when": { "counter": "lawn:opened:starter", "gte": 1 }
+  },
+  {
+    "id": "economic-victory",
+    "title": "Grass Roots Landscaping",
+    "kind": "victory",
+    "description": "Earn $50,000 from mowing contracts.",
+    "winTitle": "A neighborhood institution",
+    "winText": "Every yard on the route is striped, the crews are busy, and the old reel mower hangs over the office door like a tiny agricultural Excalibur.",
+    "when": { "counter": "contracts:earned", "gte": 50000 },
+    "hud": {
+      "counter": "contracts:earned",
+      "target": 50000,
+      "label": "Contract revenue ($)",
+      "ticks": ["0", "12.5k", "25k", "37.5k", "50k"]
+    }
+  },
+  {
+    "id": "fleet-victory",
+    "title": "Let the robots worry about it",
+    "kind": "optional",
+    "description": "Operate five autonomous mowers.",
+    "when": { "agents": "robot-mower", "gte": 5 }
+  },
+  {
+    "id": "perfect-route",
+    "title": "The whole route",
+    "kind": "optional",
+    "description": "Have every signed lawn freshly cut at the same time.",
+    "when": { "counter": "route:perfect", "gte": 1 }
+  }
+]
