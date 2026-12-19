@@ -108,6 +108,15 @@ try {
           await resumePlay(page);
           assert.equal(await page.evaluate(() => ENGINE.game.state), 'play', `${name}: ${JSON.stringify(failures)}`);
         } else assert.equal(await page.locator('.gx-touch').isVisible(), true);
+        if (id === 'grass-roots') {
+          for (const [text, x, z] of [["Mrs. Alvarez's lawn", -55, 79], ['The corner lot', 4, 76], ['Pleasant Acres estate', 58, 36]]) {
+            await page.evaluate(({ x, z }) => {
+              const e = ENGINE.engine; e.player.position = [x, e.world.surfaceHeight(x, z + 25), z + 25];
+              e.player.yaw = 0; e.player.pitch = 0; advanceTime(34);
+            }, { x, z });
+            assert.equal(await page.locator('.gx-label').filter({ hasText: text }).isVisible(), true, `${name}: ${text} labels its house`);
+          }
+        }
         if (id === 'grass-roots' && !mobile) {
           for (const [label, x, z, yaw] of [['depot', 8, 40, 0], ['pavilion', -94, -14, 0], ['clubhouse', 30, -76, 0]]) {
             await page.evaluate(({ x, z, yaw }) => {

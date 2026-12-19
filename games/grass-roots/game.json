@@ -251,6 +251,9 @@
         { "resource": "biofuel", "label": "Biofuel" }
       ],
       "labels": [
+        {"position": [-55, 0, 79], "text": "Mrs. Alvarez's lawn", "height": 8},
+        {"position": [4, 0, 76], "text": "The corner lot", "height": 8},
+        {"position": [58, 0, 36], "text": "Pleasant Acres estate", "height": 9},
         {"facility": "yard", "text": "Grass Roots Yard", "height": 7},
         {"facility": "garden-center", "text": "Garden Center", "height": 7},
         {"position": [-94, 0, -35], "text": "Maple Park Pavilion", "height": 7},
