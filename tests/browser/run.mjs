@@ -55,6 +55,19 @@ try {
     assert.ok(await page.evaluate(() => !!window.ENGINE), 'engine must start');
     await page.evaluate(() => advanceTime(34));
   }
+  async function resumePlay(page) {
+    // Escape releases native pointer lock on Linux. The next capture may require a
+    // fresh click, so exercise the game's visible retry/fallback rather than assuming
+    // Escape itself can immediately recapture the pointer on every browser.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await page.waitForFunction(() => !ENGINE.game.input.pending);
+      const state = await page.evaluate(() => ENGINE.game.state);
+      if (state === 'play') return;
+      assert.equal(state, 'pause', `unexpected state while resuming: ${state}; ${JSON.stringify(failures)}`);
+      await page.locator('.gx-resume').click();
+    }
+    await page.waitForFunction(() => ENGINE.game.state === 'play' && !ENGINE.game.input.pending);
+  }
   const stepsFile = args.find((arg, i) => !arg.startsWith('--') && !args[i - 1]?.startsWith('--'));
   if (stepsFile) {
     const { context, page } = await session(args.includes('--mobile'));
@@ -81,11 +94,7 @@ try {
         await ready(page, base.split('#')[0] + '#' + id);
         await screenshot(page, `${name}-title.png`);
         await page.locator('.gx-start').click();
-        await page.waitForFunction(() => !ENGINE.game.input.pending);
-        if (await page.evaluate(() => ENGINE.game.state === 'pause')) {
-          await page.locator('.gx-resume').click();
-          await page.waitForFunction(() => !ENGINE.game.input.pending);
-        }
+        await resumePlay(page);
         await page.evaluate(() => advanceTime(250));
         assert.equal(await page.evaluate(() => ENGINE.game.state), 'play', `${name}: ${JSON.stringify(failures)}`);
         assert.ok(await page.evaluate(() => ENGINE.engine.time > 0));
@@ -96,6 +105,7 @@ try {
           await page.keyboard.press('j');
           assert.equal(await page.evaluate(() => ENGINE.game.state), 'panel');
           await page.keyboard.press('Escape');
+          await resumePlay(page);
           assert.equal(await page.evaluate(() => ENGINE.game.state), 'play', `${name}: ${JSON.stringify(failures)}`);
         } else assert.equal(await page.locator('.gx-touch').isVisible(), true);
         if (id === 'grass-roots' && !mobile) {
@@ -123,10 +133,7 @@ try {
           await page.keyboard.press('e');
           assert.equal(await page.evaluate(() => ENGINE.game.state), 'panel', 'garden center model marks the shop');
           await page.keyboard.press('Escape');
-          await page.waitForFunction(() => !ENGINE.game.input.pending);
-          if (await page.evaluate(() => ENGINE.game.state === 'pause')) {
-            await page.locator('.gx-resume').click(); await page.waitForFunction(() => !ENGINE.game.input.pending);
-          }
+          await resumePlay(page);
           assert.equal(await page.evaluate(() => {
             const original = ENGINE.engine, save = original.makeSave(); save.state.world.size = -1;
             try { ENGINE.load(JSON.stringify(save)); return false; } catch { return ENGINE.engine === original; }

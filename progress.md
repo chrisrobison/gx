@@ -34,3 +34,8 @@ Validation completed locally:
 Remaining product work: Grass Roots still represents grass as terrain rather than individual
 blades or directional stripes. Its economic victory is a documented 7–12 simulated hours;
 real-player pacing and phone GPU performance still need human/device testing.
+
+- First GitHub gated run passed all 68 tests and validation, then blocked deployment on a
+  browser assertion: Linux Escape releases native pointer lock and can require a new click.
+  Updated the runner to exercise the visible Resume/retry flow and assert resumed play.
+  Re-ran the full local desktop/touch browser suite successfully before pushing the correction.
