@@ -70,7 +70,9 @@ export class HeightfieldView {
     for (let i = N - 1; i > 0; i--) per.push((N - 1) * N + i);
     for (let j = N - 1; j > 0; j--) per.push(j * N);
     const OFF = [0, 8, 20, 40, 70, 110, 170, 260, 400, 600, 900, 1400], P = per.length, R = OFF.length;
-    const pos = new Float32Array(P * R * 3), nor = new Float32Array(P * R * 3), far = w.gen.far || ((x, z) => w.gen.depth(x, z, w.params, w.seed));
+    const pos = new Float32Array(P * R * 3), nor = new Float32Array(P * R * 3);
+    // Layered generators can supply column() without a depth() function.
+    const far = w.gen.far ?? ((x, z) => w.gen.depth?.(x, z, w.params, w.seed) ?? 0);
     for (let k = 0; k < R; k++) for (let p = 0; p < P; p++) {
       const idx = per[p], bx = -HALF + (idx % N) * CELL, bz = -HALF + ((idx / N) | 0) * CELL, s = (HALF + OFF[k]) / HALF;
       const x = bx * s, z = bz * s, t = Math.min(1, OFF[k] / 90), tt = t * t * (3 - 2 * t);

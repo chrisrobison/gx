@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { game, engine, step, clone } from './helpers.mjs';
 import { Engine } from '../engine/core/Engine.js';
+import { HeightfieldView } from '../engine/rendering/HeightfieldView.js';
 import { EconomySimulator } from '../engine/tools/EconomySimulator.js';
 import { validateBundle } from '../engine/tools/GameValidator.js';
 
@@ -13,6 +14,18 @@ test('grass-roots definitions validate', async () => {
   const g = await game(GR);
   const result = validateBundle(g.bundle, g.registries);
   assert.deepEqual(result.errors, [], result.errors.join('\n'));
+});
+
+test('the Grass Roots view builds finite outer terrain with a column-only generator', async () => {
+  const e = await engine(GR);
+  const renderer = {
+    buffer() {},
+    setMaterialPalette() {},
+    mesh(vertices) { return vertices; },
+  };
+  const view = new HeightfieldView({ engine: e, renderer });
+  assert.ok(view.outer.length > 0);
+  assert.ok(view.outer.every(Number.isFinite));
 });
 
 test('the neighborhood is deterministic and every contract owns a real lawn', async () => {
