@@ -3,7 +3,7 @@
 
 import { Engine } from './core/Engine.js';
 import { SaveManager } from './core/SaveManager.js';
-import { loadGameBrowser } from './core/GameLoader.js';
+import { loadGameBrowser } from './core/GameLoader.js?v=loader-retry-1';
 import { fmt } from './core/Quantity.js';
 import { evaluate, describe } from './core/Conditions.js';
 import { STATES } from './simulation/Discovery.js';

@@ -47,7 +47,17 @@ export async function loadGameNode(dir) {
 }
 
 export async function loadGameBrowser(base) {
-  const bundle = await loadBundle(base, async p => { const r = await fetch(p); if (!r.ok) throw new Error(`${r.status} ${p}`); return r.json(); });
+  const bundle = await loadBundle(base, async p => {
+    let response = await fetch(p);
+    // Static hosting can briefly return a gateway or service error during startup.
+    for (const delay of [250, 750]) {
+      if (![502, 503, 504].includes(response.status)) break;
+      await new Promise(resolve => setTimeout(resolve, delay));
+      response = await fetch(p, { cache: 'reload' });
+    }
+    if (!response.ok) throw new Error(`${response.status} ${p}`);
+    return response.json();
+  });
   const ext = await loadExtensions(bundle, p => import(new URL(p, location.href).href));
   return { bundle, ...ext };
 }
