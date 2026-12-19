@@ -2,7 +2,7 @@
 // game-specific arrives through the bundle (definitions + extension registries).
 
 import { Engine } from './core/Engine.js';
-import { SaveManager } from './core/SaveManager.js';
+import { SaveManager } from './core/SaveManager.js?v=save-recovery-1';
 import { loadGameBrowser } from './core/GameLoader.js?v=loader-retry-1';
 import { fmt } from './core/Quantity.js';
 import { evaluate, describe } from './core/Conditions.js';
@@ -11,7 +11,7 @@ import { Renderer } from './rendering/Renderer.js';
 import { AssetLibrary } from './rendering/Assets.js';
 import { Particles } from './rendering/Particles.js';
 import { Viewmodel } from './rendering/Viewmodel.js';
-import { HeightfieldView } from './rendering/HeightfieldView.js?v=c656a04';
+import { HeightfieldView } from './rendering/HeightfieldView.js?v=decor-defaults-1';
 import { FreeSpaceView } from './rendering/FreeSpaceView.js';
 import { M4 } from './rendering/Geometry.js';
 import { Input } from './input/Input.js';
@@ -20,7 +20,7 @@ import { FlightController } from './input/FlightController.js';
 import { AudioEngine } from './audio/AudioEngine.js';
 import { Panel, esc, glyphSvg } from './ui/Panels.js';
 import { unb64 } from './world/HeightfieldWorld.js';
-import './ui/Hud.js';
+import './ui/Hud.js?v=landmark-labels-1';
 
 const STEP = 1 / 30;
 const VIEWS = { heightfield: HeightfieldView, 'free-space': FreeSpaceView };
@@ -48,10 +48,11 @@ export class Game {
     this.input.onKey(ev => this.onKey(ev));
     this.saves = new SaveManager({ gameId: this.def.id, contentVersion: this.def.version, seed: this.def.seed, legacy: legacySaves });
     this.time = 0; this.acc = 0; this.state = 'title'; this.unread = 0; this.actTimer = 0; this.grainAcc = 0; this.grainT = 0; this.msg = ''; this.msgT = 0; this.bonk = 0; this.saveT = 15; this.beepT = 0; this.sellAcc = 0;
-    const saved = this.saves.read();
-    this.hasSave = !!saved;
-    this.setEngine(saved ? this.makeEngine(saved.state) : this.makeEngine());
-    this.legacy = !saved ? this.saves.findLegacy() : null;
+    const loaded = this.saves.loadEngine(state => this.makeEngine(state));
+    this.hasSave = loaded.hasSave;
+    this.recovery = loaded.recovery;
+    this.setEngine(loaded.engine);
+    this.legacy = !this.hasSave && !this.recovery ? this.saves.findLegacy() : null;
   }
   makeEngine(state = null) { return new Engine(this.bundle, { registries: this.registries, state }); }
   $(s) { return this.root.querySelector(s); }
@@ -71,6 +72,7 @@ export class Game {
       <div class="gx-ov gx-title"><div class="inner"><h1>${esc(title.heading?.[0] || d.title)}${title.heading?.[1] ? `<span>${esc(title.heading[1])}</span>` : ''}</h1>
         <p class="tag">${esc(d.tagline || d.description || '')}</p><div class="info"></div>
         <div class="gx-btns"><button class="gx-big gx-start"></button><button class="gx-big alt gx-new" hidden>New game</button><a class="gx-big alt" href="./" style="text-decoration:none;display:inline-grid;place-items:center">All games</a></div>
+        <button class="gx-big alt gx-recover" hidden>Download original save</button>
         <div class="ctrl">${(d.controls || []).map(([k, v]) => `<span>${k.split(' ').map(x => `<span class="key">${esc(x)}</span>`).join('')} ${esc(v)}</span>`).join('')}</div></div></div>
       <div class="gx-ov gx-pause" hidden><div class="gx-card"><h2>Paused</h2><p>${esc(ui.pauseText || 'Take a breath. Everything waits for you.')}</p><div class="gx-btns"><button class="gx-big gx-resume">Back to it</button><button class="gx-big alt gx-menu">${esc(this.term('menu', 'Menu'))}</button></div><p class="gx-note gx-pausenote"></p></div></div>
       <div class="gx-ov gx-panel" hidden><div class="gx-card" role="dialog" aria-label="${esc(this.term('shop', 'Menu'))}"><div class="gx-head"><h2>${esc(this.term('shop', 'Menu'))}</h2><div class="gx-wallet"><span>${esc(this.term('walletLabel', 'Cash'))}</span><span class="num"></span></div></div>
@@ -85,6 +87,11 @@ export class Game {
     this.$('.gx-resume').onclick = () => this.play();
     this.$('.gx-menu').onclick = () => this.openPanel('settings');
     this.$('.gx-close').onclick = () => this.play();
+    this.$('.gx-recover').onclick = () => {
+      const url = URL.createObjectURL(new Blob([this.recovery.text], { type: 'application/json' }));
+      const a = document.createElement('a'); a.href = url; a.download = `${this.def.id}-recovery.json`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
     this.$('.gx-yes').onclick = () => this.resetGame();
     this.$('.gx-no').onclick = () => this.setState(this.prevState || 'title');
     this.$('.gx-wingo').onclick = () => this.play();
@@ -175,6 +182,11 @@ export class Game {
   }
   play() { this.audio.init(); this.$('.gx-pausenote').textContent = ''; this.setState('play'); this.input.lock(); }
   startFromTitle() {
+    if (this.recovery) {
+      // If storage is full, keep the original autosave and disable automatic overwrites.
+      this.recoverySaveBlocked = !this.saves.preserveRecovery(this.recovery.text);
+      if (this.recoverySaveBlocked) this.toast('Automatic saving paused', 'Download your original save from the title screen before freeing browser storage.', '', '★');
+    }
     if (!this.hasSave && this.legacy) {
       try { this.setEngine(this.makeEngine(this.legacy.convert(this.legacy.raw, { makeEngine: () => this.makeEngine(), unb64 }).state)); this.toast('Welcome back', 'Your desert from the original version was carried over.', 'rare', '★'); }
       catch (err) { console.warn('Legacy save not converted:', err); }
@@ -184,16 +196,29 @@ export class Game {
   }
   updateTitle() {
     const e = this.engine, t = this.def.ui?.title || {};
-    this.$('.gx-start').textContent = this.hasSave ? t.continue || 'Continue' : this.legacy ? 'Continue your original game' : t.button || 'Start';
+    this.$('.gx-start').textContent = this.recovery ? 'Start fresh' : this.hasSave ? t.continue || 'Continue' : this.legacy ? 'Continue your original game' : t.button || 'Start';
     this.$('.gx-new').hidden = !this.hasSave;
-    this.$('.gx-title .info').textContent = this.hasSave ? `Saved: ${e.wallet.format(e.wallet.balance)}, ${fmt(e.time / 60)} minutes played, ${e.narrative.known.size} journal entries.` : this.legacy ? 'A save from the original single-file version was found. It will be converted.' : '';
+    this.$('.gx-recover').hidden = !this.recovery;
+    this.$('.gx-title .info').textContent = this.recovery ? `Your saved game could not be restored: ${this.recovery.message}. Download the original save for recovery, or start fresh. The original is kept in this browser.` : this.hasSave ? `Saved: ${e.wallet.format(e.wallet.balance)}, ${fmt(e.time / 60)} minutes played, ${e.narrative.known.size} journal entries.` : this.legacy ? 'A save from the original single-file version was found. It will be converted.' : '';
   }
   openPanel(tab) { this.setState('panel'); this.panel.open(tab); }
   confirmReset() { this.setState('confirm'); }
-  resetGame() { this.saves.clear(); this.setEngine(this.makeEngine()); this.hasSave = false; this.legacy = null; this.won = null; this.saveNow(); this.play(); }
-  importSave(text) { const s = this.saves.parse(text); this.setEngine(this.makeEngine(s.state)); this.hasSave = true; this.saveNow(); }
+  resetGame() {
+    if (this.recovery && !this.saves.preserveRecovery(this.recovery.text)) {
+      this.toast('Original save kept', 'Free browser storage before starting over.', '', '★');
+      return;
+    }
+    this.saves.clear(); this.recovery = null; this.recoverySaveBlocked = false;
+    this.hasSave = false; this.legacy = null; this.won = null;
+    this.setEngine(this.makeEngine()); this.saveNow(); this.play();
+  }
+  importSave(text) {
+    const s = this.saves.parse(text), engine = this.makeEngine(s.state);
+    if (this.recovery && !this.saves.preserveRecovery(this.recovery.text)) throw new Error('Could not preserve your original save. Free browser storage before importing.');
+    this.setEngine(engine); this.recovery = null; this.recoverySaveBlocked = false; this.hasSave = true; this.updateTitle(); this.saveNow();
+  }
   saveSoon() { this.saveT = Math.min(this.saveT, 2); }
-  saveNow() { if (this.state !== 'title' || this.hasSave) this.saves.write(this.engine); }
+  saveNow() { if (!this.recoverySaveBlocked && !(this.recovery && this.state === 'title') && (this.state !== 'title' || this.hasSave)) this.saves.write(this.engine); }
   saveSettings() { try { localStorage.setItem('gx-settings', JSON.stringify(this.settings)); } catch { /* none */ } }
   showWin(o) {
     const e = this.engine;
@@ -389,6 +414,13 @@ export class Game {
       enableDevTools() { try { localStorage.setItem('gx-dev', '1'); } catch { /* none */ } return 'Press ` (backquote) in game to toggle the developer panel.'; },
       save: () => g.saveNow(), load: text => g.importSave(text),
     };
+    globalThis.advanceTime = ms => { for (let t = 0; t < ms / 1000; t += STEP) g.step(Math.min(STEP, ms / 1000 - t)); g.render(0.016); };
+    globalThis.render_game_to_text = () => JSON.stringify({
+      game: g.def.id, mode: g.state, coordinates: 'Y up; X/Z ground plane; origin at world center',
+      player: g.engine.player, balance: g.engine.wallet.balance,
+      carried: g.engine.inventories.carried.serialize(), target: g.frameInfo?.target || null,
+      recovery: !!g.recovery, savingBlocked: !!g.recoverySaveBlocked,
+    });
     if (this.def.id === 'trillion-grains') {
       // compatibility with the original window.OTG test hooks
       const track = { bag: 'carry', tool: 'tool', glove: 'gloves', feet: 'feet', eye: 'sight' };

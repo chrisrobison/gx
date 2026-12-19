@@ -73,7 +73,11 @@ export class HudElement extends HTMLElement {
     this.txt('.gx-prompt', frame.prompt || ''); this.q('.gx-prompt').classList.toggle('warn', !!frame.warn);
     // world labels: facilities and nearby identified sites
     const labels = [];
-    for (const l of cfg.labels || []) { const f = e.processing.facilities.get(l.facility); if (f?.unlocked) labels.push({ text: l.text, p: [f.def.position[0], (f.def.position[1] || 0) + l.height, f.def.position[2]], cls: '' }); }
+    for (const l of cfg.labels || []) {
+      const f = l.facility ? e.processing.facilities.get(l.facility) : null;
+      const p = f?.unlocked ? f.def.position : !l.facility ? l.position : null;
+      if (p) labels.push({ text: l.text, p: [p[0], (p[1] || 0) + (l.height ?? 4), p[2]], cls: '' });
+    }
     for (const d of e.discoveries.defs.values()) {
       if (e.discoveries.stateIndex(d.id) < 1 || d.type === 'artifact') continue;
       const s = e.discoveries.site(d.id); if (!s) continue; const p = e.world.sitePosition(s);

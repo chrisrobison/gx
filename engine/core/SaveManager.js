@@ -25,6 +25,22 @@ export class SaveManager {
     const text = JSON.stringify(engine.makeSave());
     try { this.storage?.setItem(this.key(slot), text); return true; } catch { return false; }
   }
+  // Restore into a new engine before exposing it to the UI. Parsing alone cannot validate
+  // adapter or extension state. Leave the original text untouched until recovery is chosen.
+  loadEngine(makeEngine, slot = 'auto') {
+    let text;
+    try { text = this.storage?.getItem(this.key(slot)); } catch { /* storage unavailable */ }
+    if (!text) return { engine: makeEngine(), hasSave: false, recovery: null };
+    try {
+      const save = this.parse(text);
+      return { engine: makeEngine(save.state), hasSave: true, recovery: null };
+    } catch (err) {
+      return { engine: makeEngine(), hasSave: false, recovery: { text, message: err.message } };
+    }
+  }
+  preserveRecovery(text) {
+    try { this.storage.setItem(this.key('recovery'), text); return true; } catch { return false; }
+  }
   read(slot = 'auto') {
     let text = null; try { text = this.storage?.getItem(this.key(slot)); } catch { return null; }
     if (!text) return null;
@@ -44,7 +60,8 @@ export class SaveManager {
     try { o = typeof text === 'string' ? JSON.parse(text) : text; } catch { throw new SaveError('This is not a save file (invalid JSON).'); }
     if (!o || o.format !== SAVE_FORMAT) throw new SaveError('This is not a save file for this engine.');
     if (o.gameId !== this.gameId) throw new SaveError(`This save belongs to "${o.gameId}", not "${this.gameId}".`);
-    if (typeof o.formatVersion !== 'number' || o.formatVersion > SAVE_FORMAT_VERSION) throw new SaveError(`Save format v${o.formatVersion} is newer than this engine (v${SAVE_FORMAT_VERSION}).`);
+    if (!Number.isInteger(o.formatVersion) || o.formatVersion < 0) throw new SaveError('Save file is damaged: invalid format version.');
+    if (o.formatVersion > SAVE_FORMAT_VERSION) throw new SaveError(`Save format v${o.formatVersion} is newer than this engine (v${SAVE_FORMAT_VERSION}).`);
     while (o.formatVersion < SAVE_FORMAT_VERSION) {
       const m = MIGRATIONS[o.formatVersion]; if (!m) throw new SaveError(`No migration from save format v${o.formatVersion}.`);
       o = m(o);
@@ -53,10 +70,10 @@ export class SaveManager {
     const s = o.state, bad = [];
     if (!s || typeof s !== 'object') bad.push('state missing');
     else {
-      if (typeof s.time !== 'number') bad.push('time');
+      if (!Number.isFinite(s.time) || s.time < 0) bad.push('time');
       if (!s.wallet || typeof s.wallet.balance !== 'number' || !Number.isFinite(s.wallet.balance)) bad.push('wallet');
       if (!s.inventories || typeof s.inventories !== 'object') bad.push('inventories');
-      if (!s.tech || typeof s.tech.levels !== 'object') bad.push('tech');
+      if (!s.tech || !s.tech.levels || Array.isArray(s.tech.levels) || typeof s.tech.levels !== 'object' || Object.values(s.tech.levels).some(n => !Number.isInteger(n) || n < 0)) bad.push('tech');
       if (!s.world || typeof s.world.kind !== 'string') bad.push('world');
       if (!s.player || !Array.isArray(s.player.position) || s.player.position.length !== 3 || s.player.position.some(v => !Number.isFinite(v))) bad.push('player');
     }

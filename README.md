@@ -2,7 +2,8 @@
 
 A small, data-driven 3D engine for games about collecting things, getting better at collecting
 them, building machines that collect for you, and digging up secrets along the way. Vanilla
-JavaScript, native ES modules and raw WebGL. No dependencies, no build step.
+JavaScript, native ES modules and raw WebGL. No runtime dependencies, no build step.
+Browser regression tests use Playwright as a development dependency.
 
 Five full games ship with it:
 
@@ -42,6 +43,9 @@ Five full games ship with it:
     <td><a href="https://chrisrobison.github.io/gx/#gold-fever"><img src="docs/screenshots/gold-fever.jpeg" alt="Gold Fever: a Sierra Nevada river valley" width="100%"></a><br><sub><b>Gold Fever: The Mother Lode</b></sub></td>
     <td><a href="https://chrisrobison.github.io/gx/#snowbound"><img src="docs/screenshots/snowbound.jpeg" alt="Snowbound: a snowed-in mountain town" width="100%"></a><br><sub><b>Snowbound: The Long Winter</b></sub></td>
   </tr>
+  <tr>
+    <td colspan="2"><a href="https://chrisrobison.github.io/gx/#grass-roots"><img src="docs/screenshots/grass-roots.png" alt="Grass Roots: the yard, compost bays and garden center greenhouse" width="100%"></a><br><sub><b>Grass Roots: A Lawn Care Empire</b></sub></td>
+  </tr>
 </table>
 
 ## Running
@@ -68,14 +72,27 @@ salt the road you are on and G to tip out a load. Touch devices get a stick and 
 
 ## Tests, validation and balancing
 
-Node 20 or later, with no packages to install:
+Node 20 or later. Headless simulation tests need no packages; browser checks use the pinned development tools:
 
 ```sh
 npm test                                     # node --test tests/*.test.mjs (58 tests)
 node tools/validate.mjs games/gold-fever
 node tools/simulate.mjs games/gold-fever --strategy all --hours 6
-python3 tests/browser/run.py steps.json      # Playwright screenshots (optional)
+npm ci                                       # install browser development tools
+npx playwright install chromium              # once; add --with-deps on Linux CI
+npm run test:browser                         # all games, desktop + touch, saves + recovery
+python3 tests/browser/run.py steps.json       # optional custom action/screenshot sequence
 ```
+
+Browser checks start a local server automatically, fail on browser errors or failed requests,
+and write screenshots to `tests/browser/shots/`. Use `-- --game grass-roots` to focus a run,
+`-- --out <directory>` to change the output, or `GX_CHROME_PATH` to select an installed Chrome.
+Pull requests run the same checks that gate Pages deployment; manual deployments also run them
+and are restricted to `main`.
+
+If an autosave cannot be restored, the title screen offers its original file for download and
+lets you start fresh. Starting fresh preserves the original in the `recovery` save slot. If the
+backup cannot be stored, automatic saving stays paused to protect the original.
 
 ## Layout
 

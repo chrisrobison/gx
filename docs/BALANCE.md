@@ -394,3 +394,35 @@ waits (9 to 25 minutes) are saves for the ridge and pass contracts and the rotar
    or too slow; a long wait short of money means costs grow faster than income; "nothing the
    player could collect" means the world ran out or everything left needs a capability nobody has.
 4. Change one thing, run again, compare.
+
+
+## Grass Roots
+
+The simulator uses the real mowing, regrowth, bagging, processing and contract rules. Its lawn
+system hook travels between vertices and stops working a patch at cut height, rather than
+spending an hour collecting tiny regrowth from an already-cut vertex. Purchase estimates include
+contract pay as well as clipping sales. Neither hook grants currency or free equipment.
+
+Default seed 1970, all six strategies, up to 24 simulated hours:
+
+| Strategy | Gas mower | Second contract | Municipal park | Sports field | Economic victory |
+|---|---|---|---|---|---|
+| cheapest | 0h 2m | 0h 2m | 0h 52m | 3h 27m | 7h 43m |
+| productivity | 0h 2m | 0h 4m | 3h 19m | 5h 18m | 9h 20m |
+| roi | 0h 2m | 0h 4m | 3h 16m | 5h 16m | 9h 17m |
+| balanced | 0h 2m | 0h 4m | 3h 54m | 8h 59m | 10h 54m |
+| automation-first | 0h 2m | 0h 4m | 3h 36m | 10h 57m | 11h 49m |
+| exploration-first | 0h 1m | 0h 4m | 3h 20m | 5h 19m | 9h 21m |
+
+All runs reach the $50,000 contract-revenue victory and all five contracts. Tests also exercise
+balanced play on seeds 7 and 2026, and continued cheapest-strategy play after victory until
+five robot mowers and the industrial gang mower are owned. These are focused bot runs, not
+human playtest measurements; the 7–12 hour economic ending remains a long-session pacing choice.
+The optional five-robot fleet is later than the economic victory.
+
+Full reports: [`sim-grass-roots.json`](sim-grass-roots.json). Reproduce with:
+
+```sh
+node tools/simulate.mjs games/grass-roots --strategy all --hours 24 --json docs/sim-grass-roots.json
+node --test tests/grass-roots.test.mjs
+```

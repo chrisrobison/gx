@@ -110,3 +110,68 @@ test('the balanced simulator reaches powered mowing and a second contract withou
   assert.ok(at('first-upgrade') < 3700, `gas mower at ${at('first-upgrade')}`);
   assert.ok(report.firstBought['contract-corner'] < 4200, 'second contract purchased');
 });
+
+test('Grass Roots reaches municipal contracts and economic victory across strategies and seeds', { timeout: 120000 }, async () => {
+  const g = await game(GR);
+  for (const [strategy, seed] of [['balanced', 1970], ['automation-first', 1970], ['cheapest', 1970], ['balanced', 7], ['balanced', 2026]]) {
+    const sim = new EconomySimulator(g.bundle, g.registries, { strategy, seed, maxHours: 18 });
+    const r = sim.run(), label = `${strategy}, seed ${seed}`;
+    assert.ok(r.completed, `${label}: economic victory`);
+    assert.ok(sim.e.systems.lawns.list.every(c => c.active), `${label}: all five contracts`);
+    assert.ok(sim.e.tech.has('robotics'), `${label}: autonomous mowing`);
+    assert.ok(r.firstBought['mower-gas'] < 240, `${label}: powered mowing within four minutes`);
+    assert.ok(r.firstBought['contract-corner'] < 600, `${label}: second lawn within ten minutes`);
+    assert.ok(r.milestones.some(m => m.id === 'first-perfect-lawn'), `${label}: a lawn can be finished`);
+  }
+});
+
+test('the optional five-robot fleet and industrial mower remain reachable after victory', { timeout: 120000 }, async () => {
+  const g = await game(GR), sim = new EconomySimulator(g.bundle, g.registries, { strategy: 'cheapest', maxHours: 36 });
+  const economicDone = sim.victoryDone.bind(sim);
+  // Keep playing after the economic win, through the same purchase and action paths.
+  sim.victoryDone = () => economicDone() && sim.e.automation.count('robot-mower') >= 5 && sim.e.tech.has('mower-gang');
+  const r = sim.run();
+  assert.ok(r.completed, `endgame not finished by ${sim.e.time / 3600} hours`);
+  assert.ok(sim.e.objectives.isComplete('fleet-victory'));
+  assert.ok(sim.e.systems.lawns.byId.get('field').active);
+});
+
+test('civic landmarks build finite meshes and facility models match interaction locations', async () => {
+  const { AssetLibrary } = await import('../engine/rendering/Assets.js');
+  const g = await game(GR), e = await engine(GR);
+  const assets = new AssetLibrary({}, g.registries.assets, g.bundle.assets, { engine: e, world: e.world });
+  for (const id of ['yard-shed', 'garden-center', 'park-pavilion', 'sports-clubhouse', 'compost-bays', 'goal', 'bench', 'planter', 'depot-apron']) {
+    const parts = assets.buildParts(id);
+    assert.ok(parts.some(p => p.mb.count > 0), `${id}: nonempty model`);
+    assert.ok(parts.every(p => p.mb.data().every(Number.isFinite)), `${id}: finite geometry`);
+  }
+  for (const [facility, asset] of [['yard', 'yard-shed'], ['garden-center', 'garden-center']]) {
+    const f = e.processing.facility(facility).def, b = e.def.buildings.find(b => b.asset === asset);
+    assert.ok(Math.hypot(f.position[0] - b.position[0], f.position[2] - b.position[2]) <= f.radius, `${facility}: model at interaction`);
+  }
+});
+
+test('saving between lawn ticks preserves fractional regrowth and revenue', async () => {
+  const g = await game(GR), e = await engine(GR);
+  e.update(0.3);
+  const restored = new Engine(g.bundle, { registries: g.registries, state: clone(e.makeSave().state) });
+  e.update(0.25); restored.update(0.25);
+  assert.equal(restored.systems.lawns.acc, e.systems.lawns.acc);
+  assert.deepEqual(restored.world.sand, e.world.sand);
+  assert.equal(restored.wallet.balance, e.wallet.balance);
+});
+
+test('decor without explicit scale renders at finite bedrock positions', async () => {
+  const e = await engine(GR), matrices = [];
+  const renderer = { buffer() {}, setMaterialPalette() {}, mesh() {}, draw() {}, cam: { pos: [0, 0, 0] } };
+  const g = { engine: e, renderer, assets: { draw(_id, matrix) { matrices.push(matrix); } }, drawRide() {} };
+  const view = new HeightfieldView(g);
+  view.common = { drawBuildings() {}, drawCollectibles() {}, drawAgents() {}, drawParticles() {}, drawGlints() {} };
+  view.draw(0.016, null);
+  assert.equal(matrices.length, e.world.entities.length);
+  assert.ok(matrices.every(m => m.every(Number.isFinite)), 'all placed decor has finite transforms');
+  const goalIndex = e.world.entities.findIndex(d => d.asset === 'goal');
+  assert.ok(goalIndex >= 0);
+  const goal = e.world.entities[goalIndex];
+  assert.ok(Math.abs(matrices[goalIndex][13] - e.world.bedFn(goal.x, goal.z)) < 1e-6, 'onBed is honored');
+});

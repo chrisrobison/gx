@@ -239,6 +239,15 @@ anything is applied, and reports what is wrong. Derived state (stats, unlocked r
 facilities, flags, equipment) is not saved; it is rebuilt by replaying the technology and
 discovery history, so a save cannot disagree with the rules.
 
+### Startup recovery
+
+`SaveManager.loadEngine` parses and restores into a new engine before the browser shell uses
+it. If either phase fails, the title screen starts with a fresh engine and a recovery message;
+the original autosave remains untouched and can be downloaded verbatim. Choosing Start fresh
+first copies it to `gx:<gameId>:recovery`. If that copy fails (for example, storage is full),
+automatic writes are blocked so the original remains available on reload. Imports also build
+a replacement engine before changing the current game.
+
 ### Saves from the original One Trillion Grains
 
 The original game saved under `one-trillion-grains-v1`. On the title screen the new version finds

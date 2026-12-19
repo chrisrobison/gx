@@ -126,8 +126,64 @@ export class LawnCare {
     return Math.max(0.01, depth - (this.cfg.cutDepth ?? 0.055));
   }
 
+  // Estimate contract revenue as well as clipping sales when comparing purchases. The
+  // sandbox supplies the prospective contract and crew counts without buying anything.
+  get simulator() {
+    const self = this;
+    return {
+      trip(sim) {
+        const e = self.e, w = e.world, bag = e.inventories.carried;
+        const start = e.time; let actions = 0;
+        while (!bag.isFull() && e.time - start < 90) {
+          let best = null, score = 0;
+          for (const c of self.list) if (c.active) for (const idx of c.verts) {
+            const excess = w.sand[idx] - self.cfg.cutDepth * w.K;
+            if (excess <= 0.1) continue;
+            const point = [-w.HALF + idx % w.N * w.CELL, 0, -w.HALF + (idx / w.N | 0) * w.CELL];
+            const value = excess / (1 + Math.hypot(point[0] - e.player.position[0], point[2] - e.player.position[2]));
+            if (value > score) { score = value; best = { idx, point }; }
+          }
+          if (!best) break;
+          sim.travel(sim.surface(best.point)); sim.advance(sim.A.aimOverhead);
+          while (!bag.isFull() && w.sand[best.idx] > self.cfg.cutDepth * w.K && e.time - start < 90) {
+            const result = e.playerExtract({ point: best.point }); actions++;
+            sim.advance(e.actionInterval() / sim.A.actionEfficiency);
+            if (!(result.total > 0)) break;
+          }
+        }
+        sim.extractActions = (sim.extractActions || 0) + actions;
+        sim.avgTrip = sim.avgTrip * 0.8 + Math.hypot(e.player.position[0] - sim.home[0], e.player.position[2] - sim.home[2]) * 0.2;
+        sim.travel(sim.home);
+        return actions > 0;
+      },
+      income(sim, { node, agents }) {
+        const e = self.e, stat = k => e.stats.get(k);
+        const rate = stat('extractionAmount') * stat('extractionSpeed') / stat('extractionInterval') * sim.A.actionEfficiency;
+        const capacity = stat('capacity'), distance = Math.max(10, sim.avgTrip);
+        let throughput = capacity / (capacity / rate + 2 * distance / (stat('movementSpeed') * sim.A.travelEfficiency) + sim.A.dockOverhead);
+        for (const [id, type] of e.automation.types) {
+          const count = e.automation.count(id) + (agents?.[id] || 0);
+          const bag = type.capacityMass * stat('agentCapacity');
+          const cut = type.extraction.amount * stat('agentYield') * stat('agentRate') / type.extraction.interval;
+          throughput += count * bag / (bag / cut + 2 * distance / (type.speed * stat('agentSpeed')) + 3);
+        }
+        let income = 0;
+        for (const c of self.list.filter(c => c.active || c.def.tech === node?.id).sort((a, b) => b.def.rate - a.def.rate)) {
+          // Renewable work plus the standing grass amortized over a fifteen-minute visit.
+          const supply = c.verts.length * self.cfg.growthMetersPerMinute / 60 * e.world.K + self.massOf(c) / 900;
+          const take = Math.min(throughput, supply);
+          throughput -= take;
+          income += take * c.def.rate * self.payMultiplier();
+          if (take >= supply * 0.95) income += (c.def.bonus || 0) / 60 * self.payMultiplier();
+        }
+        return income;
+      },
+      report() { return { contracts: self.list.map(c => ({ id: c.def.id, active: c.active, paid: Math.round(c.paid), openMinutes: Math.round(c.open / 60) })) }; },
+    };
+  }
   serialize() {
     return {
+      acc: this.acc,
       routePerfect: !!this.routePerfect,
       contracts: Object.fromEntries(this.list.map(c => [c.def.id, {
         active: c.active, mass: c.mass, grown: c.grown, clear: c.clear,
@@ -138,6 +194,7 @@ export class LawnCare {
 
   restore(state) {
     if (!state) return;
+    this.acc = state.acc || 0;
     this.routePerfect = !!state.routePerfect;
     for (const c of this.list) Object.assign(c, state.contracts?.[c.def.id] || {});
   }

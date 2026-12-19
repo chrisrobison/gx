@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Games: added Grass Roots: A Lawn Care Empire, with lawn contracts, regrowth, crews,
+  autonomous mowers, composting and municipal progression.
+- Grass Roots: aligned the yard and garden center models with their interaction points;
+  added a greenhouse, compost bays, depot paving, park pavilion, sports clubhouse, benches,
+  planters and goals; corrected the initial view and invalid motor sound definitions.
+- Reliability: retry temporary definition fetch failures, refresh cached startup modules,
+  and support layered terrain generators without a depth function.
+- Saves: recover from parsing or restoration failures without overwriting the original;
+  offer a download and retain a recovery copy before starting fresh.
+- Verification: portable Playwright checks for every game on desktop and touch, including
+  save/reload and recovery; Pages deployment now waits for all checks to pass.
+- Balance: teach the Grass Roots simulator to move on from cut patches and value contract
+  income; add completion, municipal progression, optional fleet and multi-seed coverage.
+- Docs: add the Snowbound guide, Grass Roots balance results and browser testing instructions.
+
 ## 1.1.0
 
 - Games: added Snowbound: The Long Winter, a snow-clearing game with its own town, winter and

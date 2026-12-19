@@ -31,11 +31,18 @@ function decor(world, rng) {
     const a = rng.range(0, Math.PI * 2), r = rng.range(world.HALF * 0.72, world.HALF * 0.93);
     out.push({ x: Math.cos(a) * r, z: Math.sin(a) * r, asset: 'tree', scale: rng.range(0.8, 1.35), rotation: a, onBed: true });
   }
+  for (const [x, z] of [[10, 22], [23, 22], [-7, 21], [26, 20]]) out.push({ x, z, asset: 'planter', onBed: true });
+  for (const [x, z, rotation] of [[-84, -24, Math.PI / 2], [-84, -44, Math.PI / 2], [17, -91, 0], [43, -91, 0]]) out.push({ x, z, asset: 'bench', rotation, onBed: true });
+  for (const z of [-87, -49]) out.push({ x: 30, z, asset: 'goal', rotation: z < -60 ? Math.PI : 0, onBed: true });
   return out;
 }
 
 function colliders(world) {
-  return world.lawns.filter(l => l.house !== false).map(l => ({ box: [l.x - 5, l.z + l.d / 2 + 3, l.x + 5, l.z + l.d / 2 + 11] }));
+  return [
+    ...world.lawns.filter(l => l.house !== false).map(l => ({ box: [l.x - 5, l.z + l.d / 2 + 3, l.x + 5, l.z + l.d / 2 + 11] })),
+    { box: [-4.5, 12.5, 4.5, 19.5] }, { box: [11, 12, 28, 20] },
+    { box: [-98.5, -39.5, -89.5, -34.5] }, { box: [22, -101.5, 38, -94.5] },
+  ];
 }
 
 export const neighborhood = { prepare, bed, column, decor, colliders, sites: w => w.sites };

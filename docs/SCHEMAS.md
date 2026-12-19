@@ -415,3 +415,17 @@ registers.
 ## Saves
 
 Described in [ARCHITECTURE.md](ARCHITECTURE.md#saves).
+
+
+### Landmark labels and audio loops
+
+`ui.hud.labels` accepts `{ "facility": "yard", "text": "Yard", "height": 7 }` for a
+facility or `{ "position": [x, y, z], "text": "Park Pavilion", "height": 7 }` for a static
+landmark. Height is added to the anchor's Y coordinate; it defaults to 4. A facility label is
+shown only when that facility is unlocked. Place the model beside its interaction point so
+players can approach without walking into its collider.
+
+Audio loops use either `{ "osc": "sawtooth", "f": 78, "lowpass": 350, "gain": 0.08 }`
+or `{ "noise": "lowpass", "f": 250, "q": 1, "gain": 0.05 }`. Frequency is `f` in Hz;
+`type` and `freq` are not loop fields. Sounds are arrays of tone or burst layers, as described
+in `engine/audio/AudioEngine.js`.

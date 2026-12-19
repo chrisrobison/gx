@@ -107,8 +107,8 @@
   "player": {
     "controller": "ground",
     "spawn": [0, 0, 96],
-    "yaw": 3.1416,
-    "pitch": -0.35,
+    "yaw": 0,
+    "pitch": -0.12,
     "stats": {
       "capacity": 35,
       "extractionAmount": 2.5,
@@ -183,8 +183,12 @@
     }
   },
   "buildings": [
-    { "asset": "yard-shed", "position": [0, 0, 106], "onBedrock": true },
-    { "asset": "garden-center", "position": [18, 0, 106], "onBedrock": true }
+    {"asset": "depot-apron", "position": [0, 0, 22], "onBedrock": true},
+    {"asset": "yard-shed", "position": [0, 0, 16], "onBedrock": true},
+    {"asset": "garden-center", "position": [16, 0, 16], "onBedrock": true},
+    {"asset": "compost-bays", "position": [-11, 0, 16], "onBedrock": true},
+    {"asset": "park-pavilion", "position": [-94, 0, -35], "onBedrock": true},
+    {"asset": "sports-clubhouse", "position": [30, 0, -98], "onBedrock": true}
   ],
   "ui": {
     "theme": {
@@ -247,8 +251,10 @@
         { "resource": "biofuel", "label": "Biofuel" }
       ],
       "labels": [
-        { "facility": "yard", "text": "Grass Roots Yard", "height": 7 },
-        { "facility": "garden-center", "text": "Garden Center", "height": 7 }
+        {"facility": "yard", "text": "Grass Roots Yard", "height": 7},
+        {"facility": "garden-center", "text": "Garden Center", "height": 7},
+        {"position": [-94, 0, -35], "text": "Maple Park Pavilion", "height": 7},
+        {"position": [30, 0, -98], "text": "Memorial Clubhouse", "height": 7}
       ]
     },
     "itemStats": {
@@ -276,9 +282,9 @@
       "sell": [{ "tone": 1100, "dur": 0.15, "wave": "sine", "gain": 0.08 }]
     },
     "loops": {
-      "motor": { "type": "engine", "freq": 78, "gain": 0.08 },
-      "engine": { "type": "engine", "freq": 58, "gain": 0.1 },
-      "diesel": { "type": "engine", "freq": 42, "gain": 0.12 }
+      "motor": {"gain": 0.08, "osc": "sawtooth", "f": 78, "lowpass": 350},
+      "engine": {"gain": 0.1, "osc": "sawtooth", "f": 58, "lowpass": 350},
+      "diesel": {"gain": 0.12, "osc": "sawtooth", "f": 42, "lowpass": 350}
     }
   },
   "controls": [

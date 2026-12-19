@@ -114,7 +114,7 @@
     const id = location.hash.slice(1), game = games.find(g => g.id === id);
     addEventListener('hashchange', () => location.reload());
     if (game) {
-      const { bootGame } = await import('./engine/Game.js?v=loader-retry-1');
+      const { bootGame } = await import('./engine/Game.js?v=reliability-visuals-1');
       await bootGame(`games/${game.id}/`, document.getElementById('game'));
     } else {
       document.querySelectorAll('.game').forEach(a => { const g = games.find(x => '#' + x.id === a.getAttribute('href')); if (g) a.querySelector('p').textContent = g.tagline; });

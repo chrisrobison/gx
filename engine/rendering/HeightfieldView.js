@@ -100,7 +100,7 @@ export class HeightfieldView {
     if (this.w.entities.length > 60) this.drawDecorBatched(cam);
     else for (const d of this.w.entities) {
       if (Math.abs(d.x - cam[0]) > 380 || Math.abs(d.z - cam[2]) > 380) continue;
-      this.g.assets.draw(d.asset, trs(d.x, this.w.surfaceHeight(d.x, d.z) - (d.sink || 0) * d.scale, d.z, d.rotation ?? d.rot ?? 0, 0, 0, d.scale));
+      this.g.assets.draw(d.asset, trs(d.x, (d.onBed ? this.w.bedFn(d.x, d.z) : this.w.surfaceHeight(d.x, d.z)) - (d.sink || 0) * (d.scale ?? 1), d.z, d.rotation ?? d.rot ?? 0, 0, 0, d.scale));
     }
     this.common.drawCollectibles((x, z) => this.ground(x, z));
     this.common.drawAgents(dt);
@@ -128,7 +128,7 @@ export class HeightfieldView {
     for (const d of c.items) for (const a of this.decorParts(d.asset)) { arrays.push([d, a]); n += a.length; }
     const out = new Float32Array(n); let o = 0;
     for (const [d, a] of arrays) {
-      const M = trs(d.x, (d.onBed ? w.bedFn(d.x, d.z) : w.surfaceHeight(d.x, d.z)) - (d.sink || 0) * d.scale, d.z, d.rotation ?? d.rot ?? 0, 0, 0, d.scale);
+      const M = trs(d.x, (d.onBed ? w.bedFn(d.x, d.z) : w.surfaceHeight(d.x, d.z)) - (d.sink || 0) * (d.scale ?? 1), d.z, d.rotation ?? d.rot ?? 0, 0, 0, d.scale);
       for (let i = 0; i < a.length; i += 9, o += 9) {
         const x = a[i], y = a[i + 1], z = a[i + 2], nx = a[i + 3], ny = a[i + 4], nz = a[i + 5];
         out[o] = M[0] * x + M[4] * y + M[8] * z + M[12]; out[o + 1] = M[1] * x + M[5] * y + M[9] * z + M[13]; out[o + 2] = M[2] * x + M[6] * y + M[10] * z + M[14];

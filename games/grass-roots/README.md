@@ -23,11 +23,23 @@ engine paths.
 ```sh
 node tools/validate.mjs games/grass-roots
 node --test tests/grass-roots.test.mjs
-node tools/simulate.mjs games/grass-roots --hours 2
+node tools/simulate.mjs games/grass-roots --strategy all --hours 24
 python3 -m http.server 8765
 # http://localhost:8765/#grass-roots
 ```
 
-This first release concentrates on a complete residential-to-municipal progression. A later
-visual pass can add GPU grass blades, recorded mowing direction for stripes, fences and flowerbed
-obstacles without changing the economy or contract model.
+The yard and Garden Center have models at their interaction points. The neighborhood includes
+a greenhouse, compost bays, a paved depot, park pavilion, sports clubhouse, benches, planters
+and goals. Solid buildings have collision footprints, kept outside contracted mowing areas.
+Grass is represented by deformable green terrain; individual blades and mowing-direction
+stripes remain future visual work.
+
+The simulator moves on when a patch reaches cut height instead of repeatedly harvesting tiny
+regrowth, and values contract income when choosing upgrades. On seed 1970, all six strategies
+reach every contract and the $50,000 contract-income victory in roughly 7h43m–11h49m. These are
+simulated focused-player times, not human playtest measurements. Tests also cover two additional
+seeds and continued play to five robots and the industrial mower after the economic victory.
+See [balance results](../../docs/BALANCE.md) and [full reports](../../docs/sim-grass-roots.json).
+
+Run `npm run test:browser -- --game grass-roots` for desktop/touch launch, controls, save/reload,
+recovery and landmark screenshots. Install browser tools as described in the root README.
