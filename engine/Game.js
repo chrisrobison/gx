@@ -11,7 +11,7 @@ import { Renderer } from './rendering/Renderer.js';
 import { AssetLibrary } from './rendering/Assets.js';
 import { Particles } from './rendering/Particles.js';
 import { Viewmodel } from './rendering/Viewmodel.js';
-import { HeightfieldView } from './rendering/HeightfieldView.js';
+import { HeightfieldView } from './rendering/HeightfieldView.js?v=c656a04';
 import { FreeSpaceView } from './rendering/FreeSpaceView.js';
 import { M4 } from './rendering/Geometry.js';
 import { Input } from './input/Input.js';
