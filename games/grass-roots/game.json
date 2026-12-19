@@ -1,0 +1,292 @@
+{
+  "id": "grass-roots",
+  "version": "0.1.0",
+  "title": "Grass Roots: A Lawn Care Empire",
+  "tagline": "Start with a rusty reel mower. End with an autonomous fleet and dominion over every blade in town.",
+  "description": "A first-person incremental lawn-mowing game about satisfying stripes, recurring contracts and turning clippings into an empire.",
+  "seed": 1970,
+  "extensions": [
+    "./extensions/neighborhood.js",
+    "./extensions/lawns.js"
+  ],
+  "definitions": {
+    "resources": "./resources.json",
+    "technology": "./technology.json",
+    "recipes": "./recipes.json",
+    "discoveries": "./discoveries.json",
+    "narrative": "./narrative.json",
+    "objectives": "./objectives.json",
+    "automation": "./automation.json",
+    "assets": "./assets.json"
+  },
+  "economy": {
+    "currency": "dollars",
+    "symbol": "$",
+    "startingBalance": 0
+  },
+  "simulator": {
+    "gateways": true,
+    "automationFloor": 0.2
+  },
+  "systems": {
+    "lawns": {
+      "tick": 0.5,
+      "cutDepth": 0.055,
+      "openFraction": 0.9,
+      "growthMetersPerMinute": 0.003,
+      "maxDepth": 0.25,
+      "contracts": [
+        {
+          "id": "starter",
+          "lawn": "starter",
+          "name": "Mrs. Alvarez's lawn",
+          "rate": 0.4,
+          "bonus": 2,
+          "start": true,
+          "description": "Your first customer. Small yard, forgiving standards, excellent lemonade."
+        },
+        {
+          "id": "corner",
+          "lawn": "corner",
+          "name": "The corner lot",
+          "rate": 0.075,
+          "bonus": 4,
+          "tech": "contract-corner",
+          "description": "More frontage, more grass and one decorative tree precisely where you want to turn."
+        },
+        {
+          "id": "estate",
+          "lawn": "estate",
+          "name": "Pleasant Acres estate",
+          "rate": 0.11,
+          "bonus": 9,
+          "tech": "contract-estate",
+          "description": "A large private estate that pays extra for a crisp, even finish."
+        },
+        {
+          "id": "park",
+          "lawn": "park",
+          "name": "Maple Municipal Park",
+          "rate": 0.14,
+          "bonus": 18,
+          "tech": "contract-park",
+          "description": "Open municipal grass, mature trees and a suspicious number of picnic tables abstracted away for your safety."
+        },
+        {
+          "id": "field",
+          "lawn": "field",
+          "name": "Memorial sports field",
+          "rate": 0.2,
+          "bonus": 35,
+          "tech": "contract-field",
+          "description": "Big, flat and made for long alternating stripes."
+        }
+      ]
+    }
+  },
+  "world": {
+    "adapter": "heightfield",
+    "generator": "maple-neighborhood",
+    "size": 65,
+    "cell": 4,
+    "edgeMargin": 4,
+    "materials": ["grass-clippings"],
+    "layers": 2,
+    "amountPerMeter": 120,
+    "compactLayers": true,
+    "params": {
+      "lawns": [
+        { "id": "starter", "x": -55, "z": 55, "w": 32, "d": 34, "depth": 0.22, "trees": 1 },
+        { "id": "corner", "x": 4, "z": 50, "w": 40, "d": 38, "depth": 0.24, "trees": 2 },
+        { "id": "estate", "x": 58, "z": 4, "w": 52, "d": 50, "depth": 0.26, "trees": 4, "houseScale": 1.25 },
+        { "id": "park", "x": -55, "z": -35, "w": 52, "d": 46, "depth": 0.25, "trees": 5, "house": false },
+        { "id": "field", "x": 30, "z": -68, "w": 70, "d": 34, "depth": 0.24, "trees": 0, "house": false }
+      ]
+    }
+  },
+  "player": {
+    "controller": "ground",
+    "spawn": [0, 0, 96],
+    "yaw": 3.1416,
+    "pitch": -0.35,
+    "stats": {
+      "capacity": 35,
+      "extractionAmount": 2.5,
+      "extractionInterval": 0.48,
+      "extractionRadius": 0.55,
+      "reach": 3.4,
+      "movementSpeed": 5,
+      "scanRange": 25,
+      "eyeHeight": 1.65,
+      "contractPay": 1,
+      "agentSpeed": 1,
+      "agentCapacity": 1,
+      "agentYield": 1,
+      "agentRate": 1
+    },
+    "inventory": {
+      "rules": [{ "type": "mass", "stat": "capacity" }]
+    },
+    "startingTech": ["mower-reel", "haul-bag"]
+  },
+  "stats": {
+    "capacity": { "label": "Bag capacity", "unit": "kg" },
+    "extractionAmount": { "label": "Cut per pass", "unit": "kg" },
+    "extractionInterval": { "label": "Mowing interval", "unit": "s" },
+    "extractionRadius": { "label": "Deck width", "unit": "m" },
+    "movementSpeed": { "label": "Speed", "unit": "m/s" },
+    "reach": { "label": "Reach", "unit": "m" },
+    "contractPay": { "label": "Contract rates" },
+    "agentSpeed": { "label": "Crew speed" },
+    "agentCapacity": { "label": "Crew capacity" },
+    "agentYield": { "label": "Crew cut" },
+    "agentRate": { "label": "Crew pace" }
+  },
+  "presentation": {
+    "environment": "valley",
+    "sun": [0.45, 0.72, 0.35],
+    "sunColor": [1, 0.96, 0.82],
+    "ambientSky": [0.55, 0.72, 0.88],
+    "ambientGround": [0.35, 0.46, 0.28],
+    "fog": [0.72, 0.82, 0.72],
+    "fogDensity": 0.0018,
+    "far": 900,
+    "fov": 72,
+    "sky": { "type": "gradient", "zenith": [0.25, 0.58, 0.88], "clouds": true },
+    "terrain": {
+      "sand": [0.18, 0.5, 0.12],
+      "rock": [0.28, 0.18, 0.09],
+      "rock2": [0.2, 0.12, 0.06],
+      "outerRing": true
+    },
+    "titleCamera": {
+      "center": [-20, 0, 28],
+      "radius": 78,
+      "height": 32,
+      "speed": 0.035,
+      "pitch": -0.3,
+      "look": [0, 0, 15]
+    },
+    "glints": {
+      "collectible": [0.7, 1, 0.4],
+      "rare": [1, 0.85, 0.3],
+      "artifact": [0.5, 1, 0.7]
+    },
+    "particles": { "sand": [0.35, 0.7, 0.14] },
+    "emitters": [],
+    "map": {
+      "material": [55, 145, 48],
+      "deep": [34, 102, 38],
+      "bare": [114, 78, 42],
+      "center": [90, 90, 82],
+      "centerRadius": 10
+    }
+  },
+  "buildings": [
+    { "asset": "yard-shed", "position": [0, 0, 106], "onBedrock": true },
+    { "asset": "garden-center", "position": [18, 0, 106], "onBedrock": true }
+  ],
+  "ui": {
+    "theme": {
+      "accent": "#4f8f2f",
+      "accentDark": "#28551c",
+      "panel": "rgba(24,48,25,.78)",
+      "ink": "#f4f8ed",
+      "card": "#f5f7eb",
+      "cardInk": "#22331d",
+      "gold": "#f0c94b",
+      "glass": "#c8e8bc",
+      "soft": "#e4eddc",
+      "line": "#bed0b3",
+      "good": "#62aa43",
+      "font": "Source Sans 3",
+      "display": "Oswald",
+      "fontsUrl": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@500;700;800;900&display=swap",
+      "titleColor": "#ffffff",
+      "titleAccent": "#d8ef72"
+    },
+    "title": {
+      "heading": ["Grass Roots", "A Lawn Care Empire"],
+      "button": "Pull the starter cord",
+      "continue": "Back to the route"
+    },
+    "terms": {
+      "extract": "mow",
+      "full": "{carry} full! Return to the {home} to unload the clippings",
+      "aim": "Aim the mower at tall grass",
+      "empty": "Already cut short here",
+      "blocked": "This mower cannot cut that",
+      "storage": "At the yard",
+      "journal": "Route notebook",
+      "shop": "Garden Center",
+      "returnHome": "Yard",
+      "perAction": "per pass",
+      "cargo": "Bag",
+      "touchPrimary": "MOW",
+      "upgradesTab": "Equipment",
+      "researchTab": "Business",
+      "processingTab": "Yard",
+      "marketTab": "Garden Center",
+      "walletLabel": "Cash",
+      "menu": "Menu",
+      "floaterUnit": " kg",
+      "storageEmpty": "No products at the yard yet."
+    },
+    "hud": {
+      "carrySlot": "carry",
+      "toolSlot": "tool",
+      "rideSlot": "carry",
+      "goal": "economic-victory",
+      "home": "yard",
+      "homeLabel": "Yard",
+      "homeArrowDistance": 45,
+      "siteLabelRange": 100,
+      "storage": [
+        { "resource": "compost", "label": "Compost" },
+        { "resource": "mulch", "label": "Mulch" },
+        { "resource": "biofuel", "label": "Biofuel" }
+      ],
+      "labels": [
+        { "facility": "yard", "text": "Grass Roots Yard", "height": 7 },
+        { "facility": "garden-center", "text": "Garden Center", "height": 7 }
+      ]
+    },
+    "itemStats": {
+      "tool": ["extractionAmount", "extractionRadius", "extractionInterval", "movementSpeed"],
+      "carry": ["capacity", "movementSpeed"]
+    },
+    "tabs": ["upgrades", "research", "contracts", "processing", "market", "goals", "stats", "settings"],
+    "tutorial": [
+      {
+        "when": { "not": { "counter": "grass:mowed", "gte": 1 } },
+        "text": "Walk to Mrs. Alvarez's bright green lawn and hold the mouse button to mow"
+      },
+      {
+        "when": { "counter": "grass:mowed", "gte": 1, "lt": 35 },
+        "text": "Make overlapping passes. Return to the yard when your clipping bag is full"
+      }
+    ]
+  },
+  "audio": {
+    "sounds": {
+      "snip": [{ "burst": 900, "q": 2, "dur": 0.08, "gain": 0.06 }],
+      "mow": [{ "burst": 180, "q": 1, "dur": 0.14, "gain": 0.08 }],
+      "buy": [{ "tone": 660, "dur": 0.12, "wave": "triangle", "gain": 0.1 }, { "tone": 990, "dur": 0.2, "wave": "triangle", "gain": 0.1, "delay": 0.08 }],
+      "deposit": [{ "burst": 500, "q": 1, "dur": 0.25, "gain": 0.1 }],
+      "sell": [{ "tone": 1100, "dur": 0.15, "wave": "sine", "gain": 0.08 }]
+    },
+    "loops": {
+      "motor": { "type": "engine", "freq": 78, "gain": 0.08 },
+      "engine": { "type": "engine", "freq": 58, "gain": 0.1 },
+      "diesel": { "type": "engine", "freq": 42, "gain": 0.12 }
+    }
+  },
+  "controls": [
+    ["W A S D", "walk / drive"],
+    ["Mouse", "look"],
+    ["Hold click", "mow"],
+    ["E", "yard / garden center"],
+    ["Shift", "run"],
+    ["M", "mute"]
+  ]
+}

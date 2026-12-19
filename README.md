@@ -4,7 +4,7 @@ A small, data-driven 3D engine for games about collecting things, getting better
 them, building machines that collect for you, and digging up secrets along the way. Vanilla
 JavaScript, native ES modules and raw WebGL. No dependencies, no build step.
 
-Four games ship with it:
+Five full games ship with it:
 
 - **One Trillion Grains**: the original desert game, rebuilt on the engine. Scoop sand one grain
   at a time, turn it into glass at the kiln, buy bigger pockets and better tools, and keep going
@@ -24,10 +24,14 @@ Four games ship with it:
   salt buys time. Work up from a plastic shovel to rotary blowers and an autonomous fleet, and
   follow the town's missing weather observer to what sits under the cornice at the top of the
   pass. See [games/snowbound/README.md](games/snowbound/README.md).
+- **Grass Roots: A Lawn Care Empire**: mow residential lawns, compost the clippings, sign larger
+  properties and grow from a hand-pushed reel mower to crews and autonomous machines. Grass
+  regrows and finished lawns pay maintenance bonuses, making the route a renewable incremental
+  economy. See [games/grass-roots/README.md](games/grass-roots/README.md).
 
 ## Play online
 
-**https://chrisrobison.github.io/gx/**: all games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [Snowbound](https://chrisrobison.github.io/gx/#snowbound), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
+**https://chrisrobison.github.io/gx/**: all games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [Snowbound](https://chrisrobison.github.io/gx/#snowbound), [Grass Roots](https://chrisrobison.github.io/gx/#grass-roots), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
 
 <table>
   <tr>
@@ -50,8 +54,8 @@ python3 -m http.server 8765        # or: npm start
 # open http://localhost:8765/
 ```
 
-The launcher lists the games. `#trillion-grains`, `#orbital-janitor`, `#gold-fever` and
-`#snowbound` open one directly.
+The launcher lists the games. `#trillion-grains`, `#orbital-janitor`, `#gold-fever`,
+`#snowbound` and `#grass-roots` open one directly.
 `#example-snowfield` opens **First Snow**, a tiny example game made only from definition files
 (no JavaScript): it is the starting point for [docs/AUTHORING.md](docs/AUTHORING.md).
 
@@ -67,7 +71,7 @@ salt the road you are on and G to tip out a load. Touch devices get a stick and 
 Node 20 or later, with no packages to install:
 
 ```sh
-npm test                                     # node --test tests/*.test.mjs (50 tests)
+npm test                                     # node --test tests/*.test.mjs (58 tests)
 node tools/validate.mjs games/gold-fever
 node tools/simulate.mjs games/gold-fever --strategy all --hours 6
 python3 tests/browser/run.py steps.json      # Playwright screenshots (optional)
@@ -101,6 +105,7 @@ games/
                           assets.js, and its own README
   snowbound/              same files + extensions/town.js, winter.js, assets.js, ui.js, and its
                           own README
+  grass-roots/            renewable lawns, mowing contracts, crews and equipment + README
   example-snowfield/      definitions and assets.json only
 reference/                the original One Trillion Grains, unmodified
 tests/                    node:test suites, terrain fixture, browser runner

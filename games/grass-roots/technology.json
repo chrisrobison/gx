@@ -1,0 +1,173 @@
+{
+  "tracks": [
+    { "id": "mowers", "name": "Mowers", "ladder": true, "icon": "tool" },
+    { "id": "hauling", "name": "Bagging & hauling", "ladder": true, "icon": "carry" },
+    { "id": "contracts", "name": "New contracts", "branch": true, "icon": "feet" },
+    { "id": "business", "name": "The business", "branch": true, "icon": "scan" },
+    { "id": "sustainable", "name": "Waste not", "branch": true, "icon": "gear" }
+  ],
+  "nodes": [
+    {
+      "id": "mower-reel", "name": "Reel mower", "track": "mowers", "tier": 0,
+      "description": "No engine, no fuel, and no mercy. A clean 45 cm cut.",
+      "cost": {}, "effects": [{ "type": "equip", "item": "reel-mower" }]
+    },
+    {
+      "id": "mower-gas", "name": "Gas push mower", "track": "mowers", "tier": 1,
+      "description": "A 55 cm deck and enough noise to reassure the neighbors that work is occurring.",
+      "requires": ["mower-reel"], "cost": { "dollars": 45 },
+      "effects": [{ "type": "equip", "item": "gas-mower" }]
+    },
+    {
+      "id": "mower-commercial", "name": "Commercial walk-behind", "track": "mowers", "tier": 2,
+      "description": "Self-propelled, wide deck, serious-looking controls.",
+      "requires": ["mower-gas"], "cost": { "dollars": 850 },
+      "effects": [{ "type": "equip", "item": "commercial-mower" }]
+    },
+    {
+      "id": "mower-riding", "name": "Riding mower", "track": "mowers", "tier": 3,
+      "description": "A tiny tractor and the first unmistakable sign that this has become a business.",
+      "requires": ["mower-commercial"], "cost": { "dollars": 3200 },
+      "effects": [{ "type": "equip", "item": "riding-mower" }]
+    },
+    {
+      "id": "mower-zero-turn", "name": "Zero-turn mower", "track": "mowers", "tier": 4,
+      "description": "Fast, wide and capable of pirouetting around a birdbath.",
+      "requires": ["mower-riding"], "cost": { "dollars": 9800 },
+      "effects": [{ "type": "equip", "item": "zero-turn" }]
+    },
+    {
+      "id": "mower-gang", "name": "Industrial gang mower", "track": "mowers", "tier": 5,
+      "description": "For parks, sports fields and lawns visible from orbit.",
+      "requires": ["mower-zero-turn"], "cost": { "dollars": 48000 },
+      "effects": [{ "type": "equip", "item": "gang-mower" }]
+    },
+
+    {
+      "id": "haul-bag", "name": "Clipping bag", "track": "hauling", "tier": 0,
+      "description": "A canvas bag holding 35 kg of clippings.",
+      "cost": {}, "effects": [{ "type": "equip", "item": "clipping-bag" }]
+    },
+    {
+      "id": "haul-cart", "name": "Garden cart", "track": "hauling", "tier": 1,
+      "requires": ["haul-bag"], "cost": { "dollars": 20 },
+      "effects": [{ "type": "equip", "item": "garden-cart" }]
+    },
+    {
+      "id": "haul-trailer", "name": "Utility trailer", "track": "hauling", "tier": 2,
+      "requires": ["haul-cart"], "cost": { "dollars": 900 },
+      "effects": [{ "type": "equip", "item": "utility-trailer" }]
+    },
+    {
+      "id": "haul-truck", "name": "Landscape truck", "track": "hauling", "tier": 3,
+      "requires": ["haul-trailer"], "cost": { "dollars": 6500 },
+      "effects": [{ "type": "equip", "item": "landscape-truck" }]
+    },
+
+    {
+      "id": "contract-corner", "name": "The corner lot", "track": "contracts",
+      "description": "A larger yard with a fence, trees and opinions.",
+      "requires": ["mower-gas"], "cost": { "dollars": 60 }, "effects": []
+    },
+    {
+      "id": "contract-estate", "name": "Pleasant Acres estate", "track": "contracts",
+      "description": "A rolling private estate. They insist on visible stripes.",
+      "requires": ["contract-corner", "mower-commercial"], "cost": { "dollars": 450 }, "effects": []
+    },
+    {
+      "id": "contract-park", "name": "Maple Municipal Park", "track": "contracts",
+      "description": "The city pays by area and takes sixty days to pay by check. GX mercifully abstracts the second part.",
+      "requires": ["contract-estate", "mower-riding"], "cost": { "dollars": 1800 }, "effects": []
+    },
+    {
+      "id": "contract-field", "name": "Memorial sports field", "track": "contracts",
+      "description": "Wide open grass and very particular striping requirements.",
+      "requires": ["contract-park", "mower-zero-turn"], "cost": { "dollars": 5000 }, "effects": []
+    },
+
+    {
+      "id": "hire-crew", "name": "Hire a mowing crew", "track": "business",
+      "requires": ["mower-commercial"], "cost": { "dollars": 1200 },
+      "repeatable": true, "costScale": 1.45, "maxLevel": 8,
+      "effects": [{ "type": "add-agent", "agent": "crew-member", "count": 1 }]
+    },
+    {
+      "id": "robotics", "name": "Autonomous mower", "track": "business",
+      "requires": ["mower-zero-turn", "hire-crew"], "cost": { "dollars": 15000 },
+      "repeatable": true, "costScale": 1.6, "maxLevel": 10,
+      "effects": [{ "type": "add-agent", "agent": "robot-mower", "count": 1 }]
+    },
+    {
+      "id": "route-software", "name": "Route optimization", "track": "business",
+      "requires": ["hire-crew"], "cost": { "dollars": 2800 },
+      "effects": [
+        { "type": "add-stat", "stat": "agentSpeed", "value": 0.35 },
+        { "type": "add-stat", "stat": "agentRate", "value": 0.2 }
+      ]
+    },
+    {
+      "id": "premium-service", "name": "Premium striping service", "track": "business",
+      "requires": ["contract-estate"], "cost": { "dollars": 1500 },
+      "effects": [{ "type": "add-stat", "stat": "contractPay", "value": 0.25 }]
+    },
+
+    {
+      "id": "mulching", "name": "Mulching line", "track": "sustainable",
+      "requires": ["mower-gas"], "cost": { "dollars": 350 },
+      "effects": [{ "type": "unlock-recipe", "id": "dry-mulch" }]
+    },
+    {
+      "id": "biofuel", "name": "Cellulosic biofuel", "track": "sustainable",
+      "requires": ["mulching", "mower-riding"], "cost": { "dollars": 8000 },
+      "effects": [{ "type": "unlock-recipe", "id": "refine-biofuel" }]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "reel-mower", "name": "Reel mower", "slot": "tool", "tier": 0,
+      "stats": { "extractionAmount": 2.5, "extractionInterval": 0.48, "extractionRadius": 0.55, "reach": 3.4 },
+      "visual": { "viewmodel": "vm-reel-mower", "sound": "snip", "particleCount": 8, "particleScale": 0.04 }
+    },
+    {
+      "id": "gas-mower", "name": "Gas push mower", "slot": "tool", "tier": 1,
+      "stats": { "extractionAmount": 7, "extractionInterval": 0.32, "extractionRadius": 0.85, "reach": 3.8 },
+      "visual": { "viewmodel": "vm-push-mower", "sound": "mow", "loop": "motor", "loopGain": 0.1, "particleCount": 13, "particleScale": 0.05 }
+    },
+    {
+      "id": "commercial-mower", "name": "Commercial walk-behind", "slot": "tool", "tier": 2,
+      "stats": { "extractionAmount": 16, "extractionInterval": 0.25, "extractionRadius": 1.25, "reach": 4.2, "movementSpeed": 6 },
+      "visual": { "viewmodel": "vm-commercial-mower", "sound": "mow", "loop": "engine", "loopGain": 0.11, "particleCount": 18, "particleScale": 0.06 }
+    },
+    {
+      "id": "riding-mower", "name": "Riding mower", "slot": "tool", "tier": 3,
+      "stats": { "extractionAmount": 38, "extractionInterval": 0.25, "extractionRadius": 1.8, "reach": 5, "movementSpeed": 9, "eyeHeight": 1.9 },
+      "visual": { "viewmodel": "vm-riding-mower", "sound": "mow", "loop": "engine", "loopGain": 0.13, "particleCount": 22, "particleScale": 0.07 }
+    },
+    {
+      "id": "zero-turn", "name": "Zero-turn mower", "slot": "tool", "tier": 4,
+      "stats": { "extractionAmount": 85, "extractionInterval": 0.2, "extractionRadius": 2.5, "reach": 6, "movementSpeed": 12, "eyeHeight": 2 },
+      "visual": { "viewmodel": "vm-zero-turn", "sound": "mow", "loop": "engine", "loopGain": 0.14, "particleCount": 26, "particleScale": 0.08 }
+    },
+    {
+      "id": "gang-mower", "name": "Industrial gang mower", "slot": "tool", "tier": 5,
+      "stats": { "extractionAmount": 240, "extractionInterval": 0.22, "extractionRadius": 4.4, "reach": 8, "movementSpeed": 15, "eyeHeight": 2.5 },
+      "visual": { "viewmodel": "vm-gang-mower", "sound": "mow", "loop": "diesel", "loopGain": 0.15, "particleCount": 32, "particleScale": 0.09 }
+    },
+    {
+      "id": "clipping-bag", "name": "Clipping bag", "slot": "carry", "tier": 0,
+      "stats": { "capacity": 35, "movementSpeed": 5 }, "visual": { "ride": "carry-bag" }
+    },
+    {
+      "id": "garden-cart", "name": "Garden cart", "slot": "carry", "tier": 1,
+      "stats": { "capacity": 140, "movementSpeed": 5.5 }, "visual": { "ride": "carry-cart" }
+    },
+    {
+      "id": "utility-trailer", "name": "Utility trailer", "slot": "carry", "tier": 2,
+      "stats": { "capacity": 700, "movementSpeed": 8 }, "visual": { "ride": "carry-trailer", "loop": "engine" }
+    },
+    {
+      "id": "landscape-truck", "name": "Landscape truck", "slot": "carry", "tier": 3,
+      "stats": { "capacity": 4000, "movementSpeed": 13 }, "visual": { "ride": "carry-truck", "loop": "diesel", "bob": 0 }
+    }
+  ]
+}

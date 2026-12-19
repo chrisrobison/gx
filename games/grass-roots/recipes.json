@@ -1,0 +1,62 @@
+{
+  "facilities": [
+    {
+      "id": "yard",
+      "name": "Grass Roots yard",
+      "kind": "processor",
+      "position": [0, 0, 22],
+      "radius": 7,
+      "label": "Yard",
+      "accepts": ["grass-clippings"],
+      "autoDeposit": true,
+      "auto": true,
+      "queue": 20,
+      "parallel": 1,
+      "description": "Dump clippings, service equipment and make useful things from the green tide."
+    },
+    {
+      "id": "garden-center",
+      "name": "Maple Street Garden Center",
+      "kind": "market",
+      "position": [16, 0, 22],
+      "radius": 6,
+      "label": "Garden Center",
+      "sells": "all",
+      "autoSell": ["compost", "mulch", "biofuel"],
+      "autoSellPeriodic": true,
+      "opensPanel": "shop",
+      "description": "Buys compost, mulch and biofuel, and somehow always has another mower to sell you."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "make-compost",
+      "name": "Compost clippings",
+      "facility": "yard",
+      "inputs": { "grass-clippings": 12 },
+      "outputs": { "compost": 1 },
+      "duration": 1.5,
+      "priority": 1
+    },
+    {
+      "id": "dry-mulch",
+      "name": "Dry grass mulch",
+      "facility": "yard",
+      "inputs": { "grass-clippings": 18 },
+      "outputs": { "mulch": 1 },
+      "duration": 1.2,
+      "priority": 2,
+      "locked": true
+    },
+    {
+      "id": "refine-biofuel",
+      "name": "Refine grass biofuel",
+      "facility": "yard",
+      "inputs": { "grass-clippings": 60 },
+      "outputs": { "biofuel": 1 },
+      "duration": 2,
+      "priority": 3,
+      "locked": true
+    }
+  ]
+}
