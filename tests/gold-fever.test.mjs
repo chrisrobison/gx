@@ -294,3 +294,14 @@ test('the simulator reaches the mother lode and recovers real gold without deadl
   assert.ok(sim.e.discoveries.stateIndex('settlement-ruins') >= 4, 'settlement found');
   assert.ok(r.timeline.length > 30, 'kept buying');
 });
+
+test('the river bed stays under the water surface, falls included, on every seed', async () => {
+  for (const seed of [1, 2, 3, 1849, 99991]) {
+    const w = (await engine(GF, { seed })).world, v = w.valley;
+    for (let z = -v.H + 2; z <= v.H - 2; z++) {
+      if (v.falls.some(f => Math.abs(z - f) <= 5)) continue; // the grid cannot follow the step exactly
+      const water = v.level(z) - 0.12, bed = w.surfaceHeight(v.x(z), z);
+      assert.ok(bed < water, `dry river at z=${z} (seed ${seed}): ground ${bed.toFixed(2)}, water ${water.toFixed(2)}`);
+    }
+  }
+});

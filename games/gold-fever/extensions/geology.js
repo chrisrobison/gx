@@ -113,9 +113,9 @@ function surfaceRaw(x, z, world) {
     const ch = q.d < cw ? wl - 0.25 - 0.45 * (1 - (q.d / cw) ** 2) : wl + 0.25 + 9 * Math.pow(sstep(cw, 32, q.d), 1.3) + (fbm(x / 30, z / 30, 3, s + 5) - 0.5) * 4 * sstep(8, 30, q.d);
     h = Math.min(h, lerp(h, ch, sstep(42, 14, q.d)));
   }
-  // the mountain over the mother lode
+  // the mountain over the mother lode (kept off Alder Creek and out of the river canyon)
   const [mx, mz] = v.mountain, md = Math.hypot(x - mx, z - mz);
-  h += 30 * Math.exp(-(md * md) / (90 * 90)) * sstep(6, 30, nearestOnPath(v.alder, x, z).d);
+  h += 30 * Math.exp(-(md * md) / (90 * 90)) * sstep(6, 30, nearestOnPath(v.alder, x, z).d) * sstep(w2, w2 + 30, d);
   // camp terrace at height 0 (never filling the river)
   const cd = Math.hypot(x - CAMP.x, z - CAMP.z);
   h = lerp(h, 0, sstep(CAMP.radius, CAMP.radius - 16, cd) * sstep(w2 + 2, w2 + 9, d));
