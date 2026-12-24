@@ -313,3 +313,10 @@ extensions/geology.js, prospecting.js, assets.js
 - **The simulator's bot is slow in the first minutes** (it pays fixed overheads at every stop and
   visits the wrecked claim first). The first-minutes test plays those minutes at walking pace
   instead.
+
+## Textures
+
+`textures/sand.jpg`, `textures/gravel.jpg` and `textures/grass.jpg` are 512 px copies of
+[Ground054](https://ambientcg.com/view?id=Ground054),
+[Gravel022](https://ambientcg.com/view?id=Gravel022) and
+[Grass004](https://ambientcg.com/view?id=Grass004) from ambientCG, released under CC0.

@@ -15,6 +15,7 @@ export class HeightfieldView {
     // layered worlds colour the surface by its top material
     const T = this.e.def.presentation?.terrain || {};
     if (this.w.strata) this.r.setMaterialPalette(this.w.strata.materials.map(r => T.materials?.[r] || this.e.catalog.get(r).color || [0.6, 0.52, 0.42]));
+    if (this.w.strata) this.r.setMaterialTextures?.(this.w.strata.materials.map(r => (T.textures || []).findIndex(t => t.materials.includes(r))));
     this.outerMat = this.w.strata && T.outerMaterial ? this.w.strata.index.get(T.outerMaterial) + 1 : 0;
     this.decorChunks = null; this.decorDirty = new Set();
     this.TV = new Float32Array(NV * 9);

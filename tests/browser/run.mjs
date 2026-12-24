@@ -16,7 +16,7 @@ const screenshot = (page, name) => page.screenshot({ path: path.join(out, path.b
 try {
   let base = option('--url');
   if (!base) {
-    const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.jpeg': 'image/jpeg' };
+    const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg' };
     server = http.createServer(async (req, res) => {
       try {
         const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);

@@ -43,6 +43,7 @@ export class Game {
     this.applyTheme(this.def.ui?.theme || {});
     this.buildDom();
     this.renderer = new Renderer(this.canvas, this.def.presentation || {});
+    this.renderer.loadGroundTextures(bundle.base, this.def.presentation?.terrain?.textures);
     this.audio = new AudioEngine(this.def.audio, this.settings);
     this.input = new Input(this.canvas, { touch: this.touch, onLockLost: why => { if (this.state === 'play') { this.setState('pause'); if (why === 'retry') this.$('.gx-pausenote').textContent = 'Click the button again to grab the mouse.'; } }, onNotice: (t, s) => this.toast(t, s, '', '↔') });
     this.input.onKey(ev => this.onKey(ev));

@@ -13,15 +13,22 @@ float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
 
 const LIT_VS = `attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;
-uniform mat4 uPV;uniform mat4 uM;uniform vec3 uMat[16];varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec3 vMat;
+uniform mat4 uPV;uniform mat4 uM;uniform vec3 uMat[16];uniform vec3 uSlot[16];varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec3 vMat;varying vec3 vSlot;
 void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=(uM*vec4(aN,0.)).xyz;vC=aC;
- vMat=vec3(0.);int k=int(aC.z+.5)-1;for(int q=0;q<16;q++){if(q==k)vMat=uMat[q];}
+ vMat=vec3(0.);vSlot=vec3(0.);int k=int(aC.z+.5)-1;for(int q=0;q<16;q++){if(q==k){vMat=uMat[q];vSlot=uSlot[q];}}
  gl_Position=uPV*w;}`;
 const LIT_FS = `precision highp float;
-varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec3 vMat;
+varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec3 vMat;varying vec3 vSlot;
+uniform sampler2D uTexA,uTexB,uTexC;uniform vec3 uAvgA,uAvgB,uAvgC,uTile,uTexOn;
 uniform vec3 uSun,uSunCol,uCam,uFog,uEmis,uAmbSky,uAmbGnd,uSand,uRock,uRock2,uGrass,uPond,uWater1,uWater2,uZenith,uTex;
 uniform float uMode,uAlpha,uFogD,uTime,uAmbK;
 ${NOISE}
+// a ground texture as a ratio to its own average, so the material keeps its colour. A second,
+// larger sample hides the repeat.
+vec3 grain(sampler2D t,vec2 p,vec3 avg){return mix(texture2D(t,p).rgb,texture2D(t,p*.23+vec2(.37,.61)).rgb,.3)/avg;}
+// river surface: xy = slope of the ripple height field, z = height (0..1), also used for foam
+float rh(vec2 p){return vn(p*.8)*.55+vn(p*1.9+3.1)*.3+vn(p*4.3+7.7)*.15;}
+vec3 ripple(vec2 p){float h=rh(p);return vec3((rh(p+vec2(.12,0.))-h)/.12,(rh(p+vec2(0.,.12))-h)/.12,h);}
 void main(){
  vec3 n=normalize(vN);vec3 V=uCam-vW;float dist=length(V);V/=max(dist,1e-4);
  if(dot(n,V)<0.)n=-n;
@@ -29,7 +36,17 @@ void main(){
  if(uMode>0.5&&uMode<1.5){
   float depth=vC.x;vec3 sd=vC.z>.5?vMat:uSand;float fade=clamp(1.-dist/70.,0.,1.);
   float rip=sin(dot(vW.xz,vec2(.8,.6))*3.6+vn(vW.xz*.3)*7.);
-  sd*=1.+uTex.x*rip*fade;sd*=.9+.14*vn(vW.xz*.05)+.05*vn(vW.xz*.9)*fade;
+  vec3 w=vSlot*uTexOn;
+  sd*=1.+uTex.x*rip*fade*(1.-min(1.,w.x+w.y));sd*=.9+.14*vn(vW.xz*.05)+.05*vn(vW.xz*.9)*fade;
+  vec2 pa=vW.xz/uTile.x,pb=vW.xz/uTile.y;
+  vec3 ga=grain(uTexA,pa,uAvgA),gb=grain(uTexB,pb,uAvgB);
+  // grass gets a third, very broad sample so meadows are patchy and do not look tiled
+  vec3 gc=grain(uTexC,vW.xz/uTile.z,uAvgC)*(.78+.44*vn(vW.xz*.11));
+  sd*=mix(vec3(1.),ga,w.x)*mix(vec3(1.),gb,w.y*.75)*mix(vec3(1.),gc,w.z);
+  // light and shade on the pebbles, from the brightness slope of the gravel texture
+  vec3 lum=vec3(.33);float h0=dot(texture2D(uTexB,pb).rgb,lum);
+  vec2 slope=vec2(dot(texture2D(uTexB,pb+vec2(.006,0.)).rgb,lum),dot(texture2D(uTexB,pb+vec2(0.,.006)).rgb,lum))-h0;
+  n=normalize(n-vec3(slope.x,0.,slope.y)*1.5*w.y*fade);
   vec3 rk=mix(uRock,uRock2,vn(vW.xz*.25));
   float cr=smoothstep(.025,0.,abs(vn(vW.xz*1.7)-.5))*clamp(1.-dist/30.,0.,1.);rk*=1.-uTex.y*cr;
   float dp=length(vW.xz-uPond.xy);
@@ -44,25 +61,42 @@ void main(){
   float fr=pow(1.-max(dot(wn,V),0.),3.);vec3 rf=reflect(-V,wn);
   col=mix(vec3(.08,.38,.44),vec3(.95,.84,.7),fr*.85)+vec3(1.,.9,.7)*pow(max(dot(rf,uSun),0.),70.)*1.4;
  }
+ float alpha=uAlpha;
  if(uMode>4.5&&uMode<5.5){
-  // flowing water: vC = (flow x, flow z, depth 0..1); vertical faces fall
-  vec2 fl=vC.xy;float dep=clamp(vC.z,0.,1.);float vert=1.-smoothstep(.35,.6,abs(n.y));
-  vec2 q=vW.xz-fl*uTime*1.7;float n1=vn(q*.45)+.5*vn(q*1.3+7.)+.25*vn(q*3.1-2.);
-  float fallN=vn(vec2(vW.x*2.+vW.z*2.,vW.y*.7+uTime*5.));
-  vec3 wn=normalize(vec3((vn(q*.9+1.)-.5)*.35,1.,(vn(q*.9-3.)-.5)*.35));
-  float fr=pow(1.-max(dot(wn,V),0.),3.);vec3 rf=reflect(-V,wn);
-  vec3 wc=mix(uWater1,uWater2,smoothstep(0.,1.,dep));
-  wc=mix(wc,uZenith*.85+.05,fr*.45);wc*=.75+.35*max(dot(wn,uSun),0.);
-  float foam=smoothstep(1.2,1.6,n1+(1.-dep)*.5+length(fl)*.12);
-  foam=max(foam,vert*smoothstep(.35,.8,fallN));
-  col=mix(wc,vec3(.93,.96,.97),foam*.75)+uSunCol*pow(max(dot(rf,uSun),0.),60.)*1.2;
+  // flowing water: vC = (flow x, flow z, depth 0..1). Two half-offset phases carry the ripples
+  // downstream, so the pattern never smears however long the game runs or however the river bends.
+  vec2 fl=vC.xy;float dep=clamp(vC.z,0.,1.),spd=length(fl);
+  float steep=smoothstep(.03,.25,1.-abs(n.y)),rapid=max(steep,smoothstep(1.35,2.4,spd));
+  float ph0=fract(uTime*.5),ph1=fract(uTime*.5+.5),w0=1.-abs(2.*ph0-1.);
+  vec2 q0=vW.xz-fl*(ph0-.5)*3.4,q1=vW.xz-fl*(ph1-.5)*3.4+vec2(5.3,2.1);
+  vec3 r=ripple(q1)*(1.-w0)+ripple(q0)*w0;
+  float fade=1./(1.+dist*.035);
+  vec3 wn=normalize(vec3(-r.x,1.,-r.y)*vec3((.11+.2*rapid)*fade,1.,(.11+.2*rapid)*fade));
+  float fr=.02+.98*pow(1.-clamp(dot(wn,V),0.,1.),5.);
+  vec3 rf=reflect(-V,wn);rf.y=abs(rf.y);
+  // the reflection is sky overhead and the dark valley sides near the horizon
+  vec3 sky=mix(uFog,uZenith,pow(clamp(rf.y,0.,1.),.5));
+  vec3 refl=mix(uGrass*.5,sky,.45+.55*smoothstep(0.,.18,rf.y));
+  float light=.55+.5*max(dot(wn,uSun),0.);
+  vec3 wc=mix(uWater1,uWater2,smoothstep(.15,1.,dep))*light;
+  col=mix(wc,refl,clamp(fr*1.3+.06,0.,1.));
+  // foam: broken patches along the banks and over rapids, carried by the same flow
+  float patches=r.z;
+  float foam=smoothstep(.68,.9,patches+(1.-smoothstep(.15,.5,dep))*.2+rapid*.24);
+  float sheet=vn(vec2((vW.x+vW.z)*2.6,vW.y*1.3+uTime*6.));
+  foam=max(foam,steep*smoothstep(.25,.7,sheet));
+  vec3 fc=vec3(.9,.95,.96)*(.6+.45*max(dot(n,uSun),0.));
+  col=mix(col,fc,foam*.85);
+  col+=uSunCol*(pow(max(dot(rf,uSun),0.),220.)*3.+pow(max(dot(rf,uSun),0.),24.)*.12)*(1.-foam);
+  // shallow edges are clear enough to show the bed
+  alpha=clamp(uAlpha*mix(.55,1.08,smoothstep(.15,.8,dep))+fr*.3+foam*.4,0.,1.);
  }
  if(uMode>2.5&&uMode<3.5)col=base+uEmis;
  if(uMode>3.5&&uMode<4.5){float fr=pow(1.-max(dot(n,V),0.),2.);vec3 rf=reflect(-V,n);
   col=mix(base*.9,vec3(1.,.95,.85),fr)+vec3(1.,.95,.8)*pow(max(dot(rf,uSun),0.),40.)*2.;}
  col+=uSunCol*spec*pow(max(dot(reflect(-V,n),uSun),0.),12.);
  if(uFogD>0.){float f=1.-exp(-pow(dist*uFogD,1.5));col=mix(col,uFog,clamp(f,0.,1.));}
- gl_FragColor=vec4(col,uAlpha);
+ gl_FragColor=vec4(col,alpha);
 }`;
 const SKY_VS = `attribute vec2 aP;varying vec2 vP;void main(){vP=aP;gl_Position=vec4(aP,.99999,1.);}`;
 const SKY_FS = `precision highp float;varying vec2 vP;
@@ -131,7 +165,38 @@ export class Renderer {
     this.setPresentation(pres);
     this.W = 1; this.H = 1; this.time = 0; this.PV = M4.I();
     gl.enable(gl.DEPTH_TEST);
+    this.matSlots = new Float32Array(48);
+    this.ground = [0, 1, 2].map(unit => ({ tex: this.texture(unit, new Uint8Array([128, 128, 128, 255])), avg: [0.5, 0.5, 0.5], tile: 3, on: 0 }));
   }
+  texture(unit, pixel) {
+    const gl = this.gl, t = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+    return t;
+  }
+  // up to three tiling ground textures (power-of-two images). Until one arrives, or if it never
+  // does, its materials stay flat-coloured.
+  loadGroundTextures(base, list = []) {
+    const gl = this.gl, aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    list.slice(0, 3).forEach((def, unit) => {
+      const slot = this.ground[unit], img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = c.height = 1;
+        const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 1, 1);
+        slot.avg = [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)].map(v => Math.max(v, 8) / 255);
+        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, slot.tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+        slot.tile = def.tile ?? 3; slot.on = 1; this.cur = null;
+      };
+      img.onerror = () => console.warn(`Ground texture failed to load: ${def.file}`);
+      img.src = `${base}/${def.file}`;
+    });
+  }
+  // which texture (0, 1 or 2) each material of a layered heightfield uses
+  setMaterialTextures(slots) { this.matSlots = new Float32Array(48); slots.slice(0, 16).forEach((s, i) => { if (s >= 0 && s < 3) this.matSlots[i * 3 + s] = 1; }); this.cur = null; }
   setPresentation(p) {
     const t = p.terrain || {};
     this.env = {
@@ -220,6 +285,11 @@ export class Renderer {
     gl.uniform1f(this.u(l, 'uFogD'), e.fogD); gl.uniform1f(this.u(l, 'uTime'), this.time); gl.uniform1f(this.u(l, 'uAmbK'), e.ambK);
     gl.uniform3fv(this.u(l, 'uWater1'), e.water1); gl.uniform3fv(this.u(l, 'uWater2'), e.water2); gl.uniform3fv(this.u(l, 'uZenith'), e.zenith);
     const um = this.u(l, 'uMat[0]') || this.u(l, 'uMat'); if (um) gl.uniform3fv(um, this.matPalette);
+    gl.uniform3fv(this.u(l, 'uSlot[0]'), this.matSlots);
+    const [a, b, c] = this.ground;
+    gl.uniform1i(this.u(l, 'uTexA'), 0); gl.uniform1i(this.u(l, 'uTexB'), 1); gl.uniform1i(this.u(l, 'uTexC'), 2);
+    gl.uniform3fv(this.u(l, 'uAvgA'), a.avg); gl.uniform3fv(this.u(l, 'uAvgB'), b.avg); gl.uniform3fv(this.u(l, 'uAvgC'), c.avg);
+    gl.uniform3f(this.u(l, 'uTile'), a.tile, b.tile, c.tile); gl.uniform3f(this.u(l, 'uTexOn'), a.on, b.on, c.on);
   }
   draw(mesh, model, mode = 0, emis = Z3, alpha = 1) {
     if (!mesh || !mesh.n) return;

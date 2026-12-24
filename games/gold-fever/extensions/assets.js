@@ -13,11 +13,50 @@ const C = {
   roof: [0.38, 0.29, 0.22], tin: [0.6, 0.62, 0.62], rust: [0.55, 0.3, 0.16], canvas: [0.87, 0.83, 0.71], stone: [0.56, 0.54, 0.51], stoneDark: [0.42, 0.41, 0.4],
   iron: [0.24, 0.24, 0.26], steel: [0.64, 0.66, 0.7], brick: [0.62, 0.31, 0.22], gold: [1, 0.8, 0.26], red: [0.66, 0.16, 0.12], green: [0.2, 0.36, 0.22],
   cream: [0.92, 0.86, 0.7], yellow: [0.95, 0.71, 0.12], orange: [0.92, 0.45, 0.12], skin: [0.86, 0.66, 0.5], denim: [0.25, 0.32, 0.48], shirt: [0.62, 0.22, 0.18],
-  hat: [0.4, 0.3, 0.2], dark: [0.12, 0.11, 0.1], pine: [0.16, 0.33, 0.2], pine2: [0.2, 0.4, 0.22], bark: [0.36, 0.24, 0.16], quartz: [0.92, 0.91, 0.87], mule: [0.42, 0.33, 0.27],
+  hat: [0.4, 0.3, 0.2], dark: [0.12, 0.11, 0.1], pine: [0.16, 0.33, 0.2], pine2: [0.2, 0.4, 0.22], bark: [0.36, 0.24, 0.16], quartz: [0.92, 0.91, 0.87], mule: [0.56, 0.43, 0.32],
   alien: [0.13, 0.14, 0.17], glow: [0.95, 0.78, 0.35],
 };
 const A = {};
 const R0 = s => mulberry32(s);
+
+// ---------------------------------------------------------------- natural rock
+// An icosphere pushed in and out by 3D value noise, then sliced by a few random planes (the flat
+// fracture faces), with mottled colour and a darker underside. `detail` 2 = 320 triangles, 1 = 80.
+const ICO = [];
+function ico(detail) {
+  if (ICO[detail]) return ICO[detail];
+  const t = (1 + Math.sqrt(5)) / 2, unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+  const v = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(unit);
+  let f = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  for (let d = 0; d < detail; d++) {
+    const mids = new Map(), mid = (a, b) => { const k = a < b ? a + ',' + b : b + ',' + a; if (!mids.has(k)) mids.set(k, v.push(unit(v[a].map((x, i) => x + v[b][i]))) - 1); return mids.get(k); };
+    f = f.flatMap(([a, b, c]) => { const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); return [[a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]]; });
+  }
+  return (ICO[detail] = { v, f });
+}
+const h3 = (x, y, z) => { const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return n - Math.floor(n); };
+function noise3(x, y, z) {
+  const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), f = t => t * t * (3 - 2 * t), u = f(x - i), v = f(y - j), w = f(z - k), mix = (a, b, t) => a + (b - a) * t;
+  const plane = d => mix(mix(h3(i, j, k + d), h3(i + 1, j, k + d), u), mix(h3(i, j + 1, k + d), h3(i + 1, j + 1, k + d), u), v);
+  return mix(plane(0), plane(1), w);
+}
+function rock(m, M, col, R, detail = 2) {
+  const { v, f } = ico(detail), off = [R() * 50, R() * 50, R() * 50];
+  const cuts = Array.from({ length: 5 }, () => { const a = R() * 6.283, y = R() * 1.6 - 0.6, r = Math.sqrt(1 - Math.min(1, y * y)); return { n: [Math.cos(a) * r, y, Math.sin(a) * r], d: 0.68 + R() * 0.3 }; });
+  const pts = v.map(d => {
+    const at = k => noise3(d[0] * k + off[0], d[1] * k + off[1], d[2] * k + off[2]) - 0.5;
+    const r = 1 + at(1.3) * 0.75 + at(3) * 0.3 + (detail > 1 ? at(6.5) * 0.13 : 0);
+    const p = d.map(x => x * r);
+    for (const c of cuts) { const over = p[0] * c.n[0] + p[1] * c.n[1] + p[2] * c.n[2] - c.d; if (over > 0) for (let i = 0; i < 3; i++) p[i] -= c.n[i] * over; }
+    const shade = 1 + at(2.2) * 0.35 + at(7) * 0.2 + Math.min(0, d[1]) * 0.3;
+    return { p: tp(M, p), col: col.map(x => x * shade) };
+  });
+  for (const tri of f) {
+    const n = m.v.length, [a, b, c] = tri.map(i => pts[i]);
+    m.tri(a.p, b.p, c.p, col);
+    [a, b, c].forEach((q, i) => { for (let k = 0; k < 3; k++) m.v[n + i * 9 + 6 + k] = q.col[k]; });
+  }
+}
 
 // ---------------------------------------------------------------- reusable pieces
 // a planked building box with a gable roof; front faces +z
@@ -46,12 +85,39 @@ function person(m, M, { shirt = C.shirt, pants = C.denim, hat = C.hat, beard = f
   if (beard) m.box(M4.chain(M, M4.T(0, 1.5, 0.1)), 0.22, 0.14, 0.08, [0.35, 0.25, 0.18]);
   m.cyl(M4.chain(M, M4.T(0, 1.68, 0)), 0.3, 0.3, 0.04, 10, hat); m.cyl(M4.chain(M, M4.T(0, 1.7, 0)), 0.16, 0.14, 0.16, 10, hat);
 }
+// a smooth-ish tube through cross-sections [x, y, z, half width, half depth, colour], capped at
+// both ends; used for animal bodies and limbs that run mostly in the y-z plane
+function tube(m, M, nodes, seg = 9) {
+  const rings = nodes.map((n, i) => {
+    const a = nodes[Math.max(0, i - 1)], b = nodes[Math.min(nodes.length - 1, i + 1)], ty = b[1] - a[1], tz = b[2] - a[2], l = Math.hypot(ty, tz) || 1, up = [0, tz / l, -ty / l];
+    return Array.from({ length: seg }, (_, k) => { const q = k / seg * 6.2832, c = Math.cos(q) * n[3], d = Math.sin(q) * n[4]; return tp(M, [n[0] + c, n[1] + up[1] * d, n[2] + up[2] * d]); });
+  });
+  for (let i = 0; i + 1 < rings.length; i++) for (let k = 0; k < seg; k++) { const j = (k + 1) % seg; m.quad(rings[i][k], rings[i][j], rings[i + 1][j], rings[i + 1][k], nodes[i][5]); }
+  for (const i of [0, nodes.length - 1]) { const n = nodes[i], c = tp(M, [n[0], n[1], n[2]]); for (let k = 0; k < seg; k++) m.tri(c, rings[i][k], rings[i][(k + 1) % seg], n[5]); }
+}
+// faces -z, about 1.3 m at the withers
 function mule(m, M, col = C.mule) {
-  m.sphere(M4.chain(M, M4.T(0, 1.05, 0), M4.S(0.42, 0.42, 0.9)), 1, 10, 6, col, 0.05);
-  m.beam(tp(M, [0, 1.25, -0.75]), tp(M, [0, 1.75, -1.15]), 0.26, 0.3, col); m.box(M4.chain(M, M4.T(0, 1.75, -1.4), M4.RX(0.5)), 0.24, 0.24, 0.5, col);
-  for (const sx of [-1, 1]) m.box(M4.chain(M, M4.T(sx * 0.08, 2.08, -1.22), M4.RX(-0.2)), 0.06, 0.32, 0.06, col);
-  for (const [x, z] of [[-0.22, -0.55], [0.22, -0.55], [-0.22, 0.55], [0.22, 0.55]]) m.cyl(M4.chain(M, M4.T(x, 0, z)), 0.07, 0.09, 0.85, 6, col);
-  m.beam(tp(M, [0, 1.15, 0.85]), tp(M, [0, 0.6, 1.0]), 0.06, 0.06, C.dark);
+  const k = f => col.map(x => Math.min(1, x * f)), coat = col, shade = k(0.82), pale = [0.74, 0.66, 0.55], black = [0.1, 0.08, 0.07], hoof = [0.17, 0.14, 0.12];
+  // barrel: rump, hips, belly, ribs, withers, chest
+  tube(m, M, [[0, 1.08, 0.82, 0.1, 0.14, coat], [0, 1.1, 0.7, 0.25, 0.27, coat], [0, 1.08, 0.45, 0.31, 0.31, coat], [0, 1.0, 0.1, 0.32, 0.33, coat], [0, 1.02, -0.25, 0.3, 0.33, coat], [0, 1.08, -0.52, 0.26, 0.33, coat], [0, 1.04, -0.7, 0.19, 0.24, coat], [0, 1.02, -0.76, 0.08, 0.1, coat]], 12);
+  // neck, then head: broad jaw tapering to a pale muzzle
+  tube(m, M, [[0, 1.14, -0.52, 0.17, 0.25, coat], [0, 1.36, -0.8, 0.12, 0.2, coat], [0, 1.57, -0.99, 0.1, 0.14, coat], [0, 1.68, -1.08, 0.09, 0.11, coat]]);
+  tube(m, M, [[0, 1.7, -0.99, 0.09, 0.09, coat], [0, 1.66, -1.12, 0.135, 0.15, coat], [0, 1.52, -1.29, 0.105, 0.12, coat], [0, 1.38, -1.43, 0.072, 0.082, shade]]);
+  tube(m, M, [[0, 1.385, -1.425, 0.082, 0.09, pale], [0, 1.31, -1.5, 0.082, 0.088, pale], [0, 1.27, -1.54, 0.05, 0.055, pale]]);
+  for (const sx of [-1, 1]) {
+    m.sphere(trs(...tp(M, [sx * 0.125, 1.67, -1.16]), 0, 0, 0, 0.03), 1, 6, 4, black);
+    m.sphere(trs(...tp(M, [sx * 0.055, 1.3, -1.535]), 0, 0, 0, 0.018), 1, 5, 3, black);
+    // the long ears that make it a mule
+    tube(m, M, [[sx * 0.08, 1.76, -1.08, 0.035, 0.03, coat], [sx * 0.12, 1.91, -1.05, 0.055, 0.025, coat], [sx * 0.155, 2.04, -1.02, 0.035, 0.018, shade], [sx * 0.17, 2.12, -1.0, 0.006, 0.006, black]], 7);
+    // legs: forearm, knee, cannon, fetlock; thigh, hock, cannon, fetlock
+    const x = sx * 0.19;
+    tube(m, M, [[x, 1.02, -0.53, 0.11, 0.14, coat], [x, 0.76, -0.55, 0.075, 0.09, coat], [x, 0.52, -0.55, 0.055, 0.062, shade], [x, 0.46, -0.545, 0.04, 0.045, shade], [x, 0.17, -0.545, 0.038, 0.043, shade], [x, 0.1, -0.56, 0.048, 0.055, shade]], 7);
+    tube(m, M, [[x, 1.08, 0.53, 0.12, 0.2, coat], [x, 0.82, 0.5, 0.085, 0.13, coat], [x, 0.54, 0.68, 0.052, 0.07, shade], [x, 0.44, 0.67, 0.04, 0.048, shade], [x, 0.17, 0.62, 0.038, 0.043, shade], [x, 0.1, 0.6, 0.048, 0.055, shade]], 7);
+    for (const z of [-0.575, 0.585]) tube(m, M, [[x, 0.115, z, 0.05, 0.058, hoof], [x, 0.0, z - 0.02, 0.07, 0.082, hoof]], 7);
+  }
+  // mane, forelock and tail
+  for (let i = 0; i < 11; i++) { const t = i / 10, y = 1.4 + 0.39 * t, z = -0.55 - 0.5 * t; m.tri(tp(M, [0, y - 0.05, z + 0.05]), tp(M, [0, y + 0.13, z + 0.01]), tp(M, [0, y + 0.02, z - 0.07]), black); }
+  tube(m, M, [[0, 1.2, 0.8, 0.045, 0.045, coat], [0, 1.0, 0.93, 0.035, 0.035, shade], [0, 0.78, 0.96, 0.03, 0.03, black], [0, 0.6, 0.96, 0.08, 0.08, black], [0, 0.34, 0.95, 0.012, 0.012, black]], 7);
 }
 const tp = (M, v) => [M[0] * v[0] + M[4] * v[1] + M[8] * v[2] + M[12], M[1] * v[0] + M[5] * v[1] + M[9] * v[2] + M[13], M[2] * v[0] + M[6] * v[1] + M[10] * v[2] + M[14]];
 function wheel(m, M, r, w, col = C.woodDark, spokes = 8) {
@@ -76,7 +142,9 @@ A['river-water'] = (m, _p, ctx) => {
   const pts = [];
   for (let z = -H; z <= H; z += (Math.abs(z - v.zf1) < 8 || Math.abs(z - v.zf2) < 8) ? 0.7 : 2.5) {
     const x = v.x(z), x2 = v.x(z + 1), dx0 = x2 - x, l = Math.hypot(dx0, 1), dx = dx0 / l, dz = 1 / l;
-    pts.push([x, z, v.width(z) / 2 + 0.9, v.level(z) - 0.12, dx, dz]);
+    // faster, white water for some metres below each waterfall (water flows towards +z)
+    const rush = v.falls.reduce((t, f) => t + Math.exp(-(((z - f - 5) / 7) ** 2)), 0);
+    pts.push([x, z, v.width(z) / 2 + 0.9, v.level(z) - 0.12, dx * (1 + 1.3 * rush), dz * (1 + 1.3 * rush)]);
   }
   strip(pts, 1.2);
   for (const c of [v.alder, v.mill]) {
@@ -107,22 +175,95 @@ A['valley-dressing'] = (m, _p, ctx) => {
   // below each waterfall: a pool rim of boulders, and white water
   for (const zf of v.falls) {
     const x = v.x(zf), hw = v.width(zf) / 2;
-    for (let k = 0; k < 16; k++) { const a = R() * 6.28, r = hw + 1.5 + R() * 3, bx = x + Math.cos(a) * r, bz = zf + 2 + Math.sin(a) * r * 0.7; m.sphere(trs(bx, g(bx, bz) - 0.2, bz, R() * 3, 0, 0, 0.8 + R() * 1.2, 0.5 + R() * 0.7, 0.8 + R()), 1, 7, 4, R() < 0.5 ? C.stone : C.stoneDark, 0.15); }
-    for (let k = 0; k < 6; k++) { const bx = x + (R() - 0.5) * hw * 1.6, bz = zf - 1 - R() * 2; m.sphere(trs(bx, v.level(zf) + 2.5 + R(), bz, 0, 0, 0, 0.7 + R(), 0.5 + R() * 0.5, 0.7), 1, 7, 4, C.stoneDark, 0.1); }
+    for (let k = 0; k < 16; k++) { const a = R() * 6.28, r = hw + 1.5 + R() * 3, bx = x + Math.cos(a) * r, bz = zf + 2 + Math.sin(a) * r * 0.7; rock(m, trs(bx, g(bx, bz) - 0.2, bz, R() * 3, 0, 0, 0.8 + R() * 1.2, 0.5 + R() * 0.7, 0.8 + R()), R() < 0.5 ? C.stone : C.stoneDark, R); }
+    for (let k = 0; k < 6; k++) { const bx = x + (R() - 0.5) * hw * 1.6, bz = zf - 1 - R() * 2; rock(m, trs(bx, v.level(zf) + 2.5 + R(), bz, R() * 6.28, 0, 0, 0.7 + R(), 0.5 + R() * 0.5, 0.7), C.stoneDark, R); }
   }
   // stepping stones across Mill Creek mouth and a cairn at the creek
   { const [x, z] = S['mill-mouth']; for (let k = 0; k < 5; k++) { const bx = x - 2 + k * 0.9, bz = z + (R() - 0.5); m.cyl(M4.T(bx, v.level(z) - 0.25, bz), 0.35, 0.3, 0.4, 7, C.stone, 0.2); } }
 };
 
 // ---------------------------------------------------------------- forest and stone
-A.pine = m => { m.cyl(M4.T(0, 0, 0), 0.22, 0.16, 2.2, 6, C.bark, 0.1); const R = R0(11); for (let k = 0; k < 4; k++) m.cyl(M4.T(0, 1.4 + k * 1.25, 0), 1.9 - k * 0.38, 0.05, 2.2, 7, k % 2 ? C.pine : C.pine2, 0.12 + R() * 0.02); };
-A['pine-tall'] = m => { m.cyl(M4.T(0, 0, 0), 0.32, 0.2, 4, 6, C.bark, 0.1); for (let k = 0; k < 6; k++) m.cyl(M4.T(0, 2.8 + k * 1.45, 0), 2.3 - k * 0.32, 0.05, 2.5, 7, k % 2 ? C.pine : C.pine2, 0.12); };
+// ---------------------------------------------------------------- plants
+// a triangle with its own colour at each corner
+function leaf(m, a, b, c, ca, cb = ca, cc = ca) {
+  const n = m.v.length; m.tri(a, b, c, ca);
+  [ca, cb, cc].forEach((col, i) => { for (let k = 0; k < 3; k++) m.v[n + i * 9 + 6 + k] = col[k]; });
+}
+const tint = (col, k) => col.map(x => x * k);
+// a conifer: tiers of separate drooping boughs, shorter towards the top, dark inside and light at
+// the tips, over a thin dark core that keeps the crown from looking hollow
+function conifer(m, R, { base, top, radius, tiers, boughs, trunk }) {
+  m.cyl(M4.T(0, 0, 0), trunk, trunk * 0.25, top - 0.6, 7, C.bark, 0.12);
+  for (let k = 0; k < tiers; k++) {
+    const t = k / (tiers - 1), y = base + (top - base - 0.9) * t, r = radius * (1 - 0.82 * t) * (0.9 + R() * 0.2), col = tint(k % 2 ? C.pine : C.pine2, 0.9 + R() * 0.25), spin = R() * 6.283;
+    m.cyl(M4.T(0, y - 0.15, 0), r * 0.52, 0.04, 1.15, 6, tint(col, 0.6), 0.08);
+    for (let j = 0; j < boughs; j++) {
+      const a = spin + (j + (R() - 0.5) * 0.45) / boughs * 6.283, len = r * (0.75 + R() * 0.45), w = 4.6 / boughs, droop = len * (0.22 + R() * 0.16);
+      const at = (ang, d, h) => [Math.cos(ang) * d, h, Math.sin(ang) * d];
+      const root = [0, y + 0.55, 0], mid = at(a, len * 0.6, y + 0.12), tip = at(a, len, y + 0.12 - droop), left = at(a - w * 0.55, len * 0.68, y - droop * 0.75), right = at(a + w * 0.55, len * 0.68, y - droop * 0.75);
+      const dark = tint(col, 0.65), light = tint(col, 1.3);
+      leaf(m, root, left, mid, dark, col, col); leaf(m, root, mid, right, dark, col, col);
+      leaf(m, mid, left, tip, col, col, light); leaf(m, mid, tip, right, col, light, col);
+    }
+  }
+  m.cyl(M4.T(0, top - 1.2, 0), 0.32, 0.01, 1.3, 6, C.pine2, 0.1);
+}
+A.pine = m => conifer(m, R0(11), { base: 1.3, top: 7.4, radius: 2.1, tiers: 8, boughs: 9, trunk: 0.24 });
+A['pine-tall'] = m => conifer(m, R0(12), { base: 2.6, top: 11.8, radius: 2.5, tiers: 11, boughs: 9, trunk: 0.34 });
 A['pine-dead'] = m => { m.cyl(M4.T(0, 0, 0), 0.25, 0.08, 7, 6, [0.45, 0.4, 0.35], 0.1); const R = R0(4); for (let k = 0; k < 7; k++) { const y = 2 + k * 0.7, a = R() * 6.28, l = 1.4 - k * 0.15; m.beam([0, y, 0], [Math.cos(a) * l, y + 0.4, Math.sin(a) * l], 0.07, 0.07, [0.45, 0.4, 0.35]); } };
-A.shrub = m => { const R = R0(3); for (let k = 0; k < 4; k++) m.sphere(trs((R() - 0.5) * 0.9, 0.35, (R() - 0.5) * 0.9, 0, 0, 0, 0.55 + R() * 0.3), 1, 6, 4, [0.24 + R() * 0.08, 0.38 + R() * 0.1, 0.18], 0.15); };
-A['grass-tuft'] = m => { const R = R0(8); for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28, x = Math.cos(a) * 0.15, z = Math.sin(a) * 0.15; m.tri([x - 0.05, 0, z], [x + 0.05, 0, z], [x * 3 + (R() - 0.5) * 0.2, 0.55 + R() * 0.35, z * 3], [0.42 + R() * 0.12, 0.56, 0.24]); m.tri([x + 0.05, 0, z], [x - 0.05, 0, z], [x * 3, 0.55, z * 3], [0.38, 0.5, 0.22]); } };
-A.flowers = m => { A['grass-tuft'](m); const R = R0(9); const cols = [[0.95, 0.75, 0.2], [0.9, 0.4, 0.6], [0.6, 0.5, 0.95], [1, 1, 0.95]]; for (let k = 0; k < 5; k++) { const x = (R() - 0.5) * 0.7, z = (R() - 0.5) * 0.7; m.beam([x, 0, z], [x, 0.45, z], 0.02, 0.02, [0.3, 0.5, 0.2]); m.box(M4.T(x, 0.47, z), 0.09, 0.05, 0.09, cols[k % 4]); } };
-A.boulder = m => { const R = R0(21); for (let k = 0; k < 3; k++) m.sphere(trs((R() - 0.5) * 1.3, 0.2, (R() - 0.5) * 1.3, R() * 3, R() * 0.3, 0, 0.7 + R() * 0.9, 0.5 + R() * 0.6, 0.7 + R() * 0.7), 1, 7, 4, R() < 0.5 ? C.stone : C.stoneDark, 0.2); };
-A['river-stone'] = m => { m.sphere(trs(0, 0.05, 0, 0, 0, 0, 0.45, 0.22, 0.35), 1, 7, 3, [0.5, 0.49, 0.46], 0.25); };
+// a bush of many small leaves scattered over three overlapping clumps
+A.shrub = m => {
+  const R = R0(3);
+  for (let k = 0; k < 3; k++) {
+    const cx = (R() - 0.5) * 0.8, cz = (R() - 0.5) * 0.8, rad = 0.38 + R() * 0.2, cy = rad * 0.75, col = [0.24 + R() * 0.09, 0.39 + R() * 0.1, 0.18];
+    m.sphere(trs(cx, cy, cz, 0, 0, 0, rad * 0.62), 1, 6, 4, tint(col, 0.6), 0.1);
+    for (let j = 0; j < 70; j++) {
+      const a = R() * 6.283, up = R() * 1.5 - 0.5, f = Math.sqrt(1 - Math.min(1, up * up)), d = rad * (0.75 + R() * 0.4);
+      const x = cx + Math.cos(a) * f * d, y = cy + up * d * 0.85, z = cz + Math.sin(a) * f * d, b = R() * 6.283, l = 0.08 + R() * 0.05;
+      const c = tint(col, 0.8 + 0.3 * Math.max(0, up) + R() * 0.25);
+      leaf(m, [x - Math.cos(b) * l, y, z - Math.sin(b) * l], [x, y + l * 0.9, z], [x + Math.cos(b) * l, y + l * 0.2, z + Math.sin(b) * l], c);
+    }
+  }
+};
+// curved blades: a wide lower segment and a pointed, bent tip
+function blades(m, R, count, spread, height) {
+  for (let k = 0; k < count; k++) {
+    const a = R() * 6.283, d = R() * spread, x = Math.cos(a) * d, z = Math.sin(a) * d, h = height * (0.6 + R() * 0.6), lean = 0.08 + R() * 0.2, w = 0.018 + R() * 0.012;
+    const sx = -Math.sin(a) * w, sz = Math.cos(a) * w, mx = x + Math.cos(a) * lean * 0.45, mz = z + Math.sin(a) * lean * 0.45;
+    const low = [0.3 + R() * 0.08, 0.42, 0.17], mid = [0.44 + R() * 0.12, 0.58, 0.24], tip = [0.66 + R() * 0.1, 0.68, 0.34];
+    leaf(m, [x - sx, 0, z - sz], [x + sx, 0, z + sz], [mx + sx * 0.7, h * 0.65, mz + sz * 0.7], low, low, mid);
+    leaf(m, [x - sx, 0, z - sz], [mx + sx * 0.7, h * 0.65, mz + sz * 0.7], [mx - sx * 0.7, h * 0.65, mz - sz * 0.7], low, mid, mid);
+    leaf(m, [mx - sx * 0.7, h * 0.65, mz - sz * 0.7], [mx + sx * 0.7, h * 0.65, mz + sz * 0.7], [x + Math.cos(a) * lean * 1.4, h * (0.85 + R() * 0.15), z + Math.sin(a) * lean * 1.4], mid, mid, tip);
+  }
+}
+A['grass-tuft'] = m => blades(m, R0(8), 22, 0.18, 0.62);
+// one flower head: a ring of petals around a domed centre, on a stem with two leaves
+function bloom(m, R, x, z, h, petals, size, cup, col, eye) {
+  const green = [0.3, 0.5, 0.2], x1 = x + (R() - 0.5) * 0.1, z1 = z + (R() - 0.5) * 0.1;
+  m.beam([x, 0, z], [x1, h, z1], 0.014, 0.014, green);
+  for (const s of [-1, 1]) { const y = h * (0.25 + R() * 0.25); leaf(m, [x, y, z], [x + s * 0.06, y + 0.07, z + 0.025], [x + s * 0.13, y + 0.05, z], green, [0.38, 0.58, 0.24], [0.42, 0.62, 0.26]); }
+  const spin = R() * 6.283, at = (a, d, y) => [x1 + Math.cos(a) * d, h + y, z1 + Math.sin(a) * d];
+  for (let k = 0; k < petals; k++) {
+    const a = spin + k / petals * 6.283, w = 2.5 / petals, tip = at(a, size, size * cup), l = at(a - w, size * 0.65, size * cup * 0.6), r = at(a + w, size * 0.65, size * cup * 0.6), c = [x1, h, z1];
+    leaf(m, c, l, tip, tint(col, 0.75), col, col); leaf(m, c, tip, r, tint(col, 0.75), col, col);
+  }
+  m.sphere(trs(x1, h + size * 0.1, z1, 0, 0, 0, size * 0.28, size * 0.2, size * 0.28), 1, 6, 3, eye);
+}
+// a lupine: a spike of small blossoms, tapering upwards
+function lupine(m, R, x, z, h) {
+  m.beam([x, 0, z], [x, h, z], 0.016, 0.016, [0.3, 0.5, 0.2]);
+  for (let k = 0; k < 16; k++) { const t = k / 15, a = k * 2.4, d = 0.045 * (1 - t * 0.7), y = h * (0.5 + 0.52 * t), s = 0.03 * (1 - t * 0.5); m.sphere(trs(x + Math.cos(a) * d, y, z + Math.sin(a) * d, a, 0, 0, s), 1, 5, 3, [0.45 + t * 0.3, 0.35 + t * 0.3, 0.85], 0.12); }
+}
+// a Sierra meadow patch: poppies, daisies and lupines among grass
+A.flowers = m => {
+  const R = R0(9), spot = () => [(R() - 0.5) * 0.75, (R() - 0.5) * 0.75];
+  blades(m, R, 16, 0.35, 0.36);
+  for (let k = 0; k < 4; k++) bloom(m, R, ...spot(), 0.3 + R() * 0.18, 5, 0.085, 0.75, [0.98, 0.55, 0.08], [0.95, 0.75, 0.15]);
+  for (let k = 0; k < 4; k++) bloom(m, R, ...spot(), 0.25 + R() * 0.2, 9, 0.072, 0.15, [0.98, 0.97, 0.92], [0.98, 0.76, 0.1]);
+  for (let k = 0; k < 3; k++) lupine(m, R, ...spot(), 0.42 + R() * 0.18);
+};
+A.boulder = m => { const R = R0(21); for (let k = 0; k < 3; k++) rock(m, trs((R() - 0.5) * 1.3, 0.2, (R() - 0.5) * 1.3, R() * 3, R() * 0.3, 0, 0.7 + R() * 0.9, 0.5 + R() * 0.6, 0.7 + R() * 0.7), R() < 0.5 ? C.stone : C.stoneDark, R); };
+A['river-stone'] = m => { rock(m, trs(0, 0.05, 0, 0, 0, 0, 0.45, 0.22, 0.35), [0.5, 0.49, 0.46], R0(5), 1); };
 A.log = m => { m.cyl(M4.chain(M4.T(0, 0.28, 0), M4.RZ(Math.PI / 2), M4.T(0, -2.2, 0)), 0.3, 0.26, 4.4, 7, C.bark, 0.12); m.beam([0.8, 0.4, 0], [1.1, 0.9, 0.3], 0.08, 0.08, C.bark); };
 A['quartz-outcrop'] = m => { const R = R0(17); for (let k = 0; k < 6; k++) { const x = (R() - 0.5) * 1.6, z = (R() - 0.5) * 1.2, h = 0.5 + R() * 1.1; m.cyl(M4.chain(M4.T(x, 0, z), M4.RZ((R() - 0.5) * 0.5), M4.RX((R() - 0.5) * 0.5)), 0.22 + R() * 0.15, 0.03, h, 5, C.quartz, 0.05); } m.box(M4.T(0, 0.15, 0), 1.6, 0.4, 1.1, [0.8, 0.79, 0.75], 0.1); };
 
@@ -347,7 +488,9 @@ A['carry-hauler'] = m => {
 // ---------------------------------------------------------------- crews and machines
 A['agent-prospector'] = m => { person(m, M4.I(), { shirt: [0.3, 0.3, 0.45], beard: true }); pan(m, M4.chain(M4.T(0, 0.95, 0.4), M4.RX(-0.3)), 0.2); };
 A['agent-miner'] = m => { person(m, M4.I(), { shirt: C.shirt, pose: 1 }); m.beam([0.35, 1.2, 0.2], [0.1, 0.1, 0.6], 0.04, 0.04, C.wood); m.box(trs(0.08, 0.08, 0.65, 0, 0.4), 0.16, 0.02, 0.2, C.steel); m.box(M4.T(-0.1, 1.2, -0.25), 0.42, 0.5, 0.25, C.canvas); };
-A['agent-mule'] = m => { mule(m, M4.I()); for (const s of [-1, 1]) m.box(M4.T(s * 0.5, 1.15, 0), 0.3, 0.5, 0.7, C.canvas, 0.06); person(m, M4.T(1.1, 0, 0.6), { shirt: [0.45, 0.42, 0.3] }); };
+A['agent-mule'] = m => { mule(m, M4.I()); tube(m, M4.I(), [[0, 1.03, 0.32, 0.335, 0.34, C.red], [0, 1.03, -0.3, 0.325, 0.36, C.red]], 12);
+  for (const s of [-1, 1]) { m.box(M4.T(s * 0.43, 1.08, 0.02), 0.24, 0.42, 0.56, C.canvas, 0.06); m.box(M4.T(s * 0.44, 1.3, 0.02), 0.27, 0.07, 0.6, C.woodDark); for (const z of [-0.15, 0.19]) m.box(M4.T(s * 0.555, 1.1, z), 0.02, 0.4, 0.05, C.woodDark); }
+  m.cyl(M4.chain(M4.T(-0.34, 1.46, 0.02), M4.RZ(-Math.PI / 2)), 0.12, 0.12, 0.68, 9, C.woodLight, 0.06); person(m, M4.T(1.1, 0, 0.6), { shirt: [0.45, 0.42, 0.3] }); };
 A['agent-dredge'] = m => { m.box(M4.T(0, 0.4, 0), 3.2, 0.6, 5, [0.6, 0.2, 0.15]); m.box(M4.T(0, 1.4, 0.8), 2.2, 1.4, 2, C.tin); m.cyl(M4.T(0.6, 2.1, 0.3), 0.15, 0.15, 1.4, 6, C.dark); m.beam([0, 0.8, -2.4], [0, -0.6, -4.6], 0.35, 0.35, C.iron); m.box(M4.T(0, 1, -1.6), 0.5, 0.6, 1, C.yellow); };
 A['agent-excavator'] = m => {
   for (const s of [-1, 1]) m.box(M4.T(s * 1.1, 0.4, 0), 0.7, 0.8, 4, C.dark); m.box(M4.T(0, 1.2, 0.3), 2.6, 0.8, 3, C.yellow); m.box(M4.T(-0.6, 2.1, 0.8), 1.2, 1.2, 1.3, [0.25, 0.3, 0.33]);

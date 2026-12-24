@@ -474,6 +474,32 @@
    "pitch": -0.22
   },
   "terrain": {
+   "textures": [
+    {
+     "file": "textures/sand.jpg",
+     "tile": 2.5,
+     "materials": [
+      "river-sand"
+     ]
+    },
+    {
+     "file": "textures/gravel.jpg",
+     "tile": 2.2,
+     "materials": [
+      "gravel-low",
+      "gravel-medium",
+      "gravel-high",
+      "black-sand"
+     ]
+    },
+    {
+     "file": "textures/grass.jpg",
+     "tile": 3.0,
+     "materials": [
+      "topsoil"
+     ]
+    }
+   ],
    "grassCenter": [
     9999,
     9999
