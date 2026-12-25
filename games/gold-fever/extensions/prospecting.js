@@ -283,7 +283,7 @@ export class Ledger {
   }
   content(rid) { return this.e.catalog.get(rid)?.contains?.[this.el] || 0; }
   isProduct(rid) { return this.e.catalog.get(rid)?.category === 'product'; }
-  onProduced({ recipe, batches }) {
+  onProduced({ facility, recipe, batches }) {
     const e = this.e, r = e.processing.recipes.get(recipe); if (!r) return;
     let rec = 0, fed = 0;
     for (const [k, q] of Object.entries(r.outputs)) if (this.isProduct(k)) rec += q * this.content(k);
@@ -302,7 +302,7 @@ export class Ledger {
       let big = 0; for (let b = 0; b < Math.min(batches, 6); b++) big = Math.max(big, ng * (0.15 + 0.75 * R() ** 2));
       big = +big.toFixed(2);
       if (big > (e.counters['record:nugget'] || 0)) { e.counters['record:nugget'] = big; e.events.emit('gf:record', { kind: 'nugget', value: big }); }
-      e.events.emit('gf:nugget', { grams: big, total: ng * batches });
+      e.events.emit('gf:nugget', { facility, grams: big, total: ng * batches });
     }
   }
   update(dt) {
@@ -461,14 +461,16 @@ function installUi(game) {
     return { river, falls, mill: mg };
   });
   // ---- feedback
+  // gold you are washing yourself: the pan, or the wash station while you stand by it. Sluices and
+  // other machines run all the time, so they stay quiet.
+  const byHand = facility => facility === 'pan' || (facility === 'wash-station' && Math.hypot(e.player.position[0] + 11, e.player.position[2] - 226) < 24);
   e.events.on('facility:produced', ({ facility, outputs, batches }) => {
     if (game.state !== 'play') return;
     const g = (outputs['gold-dust'] || 0) * batches, n = (outputs['gold-nuggets'] || 0) * batches;
     if (!(g + n > 0)) return;
-    const near = facility === 'pan' || (facility === 'wash-station' && Math.hypot(e.player.position[0] + 11, e.player.position[2] - 226) < 24);
-    if (near) { gf.overlay.start(g + n, n > 0.3 ? Math.ceil(n) : 0); if (!gf.tinkT || game.time - gf.tinkT > 0.35) { gf.tinkT = game.time; setTimeout(() => au.play('pan-gold'), 450); } }
+    if (byHand(facility)) { gf.overlay.start(g + n, n > 0.3 ? Math.ceil(n) : 0); if (!gf.tinkT || game.time - gf.tinkT > 0.35) { gf.tinkT = game.time; setTimeout(() => au.play('pan-gold'), 450); } }
   });
-  e.events.on('gf:nugget', ({ grams }) => { if (game.state === 'play' && grams >= 1) { setTimeout(() => au.play('nugget'), 700); game.floater(`Nugget! ${fmtUnit(grams, 'g')}`, 'money'); } });
+  e.events.on('gf:nugget', ({ facility, grams }) => { if (game.state === 'play' && grams >= 1) { if (byHand(facility)) setTimeout(() => au.play('nugget'), 700); game.floater(`Nugget! ${fmtUnit(grams, 'g')}`, 'money'); } });
   e.events.on('gf:record', ({ kind, value }) => { if (kind === 'nugget' && value >= 5) game.toast('Biggest nugget yet', `${fmtUnit(value, 'g')} of solid gold.`, 'rare', '★'); });
   e.events.on('survey:sampled', r => { if (r.actor !== 'player') return; showCard(game, r); if (r.grade >= 0.5 && r.report >= 1) au.play('find'); });
   e.events.on('world:extracted', ({ actor }) => { if (actor === 'player') gf.lastDig = game.time; });
