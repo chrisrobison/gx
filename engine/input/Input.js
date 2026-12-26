@@ -26,8 +26,13 @@ export class Input {
     });
     addEventListener('contextmenu', e => { if (this.active) e.preventDefault(); });
     document.addEventListener('pointerlockchange', () => {
-      this.locked = document.pointerLockElement === canvas; this.pending = false;
+      this.locked = document.pointerLockElement === canvas;
+      // Capture and release both arrive late. An old release must not count against a new
+      // request, and a capture that lands on a menu would leave its buttons unclickable.
+      if (!this.locked && this.pending) return;
+      this.pending = false;
       if (this.locked) this.fails = 0;
+      if (this.locked && !this.active) document.exitPointerLock();
       if (!this.locked && this.active && !this.fallback) this.onLockLost();
     });
     document.addEventListener('pointerlockerror', () => this.lockFail());

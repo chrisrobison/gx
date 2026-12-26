@@ -75,7 +75,7 @@ salt the road you are on and G to tip out a load. Touch devices get a stick and 
 Node 20 or later. Headless simulation tests need no packages; browser checks use the pinned development tools:
 
 ```sh
-npm test                                     # node --test tests/*.test.mjs (95 tests)
+npm test                                     # node --test tests/*.test.mjs (99 tests)
 node tools/validate.mjs games/gold-fever
 node tools/simulate.mjs games/gold-fever --strategy all --hours 6
 npm ci                                       # install browser development tools

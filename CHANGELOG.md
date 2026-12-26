@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: a mouse capture arriving on the pause screen could leave its buttons unclickable.
 - Games: added Fathomless: The Halcyon Expedition (milestone 1): sail, dive, walk and find a wreck.
 - Fathomless milestone 2: salvage and sand fanning, a limited bag and air supply, a workbench,
   selling, and gear that reaches a deeper cargo spill.
