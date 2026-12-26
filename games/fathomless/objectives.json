@@ -27,6 +27,72 @@
   }
  },
  {
+  "id": "first-find",
+  "title": "Bring up something from the sand",
+  "kind": "goal",
+  "when": {
+   "counter": "salvaged",
+   "gte": 1
+  }
+ },
+ {
+  "id": "first-sale",
+  "title": "Sell a find to the radio buyer",
+  "kind": "goal",
+  "when": {
+   "counter": "revenue",
+   "gte": 1
+  }
+ },
+ {
+  "id": "first-gear",
+  "title": "Fit new gear",
+  "kind": "goal",
+  "when": {
+   "any": [
+    {
+     "tech": "wetsuit"
+    },
+    {
+     "tech": "tank"
+    },
+    {
+     "tech": "long-fins"
+    },
+    {
+     "tech": "dredge"
+    },
+    {
+     "tech": "mesh-bag"
+    },
+    {
+     "tech": "lamp"
+    },
+    {
+     "tech": "engine"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cargo-spill",
+  "title": "Reach the cargo spill, 40 metres down to the south-west",
+  "kind": "goal",
+  "when": {
+   "counter": "salvaged:coin-concretion",
+   "gte": 1
+  }
+ },
+ {
+  "id": "bell",
+  "title": "Raise the Petrel's bell",
+  "kind": "goal",
+  "when": {
+   "counter": "salvaged:ships-bell",
+   "gte": 1
+  }
+ },
+ {
   "id": "petrel",
   "title": "Learn why the Petrel is here",
   "kind": "victory",

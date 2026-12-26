@@ -56,22 +56,22 @@ export class OceanTerrain {
   key(x, z, s) { return `${x},${z},${s}`; }
   make(x, z, size) {
     const t = buildTile(this.world, x, z, size);
-    const tile = { mesh: this.r.mesh(t.data, t.idx), x, z, size, lo: t.lo, hi: t.hi, used: this.frame };
+    const tile = { mesh: this.r.mesh(t.data, t.idx), x, z, size, lo: t.lo, hi: t.hi, used: this.frame, built: this.frame };
     this.tiles.set(this.key(x, z, size), tile);
     return tile;
   }
   invalidate() {
     if (this.world.version === this.version) return;
     this.version = this.world.version;
-    for (const [key, t] of this.tiles) for (const c of this.world.dirtyChunks) {
+    for (const t of this.tiles.values()) for (const c of this.world.dirtyChunks) {
       const [cx, cz] = c.split(',').map(Number);
-      if (cx * CHUNK <= t.x + t.size && (cx + 1) * CHUNK >= t.x && cz * CHUNK <= t.z + t.size && (cz + 1) * CHUNK >= t.z) { this.r.deleteMesh(t.mesh); this.tiles.delete(key); break; }
+      if (cx * CHUNK <= t.x + t.size && (cx + 1) * CHUNK >= t.x && cz * CHUNK <= t.z + t.size && (cz + 1) * CHUNK >= t.z) { t.dirty = true; break; }
     }
     this.world.dirtyChunks.clear();
   }
   draw(eye, forward, mode) {
     this.frame++; this.invalidate();
-    const first = !this.tiles.size; let built = 0;
+    const first = !this.tiles.size, stale = []; let built = 0;
     const visit = (x, z, size) => {
       const cx = x + size / 2, cz = z + size / 2, dx = cx - eye[0], dz = cz - eye[2];
       const near = Math.max(0, Math.hypot(dx, dz) - size * 0.71);
@@ -86,10 +86,15 @@ export class OceanTerrain {
       }
       // skip tiles entirely behind the viewer
       if (dx * forward[0] + dz * forward[2] < -size * 0.9 && near > size * 0.5) return;
+      if (tile.dirty) stale.push([tile, near]);
       this.r.draw(tile.mesh, IDENT, mode);
     };
     const gx = Math.floor(eye[0] / ROOT), gz = Math.floor(eye[2] / ROOT);
     for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) visit((gx + i) * ROOT, (gz + j) * ROOT, ROOT);
+    // dug ground is rebuilt in place, the old mesh being drawn until its replacement exists;
+    // the longest-waiting tile goes first, so none starves while the digging goes on
+    stale.sort(([a, p], [b, q]) => a.built - b.built || p - q);
+    for (const [t] of stale.slice(0, this.budget)) { this.r.deleteMesh(t.mesh); this.make(t.x, t.z, t.size); }
     if (this.tiles.size > 420) for (const [key, t] of this.tiles) if (this.frame - t.used > 240) { this.r.deleteMesh(t.mesh); this.tiles.delete(key); }
   }
   dispose() { for (const t of this.tiles.values()) this.r.deleteMesh(t.mesh); this.tiles.clear(); }

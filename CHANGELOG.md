@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Games: added Fathomless: The Halcyon Expedition (milestone 1): sail, dive, walk and find a wreck.
+- Fathomless milestone 2: salvage and sand fanning, a limited bag and air supply, a workbench,
+  selling, and gear that reaches a deeper cargo spill.
 - Engine: ocean world adapter, FFT ocean renderer (WebGL 2) with a WebGL 1 fallback,
   underwater rendering, boat and swimming simulation, ported from Adrift.
 - Games: added Grass Roots: A Lawn Care Empire, with lawn contracts, regrowth, crews,

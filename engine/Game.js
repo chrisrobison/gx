@@ -307,7 +307,7 @@ export class Game {
     this.bonk -= dt; this.msgT -= dt; this.actTimer -= dt;
     const tool = this.equipped(this.def.ui?.hud?.toolSlot)?.visual || {};
     let working = false;
-    if (inp.primary) {
+    if (inp.primary && !this.controller.handlesPrimary) {    // vehicles with their own tools say so
       if (this.actTimer <= 0) {
         this.actTimer += e.actionInterval(); if (this.actTimer < 0) this.actTimer = 0;
         if (!target) this.setMsg(terms.aim || 'Aim at something to collect');

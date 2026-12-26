@@ -45,9 +45,9 @@ All are opt-in; the other games take the same paths as before.
 ## Milestones and what each depends on
 
 1. **Ocean vertical slice** (done): everything above.
-2. **Core gameplay**: resources, salvage, selling, upgrades, oxygen, excavation. Needs the
-   discovery sites and `OceanWorld.extract` from milestone 1. Raise the `depthRating` stat through
-   technology. The terrain view must rebuild tiles where sediment changes (it does not yet).
+2. **Core gameplay** (done): resources, salvage, selling, upgrades, oxygen, excavation. Needs the
+   discovery sites and `OceanWorld.extract` from milestone 1. Gear is technology that sets stats;
+   excavation moves sediment rather than destroying it.
 3. **Exploration**: `world/SurveyGrid.js`, fog-of-discovery chart, sonar. Needs milestone 2's
    economy to sell charts.
 4. **Expanded world**: biomes, marine life, scooters and submersibles, streaming of structures

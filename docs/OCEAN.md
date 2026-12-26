@@ -24,6 +24,8 @@ Reusable parts of the engine for any game with water. `games/fathomless` uses al
 | `world/CurrentField.js` | Persistent currents (separate from wave motion) |
 | `world/OceanWorld.js` | The `ocean` world adapter |
 | `simulation/Sea.js` | System `sea`: clock, weather and its transitions, `height()`, `flow()` |
+| `simulation/Salvage.js` | System `salvage`: finds placed by hand or scattered by seed, fanning sediment off them, a limited bag, stowing aboard, dropped loads |
+| `simulation/Air.js` | System `air`: gas supply in the `air` gauge; needs `expedition` |
 | `simulation/Vessel.js`, `Diver.js` | Pure step functions for a surface boat and a swimmer |
 | `simulation/Expedition.js` | System `expedition`: helm, deck, swim, walk and the moves between them |
 
@@ -36,6 +38,17 @@ Reusable parts of the engine for any game with water. `games/fathomless` uses al
   in the structure's own coordinates.
 - A discovery site is `{ "structure": id, "offset": [x, y, z], "radius" }` or
   `{ "position": [x, y, z], "height"?, "radius" }`.
+
+### Salvage, air and gear
+
+`systems.salvage` takes `finds` (`{ id, resource, structure + offset | position, buried?, qty?,
+needs? }`), `fields` (`{ id, center, radius, count, table, buried?, respawn? }`) and `locker`,
+the processing facility that takes raw finds on boarding. A resource's `asset` is what is drawn.
+List `expedition`, `salvage` and `air` in that order.
+
+Gear is ordinary technology setting these stats: `depthRating`, `airSupply`, `swimSpeed`,
+`boatPower`, `fanRate` (kg/s), `fanRadius`, `reach`, `capacity`, `lampPower`; `needs: "liftbag"`
+is satisfied by the `ability` effect of that name.
 
 ## Presentation
 

@@ -11,7 +11,7 @@ import { CurrentField } from '../engine/world/CurrentField.js';
 import { assertWorldAdapter } from '../engine/world/WorldContract.js';
 import { validateBundle } from '../engine/tools/GameValidator.js';
 import { chooseTier } from '../engine/rendering/ocean/capabilities.js';
-import { buildTile } from '../engine/rendering/ocean/OceanTerrain.js';
+import { buildTile, OceanTerrain } from '../engine/rendering/ocean/OceanTerrain.js';
 
 const sea = { wind: 7, windTh: 0.3, swellH: 0.9, swellT: 12, swellTh: 1.1 };
 const fresh = () => engine('fathomless');
@@ -201,4 +201,142 @@ test('the renderer tier follows what the device can do', () => {
   assert.equal(chooseTier({ ...good, floatTargets: false }).tier, 'lite');
   assert.equal(chooseTier({ ...good, webgl2: false }).tier, 'lite');
   assert.equal(chooseTier(good, 'lite').tier, 'lite');
+});
+
+const items = (e, prefix) => e.systems.salvage.items().filter(i => i.id.startsWith(prefix));
+const swimTo = (e, it, dy = 0.8) => e.systems.expedition.enterSwim(it.x, it.y + dy, it.z + 0.6);
+
+test('finds are placed by the seed, and buried ones have to be fanned free', async () => {
+  const e = await fresh(), x = e.systems.expedition, S = e.systems.salvage;
+  assert.deepEqual(S.items(), (await fresh()).systems.salvage.items());
+  const it = items(e, 'petrel-debris').find(i => e.world.surfaceHeight(i.x, i.z) - i.y > 0.25);
+  assert.ok(it && !S.uncovered(it));
+  swimTo(e, it, 1.2); x.intent.yaw = 0; x.intent.pitch = -0.95; x.intent.dig = true;
+  const sediment = () => [...e.world.mods.values()].reduce((t, m) => t + [...m.values()].reduce((a, b) => a + b, 0), 0);
+  for (let i = 0; i < 600 && !S.uncovered(it); i++) e.update(1 / 30);
+  x.intent.dig = false;
+  assert.ok(S.uncovered(it), 'uncovered within 20 s by hand');
+  assert.ok(Math.abs(sediment()) < 1e-6, 'sand is moved, not destroyed');
+});
+
+test('a find goes from the sand to the bag, the workbench, the buyer and the wallet', async () => {
+  const e = await fresh(), x = e.systems.expedition, S = e.systems.salvage;
+  const it = items(e, 'reef-drift')[0]; swimTo(e, it);
+  assert.equal(S.interact().ok, true);
+  assert.equal(e.inventories.carried.amount(it.resource), 1);
+  assert.ok(!S.items().some(i => i.id === it.id));
+  x.enterDeck([0, 4]);
+  assert.ok(e.inventories.carried.isEmpty(), 'unloaded on boarding');
+  const recipe = [...e.processing.recipes.values()].find(r => it.resource in r.inputs);
+  const workbench = e.processing.facility('workbench');
+  assert.equal(workbench.input.amount(it.resource), 1);
+  if (recipe.inputs[it.resource] === 1) { assert.equal(e.processing.enqueue('workbench', recipe.id), 1); step(e, recipe.duration + 1); }
+  const money = e.wallet.balance;
+  e.processing.sellList('buyer', 'all');
+  for (const [r, q] of workbench.input.entries()) e.processing.sell('buyer', r, q, workbench.input);
+  assert.ok(e.wallet.balance > money);
+});
+
+test('gear changes what the diver can do', async () => {
+  const e = await fresh(), x = e.systems.expedition, S = e.systems.salvage;
+  const bell = items(e, 'petrel-bell')[0]; swimTo(e, bell, 0.6);
+  assert.match(S.interact().reason, /lift bag/);
+  e.wallet.earn(100000); e.inventories.storage.add('brass', 50, { force: true }); e.inventories.storage.add('copper', 50, { force: true });
+  assert.equal(e.tech.buy('liftbag'), false, 'the dredge comes first');
+  for (const id of ['dredge', 'liftbag', 'mesh-bag', 'tank', 'wetsuit']) assert.equal(e.tech.buy(id), true, id);
+  assert.equal(S.interact().ok, true);
+  assert.equal(e.inventories.carried.amount('ships-bell'), 1);
+  assert.equal(e.stats.get('depthRating'), 48);
+  assert.equal(e.stats.get('airSupply'), 200);
+});
+
+test('the first suit does not reach the cargo spill; the wetsuit does', async () => {
+  const e = await fresh(), x = e.systems.expedition;
+  const it = items(e, 'cargo-spill').sort((a, b) => a.y - b.y)[0];
+  assert.ok(-it.y > 38, `spill at ${-it.y} m`);
+  x.enterSwim(it.x, -20, it.z); x.intent.vertical = -1; step(e, 25);
+  assert.ok(x.depth() <= 30.1);
+  e.wallet.earn(1000); e.inventories.storage.add('brass', 3, { force: true }); e.tech.buy('wetsuit'); e.gauges.air = 1000;
+  x.enterSwim(it.x, -20, it.z);
+  step(e, 25);
+  assert.ok(x.depth() > 37, `depth ${x.depth()}`);
+});
+
+test('air runs down with depth, comes back at the surface, and running out leaves the bag behind', async () => {
+  const e = await fresh(), x = e.systems.expedition, S = e.systems.salvage, A = e.systems.air;
+  assert.ok(A.rate(25, false) > A.rate(5, false) && A.rate(5, true) > A.rate(5, false) && A.rate(0.5, false) === 0);
+  e.inventories.carried.add('brass-fitting', 2);
+  x.enterSwim(46, -10, 30); step(e, 10);
+  const low = e.gauges.air; assert.ok(low < 70, `air ${low}`);
+  x.enterSwim(46, -0.2, 30); step(e, 5);
+  assert.equal(e.gauges.air, e.stats.get('airSupply'));
+  x.enterSwim(46, -12, 30); e.gauges.air = 0.5; step(e, 1);
+  assert.equal(x.mode, 'deck'); assert.equal(e.counters.rescues, 1);
+  assert.ok(e.inventories.carried.isEmpty()); assert.equal(S.bags.length, 1);
+  swimTo(e, S.bags[0]); assert.equal(S.interact().ok, true);
+  assert.equal(e.inventories.carried.amount('brass-fitting'), 2); assert.equal(S.bags.length, 0);
+});
+
+test('a load slows the diver', async () => {
+  const run = async load => { const e = await fresh(), x = e.systems.expedition; e.inventories.carried.add('brass-fitting', load); x.enterSwim(200, -5, 200); x.intent.forward = 1; step(e, 4); return 200 - x.diver.z; };
+  assert.ok(await run(9) < await run(0) * 0.85);
+});
+
+test('renewable finds come back somewhere else; the wreck debris does not', async () => {
+  const e = await fresh(), S = e.systems.salvage;
+  const a = items(e, 'reef-drift')[0], b = items(e, 'petrel-debris').find(i => S.uncovered(i));
+  swimTo(e, a); S.interact(); swimTo(e, b); assert.equal(S.interact().ok, true);
+  e.systems.expedition.enterDeck([0, 4]);
+  step(e, 500, 1);
+  const again = items(e, a.id).find(i => i.id === a.id);
+  assert.ok(again && Math.hypot(again.x - a.x, again.z - a.z) > 0.5);
+  assert.ok(!items(e, b.id).some(i => i.id === b.id));
+});
+
+test('salvage, air, gear and money survive a save', async () => {
+  const g = await game('fathomless'), e = await fresh(), x = e.systems.expedition, S = e.systems.salvage;
+  const it = items(e, 'reef-drift')[1]; swimTo(e, it); S.interact();
+  e.wallet.earn(500); e.tech.buy('tank');
+  x.enterSwim(46, -12, 30); step(e, 8); S.drop(46, 30); e.inventories.carried.add('copper-pipe', 1);
+  const save = JSON.parse(JSON.stringify(e.makeSave())), r = new Engine(g.bundle, { registries: g.registries, state: save.state, seed: e.seed });
+  assert.deepEqual(r.systems.salvage.items(), S.items());
+  assert.equal(r.gauges.air, e.gauges.air);
+  assert.equal(r.wallet.balance, e.wallet.balance);
+  assert.equal(r.stats.get('airSupply'), 200);
+  assert.equal(r.inventories.carried.amount('copper-pipe'), 1);
+});
+
+test('the sea floor holds enough to buy every piece of gear', async () => {
+  const e = await fresh(), price = id => e.catalog.value(id);
+  let worth = 0;
+  for (const it of e.systems.salvage.items()) {
+    const r = [...e.processing.recipes.values()].find(q => it.resource in q.inputs);
+    const out = r ? Object.entries(r.outputs).reduce((t, [id, q]) => t + q * price(id), 0) / r.inputs[it.resource] : price(it.resource);
+    worth += Math.max(out, price(it.resource)) * it.qty;
+  }
+  const cost = [...e.tech.nodes.values()].reduce((t, n) => t + Object.entries(n.cost || {}).reduce((s, [k, v]) => s + (k === 'credits' ? v : v * price(k)), 0), 0);
+  console.log(`# one sweep of the sea floor is worth ${Math.round(worth)}, all gear costs ${cost}`);
+  assert.ok(worth * 2 + 250 > cost, 'two sweeps are enough');
+});
+
+test('digging rebuilds terrain in place, without ever falling back to coarser ground', async () => {
+  const e = await fresh(), drawn = [], r = { mesh: data => ({ data }), deleteMesh() {}, draw: m => drawn.push([...T.tiles.values()].find(t => t.mesh === m).size) };
+  const T = new OceanTerrain(r, e.world), eye = [46, -12, 30], sizes = () => [...drawn].sort((a, b) => a - b);
+  for (let i = 0; i < 40; i++) T.draw(eye, [0, 0, -1], 0);
+  drawn.length = 0; T.draw(eye, [0, 0, -1], 0); const settled = sizes();
+  for (let i = 0; i < 30; i++) {                      // the ground changes before every frame
+    e.world.extract({ point: [46, e.world.surfaceHeight(46, 30), 30], radius: 2, amount: 20 });
+    drawn.length = 0; T.draw(eye, [0, 0, -1], 0);
+    assert.deepEqual(sizes(), settled, `frame ${i}`);
+  }
+  // and the tile under the digging keeps up
+  const under = [...T.tiles.values()].find(t => t.size === 32 && t.x <= 46 && 46 < t.x + 32 && t.z <= 30 && 30 < t.z + 32);
+  assert.ok(T.frame - under.built < 10, `rebuilt ${T.frame - under.built} frames ago`);
+});
+
+test('a better suit brings word of the cargo spill', async () => {
+  const e = await fresh(); step(e, 1);
+  assert.ok(!e.narrative.hasEntry('spill'));
+  e.wallet.earn(1000); e.inventories.storage.add('brass', 3, { force: true }); e.tech.buy('wetsuit'); step(e, 1);
+  assert.ok(e.narrative.hasEntry('spill'));
 });

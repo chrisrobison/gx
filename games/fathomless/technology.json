@@ -2,17 +2,287 @@
  "tracks": [
   {
    "id": "diving",
-   "name": "Diving"
+   "name": "Diving suit",
+   "ladder": true,
+   "icon": "feet"
+  },
+  {
+   "id": "air",
+   "name": "Air",
+   "ladder": true,
+   "icon": "carry"
+  },
+  {
+   "id": "mobility",
+   "name": "Fins and propulsion",
+   "ladder": true,
+   "icon": "ship"
+  },
+  {
+   "id": "collection",
+   "name": "Recovery tools",
+   "ladder": true,
+   "icon": "tool"
+  },
+  {
+   "id": "cargo",
+   "name": "Carrying",
+   "ladder": true,
+   "icon": "carry"
+  },
+  {
+   "id": "lighting",
+   "name": "Lighting",
+   "ladder": true,
+   "icon": "sight"
+  },
+  {
+   "id": "boat",
+   "name": "Boat",
+   "ladder": true,
+   "icon": "ship"
   }
  ],
+ "equipment": [],
  "nodes": [
   {
    "id": "dive-snorkel",
-   "name": "Mask, fins and pony tank",
+   "name": "Mask and shorts",
    "track": "diving",
    "tier": 0,
    "description": "Enough to work the shallows down to 30 metres."
+  },
+  {
+   "id": "wetsuit",
+   "name": "Wetsuit and regulator",
+   "track": "diving",
+   "tier": 1,
+   "description": "Warmth and a proper regulator: work down to 48 metres, where the cargo spilled.",
+   "cost": {
+    "credits": 300,
+    "brass": 3
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "depthRating",
+     "value": 48
+    }
+   ]
+  },
+  {
+   "id": "trimix",
+   "name": "Deep diving rig",
+   "track": "diving",
+   "tier": 2,
+   "description": "Mixed gas and a drysuit: down to 75 metres.",
+   "cost": {
+    "credits": 1400,
+    "brass": 6,
+    "copper": 6
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "depthRating",
+     "value": 75
+    }
+   ],
+   "requires": [
+    "wetsuit"
+   ]
+  },
+  {
+   "id": "tank",
+   "name": "Full-size cylinder",
+   "track": "air",
+   "tier": 1,
+   "description": "More than twice the time below.",
+   "cost": {
+    "credits": 200
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "airSupply",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "id": "twinset",
+   "name": "Twin cylinders",
+   "track": "air",
+   "tier": 2,
+   "description": "Long, unhurried dives.",
+   "cost": {
+    "credits": 750,
+    "brass": 4
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "airSupply",
+     "value": 360
+    }
+   ],
+   "requires": [
+    "tank"
+   ]
+  },
+  {
+   "id": "long-fins",
+   "name": "Long fins",
+   "track": "mobility",
+   "tier": 1,
+   "description": "Cover ground with less effort.",
+   "cost": {
+    "credits": 160
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "swimSpeed",
+     "value": 1.3
+    }
+   ]
+  },
+  {
+   "id": "scooter",
+   "name": "Dive scooter",
+   "track": "mobility",
+   "tier": 2,
+   "description": "A hand-held thruster. Cross a debris field in moments.",
+   "cost": {
+    "credits": 900,
+    "copper": 6
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "swimSpeed",
+     "value": 2.1
+    }
+   ],
+   "requires": [
+    "long-fins"
+   ]
+  },
+  {
+   "id": "dredge",
+   "name": "Water dredge",
+   "track": "collection",
+   "tier": 1,
+   "description": "Clears sand several times faster and over a wider patch.",
+   "cost": {
+    "credits": 350,
+    "copper": 3
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "fanRate",
+     "value": 1600
+    },
+    {
+     "type": "set-stat",
+     "stat": "fanRadius",
+     "value": 2.4
+    }
+   ]
+  },
+  {
+   "id": "liftbag",
+   "name": "Lift bag",
+   "track": "collection",
+   "tier": 2,
+   "description": "Floats up things far too heavy to swim with.",
+   "cost": {
+    "credits": 300
+   },
+   "effects": [
+    {
+     "type": "ability",
+     "id": "liftbag",
+     "label": "Raise heavy finds"
+    }
+   ],
+   "requires": [
+    "dredge"
+   ]
+  },
+  {
+   "id": "mesh-bag",
+   "name": "Big mesh bag",
+   "track": "cargo",
+   "tier": 1,
+   "description": "Twice the load before you must swim back.",
+   "cost": {
+    "credits": 140
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "capacity",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "id": "salvage-net",
+   "name": "Salvage net",
+   "track": "cargo",
+   "tier": 2,
+   "description": "Room for a heavy haul.",
+   "cost": {
+    "credits": 500,
+    "brass": 4
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "capacity",
+     "value": 70
+    }
+   ],
+   "requires": [
+    "mesh-bag"
+   ]
+  },
+  {
+   "id": "lamp",
+   "name": "Video lamp",
+   "track": "lighting",
+   "tier": 1,
+   "description": "Three times the light, for deep water and night.",
+   "cost": {
+    "credits": 220
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "lampPower",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "engine",
+   "name": "Rebuilt engine",
+   "track": "boat",
+   "tier": 1,
+   "description": "The boat gets where it is going.",
+   "cost": {
+    "credits": 500,
+    "brass": 3
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "boatPower",
+     "value": 1.45
+    }
+   ]
   }
- ],
- "equipment": []
+ ]
 }

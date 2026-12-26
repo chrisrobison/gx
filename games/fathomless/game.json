@@ -1,9 +1,9 @@
 {
  "id": "fathomless",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "Fathomless: The Halcyon Expedition",
  "tagline": "Take a small research boat out over the wreck of the MV Halcyon Star, and find out what she was carrying.",
- "description": "Underwater exploration and archaeology. This first expedition: sail, dive, land, and search.",
+ "description": "Underwater exploration and archaeology: dive, salvage what lies on the sand, restore it, sell it and go deeper.",
  "seed": 1961,
  "economy": {
   "currency": "credits",
@@ -21,7 +21,8 @@
   "assets": "assets.json"
  },
  "extensions": [
-  "extensions/models.js"
+  "extensions/models.js",
+  "extensions/ui.js"
  ],
  "systems": {
   "sea": {
@@ -71,7 +72,104 @@
     "speed": 3.4,
     "run": 6
    }
-  }
+  },
+  "salvage": {
+   "locker": "workbench",
+   "finds": [
+    {
+     "id": "petrel-bell",
+     "resource": "ships-bell",
+     "structure": "petrel",
+     "offset": [
+      -1.6,
+      2.35,
+      -3.2
+     ],
+     "needs": "liftbag"
+    },
+    {
+     "id": "petrel-porthole",
+     "resource": "brass-fitting",
+     "structure": "petrel",
+     "offset": [
+      1.2,
+      2.9,
+      -1.6
+     ]
+    },
+    {
+     "id": "petrel-rail",
+     "resource": "copper-pipe",
+     "structure": "petrel",
+     "offset": [
+      -1.8,
+      2.35,
+      3.0
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "id": "petrel-debris",
+     "center": [
+      46,
+      26
+     ],
+     "radius": 20,
+     "count": 22,
+     "buried": [
+      0,
+      0.45
+     ],
+     "table": {
+      "brass-fitting": 4,
+      "copper-pipe": 3,
+      "ceramic-shard": 2,
+      "encrusted-lump": 2
+     }
+    },
+    {
+     "id": "reef-drift",
+     "center": [
+      8,
+      -55
+     ],
+     "radius": 38,
+     "count": 14,
+     "buried": [
+      0,
+      0.2
+     ],
+     "respawn": 480,
+     "table": {
+      "ceramic-shard": 3,
+      "brass-fitting": 2,
+      "copper-pipe": 2
+     }
+    },
+    {
+     "id": "cargo-spill",
+     "center": [
+      -90,
+      190
+     ],
+     "radius": 24,
+     "count": 30,
+     "buried": [
+      0.05,
+      0.7
+     ],
+     "respawn": 900,
+     "table": {
+      "coin-concretion": 3,
+      "encrusted-lump": 4,
+      "ceramic-shard": 2,
+      "copper-pipe": 2
+     }
+    }
+   ]
+  },
+  "air": {}
  },
  "world": {
   "adapter": "ocean",
@@ -103,6 +201,13 @@
     "z": 26,
     "radius": 34,
     "depth": 16
+   },
+   {
+    "type": "level",
+    "x": -90,
+    "z": 190,
+    "radius": 42,
+    "depth": 42
    },
    {
     "type": "canyon",
@@ -174,6 +279,29 @@
       ]
      }
     ]
+   },
+   {
+    "id": "container",
+    "asset": "cargo-crates",
+    "position": [
+     -96,
+     184
+    ],
+    "yaw": 1.1,
+    "colliders": [
+     {
+      "center": [
+       0,
+       1.2,
+       0
+      ],
+      "half": [
+       3.1,
+       1.3,
+       1.4
+      ]
+     }
+    ]
    }
   ]
  },
@@ -185,15 +313,21 @@
    -8
   ],
   "stats": {
-   "capacity": 20,
+   "capacity": 18,
    "depthRating": 30,
    "extractionAmount": 0,
    "extractionInterval": 1,
    "extractionRadius": 1,
-   "reach": 4,
+   "reach": 2.6,
    "movementSpeed": 3,
    "scanRange": 30,
-   "eyeHeight": 1.6
+   "eyeHeight": 1.6,
+   "airSupply": 80,
+   "swimSpeed": 1,
+   "boatPower": 1,
+   "fanRate": 450,
+   "fanRadius": 1.5,
+   "lampPower": 1
   },
   "inventory": {
    "rules": [
@@ -205,6 +339,15 @@
   },
   "startingTech": [
    "dive-snorkel"
+  ],
+  "gauges": [
+   {
+    "id": "air",
+    "label": "Air",
+    "max": "airSupply",
+    "warnAt": 0.3,
+    "warnText": "Head up."
+   }
   ]
  },
  "stats": {
@@ -213,12 +356,33 @@
    "unit": "m"
   },
   "capacity": {
-   "label": "Hold",
+   "label": "Bag",
    "unit": "kg"
   },
   "scanRange": {
    "label": "Sighting range",
    "unit": "m"
+  },
+  "airSupply": {
+   "label": "Air",
+   "unit": "s"
+  },
+  "swimSpeed": {
+   "label": "Swim speed"
+  },
+  "boatPower": {
+   "label": "Boat power"
+  },
+  "fanRate": {
+   "label": "Sand cleared",
+   "unit": "kg/s"
+  },
+  "fanRadius": {
+   "label": "Clearing width",
+   "unit": "m"
+  },
+  "lampPower": {
+   "label": "Lamp"
   }
  },
  "presentation": {
@@ -276,8 +440,15 @@
  ],
  "ui": {
   "hud": {
-   "hideCargo": true,
-   "storage": [],
+   "hideCargo": false,
+   "storage": [
+    {
+     "resource": "brass"
+    },
+    {
+     "resource": "copper"
+    }
+   ],
    "labels": [
     {
      "text": "Gannet Cay",
@@ -291,9 +462,13 @@
    ],
    "siteLabelRange": 60,
    "homeArrowDistance": 14,
-   "homeLabel": "Boat"
+   "homeLabel": "Boat",
+   "hideTool": true
   },
   "tabs": [
+   "upgrades",
+   "processing",
+   "market",
    "journal",
    "goals",
    "stats",
@@ -304,7 +479,12 @@
    "menu": "Menu",
    "shop": "Logbook",
    "walletLabel": "Funds",
-   "cargo": "Hold"
+   "cargo": "Bag",
+   "touchPrimary": "FAN",
+   "full": "Bag full! Swim back to the boat",
+   "processingTab": "Workbench",
+   "marketTab": "Sell",
+   "upgradesTab": "Gear"
   },
   "title": {
    "heading": [
@@ -339,8 +519,44 @@
       "state": "detected"
      }
     },
-    "text": "The chart marks a last position just south-east of your anchorage. Look for a shadow on the sand. C dives, Space rises.",
-    "textTouch": "The chart marks a last position just south-east. Look for a shadow on the sand."
+    "text": "The chart marks a wreck just south-east of your anchorage. Look for a shadow. C dives, Space rises.",
+    "textTouch": "A wreck lies just south-east. Look for a shadow on the sand."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "counter": "dives",
+       "gte": 1
+      },
+      {
+       "not": {
+        "counter": "salvaged",
+        "gte": 1
+       }
+      }
+     ]
+    },
+    "text": "Press E to pick things up. Disturbed sand? Hold the mouse button to fan it.",
+    "textTouch": "USE picks things up. Hold FAN over disturbed sand."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "counter": "unloads",
+       "gte": 1
+      },
+      {
+       "not": {
+        "counter": "revenue",
+        "gte": 1
+       }
+      }
+     ]
+    },
+    "text": "Press B to clean your finds, then sell them.",
+    "textTouch": "Tap GEAR to clean and sell finds."
    }
   ]
  },
@@ -351,11 +567,11 @@
   ],
   [
    "Mouse",
-   "look"
+   "look / hold to fan sand"
   ],
   [
    "E",
-   "use, board, dive in"
+   "pick up, use, dive, board"
   ],
   [
    "Space",
@@ -368,6 +584,10 @@
   [
    "Shift",
    "swim faster"
+  ],
+  [
+   "B",
+   "gear, workbench, selling"
   ],
   [
    "L",
@@ -425,6 +645,55 @@
      "tone": 660,
      "dur": 0.3,
      "gain": 0.05
+    }
+   ],
+   "collect": [
+    {
+     "tone": 523,
+     "dur": 0.15,
+     "gain": 0.07
+    },
+    {
+     "tone": 784,
+     "dur": 0.25,
+     "gain": 0.06,
+     "delay": 0.08
+    }
+   ],
+   "sell": [
+    {
+     "tone": 880,
+     "dur": 0.12,
+     "gain": 0.06
+    },
+    {
+     "tone": 1174,
+     "dur": 0.2,
+     "gain": 0.05,
+     "delay": 0.07
+    }
+   ],
+   "buy": [
+    {
+     "tone": 440,
+     "dur": 0.2,
+     "gain": 0.06
+    },
+    {
+     "tone": 660,
+     "dur": 0.3,
+     "gain": 0.06,
+     "delay": 0.1
+    }
+   ],
+   "deposit": [
+    {
+     "burst": 500,
+     "to": 200,
+     "dur": 0.2,
+     "q": 1,
+     "gain": 0.12,
+     "filter": "lowpass"
     }
    ]
   }

@@ -45,6 +45,15 @@
    "title": "South-east, and down",
    "category": "record",
    "text": "The Petrel carried part of the collection clear of the ship, and Ferreira plotted where it came from: a place off the shelf, south-east of Gannet Cay, far below what your kit can reach. The Halcyon Star was on her way there."
+  },
+  {
+   "id": "spill",
+   "title": "Where her cargo went",
+   "category": "record",
+   "when": {
+    "tech": "wetsuit"
+   },
+   "text": "The buyer has heard talk: fishermen south-west of your anchorage snag their nets on steel boxes, forty metres down. With a proper suit you can reach them. Sail about two hundred metres south-west and drop anchor."
   }
  ],
  "mysteries": [

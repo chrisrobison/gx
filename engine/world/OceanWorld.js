@@ -13,7 +13,7 @@ import { Bathymetry } from './Bathymetry.js';
 export const CHUNK = 64, CELL = 2, PER = CHUNK / CELL;   // vertices [0, PER) belong to a chunk
 const DENSITY = 1500;                                     // kg of sediment per cubic metre
 
-const rotY = (x, z, a) => [x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)];
+export const rotY = (x, z, a) => [x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)];
 
 export class OceanWorld {
   initialize(def, seed, ctx) {

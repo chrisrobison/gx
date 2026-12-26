@@ -20,7 +20,7 @@ export class Expedition {
     this.spec = { position: [0, 0], yaw: 0, length: 11, beam: 4, deck: 0.75, helm: [0, -0.9], ladder: [0, 5.9], ...b };
     this.diverSpec = config.diver || {}; this.walkSpec = { speed: 3.2, run: 5.6, ...(config.walk || {}) };
     this.assist = { depthHold: true, currentAssist: true, ...(config.assist || {}) };
-    this.intent = { forward: 0, strafe: 0, vertical: 0, boost: false, homing: false, yaw: this.spec.yaw, pitch: 0 };
+    this.intent = { forward: 0, strafe: 0, vertical: 0, boost: false, homing: false, dig: false, yaw: this.spec.yaw, pitch: 0 };
     this.mode = 'deck';
     this.boat = { x: this.spec.position[0], z: this.spec.position[1], yaw: this.spec.yaw, v: 0, throttle: 0, anchored: true, aground: false };
     this.local = [this.spec.helm[0], this.spec.helm[1] + 1.4];            // position on deck
@@ -47,7 +47,10 @@ export class Expedition {
   update(dt) {
     const i = this.intent, B = this.boat, t = this.e.time;
     const env = { sea: this.sea, world: this.world, t };
-    stepVessel(B, this.mode === 'helm' ? { throttle: i.forward, turn: -i.strafe } : {}, dt, { ...env, spec: this.spec });
+    // what is stowed aboard slows the boat a little; what the diver carries slows the diver more
+    const stowed = Object.values(this.e.inventories.storage.serialize()).reduce((t, q) => t + q, 0);
+    const power = (this.e.stats.get('boatPower') || 1) * (1 - 0.15 * Math.min(1, stowed / 300));
+    stepVessel(B, this.mode === 'helm' ? { throttle: i.forward, turn: -i.strafe } : {}, dt, { ...env, spec: { ...this.spec, thrust: (this.spec.thrust ?? 4.2) * power } });
     if (this.mode === 'deck') {
       const f = forwardOf(i.yaw), r = rightOf(i.yaw), sp = this.walkSpec.speed * 0.8;
       const mx = f[0] * i.forward + r[0] * i.strafe, mz = f[1] * i.forward + r[1] * i.strafe;
@@ -55,7 +58,9 @@ export class Expedition {
       const [lx, lz] = toLocal(B, wx + mx * sp * dt, wz + mz * sp * dt);
       this.local = [clamp(lx, -this.spec.beam / 2 + 0.45, this.spec.beam / 2 - 0.45), clamp(lz, -this.spec.length / 2 + 1.2, this.spec.length / 2 - 0.4)];
     } else if (this.mode === 'swim') {
-      const d = this.diver, spec = { ...this.diverSpec, depthRating: this.e.stats.get('depthRating') || Infinity };
+      const d = this.diver, load = this.e.inventories.carried.fillFraction();
+      const speed = (this.diverSpec.speed ?? 2.6) * (this.e.stats.get('swimSpeed') || 1) * (1 - 0.35 * load);
+      const spec = { ...this.diverSpec, speed, depthRating: this.e.stats.get('depthRating') || Infinity };
       let ctl = { ...i, ...this.assist };
       if (i.homing) {                     // swim back to the boat's ladder
         const l = this.ladder(), dx = l[0] - d.x, dy = l[1] - 0.3 - d.y, dz = l[2] - d.z, h = Math.hypot(dx, dz);

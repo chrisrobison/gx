@@ -1,4 +1,89 @@
 {
- "facilities": [],
- "recipes": []
+ "facilities": [
+  {
+   "id": "workbench",
+   "name": "Ship's workbench",
+   "kind": "processor",
+   "description": "Finds come here when you climb aboard.",
+   "accepts": [
+    "brass-fitting",
+    "copper-pipe",
+    "ceramic-shard",
+    "encrusted-lump",
+    "coin-concretion"
+   ],
+   "queue": 8,
+   "parallel": 2
+  },
+  {
+   "id": "buyer",
+   "name": "Radio buyer",
+   "kind": "market",
+   "description": "A dealer ashore buys by radio and collects by launch.",
+   "sells": "all"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "clean-brass",
+   "name": "Clean brass fittings",
+   "facility": "workbench",
+   "inputs": {
+    "brass-fitting": 1
+   },
+   "outputs": {
+    "brass": 1
+   },
+   "duration": 4
+  },
+  {
+   "id": "strip-copper",
+   "name": "Dress copper pipe",
+   "facility": "workbench",
+   "inputs": {
+    "copper-pipe": 1
+   },
+   "outputs": {
+    "copper": 1
+   },
+   "duration": 4
+  },
+  {
+   "id": "chip-lump",
+   "name": "Chip open lumps",
+   "facility": "workbench",
+   "inputs": {
+    "encrusted-lump": 1
+   },
+   "outputs": {
+    "brass": 1,
+    "copper": 1
+   },
+   "duration": 10
+  },
+  {
+   "id": "conserve-coins",
+   "name": "Conserve coins",
+   "facility": "workbench",
+   "inputs": {
+    "coin-concretion": 1
+   },
+   "outputs": {
+    "silver-coin": 3
+   },
+   "duration": 12
+  },
+  {
+   "id": "restore-vessel",
+   "name": "Restore a vessel",
+   "facility": "workbench",
+   "inputs": {
+    "ceramic-shard": 4
+   },
+   "outputs": {
+    "conserved-ceramic": 1
+   },
+   "duration": 15
+  }
+ ]
 }

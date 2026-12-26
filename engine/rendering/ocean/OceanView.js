@@ -26,7 +26,7 @@ export class OceanView {
   get sea() { return this.e.systems.sea; }
   state() {
     const sea = this.sea, w = sea.waves, look = sea.look(), s = sea.state;
-    const lamp = this.g.controller?.lamp ? [6, 6.4, 6.8] : [0, 0, 0];
+    const power = this.e.stats.get('lampPower') || 1, lamp = this.g.controller?.lamp ? [6 * power, 6.4 * power, 6.8 * power] : [0, 0, 0];
     return {
       time: this.e.time, hour: sea.hour(), spectrum: sea.spectrum(s.cur, s.windB), weatherKey: s.cur + '|' + Math.round(s.windB),
       chop: look.chop, foam: look.foam, cloud: look.cloud, wind: look.wind, lamp,
@@ -136,6 +136,29 @@ export class OceanView {
       this.assets.draw(s.asset, M4.chain(M4.T(s.x, s.y, s.z), M4.RY(s.yaw), M4.RX(s.pitch ?? 0), M4.RZ(s.roll ?? 0)));
     }
   }
+  // salvage lying on the sand, and the disturbed ground over what is still buried
+  drawFinds(eye) {
+    const salvage = this.e.systems.salvage; if (!salvage) return;
+    let n = 0;
+    for (const it of salvage.items()) {
+      const d = Math.hypot(it.x - eye[0], it.y - eye[1], it.z - eye[2]); if (d > 45) continue;
+      const turn = hash2(Math.round(it.x * 10), Math.round(it.z * 10), 3) * 6.283;
+      if (salvage.uncovered(it)) {
+        const asset = it.load ? 'find-bag' : this.e.catalog.get(it.resource).asset;
+        if (asset && this.assets.has(asset)) this.assets.draw(asset, M4.chain(M4.T(it.x, it.y - 0.05, it.z), M4.RY(turn), M4.S(1.25)));
+        // a slow wink of light helps the eye find it
+        const wink = Math.max(0, Math.sin(this.time * 2.2 + turn * 3)) ** 8;
+        if (d < 22 && wink > 0.05) { this.pts.set([it.x, it.y + 0.35, it.z, 0.05 * wink, 1, 0.92, 0.6, wink * 0.8], n * 8); n++; }
+      } else if (d < 16 && this.assets.has('sand-mark')) this.assets.draw('sand-mark', M4.chain(M4.T(it.x, this.e.world.surfaceHeight(it.x, it.z) - 0.02, it.z), M4.RY(turn)));
+    }
+    // silt kicked up while fanning
+    const f = salvage.fanning;
+    if (f) for (let i = 0; i < 40; i++) {
+      const k = (this.time * (0.5 + hash2(i, 1, 9)) + hash2(i, 2, 9)) % 1, a = hash2(i, 3, 9) * 6.283;
+      this.pts.set([f.point[0] + Math.cos(a) * k * 1.3, f.point[1] + 0.1 + k * 0.7, f.point[2] + Math.sin(a) * k * 1.3, 0.04 + 0.05 * k, 0.78, 0.68, 0.48, (1 - k) * 0.55], n * 8); n++;
+    }
+    return n;
+  }
   drawBoat() {
     const m = this.boatMatrix();
     this.assets.draw(this.x.spec.asset || 'boat', m);
@@ -180,11 +203,13 @@ export class OceanView {
     this.terrain.draw(eye, fwd, r.tier === 'full' ? 1 : 0);
     this.drawScatter(eye, fwd);
     this.drawStructures();
+    const sparks = this.drawFinds(eye) || 0, found = sparks ? this.pts.slice(0, sparks * 8) : null;
     this.drawFish(eye);
     this.drawBoat();
     this.common.drawBuildings(false);
     r.water();
     this.common.drawBuildings(true);
+    if (found) r.points(this.ptBuf, found, sparks);
     this.drawSuspended(eye);
     const near = this.common.drawGlints(null);
     r.shafts();

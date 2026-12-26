@@ -12,7 +12,9 @@ export class OceanController {
     this.forward = [0, 0, -1]; this.speed = 0; this.step = 0; this.fov = game.renderer.env.fov;
     this.eyePos = null; this.lastBoatYaw = this.x.boat.yaw; this.homing = false; this.lamp = false;
   }
-  touchLabels() { return { jump: 'UP', down: 'DOWN', primary: false }; }
+  touchLabels() { return { jump: 'UP', down: 'DOWN', primary: !!this.e.systems.salvage }; }
+  get salvage() { return this.e.systems.salvage; }
+  get handlesPrimary() { return !!this.salvage; }
   update(dt, input, settings) {
     const P = this.P, x = this.x, i = x.intent, k = 0.0022 * settings.sens;
     const look = input.look();
@@ -30,7 +32,7 @@ export class OceanController {
     i.boost = input.any('ShiftLeft', 'ShiftRight') || (input.touch && Math.hypot(input.stick.x, input.stick.y) > 0.95);
     if (input.hit('KeyR')) this.setHoming(!this.homing);
     if (this.homing && (f || s || up || down || x.mode !== 'swim')) this.homing = false;
-    i.homing = this.homing; i.yaw = P.yaw; i.pitch = P.pitch;
+    i.homing = this.homing; i.yaw = P.yaw; i.pitch = P.pitch; i.dig = !!input.primary;
     if (input.hit('KeyL')) this.lamp = !this.lamp;
     if (input.hit('Space') || input.hit('touch:jump')) x.jump();
     const cam = this.camera(dt);
@@ -68,12 +70,19 @@ export class OceanController {
     a.currentAssist = !a.currentAssist; return `Current compensation ${a.currentAssist ? 'on' : 'off'}`;
   }
   prompt() {
+    const find = this.salvage?.target();
+    if (find) return `Recover ${this.salvage.name(find)}`;
     const label = this.x.action()?.label || null;
     // before the first dive, say how the boat works where the player is looking
     if (!this.e.counters.dives && this.x.mode === 'helm') return `${label} (${this.g.touch ? 'stick to drive and steer' : 'W/S drive, A/D steer'})`;
     return label;
   }
-  interact() { return this.x.interact(); }
+  interact() {
+    const r = this.salvage?.interact();
+    if (!r) return this.x.interact();
+    if (!r.ok) this.g.setMsg(r.reason, 2.5);
+    return true;
+  }
   target() { return null; }
   homeTarget() {
     if (this.x.mode === 'helm' || this.x.mode === 'deck') return null;

@@ -26,6 +26,7 @@ export class HudElement extends HTMLElement {
     this.txt('.gx-money', e.wallet.format(e.wallet.balance));
     this.html('.gx-stock', (cfg.storage || []).map(x => (typeof x === 'string' ? { resource: x } : x)).map(x => [x, e.inventories.storage.amount(x.resource)]).filter(([, q], i) => q > 0 || i === 0).map(([x, q]) => `<div class="gx-row"><span>${esc(x.label || e.catalog.name(x.resource))}</span><b class="num">${fmtUnit(q, e.catalog.get(x.resource).unit)}</b></div>`).join(''));
     for (const el of this.querySelectorAll('.gx-carry, .gx-carry-name, .gx-carry-txt, .gx-tool, .gx-cross')) el.style.display = cfg.hideCargo ? 'none' : '';
+    if (cfg.hideTool) this.q('.gx-tool').style.display = 'none';
     const rule = carried.rules[0], cap = carried.limit(rule), used = carried.used(rule), unit = rule.type === 'mass' ? ' kg' : '';
     this.txt('.gx-carry-name', g.equipped(cfg.carrySlot)?.name || g.term('cargo', 'Cargo'));
     this.txt('.gx-carry-txt', rule.type === 'mass' ? `${fmtUnit(used, 'kg')} / ${fmtUnit(cap, 'kg')}` : `${fmt(used)} / ${fmt(cap)}`);

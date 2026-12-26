@@ -2,9 +2,100 @@
  {
   "id": "sediment",
   "name": "Sediment",
-  "unit": "kg",
   "mass": 1,
-  "sellable": false,
-  "description": "Sand and silt from the sea floor."
+  "value": 0,
+  "category": "raw",
+  "description": "Sand and silt from the sea floor.",
+  "unit": "kg",
+  "sellable": false
+ },
+ {
+  "id": "brass-fitting",
+  "name": "Brass fitting",
+  "mass": 2,
+  "value": 12,
+  "category": "raw",
+  "description": "A valve, a cleat, a porthole dog. Green with growth.",
+  "asset": "find-brass"
+ },
+ {
+  "id": "copper-pipe",
+  "name": "Copper pipe",
+  "mass": 2,
+  "value": 10,
+  "category": "raw",
+  "description": "A crooked length of pipe.",
+  "asset": "find-pipe"
+ },
+ {
+  "id": "ceramic-shard",
+  "name": "Ceramic shard",
+  "mass": 0.5,
+  "value": 6,
+  "category": "raw",
+  "description": "Glazed, with part of a pattern.",
+  "asset": "find-shard",
+  "rarity": "uncommon"
+ },
+ {
+  "id": "encrusted-lump",
+  "name": "Encrusted lump",
+  "mass": 4,
+  "value": 15,
+  "category": "raw",
+  "description": "Metal of some kind, inside years of crust.",
+  "asset": "find-lump"
+ },
+ {
+  "id": "coin-concretion",
+  "name": "Coin concretion",
+  "mass": 3,
+  "value": 40,
+  "category": "raw",
+  "description": "A fist of silver coins rusted into one.",
+  "asset": "find-coins",
+  "rarity": "rare"
+ },
+ {
+  "id": "ships-bell",
+  "name": "Ship's bell",
+  "mass": 18,
+  "value": 350,
+  "category": "raw",
+  "description": "The Petrel's bell. A museum will want it.",
+  "asset": "find-bell",
+  "rarity": "rare"
+ },
+ {
+  "id": "brass",
+  "name": "Brass",
+  "mass": 1,
+  "value": 30,
+  "category": "processed",
+  "description": "Cleaned and sorted. Also useful for repairs and fittings."
+ },
+ {
+  "id": "copper",
+  "name": "Copper",
+  "mass": 1,
+  "value": 28,
+  "category": "processed",
+  "description": "Bright wire and pipe stock."
+ },
+ {
+  "id": "silver-coin",
+  "name": "Silver coins",
+  "mass": 0.3,
+  "value": 35,
+  "category": "processed",
+  "description": "Conserved and legible."
+ },
+ {
+  "id": "conserved-ceramic",
+  "name": "Restored vessel",
+  "mass": 2,
+  "value": 120,
+  "category": "product",
+  "description": "Enough shards to make one whole piece."
  }
 ]

@@ -49,6 +49,27 @@ function boat(mb) {
   mb.box(T(1.25, 1.0, 3.2), 0.9, 0.5, 1.2, wood, 0.2);
   mb.ring(chain(T(-1.89, 1.28, 1.2), RZ(PI / 2)), 0.3, 0.1, 12, [0.85, 0.3, 0.1]);
 }
+// ---- salvage: small shapes with enough colour to be spotted on the sand
+function findBrass(mb) { const g = [0.62, 0.48, 0.16]; mb.ring(chain(T(0, 0.1, 0), RX(0.25)), 0.2, 0.055, 12, g); mb.ring(chain(T(0, 0.1, 0), RX(0.25)), 0.12, 0.02, 8, [0.25, 0.4, 0.3]); mb.box(chain(T(0.24, 0.06, 0.05), RY(0.6)), 0.2, 0.08, 0.08, g, 0.2); }
+function findPipe(mb) { const c = [0.66, 0.33, 0.18]; mb.beam([-0.42, 0.06, -0.08], [0.1, 0.09, 0.06], 0.1, 0.1, c); mb.beam([0.1, 0.09, 0.06], [0.34, 0.14, -0.16], 0.1, 0.1, c); mb.sphere(T(0.1, 0.09, 0.06), 0.075, 7, 5, [0.3, 0.55, 0.42]); }
+function findShard(mb) { const w = [0.83, 0.84, 0.8], b = [0.14, 0.26, 0.55]; for (const [x, z, a] of [[-0.1, 0, 0.3], [0.13, 0.08, -0.7], [0.03, -0.14, 1.4]]) { mb.box(chain(T(x, 0.05, z), RY(a), RZ(0.25)), 0.17, 0.035, 0.12, w, 0.1); mb.box(chain(T(x, 0.072, z), RY(a), RZ(0.25)), 0.11, 0.012, 0.035, b); } }
+function findLump(mb) { mb.sphere(chain(T(0, 0.14, 0), S(1.3, 0.8, 1)), 0.2, 7, 5, [0.3, 0.25, 0.18]); mb.sphere(T(0.18, 0.12, 0.08), 0.11, 6, 4, [0.45, 0.28, 0.15]); mb.sphere(T(-0.14, 0.18, -0.05), 0.09, 6, 4, [0.25, 0.42, 0.32]); }
+function findCoins(mb) { const s = [0.7, 0.72, 0.7]; for (let i = 0; i < 9; i++) { const a = i * 2.4; mb.cyl(chain(T(Math.cos(a) * 0.11 * (i % 3), 0.04 + i * 0.014, Math.sin(a) * 0.1), RZ(Math.sin(i) * 0.7), RX(Math.cos(i * 2) * 0.5)), 0.09, 0.09, 0.025, 9, i % 4 ? s : [0.4, 0.3, 0.2]); } }
+function findBell(mb) { const c = [0.55, 0.45, 0.18]; mb.cyl(T(0, 0, 0), 0.34, 0.2, 0.42, 12, c); mb.sphere(T(0, 0.42, 0), 0.2, 12, 6, c); mb.ring(chain(T(0, 0.66, 0), RX(PI / 2)), 0.09, 0.03, 10, c); }
+function findBag(mb) { mb.sphere(chain(T(0, 0.22, 0), S(1, 0.85, 1)), 0.3, 8, 6, [0.85, 0.42, 0.08]); mb.cyl(T(0, 0.45, 0), 0.09, 0.05, 0.14, 8, [0.2, 0.2, 0.2]); }
+// a dark hump with a corner of something poking out, over a buried find
+function sandMark(mb) { const c = [0.34, 0.27, 0.15]; mb.sphere(chain(T(0, 0, 0), S(1, 0.34, 1)), 0.42, 11, 5, c); for (let i = 0; i < 9; i++) { const a = i * 0.7; mb.sphere(T(Math.cos(a) * (0.45 + 0.1 * (i % 3)), 0.03, Math.sin(a) * (0.45 + 0.08 * (i % 2))), 0.055, 5, 3, i % 3 ? [0.2, 0.18, 0.13] : [0.82, 0.76, 0.6]); } mb.box(chain(T(0.05, 0.16, 0), RZ(0.6), RY(0.5)), 0.16, 0.06, 0.09, [0.42, 0.34, 0.14]); }
+// containers from the Halcyon Star's deck, burst where they landed
+function cargoCrates(mb) {
+  const colours = [[0.45, 0.14, 0.1], [0.12, 0.22, 0.4], [0.3, 0.34, 0.2]];
+  [[-1.8, 0, 0.2, 0.1], [1.6, 0, -0.3, -0.35], [0.1, 1.55, 0, 0.55]].forEach(([x, y, z, a], i) => {
+    const m = chain(T(x, y, z), RY(a), RZ(i === 2 ? 0.18 : 0.03));
+    mb.box(chain(m, T(0, 0.75, 0)), 2.7, 1.45, 1.3, colours[i], 0.18);
+    for (let k = -2; k <= 2; k++) mb.box(chain(m, T(k * 0.55, 0.75, 0)), 0.1, 1.55, 1.38, [0.2, 0.16, 0.12], 0.2);
+  });
+  for (let i = 0; i < 7; i++) mb.box(chain(T(Math.cos(i * 1.9) * (3 + (i % 3)), 0.15, Math.sin(i * 1.9) * (2.4 + (i % 2))), RY(i), RZ(0.2 * Math.sin(i))), 0.7, 0.3, 0.5, [0.34, 0.24, 0.14], 0.3);
+}
+
 function boatLamp(mb) { mb.sphere(T(0, 3.78, -0.7), 0.14, 8, 5, [1, 0.92, 0.7]); }
 
 // MV Halcyon Star's survey tender, broken open on the sand
@@ -167,4 +188,6 @@ export function register({ registries }) {
   add('coral-branch', coralBranch); add('coral-dome', coralDome); add('coral-fan', coralFan);
   add('kelp', kelp); add('seagrass', seagrass); add('palm', palm); add('bush', bush); add('rock', rock);
   add('fish', fish); add('field-camp', camp); add('resonant-disc', disc);
+  add('find-brass', findBrass); add('find-pipe', findPipe); add('find-shard', findShard); add('find-lump', findLump);
+  add('find-coins', findCoins); add('find-bell', findBell); add('find-bag', findBag); add('sand-mark', sandMark); add('cargo-crates', cargoCrates);
 }

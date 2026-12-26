@@ -56,7 +56,9 @@ All opt-in; see [OCEAN.md](OCEAN.md) for the new modules.
 | `renderers` registry; the ocean renderer is imported on demand | `core/Registry.js`, `Game.js` | `presentation.renderer` | none |
 | `ocean` world adapter; `sea` and `expedition` systems | `core/GameLoader.js` | `world.adapter`, `systems` | none |
 | Controllers may supply `prompt`, `interact`, `homeTarget`; touch labels may hide the main button | `Game.js`, `ui/Hud.js` | a controller providing them | none |
-| `ui.hud.hideCargo` | `ui/Hud.js` | that field | none |
+| `ui.hud.hideCargo`, `ui.hud.hideTool` | `ui/Hud.js` | those fields | none |
+| `salvage` and `air` systems | `core/GameLoader.js` | `systems` | none |
+| A controller with `handlesPrimary` keeps the main button from extracting | `Game.js` | that property | none |
 
 ## Things that did not change
 
