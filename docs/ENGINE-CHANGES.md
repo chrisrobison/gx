@@ -58,6 +58,8 @@ All opt-in; see [OCEAN.md](OCEAN.md) for the new modules.
 | Controllers may supply `prompt`, `interact`, `homeTarget`; touch labels may hide the main button | `Game.js`, `ui/Hud.js` | a controller providing them | none |
 | `ui.hud.hideCargo`, `ui.hud.hideTool` | `ui/Hud.js` | those fields | none |
 | `salvage` and `air` systems | `core/GameLoader.js` | `systems` | none |
+| `water` system and its surface mesh | `simulation/Water.js`, `rendering/WaterSurface.js` | `systems.water` | none |
+| `onSurface`, `followGround` buildings; `when` on colliders | `HeightfieldView.js`, `SceneCommon.js`, `HeightfieldWorld.js` | those fields | none |
 | A controller with `handlesPrimary` keeps the main button from extracting | `Game.js` | that property | none |
 
 ## Things that did not change

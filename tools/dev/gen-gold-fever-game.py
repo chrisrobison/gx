@@ -62,7 +62,6 @@ for asset, pos, rot, w, col in camp:
     # a building that is not there yet must not block the way
     if when_of(w) and len(colliders) > n: colliders[-1]['when'] = when_of(w)
 buildings += [
- {'asset': 'river-water', 'position': [0, 0, 0], 'material': 'river', 'alpha': 0.86},
  {'asset': 'valley-dressing', 'position': [0, 0, 0], 'followGround': True},
  {'asset': 'trail-marker', 'site': 'alder-mouth', 'offset': [3, 0, 4]},
  {'asset': 'trail-marker', 'site': 'cabin', 'offset': [-6, 0, 5]},
@@ -102,7 +101,7 @@ game = {
  'extensions': ['./extensions/geology.js', './extensions/prospecting.js', './extensions/assets.js'],
  'definitions': {k: f'./{k}.json' for k in ['resources', 'technology', 'recipes', 'discoveries', 'narrative', 'objectives', 'automation', 'assets']},
  'economy': {'currency': 'dollars', 'symbol': '$', 'startingBalance': 0},
- 'systems': {
+ 'systems': {'water': {}, 
   'survey': {'cell': 2, 'unknownWeight': 0.04, 'regions': [
      {'id': 'lower-river', 'name': 'the lower river', 'site': 'camp', 'radius': 120, 'water': True},
      {'id': 'canyon', 'name': 'the canyon and falls', 'site': 'falls-lower', 'radius': 110, 'water': True},

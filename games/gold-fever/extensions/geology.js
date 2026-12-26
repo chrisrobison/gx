@@ -215,10 +215,27 @@ function decor(world, rng) {
 // the hills beyond the edge of the map
 function far(x, z, seed) { return 5 + fbm(x * 0.006, z * 0.006, 3, seed + 3) * 11; }
 
-export const alderValley = { prepare, bed, column, decor, far, ground: (x, z, P, seed, world) => surface(x, z, world), bedNoise: (x, z, seed) => fbm(x / 6, z / 6, 2, seed + 3), sites: w => w.valley.sites };
+// where the water comes from: the river is held at its level where it enters and leaves the map,
+// and each creek has a spring at its head.
+// The extra half metre upstream is the discharge that keeps the lower river full.
+function water(world) {
+  const v = world.valley, H = world.HALF, heads = [], springs = [];
+  for (const z of [-H + world.CELL, H - world.CELL]) for (let x = v.x(z) - v.width(z) / 2; x <= v.x(z) + v.width(z) / 2; x += world.CELL) heads.push({ x, z, level: v.level(z) + (z < 0 ? 0.5 : 0) });
+  for (const c of [v.alder, v.mill]) { const [x, z] = c[c.length - 1]; springs.push({ x: clamp(x, -H + 8, H - 8), z: clamp(z, -H + 8, H - 8), rate: c === v.alder ? 5 : 3 }); }
+  const fill = (x, z) => {
+    if (v.dist(x, z) < v.width(z) / 2 + 1) return v.level(z) - 0.12;
+    // the creeks start already running, so they need not trickle all the way down first
+    for (const c of [v.alder, v.mill]) { const q = nearestOnPath(c, x, z); if (q.d < 2.5) return v.creekLevel(c, q.s) + 0.1; }
+    return null;
+  };
+  return { heads, springs, fill };
+}
+
+export const alderValley = { water, prepare, bed, column, decor, far, ground: (x, z, P, seed, world) => surface(x, z, world), bedNoise: (x, z, seed) => fbm(x / 6, z / 6, 2, seed + 3), sites: w => w.valley.sites };
 
 // near the river or a creek (for panning)
 export function nearWater(world, x, z, within = 2.5) {
+  if (world.water) return world.water.near(x, z, within);
   const v = world.valley; if (!v) return false;
   if (v.dist(x, z) < v.width(z) / 2 + within) return true;
   return nearestOnPath(v.alder, x, z).d < 1.7 + within || nearestOnPath(v.mill, x, z).d < 1.7 + within;

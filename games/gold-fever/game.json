@@ -26,6 +26,7 @@
   "startingBalance": 0
  },
  "systems": {
+  "water": {},
   "survey": {
    "cell": 2,
    "unknownWeight": 0.04,
@@ -1239,16 +1240,6 @@
     "agents": "hired-miner",
     "gte": 4
    }
-  },
-  {
-   "asset": "river-water",
-   "position": [
-    0,
-    0,
-    0
-   ],
-   "material": "river",
-   "alpha": 0.86
   },
   {
    "asset": "valley-dressing",

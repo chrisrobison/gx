@@ -306,34 +306,67 @@ test('the river bed stays under the water surface, falls included, on every seed
   }
 });
 
-test('nothing hangs in the air around camp, and unbuilt buildings do not block the way', async () => {
-  const e = await engine(GF), w = e.world, { MB } = await import('../engine/rendering/Geometry.js');
+test('camp buildings stand on the ground, and unbuilt buildings do not block the way', async () => {
+  const e = await engine(GF), w = e.world;
   for (const b of e.def.buildings.filter(b => b.onSurface)) {
     const [x, , z] = b.position;
     assert.ok(Math.abs(w.surfaceHeight(x, z)) < 0.3, `${b.asset} stands ${w.surfaceHeight(x, z).toFixed(2)} m off the camp terrace`);
   }
-  const mesh = new MB(() => 0.5); e.registries.assets.get('river-water')(mesh, {}, { world: w });
-  const d = mesh.data();
-  for (let i = 0; i < d.length; i += 9) if (w.inBounds(d[i], d[i + 2], 0)) assert.ok(d[i + 1] - w.surfaceHeight(d[i], d[i + 2]) < 0.4 || d[i + 8] > 0.5, `water hangs at ${d[i] | 0}, ${d[i + 2] | 0}`);
   const walk = () => { const p = [38, 0, 206]; w.collide(p, 0.4, 0); return p[0] === 38 && p[2] === 206; };
   assert.ok(walk(), 'the unbuilt refinery blocks nothing');
   e.tech.levels.set('processing-refinery', 1);
   assert.ok(!walk(), 'the built refinery is solid');
 });
 
-test('what stands on the ground falls as it is dug away, while the water keeps its level', async () => {
+test('what stands on the ground falls as it is dug away', async () => {
   const e = await engine(GF), w = e.world, { AssetLibrary } = await import('../engine/rendering/Assets.js'), { HeightfieldView } = await import('../engine/rendering/HeightfieldView.js');
   const assets = new AssetLibrary(null, e.registries.assets, (await game(GF)).bundle.assets || {}, { world: w, engine: e });
   const view = Object.assign(Object.create(HeightfieldView.prototype), { w, e, g: { assets } });
   const dig = (x, z) => { const before = w.surfaceHeight(x, z); for (let i = 0; i < 40; i++) w.extract({ point: [x, before, z], radius: 4, amount: 400, capabilities: { hardness: 99, tools: ['pick', 'shovel', 'drill', 'blast'] } }); return before - w.surfaceHeight(x, z); };
   const tent = e.def.buildings.find(b => b.asset === 'camp-tent'), bridge = () => { const m = assets.buildParts('valley-dressing')[0].mb.data(); let y = 0; for (let i = 1; i < m.length; i += 9) y += m[i]; return y; };
-  const water = () => assets.buildParts('river-water')[0].mb.data(), stood = view.anchor(tent)[1], wet = water();
+  const stood = view.anchor(tent)[1];
   const fell = dig(tent.position[0] + 1, tent.position[2]);
   assert.ok(fell > 0.2, `dug ${fell}`);
   assert.ok(stood - view.anchor(tent)[1] > fell * 0.8, 'the tent came down');
   const [bx, bz] = w.valley.sites['bridge-camp'], deck = bridge(), hw = w.valley.width(bz) / 2 + 3.5;
   dig(bx + hw, bz);
   assert.ok(bridge() < deck, 'the footbridge settles when its end is undermined');
-  dig(w.valley.x(226) + 5, 226);
-  assert.deepEqual(water(), wet);
+});
+
+const hold = (e, seconds) => { for (let t = 0; t < seconds * 10; t++) e.systems.water.step(); };
+
+test('the river flows, the camp stays dry, and you can pan where there is water', async () => {
+  const e = await engine(GF), w = e.world, W = e.systems.water, v = w.valley;
+  hold(e, 300);
+  for (const z of [-300, -150, 0, 137, 226, 300]) {
+    let deepest = 0; for (let x = v.x(z) - 12; x <= v.x(z) + 12; x += w.CELL) deepest = Math.max(deepest, W.depthAt(x, z));
+    assert.ok(deepest > 0.25, `river at z ${z} holds ${deepest.toFixed(2)} m`);
+  }
+  for (let x = 0; x <= 48; x += 3) for (let z = 200; z <= 255; z += 3) assert.ok(W.depthAt(x, z) < 0.06, `camp flooded at ${x}, ${z}`);
+  assert.ok(nearWater(w, v.x(226), 226, 2.5));
+  assert.ok(!nearWater(w, 16, 224, 2.5));
+});
+
+test('water follows a channel you dig, a dam backs it up, and both survive a save', async () => {
+  const e = await engine(GF), w = e.world, W = e.systems.water, { N, CELL, HALF } = w;
+  hold(e, 200);
+  const j = Math.round((226 + HALF) / CELL), east = Math.round((w.valley.x(226) + HALF) / CELL);
+  let bank = east; while (W.d[j * N + bank] > 0.06) bank++;
+  const end = bank + 6, x = i => -HALF + i * CELL, z = -HALF + j * CELL;
+  assert.ok(W.depthAt(x(end), z) < 0.06, 'dry before digging');
+  // cut a trench from the river, deeper than the river bed
+  const floor = w.H[j * N + east] - 0.2;
+  for (let i = bank - 1; i <= end; i++) { const c = j * N + i; w.sand[c] = Math.max(0, w.sand[c] - Math.max(0, w.H[c] - floor) * w.K); w.touch(i, i, j, j); }
+  hold(e, 200);
+  assert.ok(W.depthAt(x(end), z) > 0.2, `the trench fills: ${W.depthAt(x(end), z)}`);
+  const saved = W.d.slice(), f = await engine(GF, { state: JSON.parse(JSON.stringify(e.serialize())) });
+  assert.ok(Math.abs(f.systems.water.depthAt(x(end), z) - saved[j * N + end]) < 0.01);
+  // a dam across the river below the camp: deeper above it, shallower below
+  const zd = 260, jd = Math.round((zd + HALF) / CELL), mid = Math.round((w.valley.x(zd) + HALF) / CELL);
+  const depth = dz => { let m = 0; for (let i = mid - 4; i <= mid + 4; i++) m = Math.max(m, W.depthAt(x(i), zd + dz)); return m; };
+  const above = depth(-10), below = depth(10);
+  for (let i = mid - 6; i <= mid + 6; i++) for (const row of [jd, jd + 1]) w.depositAt(row * N + i, { clay: 2.5 * w.K });
+  hold(e, 60);
+  assert.ok(depth(-10) > above + 0.15, `behind the dam ${above.toFixed(2)} -> ${depth(-10).toFixed(2)}`);
+  assert.ok(depth(10) < below - 0.15, `below the dam ${below.toFixed(2)} -> ${depth(10).toFixed(2)}`);
 });

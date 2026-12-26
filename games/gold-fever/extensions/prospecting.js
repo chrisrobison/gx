@@ -262,12 +262,12 @@ export class Survey {
 
 // dump overburden (topsoil, rock) a few metres behind the player; with all=true and none left,
 // nothing else is dumped. Conservation: only what the ground accepts leaves the sack.
-export function dumpOverburden(e, onlyOverburden = false, behind = null) {
+export function dumpOverburden(e, onlyOverburden = false, behind = null, at = null) {
   const inv = e.inventories.carried, put = {};
   for (const [r, q] of inv.entries()) { const cat = e.catalog.get(r)?.category; if (cat === 'overburden' || (!onlyOverburden && (cat === 'raw' || cat === 'byproduct'))) put[r] = q; }
   if (!Object.keys(put).length) return 0;
   const p = e.player.position, b = behind || [Math.sin(e.player.yaw || 0) * 6, 0, Math.cos(e.player.yaw || 0) * 6];
-  const done = e.world.deposit([p[0] + b[0], 0, p[2] + b[2]], put); let n = 0;
+  const done = e.world.deposit(at || [p[0] + b[0], 0, p[2] + b[2]], put); let n = 0;
   for (const [r, q] of Object.entries(done)) { n += inv.remove(r, q); e.count('dumped:' + r, q); }
   if (n > 0) e.events.emit('gf:dumped', { amount: n });
   return n;
@@ -418,8 +418,9 @@ function installUi(game) {
     if (!any) return say(inv.isEmpty() ? 'Your sack is empty. Scoop some gravel first.' : 'Nothing in your sack is worth panning (topsoil, clay and rock do not pan).', 2);
     e.processing.deposit('pan', inv); au.play('wash'); gf.panning = 1.2; g.viewmodel.trigger();
   } });
-  game.addAction({ id: 'dump', key: 'KeyG', label: 'Dump the load', touchLabel: 'DUMP', run: () => {
-    const n = dumpOverburden(e, false) ; if (n > 0) { au.play('dump'); say(`Dumped ${fmtUnit(n, 'kg')}`); } else say('Nothing to dump');
+  game.addAction({ id: 'dump', key: 'KeyG', label: 'Dump the load', touchLabel: 'DUMP', run: g => {
+    // where you are looking, so a bank or a dam can be built up; otherwise behind you
+    const n = dumpOverburden(e, false, null, g.frameInfo?.target?.point); if (n > 0) { au.play('dump'); say(`Dumped ${fmtUnit(n, 'kg')}`); } else say('Nothing to dump');
   } });
   game.addAction({ id: 'heat', key: 'KeyH', label: 'Toggle the survey heatmap', run: () => { gf.heat = !gf.heat; say(gf.heat ? 'Survey heatmap on' : 'Survey heatmap off'); } });
   // ---- hud lines: what the survey says about the spot you look at, and difficulty
@@ -434,12 +435,14 @@ function installUi(game) {
   game.addHudLine(() => { const g = e.counters['gold:recovered'] || 0; return g > 0 ? `<small>Gold recovered</small> <b>${esc(fmtUnit(g, 'g'))}</b>` : ''; });
   // ---- map: rivers, then the heatmap
   game.addMapLayer((ctx, size, X, { full, scale }) => {
-    const v = e.world.valley; if (!v) return;
-    ctx.save(); ctx.strokeStyle = 'rgba(70,130,170,.85)'; ctx.lineCap = 'round';
-    ctx.lineWidth = 3.2 * scale * (full ? 1.3 : 1); ctx.beginPath();
-    for (let z = -v.H; z <= v.H; z += 6) { const [px, py] = X(v.x(z), z); z === -v.H ? ctx.moveTo(px, py) : ctx.lineTo(px, py); } ctx.stroke();
-    ctx.lineWidth = 1.6 * scale * (full ? 1.3 : 1);
-    for (const c of [v.alder, v.mill]) { ctx.beginPath(); c.forEach(([x, z], i) => { const [px, py] = X(x, z); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke(); }
+    const v = e.world.valley, w = e.world, W = e.systems.water; if (!v) return;
+    ctx.save(); ctx.fillStyle = 'rgba(70,130,170,.85)';
+    // the water as it flows now
+    for (let c = 0; c < W.d.length; c++) {
+      if (!(W.d[c] > 0.06)) continue;
+      const x = -w.HALF + (c % w.N) * w.CELL, z = -w.HALF + ((c / w.N) | 0) * w.CELL, [px, py] = X(x - w.CELL / 2, z - w.CELL / 2), [qx, qy] = X(x + w.CELL / 2, z + w.CELL / 2);
+      ctx.fillRect(px, py, Math.max(1, qx - px), Math.max(1, qy - py));
+    }
     ctx.restore();
     if (!gf.heat) return;
     if (gf.mapVersion !== S.version) {

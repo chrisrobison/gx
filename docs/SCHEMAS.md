@@ -196,7 +196,10 @@ over discoveries take a `material`. Worlds without `materials` behave exactly as
 
 An unbounded sea with islands, a seeded seabed and wrecks. Fields, and the `sea` and
 `expedition` systems that go with it, are described in [OCEAN.md](OCEAN.md). Set
-`presentation.renderer` to `"ocean"` to draw it, and `ui.hud.hideCargo` to hide the carry bar, or `ui.hud.hideTool` to hide only the tool line.
+`presentation.renderer` to `"ocean"` to draw it, and `systems.water` (`{ settle? }`, heightfield worlds whose generator has `water(world)`; see
+`engine/simulation/Water.js`) makes surface water flow over the terrain. A building with
+`onSurface` stands on the ground and falls as it is dug away; `followGround` rebuilds an asset
+shaped from the ground; a collider may have a `when` condition. `ui.hud.hideCargo` to hide the carry bar, or `ui.hud.hideTool` to hide only the tool line.
 
 ## resources.json
 

@@ -320,3 +320,11 @@ extensions/geology.js, prospecting.js, assets.js
 [Ground054](https://ambientcg.com/view?id=Ground054),
 [Gravel022](https://ambientcg.com/view?id=Gravel022) and
 [Grass004](https://ambientcg.com/view?id=Grass004) from ambientCG, released under CC0.
+
+## Water
+
+The river and creeks are simulated (`systems.water`, `engine/simulation/Water.js`). Water runs
+into anything you dig below its level, and spoil dumped with **G** (**DUMP** on touch) lands where
+you are looking, so you can raise a bank or close a dam. You can pan at any water, including your
+own channel. A sack holds 8 kg and raising one grid point by a metre takes 100 kg, so earthworks
+are slow work until you have carts and excavators.

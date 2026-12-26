@@ -2,6 +2,7 @@
 // dirty regions), the outer ring of dunes past the edge, decor entities, the dig reticle and a
 // minimap layer of remaining material.
 
+import { WaterSurface } from './WaterSurface.js';
 import { M4, trs } from './Geometry.js';
 import { SceneCommon } from './SceneCommon.js';
 import { evaluate } from '../core/Conditions.js';
@@ -18,6 +19,7 @@ export class HeightfieldView {
     if (this.w.strata) this.r.setMaterialTextures?.(this.w.strata.materials.map(r => (T.textures || []).findIndex(t => t.materials.includes(r))));
     this.outerMat = this.w.strata && T.outerMaterial ? this.w.strata.index.get(T.outerMaterial) + 1 : 0;
     this.decorChunks = null; this.decorDirty = new Set();
+    this.water = this.e.systems.water ? new WaterSurface(this.r, this.w, this.e.systems.water) : null;
     this.TV = new Float32Array(NV * 9);
     for (let i = 0; i < NV; i++) this.fill(i);
     const ix = new Uint16Array((N - 1) * (N - 1) * 6); let k = 0;
@@ -130,6 +132,7 @@ export class HeightfieldView {
     this.common.drawCollectibles((x, z) => this.ground(x, z));
     this.common.drawAgents(dt);
     this.g.drawRide();
+    this.water?.draw(I);
     this.common.drawBuildings(true);
     if (target) this.drawRing(target, targetOk);
     this.common.drawParticles();

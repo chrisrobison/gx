@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added (Gold Fever): water that flows. Dig a channel and it fills; dump spoil across a stream to
+  dam it. Dumping now lands where you look.
 - Fixed (Gold Fever): camp buildings, creeks and bridges no longer hang in the air, unbuilt buildings
   no longer block the way, and what stands on the ground falls as it is dug away.
 - Fixed: a mouse capture arriving on the pause screen could leave its buttons unclickable.

@@ -127,45 +127,6 @@ function wheel(m, M, r, w, col = C.woodDark, spokes = 8) {
 }
 function tyre(m, M, r, w) { m.cyl(M4.chain(M, M4.RZ(Math.PI / 2), M4.T(0, -w / 2, 0)), r, r, w, 12, [0.13, 0.12, 0.12], 0.05); m.cyl(M4.chain(M, M4.RZ(Math.PI / 2), M4.T(0, -w / 2 - 0.01, 0)), r * 0.55, r * 0.55, w + 0.02, 10, C.steel); }
 
-// ---------------------------------------------------------------- the river (built from the world's own geometry)
-// vertex colour = (flow x, flow z, depth 0..1) for the flowing-water shader mode
-A['river-water'] = (m, _p, ctx) => {
-  const w = ctx.world, v = w?.valley; if (!v) return;
-  const H = v.H + 12, cols = [-1, -0.55, 0, 0.55, 1];
-  // Water never hangs in the air: it is at most `over` above the ground as it was before digging
-  // (it keeps its level, and fills holes dug beside it). The creeks are narrower
-  // than the terrain grid, so they also stay `under` above it, or the ground would cut them apart.
-  const lie = (x, y, z, under, over) => {
-    if (!w.inBounds(x, z, 0)) return y;
-    const g = w.originalHeight(x, z);
-    return Math.max(g + under, Math.min(y, g + over));
-  };
-  const strip = (pts, speed, under = -Infinity, over = 0.1) => {
-    for (let k = 0; k < pts.length - 1; k++) {
-      const row = q => { const [x, z, hw, y, dx, dz] = pts[q]; return cols.map(c => { const d = 1 - c * c; const px = x - dz * c * hw, pz = z + dx * c * hw; return { p: [px, lie(px, y, pz, under, over), pz], col: [dx * speed * (0.6 + 0.4 * d), dz * speed * (0.6 + 0.4 * d), 0.15 + 0.85 * d] }; }); };
-      const a = row(k), b = row(k + 1);
-      for (let c = 0; c < cols.length - 1; c++) { const tri = (P, Q, R) => { const n = m.v.length; m.tri(P.p, Q.p, R.p, [0, 0, 0]); for (let i = 0; i < 3; i++) { const s = [P, Q, R][i]; m.v[n + i * 9 + 6] = s.col[0]; m.v[n + i * 9 + 7] = s.col[1]; m.v[n + i * 9 + 8] = s.col[2]; } }; tri(a[c], b[c], b[c + 1]); tri(a[c], b[c + 1], a[c + 1]); }
-    }
-  };
-  const pts = [];
-  for (let z = -H; z <= H; z += (Math.abs(z - v.zf1) < 8 || Math.abs(z - v.zf2) < 8) ? 0.7 : 2.5) {
-    const x = v.x(z), x2 = v.x(z + 1), dx0 = x2 - x, l = Math.hypot(dx0, 1), dx = dx0 / l, dz = 1 / l;
-    // faster, white water for some metres below each waterfall (water flows towards +z)
-    const rush = v.falls.reduce((t, f) => t + Math.exp(-(((z - f - 5) / 7) ** 2)), 0);
-    pts.push([x, z, v.width(z) / 2 + 0.9, v.level(z) - 0.12, dx * (1 + 1.3 * rush), dz * (1 + 1.3 * rush)]);
-  }
-  strip(pts, 1.2);
-  for (const c of [v.alder, v.mill]) {
-    const cp = []; const n = 360;
-    for (let i = 0; i <= n; i++) {
-      const s = i / n, j = Math.min(c.length - 2, Math.floor(s * (c.length - 1))), f = s * (c.length - 1) - j, a = c[j], b = c[j + 1];
-      const x = a[0] + (b[0] - a[0]) * f, z = a[1] + (b[1] - a[1]) * f, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-      // creeks flow towards their mouth (index 0)
-      cp.push([x, z, 1.9 - 0.5 * s, v.creekLevel(c, s) - 0.08, -(b[0] - a[0]) / L, -(b[1] - a[1]) / L]);
-    }
-    strip(cp, 0.8, 0.08, 0.35);
-  }
-};
 // bridges, waterfall pools and rocks, stepping stones: world-space dressing built from the sites
 A['valley-dressing'] = (m, _p, ctx) => {
   const w = ctx.world, v = w?.valley; if (!v) return;
