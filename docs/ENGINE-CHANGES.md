@@ -46,6 +46,18 @@ mass balance. These are the generic pieces it needed; none of them names a Snowb
 | Economy simulator: optional two-step lookahead, `game.json` `"simulator": { "gateways": true }`: a purchase is also valued by the best purchase it opens (a tool that only lets you sign a better contract) | `tools/EconomySimulator.js` | that field | none: off by default. It was tried on for every game and left off, because One Trillion Grains' estimate overrates its camel caravan and the bot then chased it through its prerequisites |
 | Economy simulator, `automation-first`: optional `"simulator": { "automationFloor": 0.2 }`, a machine jumps the queue only if it returns at least that fraction of the best purchase's return | `tools/EconomySimulator.js` | that field | none: off by default (tried on for every game: it made Orbital Janitor and One Trillion Grains finish sooner but Gold Fever half an hour later, so it stays a per-game choice) |
 
+## Changes made for Fathomless
+
+All opt-in; see [OCEAN.md](OCEAN.md) for the new modules.
+
+| Change | Where | Turned on by | Effect on other games |
+|---|---|---|---|
+| Context and shader programs are created in overridable methods | `rendering/Renderer.js` | subclasses | none |
+| `renderers` registry; the ocean renderer is imported on demand | `core/Registry.js`, `Game.js` | `presentation.renderer` | none |
+| `ocean` world adapter; `sea` and `expedition` systems | `core/GameLoader.js` | `world.adapter`, `systems` | none |
+| Controllers may supply `prompt`, `interact`, `homeTarget`; touch labels may hide the main button | `Game.js`, `ui/Hud.js` | a controller providing them | none |
+| `ui.hud.hideCargo` | `ui/Hud.js` | that field | none |
+
 ## Things that did not change
 
 - The world adapter contract, the extraction request and response, inventories, the wallet,

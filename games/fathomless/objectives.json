@@ -1,0 +1,39 @@
+[
+ {
+  "id": "first-dive",
+  "title": "Get in the water",
+  "kind": "goal",
+  "when": {
+   "counter": "dives",
+   "gte": 1
+  }
+ },
+ {
+  "id": "find-wreck",
+  "title": "Find what lies on the sand near the anchorage",
+  "kind": "goal",
+  "when": {
+   "discovery": "petrel",
+   "state": "detected"
+  }
+ },
+ {
+  "id": "go-ashore",
+  "title": "Set foot on Gannet Cay",
+  "kind": "goal",
+  "when": {
+   "counter": "landings",
+   "gte": 1
+  }
+ },
+ {
+  "id": "petrel",
+  "title": "Learn why the Petrel is here",
+  "kind": "victory",
+  "when": {
+   "discovery": "petrel",
+   "state": "understood"
+  },
+  "description": "You have finished the first expedition. The Halcyon Star is still out there, deeper."
+ }
+]

@@ -5,6 +5,9 @@ import { createRegistries } from './Registry.js';
 import { HeightfieldWorld } from '../world/HeightfieldWorld.js';
 import { FreeSpaceWorld } from '../world/FreeSpaceWorld.js';
 import { noiseField } from '../world/generators.js';
+import { OceanWorld } from '../world/OceanWorld.js';
+import { Sea } from '../simulation/Sea.js';
+import { Expedition } from '../simulation/Expedition.js';
 
 export const DEFINITION_FILES = ['resources', 'technology', 'recipes', 'discoveries', 'narrative', 'objectives', 'automation', 'assets'];
 const EMPTY = { resources: [], technology: { tracks: [], nodes: [], equipment: [] }, recipes: { facilities: [], recipes: [] }, discoveries: { discoveries: [] }, narrative: {}, objectives: [], automation: { agents: [] }, assets: {} };
@@ -29,6 +32,9 @@ export async function loadExtensions(bundle, importer, extra = {}) {
   registries.worlds.register('heightfield', HeightfieldWorld);
   registries.worlds.register('free-space', FreeSpaceWorld);
   registries.generators.register('noise-field', noiseField);
+  registries.worlds.register('ocean', OceanWorld);
+  registries.systems.register('sea', Sea);
+  registries.systems.register('expedition', Expedition);
   const api = { registries, bundle, legacySaves: [], ...extra };
   for (const rel of bundle.game.extensions || []) {
     const mod = await importer(join(bundle.base, rel));

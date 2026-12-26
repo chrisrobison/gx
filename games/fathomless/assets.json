@@ -1,0 +1,48 @@
+{
+ "materials": {
+  "brass": {
+   "color": [
+    0.72,
+    0.56,
+    0.22
+   ],
+   "jitter": 0.15
+  },
+  "dark": {
+   "color": [
+    0.16,
+    0.13,
+    0.1
+   ]
+  }
+ },
+ "models": {
+  "logbook-case": {
+   "parts": [
+    {
+     "shape": "box",
+     "size": [
+      0.5,
+      0.22,
+      0.36
+     ],
+     "material": "brass"
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.52,
+      0.05,
+      0.1
+     ],
+     "material": "dark",
+     "position": [
+      0,
+      0.02,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}

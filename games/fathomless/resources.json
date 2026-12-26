@@ -1,0 +1,10 @@
+[
+ {
+  "id": "sediment",
+  "name": "Sediment",
+  "unit": "kg",
+  "mass": 1,
+  "sellable": false,
+  "description": "Sand and silt from the sea floor."
+ }
+]

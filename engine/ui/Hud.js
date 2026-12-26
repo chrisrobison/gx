@@ -25,6 +25,7 @@ export class HudElement extends HTMLElement {
     const e = g.engine, cfg = e.def.ui?.hud || {}, carried = e.inventories.carried;
     this.txt('.gx-money', e.wallet.format(e.wallet.balance));
     this.html('.gx-stock', (cfg.storage || []).map(x => (typeof x === 'string' ? { resource: x } : x)).map(x => [x, e.inventories.storage.amount(x.resource)]).filter(([, q], i) => q > 0 || i === 0).map(([x, q]) => `<div class="gx-row"><span>${esc(x.label || e.catalog.name(x.resource))}</span><b class="num">${fmtUnit(q, e.catalog.get(x.resource).unit)}</b></div>`).join(''));
+    for (const el of this.querySelectorAll('.gx-carry, .gx-carry-name, .gx-carry-txt, .gx-tool, .gx-cross')) el.style.display = cfg.hideCargo ? 'none' : '';
     const rule = carried.rules[0], cap = carried.limit(rule), used = carried.used(rule), unit = rule.type === 'mass' ? ' kg' : '';
     this.txt('.gx-carry-name', g.equipped(cfg.carrySlot)?.name || g.term('cargo', 'Cargo'));
     this.txt('.gx-carry-txt', rule.type === 'mass' ? `${fmtUnit(used, 'kg')} / ${fmtUnit(cap, 'kg')}` : `${fmt(used)} / ${fmt(cap)}`);
@@ -59,7 +60,8 @@ export class HudElement extends HTMLElement {
     // crosshair
     this.q('.gx-cross').className = 'gx-cross ' + (frame.target && frame.targetOk ? 'ok' : frame.target ? '' : 'dim');
     // arrow home
-    const home = g.homeFacility(), hEl = this.q('.gx-home');
+    // a controller can point the arrow at something that moves (a boat) when there is no home facility
+    const home = g.homeFacility() || g.controller.homeTarget?.(), hEl = this.q('.gx-home');
     if (home && g.state === 'play') {
       const p = e.player.position, hp = home.def.position, d = Math.hypot(p[0] - hp[0], p[1] - hp[1], p[2] - hp[2]);
       const show = d > (cfg.homeArrowDistance ?? 16); if (hEl.hidden === show) hEl.hidden = !show;

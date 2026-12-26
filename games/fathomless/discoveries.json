@@ -1,0 +1,194 @@
+{
+ "discoveries": [
+  {
+   "id": "petrel",
+   "name": "Wreck of the tender Petrel",
+   "unknownName": "A shape on the sand",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "labelHeight": 7,
+   "placement": {
+    "structure": "petrel",
+    "offset": [
+     0,
+     3,
+     0
+    ],
+    "radius": 9
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 22
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Read the nameplate",
+     "range": 5
+    },
+    "understand": {
+     "type": "when",
+     "when": {
+      "all": [
+       {
+        "discovery": "logbook",
+        "state": "investigated"
+       },
+       {
+        "discovery": "disc",
+        "state": "investigated"
+       },
+       {
+        "discovery": "camp",
+        "state": "investigated"
+       }
+      ]
+     }
+    }
+   },
+   "hints": {
+    "detected": "A hull, broken in two, lying on the sand.",
+    "investigated": "PETREL. She was the Halcyon Star's survey tender.",
+    "understood": "The Petrel's last errand makes sense now."
+   },
+   "rewards": {
+    "detected": [
+     {
+      "type": "journal-entry",
+      "id": "shadow"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "nameplate"
+     }
+    ],
+    "understood": [
+     {
+      "type": "journal-entry",
+      "id": "heading"
+     }
+    ]
+   }
+  },
+  {
+   "id": "logbook",
+   "name": "The tender's log",
+   "unknownName": "A sealed case in the wheelhouse",
+   "type": "artifact",
+   "glyph": "eye",
+   "placement": {
+    "structure": "petrel",
+    "offset": [
+     2.9,
+     2.6,
+     4.6
+    ],
+    "radius": 1
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 8
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Open the case",
+     "range": 3
+    }
+   },
+   "hints": {
+    "detected": "Something brass catches the light by the wheelhouse door.",
+    "investigated": "A log, wrapped in oilcloth. Most pages survived."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "log"
+     }
+    ]
+   }
+  },
+  {
+   "id": "disc",
+   "name": "The resonant disc",
+   "unknownName": "A green glimmer among the frames",
+   "type": "artifact",
+   "glyph": "five-dots",
+   "placement": {
+    "structure": "petrel",
+    "offset": [
+     -0.4,
+     0.6,
+     0.4
+    ],
+    "radius": 1
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 10
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Examine",
+     "range": 3
+    }
+   },
+   "hints": {
+    "detected": "Faint green rings, where the hull broke.",
+    "investigated": "Not bronze. It hums against your glove."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "disc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "camp",
+   "name": "Survey field station",
+   "unknownName": "Canvas above the beach",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "labelHeight": 3,
+   "placement": {
+    "position": [
+     8,
+     -160
+    ],
+    "height": 0.8,
+    "radius": 2
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 45
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Search the camp",
+     "range": 4
+    }
+   },
+   "hints": {
+    "detected": "Someone camped here, and did not pack up.",
+    "investigated": "Drying charts, weighted down with stones."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "camp"
+     }
+    ]
+   }
+  }
+ ]
+}

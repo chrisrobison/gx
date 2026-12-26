@@ -1,0 +1,432 @@
+{
+ "id": "fathomless",
+ "version": "0.1.0",
+ "title": "Fathomless: The Halcyon Expedition",
+ "tagline": "Take a small research boat out over the wreck of the MV Halcyon Star, and find out what she was carrying.",
+ "description": "Underwater exploration and archaeology. This first expedition: sail, dive, land, and search.",
+ "seed": 1961,
+ "economy": {
+  "currency": "credits",
+  "symbol": "₵",
+  "startingBalance": 250
+ },
+ "definitions": {
+  "resources": "resources.json",
+  "technology": "technology.json",
+  "recipes": "recipes.json",
+  "discoveries": "discoveries.json",
+  "narrative": "narrative.json",
+  "objectives": "objectives.json",
+  "automation": "automation.json",
+  "assets": "assets.json"
+ },
+ "extensions": [
+  "extensions/models.js"
+ ],
+ "systems": {
+  "sea": {
+   "startHour": 8.5,
+   "hoursPerMinute": 0.5,
+   "weather": "fair",
+   "windBearing": 70,
+   "swellBearing": 110,
+   "hold": [
+    200,
+    460
+   ],
+   "current": {
+    "mean": [
+     0.1,
+     -0.03
+    ],
+    "eddy": 0.18
+   }
+  },
+  "expedition": {
+   "boat": {
+    "asset": "boat",
+    "position": [
+     12,
+     -8
+    ],
+    "yaw": 0,
+    "length": 11,
+    "beam": 4,
+    "deck": 0.75,
+    "helm": [
+     0,
+     -0.55
+    ],
+    "ladder": [
+     0,
+     5.8
+    ],
+    "draft": 0.7
+   },
+   "diver": {
+    "speed": 2.6,
+    "buoyancy": 0.28
+   },
+   "walk": {
+    "speed": 3.4,
+    "run": 6
+   }
+  }
+ },
+ "world": {
+  "adapter": "ocean",
+  "resource": "sediment",
+  "islands": [
+   {
+    "id": "gannet-cay",
+    "name": "Gannet Cay",
+    "x": 0,
+    "z": -190,
+    "R": 95,
+    "H": 15,
+    "seed": 3
+   },
+   {
+    "id": "the-sisters",
+    "name": "The Sisters",
+    "x": 820,
+    "z": -560,
+    "R": 60,
+    "H": 22,
+    "seed": 11
+   }
+  ],
+  "features": [
+   {
+    "type": "level",
+    "x": 46,
+    "z": 26,
+    "radius": 34,
+    "depth": 16
+   },
+   {
+    "type": "canyon",
+    "from": [
+     -700,
+     380
+    ],
+    "to": [
+     700,
+     900
+    ],
+    "width": 130,
+    "depth": 90
+   },
+   {
+    "type": "seamount",
+    "x": -900,
+    "z": 700,
+    "radius": 260,
+    "height": 150
+   }
+  ],
+  "structures": [
+   {
+    "id": "petrel",
+    "asset": "tender-wreck",
+    "position": [
+     46,
+     26
+    ],
+    "lift": 0.1,
+    "yaw": 0.7,
+    "roll": 0.2,
+    "colliders": [
+     {
+      "center": [
+       0,
+       1.3,
+       -5
+      ],
+      "half": [
+       2.4,
+       1.5,
+       3.6
+      ]
+     },
+     {
+      "center": [
+       0.8,
+       1.3,
+       4.8
+      ],
+      "half": [
+       2.6,
+       1.4,
+       3.2
+      ]
+     },
+     {
+      "center": [
+       0.7,
+       3.5,
+       4.6
+      ],
+      "half": [
+       1.7,
+       0.9,
+       1.6
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "player": {
+  "controller": "ocean",
+  "spawn": [
+   12,
+   1,
+   -8
+  ],
+  "stats": {
+   "capacity": 20,
+   "depthRating": 30,
+   "extractionAmount": 0,
+   "extractionInterval": 1,
+   "extractionRadius": 1,
+   "reach": 4,
+   "movementSpeed": 3,
+   "scanRange": 30,
+   "eyeHeight": 1.6
+  },
+  "inventory": {
+   "rules": [
+    {
+     "type": "mass",
+     "stat": "capacity"
+    }
+   ]
+  },
+  "startingTech": [
+   "dive-snorkel"
+  ]
+ },
+ "stats": {
+  "depthRating": {
+   "label": "Depth rating",
+   "unit": "m"
+  },
+  "capacity": {
+   "label": "Hold",
+   "unit": "kg"
+  },
+  "scanRange": {
+   "label": "Sighting range",
+   "unit": "m"
+  }
+ },
+ "presentation": {
+  "renderer": "ocean",
+  "fov": 72,
+  "glints": {
+   "artifact": [
+    0.45,
+    1,
+    0.9
+   ]
+  },
+  "titleCamera": {
+   "center": [
+    12,
+    0,
+    -8
+   ],
+   "radius": 24,
+   "height": 6,
+   "speed": 0.05,
+   "pitch": -0.18,
+   "look": [
+    12,
+    1,
+    -8
+   ]
+  }
+ },
+ "buildings": [
+  {
+   "asset": "field-camp",
+   "position": [
+    8,
+    null,
+    -160
+   ]
+  },
+  {
+   "asset": "resonant-disc",
+   "position": [
+    45.95,
+    -15.25,
+    26.56
+   ]
+  },
+  {
+   "asset": "logbook-case",
+   "position": [
+    51.18,
+    -13.3,
+    27.65
+   ]
+  }
+ ],
+ "ui": {
+  "hud": {
+   "hideCargo": true,
+   "storage": [],
+   "labels": [
+    {
+     "text": "Gannet Cay",
+     "position": [
+      0,
+      0,
+      -190
+     ],
+     "height": 22
+    }
+   ],
+   "siteLabelRange": 60,
+   "homeArrowDistance": 14,
+   "homeLabel": "Boat"
+  },
+  "tabs": [
+   "journal",
+   "goals",
+   "stats",
+   "settings"
+  ],
+  "pauseText": "The sea can wait.",
+  "terms": {
+   "menu": "Menu",
+   "shop": "Logbook",
+   "walletLabel": "Funds",
+   "cargo": "Hold"
+  },
+  "title": {
+   "heading": [
+    "Fathomless",
+    "The Halcyon Expedition"
+   ]
+  },
+  "theme": {
+   "accent": "#1f8a96",
+   "accentDark": "#0f4f63",
+   "panel": "rgba(4,26,40,.55)",
+   "ink": "#e8fbff",
+   "card": "#eef6f4",
+   "cardInk": "#0f2e3c",
+   "gold": "#ffd27a"
+  },
+  "tutorial": [
+   {
+    "when": {
+     "not": {
+      "counter": "dives",
+      "gte": 1
+     }
+    },
+    "text": "You are at the helm. W/S drive, A/D steer. Press E to drop anchor, walk aft and press E to dive.",
+    "textTouch": "You are at the helm. Stick to drive. Tap USE to drop anchor, walk aft and tap USE to dive."
+   },
+   {
+    "when": {
+     "not": {
+      "discovery": "petrel",
+      "state": "detected"
+     }
+    },
+    "text": "The chart marks a last position just south-east of your anchorage. Look for a shadow on the sand. C dives, Space rises.",
+    "textTouch": "The chart marks a last position just south-east. Look for a shadow on the sand."
+   }
+  ]
+ },
+ "controls": [
+  [
+   "W A S D",
+   "sail / swim / walk"
+  ],
+  [
+   "Mouse",
+   "look"
+  ],
+  [
+   "E",
+   "use, board, dive in"
+  ],
+  [
+   "Space",
+   "surface / jump overboard"
+  ],
+  [
+   "C",
+   "dive down"
+  ],
+  [
+   "Shift",
+   "swim faster"
+  ],
+  [
+   "L",
+   "lamp"
+  ],
+  [
+   "R",
+   "return to boat"
+  ],
+  [
+   "F V",
+   "depth hold / current help"
+  ],
+  [
+   "J",
+   "logbook"
+  ]
+ ],
+ "audio": {
+  "ambient": "sea",
+  "loops": {
+   "sea": {
+    "noise": "lowpass",
+    "f": 420,
+    "q": 0.6,
+    "gain": 0.11
+   }
+  },
+  "sounds": {
+   "splash": [
+    {
+     "burst": 900,
+     "to": 200,
+     "dur": 0.7,
+     "q": 0.6,
+     "gain": 0.35,
+     "filter": "lowpass"
+    }
+   ],
+   "discovery": [
+    {
+     "tone": 392,
+     "dur": 0.9,
+     "gain": 0.08
+    },
+    {
+     "tone": 587,
+     "dur": 1.1,
+     "gain": 0.07,
+     "delay": 0.18
+    }
+   ],
+   "journal": [
+    {
+     "tone": 660,
+     "dur": 0.3,
+     "gain": 0.05
+    }
+   ]
+  }
+ }
+}

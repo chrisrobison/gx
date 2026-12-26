@@ -156,10 +156,8 @@ const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }
 export class Renderer {
   constructor(canvas, pres = {}) {
     this.canvas = canvas;
-    const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
-    if (!gl) throw new Error('WebGL is not available');
-    this.gl = gl;
-    this.lit = this.program(LIT_VS, LIT_FS); this.sky = this.program(SKY_VS, SKY_FS); this.pts = this.program(PTS_VS, PTS_FS);
+    const gl = this.gl = this.createContext(canvas);
+    this.createPrograms();
     this.cur = null;
     this.skyBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.skyBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     this.setPresentation(pres);
@@ -168,6 +166,13 @@ export class Renderer {
     this.matSlots = new Float32Array(48);
     this.ground = [0, 1, 2].map(unit => ({ tex: this.texture(unit, new Uint8Array([128, 128, 128, 255])), avg: [0.5, 0.5, 0.5], tile: 3, on: 0 }));
   }
+  // Other renderers (see rendering/ocean/) extend this class and override these two.
+  createContext(canvas) {
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+    if (!gl) throw new Error('WebGL is not available');
+    return gl;
+  }
+  createPrograms() { this.lit = this.program(LIT_VS, LIT_FS); this.sky = this.program(SKY_VS, SKY_FS); this.pts = this.program(PTS_VS, PTS_FS); }
   texture(unit, pixel) {
     const gl = this.gl, t = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);

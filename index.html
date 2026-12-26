@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>GX Games | One Trillion Grains, Orbital Janitor, Gold Fever, Snowbound and Grass Roots</title>
-<meta name="claude:search" content="Five first-person incremental collection games running on one data-driven WebGL engine. One Trillion Grains: dig a desert grain by grain, smelt glass, buy bigger tools and uncover a buried city. Orbital Janitor: fly through a debris field in orbit, salvage spacecraft, process scrap, build drone fleets and investigate an ancient non-human installation. Gold Fever: prospect a Sierra Nevada river valley, survey for rich gravel, build a mining operation and uncover a lost 1854 mining camp. Snowbound: shovel, plow and salt the roads of a snowed-in mountain town under contract, through storms that get worse every hour, and find out why it has not stopped snowing since 1958. Grass Roots: mow neighborhood lawns, compost clippings and build an autonomous mowing fleet. Includes upgrade trees, automation, a discovery journal and saves.">
+<meta name="claude:search" content="Six first-person incremental exploration and collection games running on one data-driven WebGL engine. One Trillion Grains: dig a desert grain by grain, smelt glass, buy bigger tools and uncover a buried city. Orbital Janitor: fly through a debris field in orbit, salvage spacecraft, process scrap, build drone fleets and investigate an ancient non-human installation. Gold Fever: prospect a Sierra Nevada river valley, survey for rich gravel, build a mining operation and uncover a lost 1854 mining camp. Snowbound: shovel, plow and salt the roads of a snowed-in mountain town under contract, through storms that get worse every hour, and find out why it has not stopped snowing since 1958. Grass Roots: mow neighborhood lawns, compost clippings and build an autonomous mowing fleet. Fathomless: sail, dive and explore a living ocean to find out what sank with the MV Halcyon Star. Includes upgrade trees, automation, a discovery journal and saves.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e0b040%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&family=Chakra+Petch:wght@500;600;700&family=IM+Fell+English+SC&family=Oswald:wght@700&display=swap" rel="stylesheet">
@@ -33,6 +33,9 @@
 .grass{background:linear-gradient(160deg,rgba(13,54,30,.05),rgba(12,42,26,.5)),repeating-linear-gradient(112deg,#6ea94b 0 10%,#568c3e 10% 20%)}
 .grass h2{font-family:Oswald,system-ui,sans-serif;font-weight:700;color:#f2ffcc;text-shadow:0 3px 0 #234d28}
 .grass .go{background:#316935;box-shadow:0 4px 0 #1c4223}
+.deep{background:linear-gradient(180deg,#7fd0d8 0%,#1a8d9c 18%,#0b4a68 45%,#041528 100%)}
+.deep h2{font-family:"Lilita One",system-ui,sans-serif;color:#dffcff;text-shadow:0 3px 0 #0a3d52}
+.deep .go{background:#1f8a96;box-shadow:0 4px 0 #0f4f63}
 .game:hover .go,.game:focus-visible .go{filter:brightness(1.12)}
 .game:focus-visible{outline:4px solid #7fd6ff;outline-offset:3px}
 #launcher footer{padding:0 clamp(18px,4vw,48px) 22px;font-size:14px;opacity:.75}
@@ -41,7 +44,7 @@
 </head>
 <body>
 <main id="launcher" hidden>
-  <header><h1>Five games, one engine</h1><p>Each game is a folder of definition files on the same engine: start with almost nothing, collect, process, upgrade, automate, and dig up something nobody was supposed to find.</p></header>
+  <header><h1>Six games, one engine</h1><p>Each game is a folder of definition files on the same engine: start with almost nothing, collect, process, upgrade, automate, and dig up something nobody was supposed to find.</p></header>
   <div class="games">
     <a class="game desert" href="#trillion-grains">
       <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -100,6 +103,18 @@
     </a>
     <a class="game grass" href="#grass-roots">
       <div class="txt"><h2>Grass Roots: A Lawn Care Empire</h2><p></p><span class="go">Play</span></div>
+    </a>
+    <a class="game deep" href="#fathomless">
+      <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0 92 q50 -18 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#eafcff" stroke-width="4" opacity=".7"/>
+        <g transform="translate(470 82)"><path d="M-70 0 L70 0 L52 22 L-56 22 Z" fill="#f3efe4"/><rect x="-30" y="-24" width="46" height="24" fill="#2b4a63"/><path d="M28 0 V-46" stroke="#e8e8e8" stroke-width="3"/></g>
+        <g fill="#bdf3ff" opacity=".12"><path d="M150 92 L230 92 L150 470 L60 470Z"/><path d="M330 92 L372 92 L360 440 L290 440Z"/></g>
+        <path d="M0 450 C120 420 210 470 330 448 S560 400 800 446 V560 H0Z" fill="#06101c"/>
+        <g transform="translate(300 436) rotate(-9)" fill="#0c2233"><path d="M-130 0 L-100 40 L90 38 L130 -6 L40 -4 L20 -40 L-30 -42 L-34 -6 Z"/><path d="M-70 -6 L-40 -96" stroke="#0c2233" stroke-width="6"/></g>
+        <g fill="#6ff0d8"><circle cx="640" cy="360" r="4"/><circle cx="690" cy="300" r="2.5"/><circle cx="600" cy="420" r="3"/><circle cx="90" cy="380" r="2.5"/><circle cx="520" cy="500" r="3.5" opacity=".7"/></g>
+        <g transform="translate(640 500)" fill="none" stroke="#6ff0d8" stroke-width="2.5" opacity=".8"><ellipse rx="34" ry="14"/><ellipse rx="21" ry="8.5"/><ellipse rx="8" ry="3.5"/></g>
+      </svg>
+      <div class="txt"><h2>Fathomless</h2><p></p><span class="go">Play</span></div>
     </a>
   </div>
   <footer>Desktop: mouse and keyboard. Phones and tablets get touch controls. Progress saves in this browser.<br><a href="#example-snowfield" style="color:inherit;opacity:.8">First Snow</a>: a tiny example game built only from definition files.</footer>

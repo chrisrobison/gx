@@ -1,0 +1,18 @@
+{
+ "tracks": [
+  {
+   "id": "diving",
+   "name": "Diving"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "dive-snorkel",
+   "name": "Mask, fins and pony tank",
+   "track": "diving",
+   "tier": 0,
+   "description": "Enough to work the shallows down to 30 metres."
+  }
+ ],
+ "equipment": []
+}

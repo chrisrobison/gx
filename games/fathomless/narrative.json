@@ -1,0 +1,67 @@
+{
+ "entries": [
+  {
+   "id": "commission",
+   "title": "The commission",
+   "category": "record",
+   "when": {
+    "counter": "dives",
+    "gte": 0
+   },
+   "text": "The Aldine Institute will pay for one season: find the MV Halcyon Star, lost with her collection nine years ago, and say what happened. They have given you a boat, a diver's kit, and a chart that is mostly blank paper."
+  },
+  {
+   "id": "shadow",
+   "title": "A shadow on the sand",
+   "category": "landmark",
+   "text": "Too small to be the Halcyon Star. A working boat, sixty or seventy feet, broken amidships. Fish have made it theirs."
+  },
+  {
+   "id": "nameplate",
+   "title": "PETREL",
+   "category": "clue",
+   "text": "The Petrel, tender to the Halcyon Star. The inquiry recorded her as lost at her davits with the mother ship. She is two hundred miles of nobody's business away from where that happened, and she was under her own power."
+  },
+  {
+   "id": "log",
+   "title": "The tender's log",
+   "category": "clue",
+   "text": "\"11th. Sent ahead to the Cay with Dr Ferreira and the three cases from the hold. The master will not have them aboard another night; says the compass follows them. 12th. Put up camp. 14th. Ferreira says the rings on the disc are soundings, and that they are deeper than any chart.\""
+  },
+  {
+   "id": "disc",
+   "title": "Rings that hum",
+   "category": "clue",
+   "text": "A disc the width of your palm, cold, without a fleck of growth after nine years in warm water. Concentric rings, each broken in different places. It was not made by anyone in the ship's manifest."
+  },
+  {
+   "id": "camp",
+   "title": "Ferreira's charts",
+   "category": "clue",
+   "text": "Pencil lines from the Cay running south-east, past the shelf, to a ring drawn around empty water. In the margin: \"Not a mountain. Too regular. The vents keep it warm.\""
+  },
+  {
+   "id": "heading",
+   "title": "South-east, and down",
+   "category": "record",
+   "text": "The Petrel carried part of the collection clear of the ship, and Ferreira plotted where it came from: a place off the shelf, south-east of Gannet Cay, far below what your kit can reach. The Halcyon Star was on her way there."
+  }
+ ],
+ "mysteries": [
+  {
+   "id": "petrel",
+   "title": "Why is the Petrel here?",
+   "question": "The inquiry says she went down with her ship. She did not.",
+   "clues": [
+    "nameplate",
+    "log",
+    "disc",
+    "camp"
+   ],
+   "resolvedWhen": {
+    "entry": "heading"
+   },
+   "resolution": "heading"
+  }
+ ]
+}

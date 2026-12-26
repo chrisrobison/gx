@@ -4,5 +4,6 @@
  {"id": "gold-fever", "title": "Gold Fever: The Mother Lode", "tagline": "Read a Sierra river for gold, build a mining empire, and learn why the miners of Alder Creek vanished in 1854."},
  {"id": "snowbound", "title": "Snowbound: The Long Winter", "tagline": "Keep a snowed-in mountain town open, road by road, and find out why it has not stopped snowing since 1958."},
  {"id": "grass-roots", "title": "Grass Roots: A Lawn Care Empire", "tagline": "Start with a rusty reel mower. End with an autonomous fleet and dominion over every blade in town."},
+ {"id": "fathomless", "title": "Fathomless: The Halcyon Expedition", "tagline": "Sail a small research boat over the wreck of the MV Halcyon Star, dive, and find out what she was carrying."},
  {"id": "example-snowfield", "title": "First Snow (example)", "tagline": "A tiny example game made only from definition files.", "example": true}
 ]

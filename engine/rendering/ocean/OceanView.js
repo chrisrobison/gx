@@ -1,0 +1,219 @@
+// World view of an ocean game (both quality tiers): hands the sea state to the renderer, then
+// draws terrain, scattered life, wrecks and the boat, the water, and suspended matter.
+// Reads the simulation; never changes it.
+
+import { M4, basis } from '../Geometry.js';
+import { SceneCommon } from '../SceneCommon.js';
+import { OceanTerrain } from './OceanTerrain.js';
+import { hash2 } from '../../core/Random.js';
+import { daylight } from './WaterOptics.js';
+
+const SNOW = 420, BUBBLES = 160, GLOW = 220, CELL = 6.4;
+
+export class OceanView {
+  constructor(game) {
+    this.g = game; this.e = game.engine; this.r = game.renderer; this.assets = game.assets;
+    this.pres = this.e.def.presentation || {};
+    this.common = new SceneCommon(game, { anchor: b => [b.position[0], b.position[1] ?? this.e.world.surfaceHeight(b.position[0], b.position[2]), b.position[2]] });
+    this.terrain = new OceanTerrain(this.r, this.e.world);
+    this.scatter = new Map();
+    this.ptBuf = this.r.buffer(); this.pts = new Float32Array((SNOW + BUBBLES + GLOW) * 8);
+    this.bubbles = []; this.boat = null; this.time = 0; this.rippleT = 0; this.lastMode = null; this.breathT = 0;
+    this.chart = null;
+    this.update(0);
+  }
+  get x() { return this.e.systems.expedition; }
+  get sea() { return this.e.systems.sea; }
+  state() {
+    const sea = this.sea, w = sea.waves, look = sea.look(), s = sea.state;
+    const lamp = this.g.controller?.lamp ? [6, 6.4, 6.8] : [0, 0, 0];
+    return {
+      time: this.e.time, hour: sea.hour(), spectrum: sea.spectrum(s.cur, s.windB), weatherKey: s.cur + '|' + Math.round(s.windB),
+      chop: look.chop, foam: look.foam, cloud: look.cloud, wind: look.wind, lamp,
+      islands: this.e.world.def.islands, modes: w.a.modes,
+      heightAt: (x, z) => sea.height(x, z),
+      upAt: (x, z) => { const h = sea.height(x, z), nx = h - sea.height(x + 1, z), nz = h - sea.height(x, z + 1), l = Math.hypot(nx, 1, nz); return [nx / l, 1 / l, nz / l]; },
+    };
+  }
+  // where the drawn boat is: its float pose from the water, or the simulation's height
+  boatMatrix() {
+    const B = this.x.boat, spec = this.x.spec, p = this.r.floats.get('boat');
+    const h = p ? p.height : this.sea.height(B.x, B.z), up = p ? [p.up[0] * 0.8, p.up[1], p.up[2] * 0.8] : [0, 1, 0];
+    return basis([-Math.sin(B.yaw), 0, -Math.cos(B.yaw)], up, [B.x, h, B.z]);
+  }
+  deckPoint(lx, lz, eye) {
+    const m = this.boatMatrix(), y = this.x.spec.deck;
+    return [m[0] * lx + m[4] * y + m[8] * lz + m[12], m[1] * lx + m[5] * y + m[9] * lz + m[13] + eye, m[2] * lx + m[6] * y + m[10] * lz + m[14]];
+  }
+  update(dt) {
+    this.time += dt;
+    this.common.update(dt);
+    const B = this.x.boat, spec = this.x.spec;
+    this.r.setSea(this.state());
+    this.r.floats.want('boat', B.x, B.z, spec.length, 0.9);
+    // wakes and splashes
+    this.rippleT -= dt;
+    if (this.rippleT <= 0) {
+      this.rippleT = 0.05;
+      const sp = Math.abs(B.v);
+      if (sp > 0.6) {
+        const fx = -Math.sin(B.yaw), fz = -Math.cos(B.yaw), h = spec.length / 2;
+        this.r.splash(B.x + fx * h, B.z + fz * h, Math.min(0.09, sp * 0.014), 1.1);
+        this.r.splash(B.x - fx * h, B.z - fz * h, -Math.min(0.12, sp * 0.02), 1.3);
+      }
+      const d = this.x.diver;
+      if (this.x.mode === 'swim' && this.x.depth() < 0.8 && Math.hypot(d.vx, d.vz) > 0.5) this.r.splash(d.x, d.z, 0.03, 0.6);
+    }
+    if (this.lastMode && this.lastMode !== 'swim' && this.x.mode === 'swim') {
+      const d = this.x.diver; this.r.splash(d.x, d.z, -0.5, 1.2);
+      this.g.audio.play('splash');
+      for (let i = 0; i < 50; i++) this.bubble(d.x + (Math.random() - 0.5) * 1.6, d.y - Math.random() * 1.2, d.z + (Math.random() - 0.5) * 1.6);
+    }
+    this.lastMode = this.x.mode;
+    // breathing
+    if (this.x.mode === 'swim' && this.x.depth() > 0.8 && this.g.cam && (this.breathT -= dt) <= 0) {
+      this.breathT = 3.4; const p = this.g.cam.pos, f = this.g.controller.forward;
+      for (let i = 0; i < 14; i++) this.bubble(p[0] + f[0] * 0.5 + (Math.random() - 0.5) * 0.5, p[1] - 0.45 - Math.random() * 0.3, p[2] + f[2] * 0.5 + (Math.random() - 0.5) * 0.5);
+    }
+    for (const b of this.bubbles) { b.y += b.v * dt; b.x += Math.sin(this.time * 5 + b.p) * dt * 0.12; b.life -= dt; }
+    this.bubbles = this.bubbles.filter(b => b.life > 0 && b.y < this.sea.height(b.x, b.z));
+  }
+  bubble(x, y, z) { if (this.bubbles.length < BUBBLES) this.bubbles.push({ x, y, z, v: 0.6 + Math.random() * 1.1, life: 5 + Math.random() * 4, p: Math.random() * 6.3, s: 0.02 + Math.random() * 0.05 }); }
+
+  // plants, rocks and coral, placed from the seed in 32 m cells near the viewer
+  cell(cx, cz) {
+    const key = cx + ',' + cz; let list = this.scatter.get(key);
+    if (list) return list;
+    list = [];
+    const w = this.e.world, b = w.bathymetry, seed = this.e.seed, size = 32;
+    for (let j = 0; j < size / CELL; j++) for (let i = 0; i < size / CELL; i++) {
+      const gx = cx * size / CELL + i, gz = cz * size / CELL + j;
+      const r1 = hash2(gx, gz, seed + 1), r2 = hash2(gx, gz, seed + 2), r3 = hash2(gx, gz, seed + 3), r4 = hash2(gx, gz, seed + 4);
+      const x = (gx + r1) * CELL, z = (gz + r2) * CELL, y = w.surfaceHeight(x, z);
+      const slope = Math.hypot(w.surfaceHeight(x + 1, z) - y, w.surfaceHeight(x, z + 1) - y);
+      if (w.structures.some(s => Math.hypot(s.x - x, s.z - z) < 13)) continue;
+      const mat = b.material(x, z, y, slope);
+      let id = null, scale = 0.7 + r4 * 0.8, sway = false;
+      if (y > 2.4 && mat === 'grass') id = r3 < 0.3 ? 'palm' : r3 < 0.62 ? 'bush' : r3 < 0.68 ? 'rock' : null;
+      else if (y > 0.4) id = r3 < 0.04 ? 'rock' : null;
+      else if (mat === 'reef' && y < -2) id = r3 < 0.3 ? 'coral-branch' : r3 < 0.55 ? 'coral-dome' : r3 < 0.7 ? 'coral-fan' : null;
+      else if (mat === 'seagrass' && y < -2.5) { id = r3 < 0.6 ? 'seagrass' : null; sway = true; }
+      else if (mat === 'sand' && y < -8 && y > -28 && r3 < 0.22) { id = 'kelp'; sway = true; scale = Math.min(scale, (-y - 2) / 9); }
+      else if (y < -1.5 && r3 > 0.76) id = r3 > 0.95 ? 'coral-dome' : r3 > 0.91 ? 'rock' : r3 > 0.88 ? 'coral-fan' : 'seagrass';
+      if (!id || !this.assets.has(id)) continue;
+      list.push({ id, x, z, y, sway, m: M4.chain(M4.T(x, y - 0.05, z), M4.RY(r4 * 6.283), M4.S(scale)) });
+    }
+    this.scatter.set(key, list);
+    if (this.scatter.size > 400) this.scatter.delete(this.scatter.keys().next().value);
+    return list;
+  }
+  drawScatter(eye, fwd) {
+    const under = this.r.camDepth > 0, range = this.r.tier === 'lite' ? 55 : under ? 75 : 130, n = Math.ceil(range / 32);
+    const ox = Math.floor(eye[0] / 32), oz = Math.floor(eye[2] / 32);
+    for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) for (const p of this.cell(ox + i, oz + j)) {
+      const dx = p.x - eye[0], dz = p.z - eye[2], d2 = dx * dx + dz * dz;
+      const far = p.y > 0 ? range * 2 : p.id === 'seagrass' ? 40 : range;
+      if (d2 > far * far || (d2 > 100 && dx * fwd[0] + dz * fwd[2] < -4)) continue;
+      this.assets.draw(p.id, p.m, { mode: p.sway && this.r.tier === 'full' ? 6 : 0 });
+    }
+  }
+  drawFish(eye) {
+    if (!this.assets.has('fish')) return;
+    for (const [k, s] of this.e.world.structures.entries()) {
+      if (Math.hypot(s.x - eye[0], s.z - eye[2]) > 70) continue;
+      for (let i = 0; i < 34; i++) {
+        const h = hash2(i, k, 7), a = this.time * (0.22 + 0.1 * hash2(i, k, 8)) + h * 6.283, rad = 4 + 9 * hash2(i, k, 9);
+        const x = s.x + Math.cos(a) * rad, z = s.z + Math.sin(a) * rad * 0.7, y = s.y + 1.5 + 4.5 * hash2(i, k, 10) + Math.sin(this.time * 1.3 + i) * 0.25;
+        // fish shy away from the viewer
+        const dx = x - eye[0], dy = y - eye[1], dz = z - eye[2], d = Math.hypot(dx, dy, dz), push = d < 4 ? (4 - d) / Math.max(d, 0.1) : 0;
+        this.assets.draw('fish', M4.chain(M4.T(x + dx * push, y + dy * push, z + dz * push), M4.RY(Math.atan2(Math.sin(a), -Math.cos(a) * 0.7)), M4.RY(Math.sin(this.time * 9 + i) * 0.12), M4.S(0.7 + h * 0.7)));
+      }
+    }
+  }
+  drawStructures() {
+    for (const s of this.e.world.structures) {
+      if (!this.assets.has(s.asset)) continue;
+      this.assets.draw(s.asset, M4.chain(M4.T(s.x, s.y, s.z), M4.RY(s.yaw), M4.RX(s.pitch ?? 0), M4.RZ(s.roll ?? 0)));
+    }
+  }
+  drawBoat() {
+    const m = this.boatMatrix();
+    this.assets.draw(this.x.spec.asset || 'boat', m);
+    this.assets.draw('boat-lamp', m, { emis: this.r.tier === 'full' && this.r.celestial.night > 0.3 ? [1.2, 0.9, 0.5] : [0, 0, 0] });
+  }
+  // marine snow, bubbles and, in the dark, living light
+  drawSuspended(eye) {
+    const out = this.pts, under = this.r.camDepth > -0.1;
+    let n = 0;
+    if (under) {
+      const R = 14, drift = this.sea.current.at(eye[0], this.r.camDepth, eye[2]);
+      for (let i = 0; i < SNOW; i++) {
+        const wrap = (v, c) => c + ((((v - c) % (2 * R)) + 3 * R) % (2 * R)) - R;
+        const x = wrap(hash2(i, 1, 3) * 2 * R + drift[0] * this.time + Math.sin(this.time * 0.4 + i) * 0.3, eye[0]);
+        const y = wrap(hash2(i, 2, 3) * 2 * R - this.time * 0.06 - this.time * 0.04 * hash2(i, 4, 3), eye[1]);
+        const z = wrap(hash2(i, 3, 3) * 2 * R + drift[2] * this.time + Math.cos(this.time * 0.3 + i) * 0.3, eye[2]);
+        if (y > this.sea.height(x, z) - 0.3) continue;
+        out.set([x, y, z, 0.012 + 0.03 * hash2(i, 5, 3), 0.8, 0.85, 0.8, 0.5], n * 8); n++;
+      }
+    }
+    for (const b of this.bubbles) { out.set([b.x, b.y, b.z, b.s, 0.95, 1, 1, 0.6], n * 8); n++; }
+    this.r.points(this.ptBuf, out, n);
+    // bioluminescence shows where daylight does not
+    n = 0;
+    const night = this.r.tier === 'full' ? this.r.celestial.night : 0, dark = Math.max(night, 1 - Math.min(1, daylight(Math.max(0, this.r.camDepth)) * 4));
+    if (this.r.camDepth > 1 && dark > 0.05) {
+      const R = 18;
+      for (let i = 0; i < GLOW; i++) {
+        const wrap = (v, c) => c + ((((v - c) % (2 * R)) + 3 * R) % (2 * R)) - R;
+        const x = wrap(hash2(i, 11, 5) * 2 * R + Math.sin(this.time * 0.2 + i) * 1.5, eye[0]), y = wrap(hash2(i, 12, 5) * 2 * R + Math.sin(this.time * 0.13 + i * 2) * 1.2, eye[1]), z = wrap(hash2(i, 13, 5) * 2 * R + Math.cos(this.time * 0.17 + i) * 1.5, eye[2]);
+        if (y > this.sea.height(x, z) - 1) continue;
+        const pulse = Math.max(0, Math.sin(this.time * (0.6 + hash2(i, 14, 5)) + i * 2.3)) ** 6;
+        if (pulse < 0.05) continue;
+        const c = i % 3 ? [0.2, 0.9, 0.8] : [0.35, 0.5, 1];
+        out.set([x, y, z, 0.05 + 0.08 * pulse, ...c, pulse * dark], n * 8); n++;
+      }
+      this.r.points(this.ptBuf, out, n, { additive: true });
+    }
+  }
+  draw() {
+    const r = this.r, eye = r.cam.pos, rot = r.cam.rot, fwd = [-rot[8], -rot[9], -rot[10]];
+    this.terrain.draw(eye, fwd, r.tier === 'full' ? 1 : 0);
+    this.drawScatter(eye, fwd);
+    this.drawStructures();
+    this.drawFish(eye);
+    this.drawBoat();
+    this.common.drawBuildings(false);
+    r.water();
+    this.common.drawBuildings(true);
+    this.drawSuspended(eye);
+    const near = this.common.drawGlints(null);
+    r.shafts();
+    return near;
+  }
+  // The chart starts with coastlines only; surveying fills it in later.
+  mapLayer(full) {
+    const P = this.e.player.position, span = full ? 1400 : 420;
+    const project = (x, z) => [(x - P[0]) / span + 0.5, (z - P[2]) / span + 0.5];
+    const islands = this.e.world.def.islands || [], B = this.x.boat;
+    return {
+      project,
+      draw: (ctx, size) => {
+        ctx.fillStyle = '#d9cfae'; ctx.fillRect(0, 0, size, size);
+        ctx.strokeStyle = 'rgba(70,90,110,.18)'; ctx.lineWidth = 1;
+        for (let gx = Math.floor((P[0] - span / 2) / 100) * 100; gx < P[0] + span / 2; gx += 100) { const [u] = project(gx, 0); ctx.beginPath(); ctx.moveTo(u * size, 0); ctx.lineTo(u * size, size); ctx.stroke(); }
+        for (let gz = Math.floor((P[2] - span / 2) / 100) * 100; gz < P[2] + span / 2; gz += 100) { const [, v] = project(0, gz); ctx.beginPath(); ctx.moveTo(0, v * size); ctx.lineTo(size, v * size); ctx.stroke(); }
+        for (const I of islands) {
+          ctx.beginPath();
+          for (let i = 0; i <= 64; i++) {
+            const th = i / 64 * 6.2832, s = I.seed ?? 3, R = I.R * (1 + 0.05 * Math.sin(th * 3 + s) + 0.03 * Math.sin(th * 5 + s * 2.1) + 0.02 * Math.sin(th * 9 + s));
+            const [u, v] = project(I.x + Math.cos(th) * R, I.z + Math.sin(th) * R);
+            i ? ctx.lineTo(u * size, v * size) : ctx.moveTo(u * size, v * size);
+          }
+          ctx.fillStyle = '#b9b071'; ctx.strokeStyle = '#5c4a2a'; ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
+        }
+        const [u, v] = project(B.x, B.z);
+        ctx.save(); ctx.translate(u * size, v * size); ctx.rotate(-B.yaw); ctx.fillStyle = '#c8321e'; ctx.fillRect(-4, -9, 8, 18); ctx.restore();
+      },
+    };
+  }
+}

@@ -32,7 +32,7 @@ Five full games ship with it:
 
 ## Play online
 
-**https://chrisrobison.github.io/gx/**: all games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [Snowbound](https://chrisrobison.github.io/gx/#snowbound), [Grass Roots](https://chrisrobison.github.io/gx/#grass-roots), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
+**https://chrisrobison.github.io/gx/**: all games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [Snowbound](https://chrisrobison.github.io/gx/#snowbound), [Grass Roots](https://chrisrobison.github.io/gx/#grass-roots), [Fathomless](https://chrisrobison.github.io/gx/#fathomless), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
 
 <table>
   <tr>
@@ -75,7 +75,7 @@ salt the road you are on and G to tip out a load. Touch devices get a stick and 
 Node 20 or later. Headless simulation tests need no packages; browser checks use the pinned development tools:
 
 ```sh
-npm test                                     # node --test tests/*.test.mjs (58 tests)
+npm test                                     # node --test tests/*.test.mjs (85 tests)
 node tools/validate.mjs games/gold-fever
 node tools/simulate.mjs games/gold-fever --strategy all --hours 6
 npm ci                                       # install browser development tools
@@ -108,7 +108,8 @@ engine/
                           FreeSpaceWorld, SpatialHash
   rendering/              Renderer, Geometry, Assets, Particles, Viewmodel,
                           HeightfieldView, FreeSpaceView, SceneCommon
-  input/                  Input, GroundController, FlightController
+  input/                  Input, GroundController, FlightController, OceanController
+  math/                   WaveSpectrum, Celestial
   audio/                  AudioEngine
   ui/                     <gx-hud>, <gx-minimap>, panels (upgrades, research, processing,
                           market, journal, goals, stats, settings), ui.css
@@ -123,6 +124,7 @@ games/
   snowbound/              same files + extensions/town.js, winter.js, assets.js, ui.js, and its
                           own README
   grass-roots/            renewable lawns, mowing contracts, crews and equipment + README
+  fathomless/             ocean exploration and archaeology + extensions/models.js, README
   example-snowfield/      definitions and assets.json only
 reference/                the original One Trillion Grains, unmodified
 tests/                    node:test suites, terrain fixture, browser runner
@@ -142,6 +144,8 @@ docs/                     architecture, schemas, authoring guide, balancing note
   to teach it their rules, and the results it produced for every game.
 - [docs/ENGINE-CHANGES.md](docs/ENGINE-CHANGES.md): what Gold Fever and Snowbound added to the
   engine and what that means for the other games.
+- [docs/OCEAN.md](docs/OCEAN.md): the reusable ocean, underwater and boat modules.
+- [docs/FATHOMLESS-PLAN.md](docs/FATHOMLESS-PLAN.md): Fathomless's audit, risks and milestones.
 - [docs/BASELINE.md](docs/BASELINE.md): the original game's structure and where each part went.
 
 ## Debugging and development mode

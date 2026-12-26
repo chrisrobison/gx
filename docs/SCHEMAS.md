@@ -192,6 +192,12 @@ over discoveries take a `material`. Worlds without `materials` behave exactly as
   "colliders": [ { "position", "radius" } ] }
 ```
 
+### world (ocean)
+
+An unbounded sea with islands, a seeded seabed and wrecks. Fields, and the `sea` and
+`expedition` systems that go with it, are described in [OCEAN.md](OCEAN.md). Set
+`presentation.renderer` to `"ocean"` to draw it, and `ui.hud.hideCargo` to hide the carry bar.
+
 ## resources.json
 
 An array.

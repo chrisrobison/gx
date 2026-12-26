@@ -28,6 +28,8 @@ const CONTROLLERS = { ground: GroundController, flight: FlightController };
 
 export async function bootGame(base, root) {
   const loaded = await loadGameBrowser(base);
+  // ocean rendering is large and WebGL2: only the games that ask for it pay for it
+  if (loaded.bundle.game.presentation?.renderer === 'ocean') (await import('./rendering/ocean/install.js')).install(loaded.registries);
   const game = new Game(loaded, root);
   game.start();
   return game;
@@ -42,7 +44,10 @@ export class Game {
     try { Object.assign(this.settings, JSON.parse(localStorage.getItem('gx-settings') || '{}')); } catch { /* defaults */ }
     this.applyTheme(this.def.ui?.theme || {});
     this.buildDom();
-    this.renderer = new Renderer(this.canvas, this.def.presentation || {});
+    // a game may name its own renderer (presentation.renderer); everyone else gets the WebGL1 one
+    const pres = this.def.presentation || {}, make = pres.renderer ? registries.renderers.get(pres.renderer) : null;
+    this.renderer = make ? make(this.canvas, pres) : new Renderer(this.canvas, pres);
+    this.canvas = this.renderer.canvas;
     this.renderer.loadGroundTextures(bundle.base, this.def.presentation?.terrain?.textures);
     this.audio = new AudioEngine(this.def.audio, this.settings);
     this.input = new Input(this.canvas, { touch: this.touch, onLockLost: why => { if (this.state === 'play') { this.setState('pause'); if (why === 'retry') this.$('.gx-pausenote').textContent = 'Click the button again to grab the mouse.'; } }, onNotice: (t, s) => this.toast(t, s, '', '↔') });
@@ -111,7 +116,7 @@ export class Game {
     this.$('.gx-touch')?.querySelectorAll('.gx-tb.ext').forEach(b => b.remove());
     for (const id of this.registries.ui.ids()) this.registries.ui.get(id).install?.(this);
     const labels = this.controller.touchLabels?.() || {};
-    if (this.touch) { this.$('.gx-tb.jump').textContent = labels.jump || 'JUMP'; this.$('.gx-tb.down').hidden = !labels.down; this.$('.gx-touch').classList.toggle('vertical', !!labels.down); }
+    if (this.touch) { this.$('.gx-tb.jump').textContent = labels.jump || 'JUMP'; this.$('.gx-tb.down').hidden = !labels.down; this.$('.gx-tb.primary').hidden = labels.primary === false; this.$('.gx-touch').classList.toggle('vertical', !!labels.down); }
     if (this.touch && !this.touchBound) { this.touchBound = true; const q = s => this.$('.gx-tb.' + s); this.input.bindTouch(this.$('.gx-stick'), { primary: q('primary'), jump: q('jump'), down: q('down'), act: q('act'), journal: q('journal') }); }
     const ev = e.events, P = this.particles;
     // deliveries are summed for a moment so a stream of small drop-offs reads as one number
@@ -254,6 +259,7 @@ export class Game {
     if (f) { this.openPanel(f.def.opensPanel === 'shop' ? undefined : f.def.opensPanel); return; }
     const it = e.discoveries.interactables(pos)[0];
     if (it) { const r = e.discoveries.interact(it.id); if (!r.ok) this.setMsg(r.reason); return; }
+    this.controller.interact?.();   // moving between vehicles, water and shore
   }
   setMsg(m, t = 1.4) { this.msg = m; this.msgT = t; }
   // ---------------------------------------------------------------- loop
@@ -339,6 +345,7 @@ export class Game {
     }
     if (carried.isFull()) { prompt = (terms.full || '{carry} full! Head back to {home}').replace('{carry}', this.equipped(this.def.ui?.hud?.carrySlot)?.name || 'Cargo').replace('{home}', this.def.ui?.hud?.homeLabel || 'base'); warn = true; }
     if (!prompt) { const it = e.discoveries.interactables(pos)[0]; if (it) prompt = it.ready ? `${this.touch ? 'Tap USE' : 'Press E'}: ${it.verb} · ${it.name}${it.cost ? ' (' + it.cost + ')' : ''}` : `${it.name}: ${it.reason}`; }
+    if (!prompt) { const own = this.controller.prompt?.(); if (own) prompt = `${this.touch ? 'Tap USE' : 'Press E'}: ${own}`; }
     for (const gd of e.gaugeDefs) { const max = e.gaugeMax(gd), v = e.gauges[gd.id]; if (Number.isFinite(max) && v / max < (gd.warnAt ?? 0.25)) { prompt = `${gd.label} low: ${Math.ceil(v)} s left. ${gd.warnText || ''}`; warn = true; } }
     if (this.controller.outOfRange) { prompt = terms.outOfRange || 'Beyond your operating range: upgrade to go further'; warn = true; }
     if (!prompt && this.msgT > 0) prompt = this.msg;

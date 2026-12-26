@@ -26,6 +26,7 @@ export function createRegistries() {
     systems: new Registry('system'),                // id -> class(engine, config): update(dt), serialize(), restore(s); simulation only
     ui: new Registry('ui plugin'),                  // id -> { install(game) }: panels, actions, map layers, HUD lines (presentation only)
     controllers: new Registry('controller'),        // id -> controller class (presentation only)
+    renderers: new Registry('renderer'),            // presentation.renderer id -> (canvas, presentation) => Renderer (presentation only)
     views: new Registry('world view'),              // adapter id -> view class (presentation only)
   };
 }
