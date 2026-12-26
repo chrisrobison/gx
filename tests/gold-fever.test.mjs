@@ -305,3 +305,35 @@ test('the river bed stays under the water surface, falls included, on every seed
     }
   }
 });
+
+test('nothing hangs in the air around camp, and unbuilt buildings do not block the way', async () => {
+  const e = await engine(GF), w = e.world, { MB } = await import('../engine/rendering/Geometry.js');
+  for (const b of e.def.buildings.filter(b => b.onSurface)) {
+    const [x, , z] = b.position;
+    assert.ok(Math.abs(w.surfaceHeight(x, z)) < 0.3, `${b.asset} stands ${w.surfaceHeight(x, z).toFixed(2)} m off the camp terrace`);
+  }
+  const mesh = new MB(() => 0.5); e.registries.assets.get('river-water')(mesh, {}, { world: w });
+  const d = mesh.data();
+  for (let i = 0; i < d.length; i += 9) if (w.inBounds(d[i], d[i + 2], 0)) assert.ok(d[i + 1] - w.surfaceHeight(d[i], d[i + 2]) < 0.4 || d[i + 8] > 0.5, `water hangs at ${d[i] | 0}, ${d[i + 2] | 0}`);
+  const walk = () => { const p = [38, 0, 206]; w.collide(p, 0.4, 0); return p[0] === 38 && p[2] === 206; };
+  assert.ok(walk(), 'the unbuilt refinery blocks nothing');
+  e.tech.levels.set('processing-refinery', 1);
+  assert.ok(!walk(), 'the built refinery is solid');
+});
+
+test('what stands on the ground falls as it is dug away, while the water keeps its level', async () => {
+  const e = await engine(GF), w = e.world, { AssetLibrary } = await import('../engine/rendering/Assets.js'), { HeightfieldView } = await import('../engine/rendering/HeightfieldView.js');
+  const assets = new AssetLibrary(null, e.registries.assets, (await game(GF)).bundle.assets || {}, { world: w, engine: e });
+  const view = Object.assign(Object.create(HeightfieldView.prototype), { w, e, g: { assets } });
+  const dig = (x, z) => { const before = w.surfaceHeight(x, z); for (let i = 0; i < 40; i++) w.extract({ point: [x, before, z], radius: 4, amount: 400, capabilities: { hardness: 99, tools: ['pick', 'shovel', 'drill', 'blast'] } }); return before - w.surfaceHeight(x, z); };
+  const tent = e.def.buildings.find(b => b.asset === 'camp-tent'), bridge = () => { const m = assets.buildParts('valley-dressing')[0].mb.data(); let y = 0; for (let i = 1; i < m.length; i += 9) y += m[i]; return y; };
+  const water = () => assets.buildParts('river-water')[0].mb.data(), stood = view.anchor(tent)[1], wet = water();
+  const fell = dig(tent.position[0] + 1, tent.position[2]);
+  assert.ok(fell > 0.2, `dug ${fell}`);
+  assert.ok(stood - view.anchor(tent)[1] > fell * 0.8, 'the tent came down');
+  const [bx, bz] = w.valley.sites['bridge-camp'], deck = bridge(), hw = w.valley.width(bz) / 2 + 3.5;
+  dig(bx + hw, bz);
+  assert.ok(bridge() < deck, 'the footbridge settles when its end is undermined');
+  dig(w.valley.x(226) + 5, 226);
+  assert.deepEqual(water(), wet);
+});

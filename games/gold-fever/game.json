@@ -169,19 +169,25 @@
    },
    {
     "box": [
-     -5.4,
-     227.6,
-     -2.6,
-     232.4
-    ]
+     -6.4,
+     228.6,
+     -1.6,
+     231.4
+    ],
+    "when": {
+     "tech": "processing-mechanical-trommel"
+    }
    },
    {
     "box": [
-     -9,
+     -6,
      254,
-     1,
+     4,
      262
-    ]
+    ],
+    "when": {
+     "tech": "processing-stamp-mill"
+    }
    },
    {
     "box": [
@@ -189,7 +195,10 @@
      263.5,
      13,
      268.5
-    ]
+    ],
+    "when": {
+     "tech": "power-steam-engine"
+    }
    },
    {
     "box": [
@@ -197,7 +206,10 @@
      202,
      41,
      210
-    ]
+    ],
+    "when": {
+     "tech": "processing-refinery"
+    }
    },
    {
     "box": [
@@ -205,7 +217,10 @@
      201,
      1,
      207
-    ]
+    ],
+    "when": {
+     "tech": "processing-centrifugal-concentrator"
+    }
    },
    {
     "box": [
@@ -213,7 +228,10 @@
      190,
      -3.5,
      198
-    ]
+    ],
+    "when": {
+     "tech": "automation-mobile-plant"
+    }
    },
    {
     "box": [
@@ -221,7 +239,11 @@
      231.4,
      47,
      236.6
-    ]
+    ],
+    "when": {
+     "agents": "*",
+     "gte": 1
+    }
    },
    {
     "box": [
@@ -229,7 +251,10 @@
      217.5,
      47,
      222.5
-    ]
+    ],
+    "when": {
+     "tech": "camp-cookhouse"
+    }
    },
    {
     "box": [
@@ -237,7 +262,14 @@
      248,
      51,
      256
-    ]
+    ],
+    "when": {
+     "any": [
+      "automation-dredge",
+      "extraction-hydraulic-excavator",
+      "automation-excavator"
+     ]
+    }
    },
    {
     "box": [
@@ -245,27 +277,46 @@
      193.5,
      37,
      198.5
-    ]
+    ],
+    "when": {
+     "tech": "automation-integrated-operation"
+    }
    },
    {
     "x": 36,
     "z": 244,
-    "r": 1.6
+    "r": 1.6,
+    "when": {
+     "agents": "hired-miner",
+     "gte": 1
+    }
    },
    {
     "x": 40,
     "z": 247,
-    "r": 1.6
+    "r": 1.6,
+    "when": {
+     "agents": "hired-miner",
+     "gte": 2
+    }
    },
    {
     "x": 44,
     "z": 244,
-    "r": 1.6
+    "r": 1.6,
+    "when": {
+     "agents": "hired-miner",
+     "gte": 3
+    }
    },
    {
     "x": 38,
     "z": 250,
-    "r": 1.6
+    "r": 1.6,
+    "when": {
+     "agents": "hired-miner",
+     "gte": 4
+    }
    }
   ]
  },
@@ -669,7 +720,7 @@
    {
     "kind": "smoke",
     "position": [
-     -6.2,
+     -3.2,
      8.4,
      255.5
     ],
@@ -751,6 +802,7 @@
     0,
     226
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -763,7 +815,8 @@
     6,
     0,
     207
-   ]
+   ],
+   "onSurface": true
   },
   {
    "asset": "camp-outfitter",
@@ -772,6 +825,7 @@
     0,
     214
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -784,7 +838,8 @@
     12,
     0,
     226
-   ]
+   ],
+   "onSurface": true
   },
   {
    "asset": "camp-map-table",
@@ -792,7 +847,8 @@
     21,
     0,
     230
-   ]
+   ],
+   "onSurface": true
   },
   {
    "asset": "camp-tent",
@@ -801,6 +857,7 @@
     0,
     240
    ],
+   "onSurface": true,
    "rotation": [
     0,
     0.4,
@@ -813,7 +870,8 @@
     8,
     0,
     236
-   ]
+   ],
+   "onSurface": true
   },
   {
    "asset": "camp-spoil-heap",
@@ -821,7 +879,8 @@
     30,
     0,
     252
-   ]
+   ],
+   "onSurface": true
   },
   {
    "asset": "camp-tailings-pile",
@@ -830,6 +889,7 @@
     0,
     214
    ],
+   "onSurface": true,
    "when": {
     "counter": "produced:tailings",
     "gte": 1
@@ -841,15 +901,17 @@
     16,
     0,
     246
-   ]
+   ],
+   "onSurface": true
   },
   {
    "asset": "rocker-box",
    "position": [
-    -13.5,
+    -12,
     0,
-    231
+    235
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -862,10 +924,11 @@
   {
    "asset": "sluice-box",
    "position": [
-    -15,
+    -12,
     0,
     219
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.7208,
@@ -882,6 +945,7 @@
     0,
     236
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.4708,
@@ -898,6 +962,7 @@
     0,
     230
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -910,10 +975,11 @@
   {
    "asset": "mechanical-sluice",
    "position": [
-    -14,
+    -12,
     0,
-    213
+    212
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -926,18 +992,20 @@
   {
    "asset": "ore-bin",
    "position": [
-    -4,
+    -1,
     0,
     252
-   ]
+   ],
+   "onSurface": true
   },
   {
    "asset": "stamp-mill",
    "position": [
-    -4,
+    -1,
     0,
     258
    ],
+   "onSurface": true,
    "when": {
     "tech": "processing-stamp-mill"
    }
@@ -949,6 +1017,7 @@
     0,
     266
    ],
+   "onSurface": true,
    "when": {
     "tech": "power-steam-engine"
    }
@@ -960,6 +1029,7 @@
     0,
     206
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -976,6 +1046,7 @@
     0,
     204
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -992,6 +1063,7 @@
     0,
     194
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -1008,6 +1080,7 @@
     0,
     234
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -1025,6 +1098,7 @@
     0,
     220
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -1041,6 +1115,7 @@
     0,
     238
    ],
+   "onSurface": true,
    "when": {
     "any": [
      "transport-mule-cart",
@@ -1055,6 +1130,7 @@
     0,
     252
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -1.5708,
@@ -1075,6 +1151,7 @@
     0,
     196
    ],
+   "onSurface": true,
    "when": {
     "tech": "automation-integrated-operation"
    }
@@ -1086,6 +1163,7 @@
     0,
     0
    ],
+   "followGround": true,
    "when": {
     "tech": "power-grid"
    }
@@ -1097,6 +1175,7 @@
     0,
     244
    ],
+   "onSurface": true,
    "rotation": [
     0,
     0.3,
@@ -1114,6 +1193,7 @@
     0,
     247
    ],
+   "onSurface": true,
    "rotation": [
     0,
     -0.2,
@@ -1131,6 +1211,7 @@
     0,
     244
    ],
+   "onSurface": true,
    "rotation": [
     0,
     0.1,
@@ -1148,6 +1229,7 @@
     0,
     250
    ],
+   "onSurface": true,
    "rotation": [
     0,
     0.5,
@@ -1174,7 +1256,8 @@
     0,
     0,
     0
-   ]
+   ],
+   "followGround": true
   },
   {
    "asset": "trail-marker",

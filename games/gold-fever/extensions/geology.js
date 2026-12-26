@@ -19,7 +19,9 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-export const CAMP = { x: 16, z: 224, riverX: -22, radius: 42 };
+// `radius` keeps forests and story sites clear; the ground is level out to `flat`, which covers
+// every camp building
+export const CAMP = { x: 16, z: 224, riverX: -22, radius: 42, flat: 48 };
 
 // polyline helpers for creeks: distance to the line and position along it (0 at the mouth)
 function nearestOnPath(pts, x, z) {
@@ -118,7 +120,7 @@ function surfaceRaw(x, z, world) {
   h += 30 * Math.exp(-(md * md) / (90 * 90)) * sstep(6, 30, nearestOnPath(v.alder, x, z).d) * sstep(w2, w2 + 30, d);
   // camp terrace at height 0 (never filling the river)
   const cd = Math.hypot(x - CAMP.x, z - CAMP.z);
-  h = lerp(h, 0, sstep(CAMP.radius, CAMP.radius - 16, cd) * sstep(w2 + 2, w2 + 9, d));
+  h = lerp(h, 0, sstep(CAMP.flat + 14, CAMP.flat, cd) * sstep(w2, w2 + 2.5, d));
   return h;
 }
 

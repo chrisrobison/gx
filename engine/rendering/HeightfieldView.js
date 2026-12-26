@@ -34,13 +34,36 @@ export class HeightfieldView {
   }
   ground(x, z) { return this.w.surfaceHeight(x, z); }
   anchor(b) {
+    const w = this.w;
     // discovery buildings sit on bedrock (the default), on the original ground ("onGround") or on
     // the current surface ("onSurface")
-    if (b.discovery) { const s = this.e.discoveries.site(b.discovery), x = s.x + (b.offset?.[0] ?? 0), z = s.z + (b.offset?.[2] ?? 0); return [x, (b.onGround ? this.w.groundFn(x, z) : b.onSurface ? this.w.surfaceHeight(x, z) : this.w.bedFn(s.x, s.z)) + (b.offset?.[1] ?? 0), z]; }
+    if (b.discovery) {
+      const s = this.e.discoveries.site(b.discovery), x = s.x + (b.offset?.[0] ?? 0), z = s.z + (b.offset?.[2] ?? 0), up = b.offset?.[1] ?? 0;
+      if (b.onGround) return this.resting(b, x, w.groundFn(x, z), z, up);
+      if (b.onSurface) return this.resting(b, x, w.originalHeight(x, z), z, up);
+      return [x, w.bedFn(s.x, s.z) + up, z];
+    }
     // a named site from the world generator (river crossings, waterfalls...), on the ground
-    if (b.site) { const [x, z] = this.w.placementXZ({ site: b.site, offset: b.offset }); return [x, (b.onBedrock ? this.w.bedFn(x, z) : b.onGround ? this.w.groundFn(x, z) : this.w.surfaceHeight(x, z)) + (b.offset?.[1] ?? 0), z]; }
+    if (b.site) {
+      const [x, z] = w.placementXZ({ site: b.site, offset: b.offset }), up = b.offset?.[1] ?? 0;
+      if (b.onBedrock) return [x, w.bedFn(x, z) + up, z];
+      return this.resting(b, x, b.onGround ? w.groundFn(x, z) : w.originalHeight(x, z), z, up);
+    }
+    // position y is absolute unless the building stands on the bedrock or on the ground
     const p = b.position || [0, 0, 0];
-    return [p[0], b.onBedrock ? this.w.bedFn(p[0], p[2]) : p[1], p[2]];
+    if (b.onSurface) return this.resting(b, p[0], w.originalHeight(p[0], p[2]), p[2], p[1]);
+    return [p[0], b.onBedrock ? w.bedFn(p[0], p[2]) : p[1], p[2]];
+  }
+  // something standing on the ground at `base` falls by the deepest digging under its footprint
+  resting(b, x, base, z, up = 0) {
+    const [x0, x1, z0, z1] = this.g.assets.footprint(b.asset), a = b.rotation?.[1] || 0, c = Math.cos(a), s = Math.sin(a), k = (b.scale || 1) * 0.8;
+    const nx = Math.max(2, Math.ceil((x1 - x0) * k / this.w.CELL)), nz = Math.max(2, Math.ceil((z1 - z0) * k / this.w.CELL));
+    let drop = this.w.dugBelow(x, z, base);
+    for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) {
+      const lx = (x0 + (x1 - x0) * i / nx) * k, lz = (z0 + (z1 - z0) * j / nz) * k;
+      drop = Math.max(drop, this.w.dugBelow(x + lx * c + lz * s, z - lx * s + lz * c, base));
+    }
+    return [x, base - drop + up, z];
   }
   fill(idx) {
     const w = this.w, { N, CELL, HALF, H } = w, i = idx % N, j = (idx / N) | 0, o = idx * 9, TV = this.TV;
@@ -62,6 +85,7 @@ export class HeightfieldView {
       J0 = Math.min(J0, b0); J1 = Math.max(J1, b1);
     }
     w.dirty.length = 0;
+    this.common.groundChanged();
     this.r.updateMesh(this.terrain, this.TV.subarray(J0 * N * 9, (J1 + 1) * N * 9), J0 * N * 9);
   }
   buildOuter() {

@@ -19,13 +19,13 @@ camp = [
  ('camp-spoil-heap', [30, 0, 252], 0, None, None),
  ('camp-tailings-pile', [-2, 0, 214], 0, {'counter': 'produced:tailings', 'gte': 1}, None),
  ('camp-sign', [16, 0, 246], 0, None, 0.3),
- ('rocker-box', [-13.5, 0, 231], W, 'processing-rocker-box', None),
- ('sluice-box', [-15, 0, 219], W - 0.15, 'processing-sluice-box', None),
+ ('rocker-box', [-12, 0, 235], W, 'processing-rocker-box', None),
+ ('sluice-box', [-12, 0, 219], W - 0.15, 'processing-sluice-box', None),
  ('long-tom', [-9, 0, 236], W + 0.1, 'processing-long-tom', None),
- ('trommel', [-4, 0, 230], W, 'processing-mechanical-trommel', (2.4, 1.4)),
- ('mechanical-sluice', [-14, 0, 213], W, 'automation-mechanical-sluice', None),
- ('ore-bin', [-4, 0, 252], 0, None, None),
- ('stamp-mill', [-4, 0, 258], 0, 'processing-stamp-mill', (5, 4)),
+ ('trommel', [-4, 0, 230], W, 'processing-mechanical-trommel', (1.4, 2.4)),
+ ('mechanical-sluice', [-12, 0, 212], W, 'automation-mechanical-sluice', None),
+ ('ore-bin', [-1, 0, 252], 0, None, None),
+ ('stamp-mill', [-1, 0, 258], 0, 'processing-stamp-mill', (5, 4)),
  ('steam-shed', [10, 0, 266], 0, 'power-steam-engine', (3, 2.5)),
  ('refinery', [38, 0, 206], W, 'processing-refinery', (4, 3)),
  ('centrifuge-plant', [-2, 0, 204], W, 'processing-centrifugal-concentrator', (3, 3)),
@@ -46,18 +46,24 @@ def when_of(w):
     return {'tech': w} if isinstance(w, str) else w
 buildings, colliders = [], []
 for asset, pos, rot, w, col in camp:
+    # onSurface: position y is measured from the ground, so nothing floats off the camp terrace
     b = {'asset': asset, 'position': pos}
+    if pos[0] or pos[2]: b['onSurface'] = True
+    if asset == 'power-pole-line': b['followGround'] = True
     if rot: b['rotation'] = [0, round(rot, 4), 0]
     if when_of(w): b['when'] = when_of(w)
     buildings.append(b)
+    n = len(colliders)
     if isinstance(col, tuple):
         hx, hz = col
         if abs(math.sin(rot)) > 0.7: hx, hz = hz, hx
         colliders.append({'box': [pos[0] - hx, pos[2] - hz, pos[0] + hx, pos[2] + hz]})
     elif isinstance(col, (int, float)): colliders.append({'x': pos[0], 'z': pos[2], 'r': col})
+    # a building that is not there yet must not block the way
+    if when_of(w) and len(colliders) > n: colliders[-1]['when'] = when_of(w)
 buildings += [
  {'asset': 'river-water', 'position': [0, 0, 0], 'material': 'river', 'alpha': 0.86},
- {'asset': 'valley-dressing', 'position': [0, 0, 0]},
+ {'asset': 'valley-dressing', 'position': [0, 0, 0], 'followGround': True},
  {'asset': 'trail-marker', 'site': 'alder-mouth', 'offset': [3, 0, 4]},
  {'asset': 'trail-marker', 'site': 'cabin', 'offset': [-6, 0, 5]},
  {'asset': 'trail-marker', 'site': 'settlement', 'offset': [8, 0, 6]},
@@ -78,7 +84,7 @@ emitters = [
  {'kind': 'smoke', 'position': [8, 0.6, 236], 'interval': 0.35, 'spread': 0.3, 'size': 0.7, 'alpha': 0.25, 'color': [0.55, 0.55, 0.55]},
  {'kind': 'smoke', 'position': [11.5, 6.4, 266.5], 'interval': 0.12, 'when': {'tech': 'power-steam-engine'}, 'spread': 0.5},
  {'kind': 'smoke', 'position': [39.5, 9.2, 207.5], 'interval': 0.1, 'when': {'tech': 'processing-refinery'}, 'spread': 0.4, 'color': [0.45, 0.45, 0.47]},
- {'kind': 'smoke', 'position': [-6.2, 8.4, 255.5], 'interval': 0.18, 'when': {'tech': 'processing-stamp-mill'}, 'spread': 0.4, 'heatFacility': 'ore-bin'},
+ {'kind': 'smoke', 'position': [-3.2, 8.4, 255.5], 'interval': 0.18, 'when': {'tech': 'processing-stamp-mill'}, 'spread': 0.4, 'heatFacility': 'ore-bin'},
  {'kind': 'mist', 'site': 'falls-lower', 'offset': [0, 0, 3], 'spread': 7, 'height': 2, 'rate': 0.8},
  {'kind': 'splash', 'site': 'falls-lower', 'offset': [0, 0, 2], 'spread': 6, 'count': 2},
  {'kind': 'mist', 'site': 'falls-upper', 'offset': [0, 0, 3], 'spread': 6, 'height': 2, 'rate': 0.7},

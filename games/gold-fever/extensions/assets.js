@@ -132,9 +132,17 @@ function tyre(m, M, r, w) { m.cyl(M4.chain(M, M4.RZ(Math.PI / 2), M4.T(0, -w / 2
 A['river-water'] = (m, _p, ctx) => {
   const w = ctx.world, v = w?.valley; if (!v) return;
   const H = v.H + 12, cols = [-1, -0.55, 0, 0.55, 1];
-  const strip = (pts, speed) => {
+  // Water never hangs in the air: it is at most `over` above the ground as it was before digging
+  // (it keeps its level, and fills holes dug beside it). The creeks are narrower
+  // than the terrain grid, so they also stay `under` above it, or the ground would cut them apart.
+  const lie = (x, y, z, under, over) => {
+    if (!w.inBounds(x, z, 0)) return y;
+    const g = w.originalHeight(x, z);
+    return Math.max(g + under, Math.min(y, g + over));
+  };
+  const strip = (pts, speed, under = -Infinity, over = 0.1) => {
     for (let k = 0; k < pts.length - 1; k++) {
-      const row = q => { const [x, z, hw, y, dx, dz] = pts[q]; return cols.map(c => { const d = 1 - c * c; return { p: [x - dz * c * hw, y, z + dx * c * hw], col: [dx * speed * (0.6 + 0.4 * d), dz * speed * (0.6 + 0.4 * d), 0.15 + 0.85 * d] }; }); };
+      const row = q => { const [x, z, hw, y, dx, dz] = pts[q]; return cols.map(c => { const d = 1 - c * c; const px = x - dz * c * hw, pz = z + dx * c * hw; return { p: [px, lie(px, y, pz, under, over), pz], col: [dx * speed * (0.6 + 0.4 * d), dz * speed * (0.6 + 0.4 * d), 0.15 + 0.85 * d] }; }); };
       const a = row(k), b = row(k + 1);
       for (let c = 0; c < cols.length - 1; c++) { const tri = (P, Q, R) => { const n = m.v.length; m.tri(P.p, Q.p, R.p, [0, 0, 0]); for (let i = 0; i < 3; i++) { const s = [P, Q, R][i]; m.v[n + i * 9 + 6] = s.col[0]; m.v[n + i * 9 + 7] = s.col[1]; m.v[n + i * 9 + 8] = s.col[2]; } }; tri(a[c], b[c], b[c + 1]); tri(a[c], b[c + 1], a[c + 1]); }
     }
@@ -148,38 +156,42 @@ A['river-water'] = (m, _p, ctx) => {
   }
   strip(pts, 1.2);
   for (const c of [v.alder, v.mill]) {
-    const cp = []; const n = 120;
+    const cp = []; const n = 360;
     for (let i = 0; i <= n; i++) {
       const s = i / n, j = Math.min(c.length - 2, Math.floor(s * (c.length - 1))), f = s * (c.length - 1) - j, a = c[j], b = c[j + 1];
       const x = a[0] + (b[0] - a[0]) * f, z = a[1] + (b[1] - a[1]) * f, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       // creeks flow towards their mouth (index 0)
       cp.push([x, z, 1.9 - 0.5 * s, v.creekLevel(c, s) - 0.08, -(b[0] - a[0]) / L, -(b[1] - a[1]) / L]);
     }
-    strip(cp, 0.8);
+    strip(cp, 0.8, 0.08, 0.35);
   }
 };
 // bridges, waterfall pools and rocks, stepping stones: world-space dressing built from the sites
 A['valley-dressing'] = (m, _p, ctx) => {
   const w = ctx.world, v = w?.valley; if (!v) return;
   const S = v.sites, R = R0(w.seed + 5), g = (x, z) => w.groundFn(x, z);
+  // where something designed to sit at y actually sits: not above the ground, and down with digging
+  const rest = (x, z, y, clear = 0.25) => { const at = Math.min(y, w.originalHeight(x, z) + clear); return at - w.dugBelow(x, z, at); };
+  const span = (ax, az, bx, bz, y) => Math.min(y, Math.max(w.originalHeight(ax, az), w.originalHeight(bx, bz)) + 0.3) - Math.max(w.dugBelow(ax, az, y), w.dugBelow(bx, bz, y));
   // footbridge across the river below the camp
-  { const [x, z] = S['bridge-camp'], hw = v.width(z) / 2 + 3.5, y = v.level(z) + 1.0, ang = Math.atan2(v.x(z + 1) - v.x(z - 1), 2);
+  { const [x, z] = S['bridge-camp'], hw = v.width(z) / 2 + 3.5, ang = Math.atan2(v.x(z + 1) - v.x(z - 1), 2), y = span(x - Math.cos(ang) * hw, z + Math.sin(ang) * hw, x + Math.cos(ang) * hw, z - Math.sin(ang) * hw, v.level(z) + 1.0);
     const M = M4.chain(M4.T(x, y, z), M4.RY(ang));
     for (let k = -Math.ceil(hw / 0.5); k <= Math.ceil(hw / 0.5); k++) m.box(M4.chain(M, M4.T(k * 0.5, 0, 0)), 0.46, 0.1, 2.2, R() < 0.1 ? C.woodDark : C.plank, 0.12);
     for (const sz of [-1, 1]) { m.box(M4.chain(M, M4.T(0, -0.15, sz * 0.9)), hw * 2 + 0.6, 0.22, 0.25, C.woodDark); m.box(M4.chain(M, M4.T(0, 0.85, sz * 1.0)), hw * 2, 0.1, 0.1, C.wood); for (let k = -2; k <= 2; k++) m.box(M4.chain(M, M4.T(k * hw / 2.2, 0.4, sz * 1.0)), 0.12, 0.9, 0.12, C.woodDark); }
     for (const sx of [-1, 0, 1]) { const bx = sx * hw * 0.55; m.box(M4.chain(M, M4.T(bx, -1.4, 0)), 0.3, 2.6, 0.3, C.woodDark); } }
   // log bridge over Alder Creek
-  { const [x, z] = S['alder-bridge'], q = nearestOnPath(v.alder, x, z), y = v.creekLevel(v.alder, q.s) + 0.7; const i = Math.round(q.s * (v.alder.length - 1)), a = v.alder[Math.max(0, i - 1)], b = v.alder[Math.min(v.alder.length - 1, i + 1)], ang = Math.atan2(b[0] - a[0], b[1] - a[1]) + Math.PI / 2;
+  { const [x, z] = S['alder-bridge'], q = nearestOnPath(v.alder, x, z); const i = Math.round(q.s * (v.alder.length - 1)), a = v.alder[Math.max(0, i - 1)], b = v.alder[Math.min(v.alder.length - 1, i + 1)], ang = Math.atan2(b[0] - a[0], b[1] - a[1]) + Math.PI / 2;
+    const y = span(x - Math.sin(ang) * 3.5, z - Math.cos(ang) * 3.5, x + Math.sin(ang) * 3.5, z + Math.cos(ang) * 3.5, v.creekLevel(v.alder, q.s) + 0.7);
     for (const o of [-0.35, 0.35]) m.cyl(M4.chain(M4.T(x, y, z), M4.RY(ang), M4.T(o, 0, 0), M4.RX(Math.PI / 2), M4.T(0, -3.5, 0)), 0.26, 0.24, 7, 8, C.bark, 0.08);
     m.box(M4.chain(M4.T(x, y + 0.75, z), M4.RY(ang), M4.T(0.75, 0, 0)), 0.08, 0.08, 6.6, C.wood); }
   // below each waterfall: a pool rim of boulders, and white water
   for (const zf of v.falls) {
     const x = v.x(zf), hw = v.width(zf) / 2;
-    for (let k = 0; k < 16; k++) { const a = R() * 6.28, r = hw + 1.5 + R() * 3, bx = x + Math.cos(a) * r, bz = zf + 2 + Math.sin(a) * r * 0.7; rock(m, trs(bx, g(bx, bz) - 0.2, bz, R() * 3, 0, 0, 0.8 + R() * 1.2, 0.5 + R() * 0.7, 0.8 + R()), R() < 0.5 ? C.stone : C.stoneDark, R); }
-    for (let k = 0; k < 6; k++) { const bx = x + (R() - 0.5) * hw * 1.6, bz = zf - 1 - R() * 2; rock(m, trs(bx, v.level(zf) + 2.5 + R(), bz, R() * 6.28, 0, 0, 0.7 + R(), 0.5 + R() * 0.5, 0.7), C.stoneDark, R); }
+    for (let k = 0; k < 16; k++) { const a = R() * 6.28, r = hw + 1.5 + R() * 3, bx = x + Math.cos(a) * r, bz = zf + 2 + Math.sin(a) * r * 0.7; rock(m, trs(bx, rest(bx, bz, g(bx, bz) - 0.2), bz, R() * 3, 0, 0, 0.8 + R() * 1.2, 0.5 + R() * 0.7, 0.8 + R()), R() < 0.5 ? C.stone : C.stoneDark, R); }
+    for (let k = 0; k < 6; k++) { const bx = x + (R() - 0.5) * hw * 1.6, bz = zf - 1 - R() * 2; rock(m, trs(bx, rest(bx, bz, v.level(zf) + 2.5 + R()), bz, R() * 6.28, 0, 0, 0.7 + R(), 0.5 + R() * 0.5, 0.7), C.stoneDark, R); }
   }
   // stepping stones across Mill Creek mouth and a cairn at the creek
-  { const [x, z] = S['mill-mouth']; for (let k = 0; k < 5; k++) { const bx = x - 2 + k * 0.9, bz = z + (R() - 0.5); m.cyl(M4.T(bx, v.level(z) - 0.25, bz), 0.35, 0.3, 0.4, 7, C.stone, 0.2); } }
+  { const [x, z] = S['mill-mouth']; for (let k = 0; k < 5; k++) { const bx = x - 2 + k * 0.9, bz = z + (R() - 0.5); m.cyl(M4.T(bx, rest(bx, bz, v.level(z) - 0.25, 0), bz), 0.35, 0.3, 0.4, 7, C.stone, 0.2); } }
 };
 
 // ---------------------------------------------------------------- forest and stone
@@ -342,7 +354,7 @@ A.refinery = m => {
 A['centrifuge-plant'] = m => { m.box(M4.T(0, 0.3, 0), 6, 0.6, 6, [0.45, 0.45, 0.47]); for (const [x, z] of [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]]) { m.lathe(M4.T(x, 0.6, z), [[0, 0], [0.4, 0], [1, 1.4], [1.1, 2.2], [0, 2.2]], 12, C.steel, 0.04); m.cyl(M4.T(x, 2.8, z), 0.2, 0.2, 0.6, 8, C.orange); } m.box(M4.T(0, 3.4, 0), 4.2, 0.15, 0.3, C.yellow); m.box(M4.T(0, 3.4, 0), 0.3, 0.15, 4.2, C.yellow); };
 A['mobile-plant'] = m => { m.box(M4.T(0, 1.4, 0), 7, 1.6, 3.2, C.yellow, 0.04); for (const sz of [-1, 1]) m.box(M4.T(0, 0.35, sz * 1.5), 7.4, 0.7, 0.6, C.dark); m.cyl(M4.chain(M4.T(-1, 2.9, 0), M4.RZ(Math.PI / 2 - 0.1), M4.T(0, -2, 0)), 0.8, 0.8, 4, 12, C.steel); m.beam([2.5, 2.2, 0], [4.8, 4, 0], 0.6, 0.4, C.yellow); m.box(M4.T(3, 3.2, 1.2), 1.2, 1, 1, [0.3, 0.32, 0.34]); };
 A['machine-shed'] = m => { shed(m, M4.I(), 8, 10, 4.5, { wall: C.tin, roof: [0.5, 0.52, 0.52], door: false, windows: 0 }); m.box(M4.T(0, 1.9, 5.02), 5, 3.8, 0.06, C.dark); };
-A['power-pole-line'] = (m, _p, ctx) => { const w = ctx.world; if (!w) return; let prev = null; for (let k = 0; k <= 9; k++) { const x = 300 - k * 30, z = 190 + Math.sin(k) * 6, y = w.groundFn(x, z); m.cyl(M4.T(x, y, z), 0.14, 0.11, 8, 6, C.woodDark); m.box(M4.T(x, y + 7.6, z), 0.1, 0.12, 1.8, C.woodDark); const top = [x, y + 7.75, z]; if (prev) for (const o of [-0.8, 0.8]) m.beam([prev[0], prev[1], prev[2] + o], [top[0], top[1], top[2] + o], 0.03, 0.03, C.dark); prev = top; } };
+A['power-pole-line'] = (m, _p, ctx) => { const w = ctx.world; if (!w) return; let prev = null; for (let k = 0; k <= 9; k++) { const x = 300 - k * 30, z = 190 + Math.sin(k) * 6, at = w.groundFn(x, z), y = at - w.dugBelow(x, z, at); m.cyl(M4.T(x, y, z), 0.14, 0.11, 8, 6, C.woodDark); m.box(M4.T(x, y + 7.6, z), 0.1, 0.12, 1.8, C.woodDark); const top = [x, y + 7.75, z]; if (prev) for (const o of [-0.8, 0.8]) m.beam([prev[0], prev[1], prev[2] + o], [top[0], top[1], top[2] + o], 0.03, 0.03, C.dark); prev = top; } };
 
 // ---------------------------------------------------------------- story structures
 A['claim-wreck'] = m => {

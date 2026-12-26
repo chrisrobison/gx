@@ -11,6 +11,7 @@
 import { Accumulator } from '../core/Quantity.js';
 import { SpatialHash } from './SpatialHash.js';
 import { Strata } from './Strata.js';
+import { evaluate } from '../core/Conditions.js';
 
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 const CH = 8; // chunk size in vertices for resource summaries
@@ -94,8 +95,17 @@ export class HeightfieldWorld {
   dispose() { this.sand = this.sand0 = this.H = null; }
 
   // ---- geometry queries ----
-  surfaceHeight(x, z) {
-    const { N, CELL, HALF, H } = this;
+  surfaceHeight(x, z) { return this.heightIn(this.H, x, z); }
+  // the surface before anybody dug
+  originalHeight(x, z) {
+    if (!this.H0) { this.H0 = new Float32Array(this.NV); for (let i = 0; i < this.NV; i++) this.H0[i] = this.bed[i] + this.sand0[i] / this.K; }
+    return this.heightIn(this.H0, x, z);
+  }
+  // how far something resting at height `base` has to fall because of digging at (x, z). Zero until
+  // the ground is dug below both where it was and where the thing rests, so buried things stay put.
+  dugBelow(x, z, base = Infinity) { return Math.max(0, Math.min(base, this.originalHeight(x, z)) - this.surfaceHeight(x, z)); }
+  heightIn(H, x, z) {
+    const { N, CELL, HALF } = this;
     const fx = (x + HALF) / CELL, fz = (z + HALF) / CELL;
     const i = clamp(Math.floor(fx), 0, N - 2), j = clamp(Math.floor(fz), 0, N - 2);
     const tx = clamp(fx - i, 0, 1), tz = clamp(fz - j, 0, 1), a = j * N + i;
@@ -120,6 +130,7 @@ export class HeightfieldWorld {
   }
   collide(pos, radius, feetY) {
     for (const c of this.colliders) {
+      if (c.when && !evaluate(c.when, this.ctx.engine)) continue;    // not built yet
       if (c.top !== undefined && feetY > c.top - 0.3) continue;
       if (c.r !== undefined) {
         const dx = pos[0] - c.x, dz = pos[2] - c.z, d = Math.hypot(dx, dz), rr = c.r + radius;

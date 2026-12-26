@@ -22,6 +22,15 @@ export class SceneCommon {
     this.buildings = (e.def.buildings || []).map(b => ({ ...b }));
     this.agentAnim = 0;
   }
+  // buildings are placed again; those shaped from the ground itself (`followGround`) are rebuilt,
+  // at most a few times a second while the digging goes on
+  groundChanged() { for (const b of this.buildings) b._m = null; this.stale = true; }
+  refresh(dt) {
+    this.wait = Math.max(0, (this.wait || 0) - dt);
+    if (!this.stale || this.wait) return;
+    this.stale = false; this.wait = 0.3;
+    for (const b of this.buildings) if (b.followGround) this.assets.forget(b.asset);
+  }
   buildingMatrix(b) {
     if (b._m && !b.dynamic) return b._m;
     const p = this.view.anchor(b);
@@ -30,6 +39,7 @@ export class SceneCommon {
     return b._m;
   }
   update(dt) {
+    this.refresh(dt);
     for (const k in this.heat) this.heat[k] = Math.max(0, this.heat[k] - dt * 0.35);
     const P = this.g.particles, pres = this.pres;
     this.emitters.forEach((em, i) => {

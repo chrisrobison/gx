@@ -33,6 +33,22 @@ export class AssetLibrary {
     if (!this.cache.has(k)) this.cache.set(k, this.buildParts(id, params).filter(p => p.mb && p.mb.count).map(p => ({ ...p, mesh: this.r.mesh(p.mb.data()), mb: undefined })));
     return this.cache.get(k);
   }
+  // rebuild an asset made from something that has since changed
+  forget(id, params = null) {
+    const k = this.key(id, params);
+    for (const p of this.cache.get(k) || []) this.r.deleteMesh(p.mesh);
+    this.cache.delete(k);
+  }
+  // [x0, x1, z0, z1] of an asset about its origin
+  footprint(id) {
+    this.prints ||= new Map();
+    if (!this.prints.has(id)) {
+      const b = [0, 0, 0, 0];
+      for (const p of this.buildParts(id)) { const d = p.mb?.count ? p.mb.data() : []; for (let i = 0; i < d.length; i += 9) { b[0] = Math.min(b[0], d[i]); b[1] = Math.max(b[1], d[i]); b[2] = Math.min(b[2], d[i + 2]); b[3] = Math.max(b[3], d[i + 2]); } }
+      this.prints.set(id, b);
+    }
+    return this.prints.get(id);
+  }
   mesh(id, params = null) { return this.parts(id, params)[0]?.mesh || null; }
   // draw every part of an asset with one model matrix
   draw(id, model, { params = null, emis = null, alpha = 1, mode = 0, hideLayersFrom = Infinity } = {}) {
