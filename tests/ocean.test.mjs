@@ -307,16 +307,20 @@ test('salvage, air, gear and money survive a save', async () => {
 });
 
 test('the sea floor holds enough to buy every piece of gear', async () => {
-  const e = await fresh(), price = id => e.catalog.value(id);
-  let worth = 0;
+  const e = await fresh(), price = id => e.catalog.value(id), chart = e.systems.chart;
+  // chart a kilometre around the anchorage with sonar, as a player buying the gear would
+  for (let z = -700; z <= 700; z += 120) for (let x = -700; x <= 700; x += 120) chart.map(x, z, 75, 2);
+  let worth = chart.contacts.size ? e.inventories.storage.amount('chart-sheet') * price('chart-sheet') : 0;
   for (const it of e.systems.salvage.items()) {
     const r = [...e.processing.recipes.values()].find(q => it.resource in q.inputs);
     const out = r ? Object.entries(r.outputs).reduce((t, [id, q]) => t + q * price(id), 0) / r.inputs[it.resource] : price(it.resource);
     worth += Math.max(out, price(it.resource)) * it.qty;
   }
+  // survey contracts are paid once, on top of what lies in the sand
+  const contracts = e.systems.chart.cfg.contracts.reduce((t, c) => t + c.reward, 0);
   const cost = [...e.tech.nodes.values()].reduce((t, n) => t + Object.entries(n.cost || {}).reduce((s, [k, v]) => s + (k === 'credits' ? v : v * price(k)), 0), 0);
-  console.log(`# one sweep of the sea floor is worth ${Math.round(worth)}, all gear costs ${cost}`);
-  assert.ok(worth * 2 + 250 > cost, 'two sweeps are enough');
+  console.log(`# one sweep of the sea floor is worth ${Math.round(worth)}, all gear costs ${cost}, contracts pay ${contracts}`);
+  assert.ok(worth * 2 + contracts + 250 > cost, 'two sweeps are enough');
 });
 
 test('digging rebuilds terrain in place, without ever falling back to coarser ground', async () => {

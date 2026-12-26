@@ -14,7 +14,7 @@ export class Air {
     if (!gauge) return;
     const max = e.gaugeMax(gauge);
     let v = Math.min(max, e.gauges.air ?? max);
-    const depth = x.depth(), moving = x.intent.forward || x.intent.strafe || x.intent.vertical;
+    const depth = x.mode === 'sub' ? 0 : x.depth(), moving = x.intent.forward || x.intent.strafe || x.intent.vertical;
     const rate = this.rate(depth, x.intent.boost && moving);
     if (rate > 0) v -= dt * rate; else v = Math.min(max, v + max / this.cfg.refill * dt);
     if (v <= 0) { this.blackout(); v = max; }

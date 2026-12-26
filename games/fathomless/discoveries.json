@@ -189,6 +189,245 @@
      }
     ]
    }
+  },
+  {
+   "id": "halcyon",
+   "name": "MV Halcyon Star",
+   "unknownName": "A very large return on the slope",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "labelHeight": 16,
+   "placement": {
+    "structure": "halcyon",
+    "offset": [
+     0,
+     6,
+     0
+    ],
+    "radius": 24
+   },
+   "stages": {
+    "detect": {
+     "type": "when",
+     "when": {
+      "counter": "contact:halcyon",
+      "gte": 1
+     }
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Read her name",
+     "range": 8
+    }
+   },
+   "hints": {
+    "detected": "Eighty metres of hull, on the slope.",
+    "investigated": "HALCYON STAR, in letters a metre high."
+   },
+   "rewards": {
+    "detected": [
+     {
+      "type": "journal-entry",
+      "id": "return"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "aboard"
+     }
+    ]
+   }
+  },
+  {
+   "id": "safe",
+   "name": "The captain's safe",
+   "unknownName": "A steel door under the bridge",
+   "type": "artifact",
+   "glyph": "eye",
+   "placement": {
+    "structure": "halcyon",
+    "offset": [
+     0,
+     6.8,
+     11
+    ],
+    "radius": 2
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 14
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Cut the safe open",
+     "range": 8,
+     "when": {
+      "discovery": "halcyon",
+      "state": "investigated"
+     }
+    }
+   },
+   "hints": {
+    "detected": "A safe, bolted to the deck.",
+    "investigated": "One ledger, wrapped in oilcloth."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "manifest"
+     }
+    ]
+   }
+  },
+  {
+   "id": "vents",
+   "name": "The vent field",
+   "unknownName": "Warm water on the seabed",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "labelHeight": 14,
+   "placement": {
+    "position": [
+     -850,
+     1050
+    ],
+    "height": 4,
+    "radius": 30
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 50
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Take temperatures",
+     "range": 10
+    }
+   },
+   "hints": {
+    "detected": "Black smoke, under water.",
+    "investigated": "Three hundred and fifty degrees at the mouth."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "vent-record"
+     }
+    ]
+   }
+  },
+  {
+   "id": "keystone",
+   "name": "The keystone",
+   "unknownName": "A shape too round to be rock",
+   "type": "artifact",
+   "glyph": "five-dots",
+   "placement": {
+    "position": [
+     -850,
+     1038
+    ],
+    "height": 1,
+    "radius": 4
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 20
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Trace the breaks",
+     "range": 8,
+     "when": {
+      "discovery": "safe",
+      "state": "investigated"
+     }
+    }
+   },
+   "hints": {
+    "detected": "A ring of dressed stone among the chimneys.",
+    "investigated": "Five breaks, all pointing east."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "keystone"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sounding",
+   "name": "The Sounding",
+   "unknownName": "A circle on the trench floor",
+   "type": "structure",
+   "identifyAt": "investigated",
+   "map": true,
+   "labelHeight": 12,
+   "placement": {
+    "structure": "sounding",
+    "offset": [
+     0,
+     2,
+     0
+    ],
+    "radius": 12
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 70
+    },
+    "expose": {
+     "type": "when",
+     "when": {
+      "discovery": "keystone",
+      "state": "investigated"
+     }
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Set the resonators",
+     "range": 8,
+     "cost": {
+      "resonator": 4
+     }
+    }
+   },
+   "hints": {
+    "detected": "A ring of stone, wider than your boat is long.",
+    "investigated": "It is singing.",
+    "exposed": "Four empty sockets, one at each quarter."
+   },
+   "rewards": {
+    "detected": [
+     {
+      "type": "journal-entry",
+      "id": "circle"
+     }
+    ],
+    "exposed": [
+     {
+      "type": "journal-entry",
+      "id": "sockets"
+     }
+    ],
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "sounding"
+     }
+    ]
+   }
   }
  ]
 }

@@ -50,6 +50,21 @@ Gear is ordinary technology setting these stats: `depthRating`, `airSupply`, `sw
 `boatPower`, `fanRate` (kg/s), `fanRadius`, `reach`, `capacity`, `lampPower`; `needs: "liftbag"`
 is satisfied by the `ability` effect of that name.
 
+## Survey
+
+`world/SurveyGrid.js` is a sparse fog-of-discovery grid (level and depth per cell). The `chart`
+system (`simulation/Survey.js`) reveals it from the boat and the diver, places seeded anomalies
+and fixed sites as contacts, stocks them with salvage, pays contracts and draws chart sheets.
+Its stats are `sounder`, `surveyLevel` and `detector`. `ui/Chart.js` draws it.
+
+## Life, submersible and fleet
+
+`simulation/Marine.js` (`life`) places animal groups from the seed and moves them by the clock;
+only the field guide is saved. The `expedition` system's submersible appears when the `subDepth`
+stat is above zero. `simulation/Fleet.js` (`fleet`) runs hired divers and robots through the same
+`salvage.take` and `chart.map` calls the player uses. Bathymetry has a `basin` feature for deep
+water near a shore.
+
 ## Presentation
 
 | Module | What it does |

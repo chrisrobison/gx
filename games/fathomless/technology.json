@@ -13,6 +13,12 @@
    "icon": "carry"
   },
   {
+   "id": "vehicle",
+   "name": "Submersible",
+   "ladder": true,
+   "icon": "ship"
+  },
+  {
    "id": "mobility",
    "name": "Fins and propulsion",
    "ladder": true,
@@ -23,6 +29,12 @@
    "name": "Recovery tools",
    "ladder": true,
    "icon": "tool"
+  },
+  {
+   "id": "survey",
+   "name": "Survey instruments",
+   "ladder": true,
+   "icon": "scan"
   },
   {
    "id": "cargo",
@@ -41,6 +53,16 @@
    "name": "Boat",
    "ladder": true,
    "icon": "ship"
+  },
+  {
+   "id": "collection-extra",
+   "name": "Diver's instruments",
+   "ladder": true,
+   "icon": "scan"
+  },
+  {
+   "id": "fleet",
+   "name": "Crew and robots"
   }
  ],
  "equipment": [],
@@ -281,6 +303,280 @@
      "type": "set-stat",
      "stat": "boatPower",
      "value": 1.45
+    }
+   ]
+  },
+  {
+   "id": "lead-line",
+   "name": "Lead line",
+   "track": "survey",
+   "tier": 0,
+   "description": "A weight on a knotted rope. It tells you the depth right under the boat.",
+   "effects": []
+  },
+  {
+   "id": "echo-sounder",
+   "name": "Echo sounder",
+   "track": "survey",
+   "tier": 1,
+   "description": "Maps a wide strip of depths as you sail.",
+   "cost": {
+    "credits": 250
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "sounder",
+     "value": 45
+    }
+   ]
+  },
+  {
+   "id": "side-scan",
+   "name": "Side-scan sonar",
+   "track": "survey",
+   "tier": 2,
+   "description": "Draws the shapes on the bottom. Wrecks and cargo show as contacts.",
+   "cost": {
+    "credits": 900,
+    "copper": 4
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "sounder",
+     "value": 75
+    },
+    {
+     "type": "set-stat",
+     "stat": "surveyLevel",
+     "value": 2
+    }
+   ],
+   "requires": [
+    "echo-sounder"
+   ]
+  },
+  {
+   "id": "multibeam",
+   "name": "Multibeam array",
+   "track": "survey",
+   "tier": 3,
+   "description": "A broad, detailed swathe.",
+   "cost": {
+    "credits": 3200,
+    "brass": 8,
+    "copper": 8
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "sounder",
+     "value": 140
+    },
+    {
+     "type": "set-stat",
+     "stat": "surveyLevel",
+     "value": 3
+    }
+   ],
+   "requires": [
+    "side-scan"
+   ]
+  },
+  {
+   "id": "detector",
+   "name": "Metal detector",
+   "track": "collection-extra",
+   "tier": 1,
+   "description": "Pings near buried metal, so you know where to fan.",
+   "cost": {
+    "credits": 350
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "detector",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "id": "submersible",
+   "name": "Submersible",
+   "track": "vehicle",
+   "tier": 1,
+   "description": "A one-person boat for going down: no air to watch, an arm for heavy things, 450 metres. Board it at the port rail.",
+   "cost": {
+    "credits": 2400,
+    "brass": 6,
+    "copper": 6
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "subDepth",
+     "value": 450
+    }
+   ]
+  },
+  {
+   "id": "pressure-hull",
+   "name": "Titanium pressure hull",
+   "track": "vehicle",
+   "tier": 2,
+   "description": "Takes the submersible to 1,600 metres.",
+   "cost": {
+    "credits": 5200,
+    "copper": 14
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "subDepth",
+     "value": 1600
+    }
+   ],
+   "requires": [
+    "submersible"
+   ]
+  },
+  {
+   "id": "bathyscaphe",
+   "name": "Abyssal hull",
+   "track": "vehicle",
+   "tier": 3,
+   "description": "Rated to 4,200 metres. Nothing you know of lies deeper.",
+   "cost": {
+    "credits": 11000,
+    "brass": 20,
+    "copper": 20
+   },
+   "effects": [
+    {
+     "type": "set-stat",
+     "stat": "subDepth",
+     "value": 4200
+    },
+    {
+     "type": "set-stat",
+     "stat": "armReach",
+     "value": 8
+    }
+   ],
+   "requires": [
+    "pressure-hull"
+   ]
+  },
+  {
+   "id": "hire-diver",
+   "name": "Hire a diver",
+   "track": "fleet",
+   "tier": 1,
+   "description": "Another pair of hands for the shallows.",
+   "cost": {
+    "credits": 600
+   },
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "crewDivers",
+     "value": 1
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 4,
+   "costScale": 1.4
+  },
+  {
+   "id": "survey-drone",
+   "name": "Survey drone",
+   "track": "fleet",
+   "tier": 1,
+   "description": "Charts an area while you do something else.",
+   "cost": {
+    "credits": 1800,
+    "copper": 4
+   },
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "auvs",
+     "value": 1
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 3,
+   "costScale": 1.5,
+   "requires": [
+    "side-scan"
+   ]
+  },
+  {
+   "id": "recovery-robot",
+   "name": "Recovery robot",
+   "track": "fleet",
+   "tier": 2,
+   "description": "Recovers from depths no diver can reach.",
+   "cost": {
+    "credits": 2600,
+    "brass": 6,
+    "copper": 6
+   },
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "rovs",
+     "value": 1
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 3,
+   "costScale": 1.5,
+   "requires": [
+    "submersible"
+   ]
+  },
+  {
+   "id": "heavy-robot",
+   "name": "Heavy robot",
+   "track": "fleet",
+   "tier": 3,
+   "description": "Built for the bottom of the trench.",
+   "cost": {
+    "credits": 6000,
+    "brass": 10,
+    "copper": 10
+   },
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "deepRovs",
+     "value": 1
+    }
+   ],
+   "repeatable": true,
+   "maxLevel": 2,
+   "costScale": 1.4,
+   "requires": [
+    "pressure-hull",
+    "support-ship"
+   ]
+  },
+  {
+   "id": "support-ship",
+   "name": "Support ship",
+   "track": "fleet",
+   "tier": 2,
+   "description": "A crew that runs the workbench and sells your finds by radio while you are away.",
+   "cost": {
+    "credits": 3000
+   },
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "tender",
+     "value": 1
     }
    ]
   }

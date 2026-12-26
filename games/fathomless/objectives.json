@@ -95,11 +95,137 @@
  {
   "id": "petrel",
   "title": "Learn why the Petrel is here",
-  "kind": "victory",
+  "kind": "goal",
   "when": {
    "discovery": "petrel",
    "state": "understood"
   },
-  "description": "You have finished the first expedition. The Halcyon Star is still out there, deeper."
+  "description": "The Halcyon Star is still out there, deeper."
+ },
+ {
+  "id": "sounder",
+  "title": "Fit an echo sounder and start charting",
+  "kind": "goal",
+  "when": {
+   "tech": "echo-sounder"
+  },
+  "visibleWhen": {
+   "counter": "salvaged",
+   "gte": 1
+  }
+ },
+ {
+  "id": "contract",
+  "title": "Complete a survey contract",
+  "kind": "goal",
+  "when": {
+   "counter": "contracts",
+   "gte": 1
+  },
+  "visibleWhen": {
+   "counter": "salvaged",
+   "gte": 1
+  }
+ },
+ {
+  "id": "contacts",
+  "title": "Dive on three things the sonar turns up",
+  "kind": "goal",
+  "when": {
+   "counter": "visited",
+   "gte": 3
+  },
+  "visibleWhen": {
+   "tech": "side-scan"
+  }
+ },
+ {
+  "id": "find-halcyon",
+  "title": "Find the Halcyon Star",
+  "kind": "goal",
+  "when": {
+   "counter": "contact:halcyon",
+   "gte": 1
+  },
+  "visibleWhen": {
+   "mystery": "petrel"
+  },
+  "description": "You have found what nobody else could. She lies beyond a diver's reach."
+ },
+ {
+  "id": "submersible",
+  "title": "Buy a submersible",
+  "kind": "goal",
+  "when": {
+   "tech": "submersible"
+  },
+  "visibleWhen": {
+   "counter": "contact:halcyon",
+   "gte": 1
+  }
+ },
+ {
+  "id": "board-star",
+  "title": "Go down to the Halcyon Star and open the captain's safe",
+  "kind": "goal",
+  "when": {
+   "discovery": "safe",
+   "state": "investigated"
+  },
+  "visibleWhen": {
+   "counter": "contact:halcyon",
+   "gte": 1
+  }
+ },
+ {
+  "id": "keystone",
+  "title": "Find what the captain put over the side",
+  "kind": "goal",
+  "when": {
+   "discovery": "keystone",
+   "state": "investigated"
+  },
+  "visibleWhen": {
+   "entry": "manifest"
+  }
+ },
+ {
+  "id": "naturalist",
+  "title": "Photograph ten kinds of animal",
+  "kind": "goal",
+  "when": {
+   "counter": "documented",
+   "gte": 10
+  },
+  "visibleWhen": {
+   "counter": "documented",
+   "gte": 1
+  }
+ },
+ {
+  "id": "crew",
+  "title": "Put someone else to work",
+  "kind": "goal",
+  "when": {
+   "counter": "fleet:delivered",
+   "gte": 1
+  },
+  "visibleWhen": {
+   "counter": "contacts",
+   "gte": 3
+  }
+ },
+ {
+  "id": "sounding",
+  "title": "Raise the four resonators and wake the Sounding",
+  "kind": "victory",
+  "when": {
+   "discovery": "sounding",
+   "state": "investigated"
+  },
+  "visibleWhen": {
+   "entry": "keystone"
+  },
+  "description": "The expedition is over, and something much older has begun. The sea is still yours to explore."
  }
 ]

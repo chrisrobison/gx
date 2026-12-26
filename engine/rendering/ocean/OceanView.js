@@ -7,6 +7,7 @@ import { SceneCommon } from '../SceneCommon.js';
 import { OceanTerrain } from './OceanTerrain.js';
 import { hash2 } from '../../core/Random.js';
 import { daylight } from './WaterOptics.js';
+import { drawChart } from '../../ui/Chart.js';
 
 const SNOW = 420, BUBBLES = 160, GLOW = 220, CELL = 6.4;
 
@@ -26,10 +27,10 @@ export class OceanView {
   get sea() { return this.e.systems.sea; }
   state() {
     const sea = this.sea, w = sea.waves, look = sea.look(), s = sea.state;
-    const power = this.e.stats.get('lampPower') || 1, lamp = this.g.controller?.lamp ? [6 * power, 6.4 * power, 6.8 * power] : [0, 0, 0];
+    const sub = this.x.mode === 'sub', power = (this.e.stats.get('lampPower') || 1) * (sub ? 2.4 : 1), lamp = this.g.controller?.lamp || sub ? [6 * power, 6.4 * power, 6.8 * power] : [0, 0, 0];
     return {
       time: this.e.time, hour: sea.hour(), spectrum: sea.spectrum(s.cur, s.windB), weatherKey: s.cur + '|' + Math.round(s.windB),
-      chop: look.chop, foam: look.foam, cloud: look.cloud, wind: look.wind, lamp,
+      chop: look.chop, foam: look.foam, cloud: look.cloud, wind: look.wind, lamp, lampReach: sub ? 3 : 1,
       islands: this.e.world.def.islands, modes: w.a.modes,
       heightAt: (x, z) => sea.height(x, z),
       upAt: (x, z) => { const h = sea.height(x, z), nx = h - sea.height(x + 1, z), nz = h - sea.height(x, z + 1), l = Math.hypot(nx, 1, nz); return [nx / l, 1 / l, nz / l]; },
@@ -64,8 +65,8 @@ export class OceanView {
       const d = this.x.diver;
       if (this.x.mode === 'swim' && this.x.depth() < 0.8 && Math.hypot(d.vx, d.vz) > 0.5) this.r.splash(d.x, d.z, 0.03, 0.6);
     }
-    if (this.lastMode && this.lastMode !== 'swim' && this.x.mode === 'swim') {
-      const d = this.x.diver; this.r.splash(d.x, d.z, -0.5, 1.2);
+    if (this.lastMode && this.lastMode !== this.x.mode && this.x.under) {
+      const d = this.x.body; this.r.splash(d.x, d.z, -0.5, 1.2);
       this.g.audio.play('splash');
       for (let i = 0; i < 50; i++) this.bubble(d.x + (Math.random() - 0.5) * 1.6, d.y - Math.random() * 1.2, d.z + (Math.random() - 0.5) * 1.6);
     }
@@ -130,10 +131,69 @@ export class OceanView {
       }
     }
   }
+  // animals the life system places around the viewer; the glowing ones show in the dark
+  drawLife(eye) {
+    const life = this.e.systems.life; if (!life || this.r.camDepth < -1) return;
+    const out = [], t = this.time;
+    for (const a of life.near(eye[0], eye[1], eye[2], this.r.tier === 'lite' ? 34 : 55)) {
+      const s = a.species;
+      if (this.assets.has(s.asset)) {
+        const flap = s.fixed ? 0 : Math.sin(t * (2 + (s.speed || 1) * 3) / Math.max(0.6, s.size) + a.seed * 20) * 0.1;
+        this.assets.draw(s.asset, M4.chain(M4.T(a.x, a.y, a.z), M4.RY(a.heading + flap), M4.S(s.size * (0.85 + 0.3 * a.seed))));
+      }
+      if (s.glow && out.length < 90) out.push([a.x, a.y + 0.35 * s.size, a.z, 0.07 + 0.1 * s.size, ...s.glow, 0.55 + 0.45 * Math.sin(t * 2 + a.seed * 9)]);
+    }
+    this.lifeGlow = out;
+  }
+  // hired divers and robots at work, and the support ship over them
+  drawFleet(eye) {
+    const fleet = this.e.systems.fleet; if (!fleet) return;
+    for (const a of fleet.agents) {
+      const T = fleet.cfg.types[a.type];
+      if (Math.hypot(a.x - eye[0], a.y - eye[1], a.z - eye[2]) > 130 || !this.assets.has(T.asset)) continue;
+      // face the way it is heading
+      const to = a.task && !a.task.home ? a.task : { x: fleet.stations[a.type]?.[0] ?? a.x, z: fleet.stations[a.type]?.[1] ?? a.z };
+      this.assets.draw(T.asset, M4.chain(M4.T(a.x, a.y, a.z), M4.RY(Math.atan2(a.x - to.x, a.z - to.z))));
+    }
+    const station = Object.values(fleet.stations)[0];
+    if (station && (this.e.stats.get('tender') || 0) > 0 && Math.hypot(station[0] - eye[0], station[1] - eye[2]) < 900 && this.r.camDepth < 30) {
+      const x = station[0] + 22, z = station[1] - 14;
+      this.assets.draw('boat', M4.chain(M4.T(x, this.sea.height(x, z), z), M4.RY(0.7), M4.S(1.7)));
+    }
+  }
+  // the submersible: seen from outside when it hangs at the crane, its arms from inside
+  drawCraft() {
+    if (!this.assets.has('submersible') || !((this.e.stats.get('subDepth') || 0) > 0)) return;
+    if (this.x.mode === 'sub') {
+      const cam = this.r.cam;                  // fixed to the view, so they never swing into it
+      this.assets.draw('sub-arms', M4.mul(M4.T(...cam.pos), cam.rot));
+    } else this.assets.draw('submersible', M4.mul(this.boatMatrix(), M4.chain(M4.T(-this.x.spec.beam / 2 - 0.7, this.x.spec.deck + 0.4, 2), M4.S(0.7))));
+  }
+  // hydrothermal vents: dark water boiling up, lit from below
+  drawVents(eye) {
+    let n = 0;
+    for (const s of this.e.world.structures) {
+      if (!s.smoke || Math.hypot(s.x - eye[0], s.z - eye[2]) > 80 || Math.abs(s.y - eye[1]) > 60) continue;
+      for (let i = 0; i < 46 && n < SNOW; i++) {
+        const k = (this.time * (0.07 + 0.05 * hash2(i, 1, 21)) + hash2(i, 2, 21)) % 1, a = hash2(i, 3, 21) * 6.283, spread = 0.2 + k * 2.6;
+        this.pts.set([s.x + Math.cos(a) * spread * hash2(i, 4, 21), s.y + s.smoke + k * 14, s.z + Math.sin(a) * spread * hash2(i, 5, 21), 0.12 + k * 0.7, k < 0.12 ? 1 : 0.1, k < 0.12 ? 0.45 : 0.1, k < 0.12 ? 0.15 : 0.12, (1 - k) * 0.55], n * 8); n++;
+      }
+    }
+    if (n) this.r.points(this.ptBuf, this.pts, n);
+  }
   drawStructures() {
     for (const s of this.e.world.structures) {
       if (!this.assets.has(s.asset)) continue;
       this.assets.draw(s.asset, M4.chain(M4.T(s.x, s.y, s.z), M4.RY(s.yaw), M4.RX(s.pitch ?? 0), M4.RZ(s.roll ?? 0)));
+    }
+  }
+  // the wreckage or cargo a sonar contact turned out to be
+  drawContacts(eye) {
+    const survey = this.e.systems.chart; if (!survey) return;
+    for (const c of survey.contacts.values()) {
+      const asset = survey.cfg.kinds[c.kind]?.asset;
+      if (!asset || this.e.world.structure(c.id) || Math.hypot(c.x - eye[0], c.z - eye[2]) > 110 || !this.assets.has(asset)) continue;
+      this.assets.draw(asset, M4.chain(M4.T(c.x, this.e.world.surfaceHeight(c.x, c.z) - 0.1, c.z), M4.RY(hash2(Math.round(c.x), Math.round(c.z), 17) * 6.283)));
     }
   }
   // salvage lying on the sand, and the disturbed ground over what is still buried
@@ -181,6 +241,7 @@ export class OceanView {
     }
     for (const b of this.bubbles) { out.set([b.x, b.y, b.z, b.s, 0.95, 1, 1, 0.6], n * 8); n++; }
     this.r.points(this.ptBuf, out, n);
+    this.drawVents(eye);
     // bioluminescence shows where daylight does not
     n = 0;
     const night = this.r.tier === 'full' ? this.r.celestial.night : 0, dark = Math.max(night, 1 - Math.min(1, daylight(Math.max(0, this.r.camDepth)) * 4));
@@ -197,14 +258,21 @@ export class OceanView {
       }
       this.r.points(this.ptBuf, out, n, { additive: true });
     }
+    n = 0;
+    for (const g of this.lifeGlow || []) { out.set(g, n * 8); n++; }
+    if (n) this.r.points(this.ptBuf, out, n, { additive: true });
   }
   draw() {
     const r = this.r, eye = r.cam.pos, rot = r.cam.rot, fwd = [-rot[8], -rot[9], -rot[10]];
     this.terrain.draw(eye, fwd, r.tier === 'full' ? 1 : 0);
     this.drawScatter(eye, fwd);
     this.drawStructures();
+    this.drawContacts(eye);
     const sparks = this.drawFinds(eye) || 0, found = sparks ? this.pts.slice(0, sparks * 8) : null;
     this.drawFish(eye);
+    this.drawLife(eye);
+    this.drawCraft();
+    this.drawFleet(eye);
     this.drawBoat();
     this.common.drawBuildings(false);
     r.water();
@@ -215,30 +283,10 @@ export class OceanView {
     r.shafts();
     return near;
   }
-  // The chart starts with coastlines only; surveying fills it in later.
+  // Coastlines from the start; surveying fills in the rest.
   mapLayer(full) {
     const P = this.e.player.position, span = full ? 1400 : 420;
     const project = (x, z) => [(x - P[0]) / span + 0.5, (z - P[2]) / span + 0.5];
-    const islands = this.e.world.def.islands || [], B = this.x.boat;
-    return {
-      project,
-      draw: (ctx, size) => {
-        ctx.fillStyle = '#d9cfae'; ctx.fillRect(0, 0, size, size);
-        ctx.strokeStyle = 'rgba(70,90,110,.18)'; ctx.lineWidth = 1;
-        for (let gx = Math.floor((P[0] - span / 2) / 100) * 100; gx < P[0] + span / 2; gx += 100) { const [u] = project(gx, 0); ctx.beginPath(); ctx.moveTo(u * size, 0); ctx.lineTo(u * size, size); ctx.stroke(); }
-        for (let gz = Math.floor((P[2] - span / 2) / 100) * 100; gz < P[2] + span / 2; gz += 100) { const [, v] = project(0, gz); ctx.beginPath(); ctx.moveTo(0, v * size); ctx.lineTo(size, v * size); ctx.stroke(); }
-        for (const I of islands) {
-          ctx.beginPath();
-          for (let i = 0; i <= 64; i++) {
-            const th = i / 64 * 6.2832, s = I.seed ?? 3, R = I.R * (1 + 0.05 * Math.sin(th * 3 + s) + 0.03 * Math.sin(th * 5 + s * 2.1) + 0.02 * Math.sin(th * 9 + s));
-            const [u, v] = project(I.x + Math.cos(th) * R, I.z + Math.sin(th) * R);
-            i ? ctx.lineTo(u * size, v * size) : ctx.moveTo(u * size, v * size);
-          }
-          ctx.fillStyle = '#b9b071'; ctx.strokeStyle = '#5c4a2a'; ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
-        }
-        const [u, v] = project(B.x, B.z);
-        ctx.save(); ctx.translate(u * size, v * size); ctx.rotate(-B.yaw); ctx.fillStyle = '#c8321e'; ctx.fillRect(-4, -9, 8, 18); ctx.restore();
-      },
-    };
+    return { project, draw: (ctx, size) => drawChart(ctx, size, this.e, { cx: P[0], cz: P[2], span }) };
   }
 }

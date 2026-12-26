@@ -97,5 +97,50 @@
   "value": 120,
   "category": "product",
   "description": "Enough shards to make one whole piece."
+ },
+ {
+  "id": "chart-sheet",
+  "name": "Chart sheet",
+  "mass": 0,
+  "value": 35,
+  "category": "goods",
+  "description": "A clean drawing of seabed nobody had charted."
+ },
+ {
+  "id": "museum-crate",
+  "name": "Collection crate",
+  "mass": 6,
+  "value": 420,
+  "category": "raw",
+  "description": "Stencilled for the Aldine Institute. Still sealed.",
+  "asset": "find-crate"
+ },
+ {
+  "id": "manganese-nodule",
+  "name": "Manganese nodule",
+  "mass": 1,
+  "value": 55,
+  "category": "raw",
+  "description": "Grown a millimetre every few thousand years.",
+  "asset": "find-nodule"
+ },
+ {
+  "id": "vent-sulphide",
+  "name": "Vent sulphide",
+  "mass": 2,
+  "value": 130,
+  "category": "raw",
+  "description": "Metal that rained out of boiling water.",
+  "asset": "find-sulphide"
+ },
+ {
+  "id": "resonator",
+  "name": "Resonator stone",
+  "mass": 0,
+  "value": 0,
+  "sellable": false,
+  "category": "relic",
+  "description": "A wedge of the same stone as the discs. It hums against the others.",
+  "asset": "find-resonator"
  }
 ]

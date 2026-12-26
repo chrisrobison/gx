@@ -1,11 +1,12 @@
-// Extension system "expedition": who the player is on the water. One person, one boat, four
-// ways of moving (helm, deck, swim, walk) and the transitions between them. Controllers only
+// Extension system "expedition": who the player is on the water. One person, one boat, five
+// ways of moving (helm, deck, swim, walk, submersible) and the transitions between them. Controllers only
 // write `intent` and call `interact()`/`jump()`; everything else happens here, headlessly.
 //
 // game.json systems.expedition: { "boat": { "position": [x, z], "yaw", "length", "beam",
 //   "deck": height above the waterline, "helm": [x, z], "ladder": [x, z], "draft", "thrust" },
 //   "diver": { "speed", "buoyancy" }, "walk": { "speed", "run" }, "assist": { ... } }
-// The diver's limit is the player stat "depthRating".
+// The diver's limit is the player stat "depthRating"; a submersible, owned when "subDepth" is
+// above zero, has its own limit and needs no air.
 
 import { stepVessel, toWorld, toLocal, forwardOf, rightOf } from './Vessel.js';
 import { stepDiver } from './Diver.js';
@@ -26,6 +27,7 @@ export class Expedition {
     this.local = [this.spec.helm[0], this.spec.helm[1] + 1.4];            // position on deck
     this.diver = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, touching: false, limited: false };
     this.walker = { x: 0, y: 0, z: 0 };
+    this.craft = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, touching: false, limited: false };
     this.sync();
   }
   get sea() { return this.e.systems.sea; }
@@ -34,12 +36,19 @@ export class Expedition {
 
   deckHeight(t = this.e.time) { return this.sea.height(this.boat.x, this.boat.z, t) + this.spec.deck; }
   ladder() { const [x, z] = toWorld(this.boat, ...this.spec.ladder); return [x, this.sea.height(x, z), z]; }
-  depth() { if (this.mode !== 'swim') return 0; return Math.max(0, this.sea.height(this.diver.x, this.diver.z) - this.diver.y); }
+  // whoever is under water now: the diver, the submersible or nobody
+  get body() { return this.mode === 'swim' ? this.diver : this.mode === 'sub' ? this.craft : null; }
+  get under() { return this.body !== null; }
+  depth() { const b = this.body; return b ? Math.max(0, this.sea.height(b.x, b.z) - b.y) : 0; }
+  rating() { return this.e.stats.get(this.mode === 'sub' ? 'subDepth' : 'depthRating') || Infinity; }
+  // the deck crane swings the submersible out from the port side
+  atCrane() { const [lx, lz] = this.local; return (this.e.stats.get('subDepth') || 0) > 0 && lx < -this.spec.beam / 2 + 1.1 && Math.abs(lz - 2) < 1.6; }
 
   // feet (or, swimming, body) position, mirrored into engine.player for the rest of the engine
   sync() {
     const p = this.e.player.position;
-    if (this.mode === 'swim') { p[0] = this.diver.x; p[1] = this.diver.y; p[2] = this.diver.z; }
+    const b = this.body;
+    if (b) { p[0] = b.x; p[1] = b.y; p[2] = b.z; }
     else if (this.mode === 'walk') { p[0] = this.walker.x; p[1] = this.walker.y; p[2] = this.walker.z; }
     else { const [x, z] = toWorld(this.boat, ...this.local); p[0] = x; p[1] = this.sea ? this.deckHeight() : this.spec.deck; p[2] = z; }
   }
@@ -57,15 +66,19 @@ export class Expedition {
       const [wx, wz] = toWorld(B, ...this.local);
       const [lx, lz] = toLocal(B, wx + mx * sp * dt, wz + mz * sp * dt);
       this.local = [clamp(lx, -this.spec.beam / 2 + 0.45, this.spec.beam / 2 - 0.45), clamp(lz, -this.spec.length / 2 + 1.2, this.spec.length / 2 - 0.4)];
+    } else if (this.mode === 'sub') {
+      const c = this.craft, load = this.e.inventories.carried.fillFraction();
+      const spec = { speed: 4.6 * (1 - 0.2 * load), response: 1.4, buoyancy: 0, depthRating: this.rating() };
+      let ctl = { ...i, ...this.assist, depthHold: true, currentAssist: true };
+      if (i.homing) ctl = { ...ctl, ...this.homeward(c), boost: true };
+      stepDiver(c, ctl, dt, { ...env, spec });
+      this.ballast(c, i.homing ? 1 : i.vertical, spec.depthRating, dt);
     } else if (this.mode === 'swim') {
       const d = this.diver, load = this.e.inventories.carried.fillFraction();
       const speed = (this.diverSpec.speed ?? 2.6) * (this.e.stats.get('swimSpeed') || 1) * (1 - 0.35 * load);
       const spec = { ...this.diverSpec, speed, depthRating: this.e.stats.get('depthRating') || Infinity };
       let ctl = { ...i, ...this.assist };
-      if (i.homing) {                     // swim back to the boat's ladder
-        const l = this.ladder(), dx = l[0] - d.x, dy = l[1] - 0.3 - d.y, dz = l[2] - d.z, h = Math.hypot(dx, dz);
-        ctl = { ...ctl, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, h), forward: Math.min(1, Math.hypot(dx, dy, dz) / 2), strafe: 0, vertical: 0, boost: true };
-      }
+      if (i.homing) ctl = { ...ctl, ...this.homeward(d), boost: true };   // swim back to the boat's ladder
       stepDiver(d, ctl, dt, { ...env, spec });
       const depth = this.sea.height(d.x, d.z, t) - d.y, floor = this.world.surfaceHeight(d.x, d.z);
       if (floor > -WADE && depth < 1.4) this.enterWalk(d.x, d.z);
@@ -88,6 +101,24 @@ export class Expedition {
     if (d > (this.e.counters['depth:max'] || 0)) this.e.counters['depth:max'] = d;
   }
 
+  // In open water the submersible drops or sheds weight and travels far faster than it can
+  // thrust, easing off well before the floor, the surface or the end of its rating.
+  ballast(c, way, rating, dt) {
+    if (!way) return;
+    const surf = this.sea.height(c.x, c.z), floor = this.world.surfaceHeight(c.x, c.z);
+    const room = way < 0 ? Math.min(c.y - floor, c.y - (surf - rating)) - 20 : surf - c.y - 20;
+    if (room > 0) c.y += way * Math.min(45, room * 0.6) * dt;
+  }
+  // steering toward the boat's ladder from wherever `d` is
+  homeward(d) {
+    const l = this.ladder(), dx = l[0] - d.x, dy = l[1] - 0.3 - d.y, dz = l[2] - d.z, h = Math.hypot(dx, dz);
+    return { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, h), forward: Math.min(1, Math.hypot(dx, dy, dz) / 2), strafe: 0, vertical: 0 };
+  }
+  enterSub() {
+    const [x, z] = toWorld(this.boat, -this.spec.beam / 2 - 2.2, 2);
+    Object.assign(this.craft, { x, z, y: this.sea.height(x, z) - 1.2, vx: 0, vy: 0, vz: 0, touching: false, limited: false });
+    this.mode = 'sub'; this.e.count('subDives', 1); this.sync(); this.e.events.emit('expedition:mode', this.mode);
+  }
   enterSwim(x, y, z, vx = 0, vz = 0) {
     Object.assign(this.diver, { x, y, z, vx, vy: 0, vz, touching: false, limited: false });
     this.mode = 'swim'; this.e.count('dives', 1); this.sync(); this.e.events.emit('expedition:mode', this.mode);
@@ -114,11 +145,13 @@ export class Expedition {
     if (this.mode === 'deck') {
       const [lx, lz] = this.local;
       if (Math.hypot(lx - this.spec.helm[0], lz - this.spec.helm[1]) < 1.1) return { id: 'helm', label: 'Take the helm' };
+      if (this.atCrane()) return { id: 'launch-sub', label: 'Board the submersible' };
       if (lz > this.spec.length / 2 - 1.6) return { id: 'dive', label: 'Dive in' };
       if (this.shorePoint()) return { id: 'ashore', label: 'Go ashore' };
       return null;
     }
     const l = this.ladder(), p = this.e.player.position;
+    if (this.mode === 'sub') return Math.hypot(p[0] - this.boat.x, p[2] - this.boat.z) < this.spec.length / 2 + 6 && this.depth() < 4 ? { id: 'recover-sub', label: 'Hoist the submersible aboard' } : null;
     if (this.mode === 'swim' && Math.hypot(p[0] - l[0], p[2] - l[2]) < 3.6 && this.depth() < 2) return { id: 'board', label: 'Climb aboard' };
     if (this.mode === 'walk' && Math.hypot(p[0] - this.boat.x, p[2] - this.boat.z) < this.spec.length / 2 + 4) return { id: 'board', label: 'Board the boat' };
     return null;
@@ -130,6 +163,8 @@ export class Expedition {
     else if (a.id === 'dive') { const [x, z] = toWorld(this.boat, 0, this.spec.length / 2 + 1.3); this.enterSwim(x, this.sea.height(x, z) - 0.3, z); }
     else if (a.id === 'ashore') { this.boat.anchored = true; this.boat.v = 0; this.enterWalk(...this.shorePoint()); this.e.count('landings', 1); }
     else if (a.id === 'board') this.enterDeck([0, this.spec.length / 2 - 1.2]);
+    else if (a.id === 'launch-sub') { this.boat.anchored = true; this.boat.v = 0; this.enterSub(); }
+    else if (a.id === 'recover-sub') this.enterDeck([-this.spec.beam / 2 + 0.7, 2]);
     return true;
   }
   // Space on deck: over the side, the way the player is facing
@@ -146,13 +181,13 @@ export class Expedition {
 
   serialize() {
     const r = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * 1000) / 1000 : v]));
-    return { mode: this.mode, boat: r(this.boat), local: this.local.map(v => Math.round(v * 1000) / 1000), diver: r(this.diver), walker: r(this.walker), assist: { ...this.assist } };
+    return { mode: this.mode, boat: r(this.boat), local: this.local.map(v => Math.round(v * 1000) / 1000), diver: r(this.diver), walker: r(this.walker), craft: r(this.craft), assist: { ...this.assist } };
   }
   restore(s) {
     if (!s) return;
-    if (!['helm', 'deck', 'swim', 'walk'].includes(s.mode)) throw new Error('Saved expedition is damaged');
+    if (!['helm', 'deck', 'swim', 'walk', 'sub'].includes(s.mode)) throw new Error('Saved expedition is damaged');
     this.mode = s.mode; Object.assign(this.boat, s.boat); this.local = [...s.local];
-    Object.assign(this.diver, s.diver); Object.assign(this.walker, s.walker); Object.assign(this.assist, s.assist);
+    Object.assign(this.diver, s.diver); Object.assign(this.walker, s.walker); Object.assign(this.craft, s.craft); Object.assign(this.assist, s.assist);
     this.sync();
   }
 }

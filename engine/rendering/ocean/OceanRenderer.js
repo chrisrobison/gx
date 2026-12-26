@@ -162,7 +162,7 @@ export class OceanRenderer extends Renderer2 {
     gl.uniform1f(l.u.uTime, this.sea.time); gl.uniform1i(l.u.u_deriv, 2); gl.uniform4fv(l.u.u_L, CASCADES);
     this.kit.bind(2, gl.TEXTURE_2D_ARRAY, this.ocean.deriv);
     const lamp = this.sea.lamp || [0, 0, 0];
-    gl.uniform3fv(l.u.u_torch, lamp.map(v => v / Math.max(this.exposure, 0.3))); gl.uniform3fv(l.u.u_torchDir, this.fwd);
+    gl.uniform3fv(l.u.u_torch, lamp.map(v => v / Math.max(this.exposure, 0.3))); gl.uniform3fv(l.u.u_torchDir, this.fwd); gl.uniform1f(l.u.u_torchReach, this.sea.lampReach || 1);
   }
 
   water() {

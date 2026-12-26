@@ -54,6 +54,79 @@
     "tech": "wetsuit"
    },
    "text": "The buyer has heard talk: fishermen south-west of your anchorage snag their nets on steel boxes, forty metres down. With a proper suit you can reach them. Sail about two hundred metres south-west and drop anchor."
+  },
+  {
+   "id": "soundings",
+   "title": "Read the rings",
+   "category": "record",
+   "when": {
+    "all": [
+     {
+      "mystery": "petrel"
+     },
+     {
+      "not": {
+       "counter": "contact:halcyon",
+       "gte": 1
+      }
+     }
+    ]
+   },
+   "text": "Ferreira's ring lies south-east, and the Halcyon Star was steaming for it. If she went down on the way, she is somewhere along that line, on the slope. A side-scan sonar would show a ship."
+  },
+  {
+   "id": "return",
+   "title": "A very large return",
+   "category": "landmark",
+   "text": "The sonar draws eighty metres of hull, upright on the slope south-east of the Cay, ninety-six metres down. There is only one ship that size missing in these waters."
+  },
+  {
+   "id": "found",
+   "title": "The Halcyon Star",
+   "category": "revelation",
+   "text": "Found. She sits on an even keel with her hatches open from the inside. Nobody has reported her position because she is eleven miles from where her last message put her. Reaching her needs more than a diver."
+  },
+  {
+   "id": "aboard",
+   "title": "Hatches open from the inside",
+   "category": "clue",
+   "text": "Every hatch was undogged from below. Someone had time to open them, and reason to. The captain's safe is still bolted under the bridge."
+  },
+  {
+   "id": "manifest",
+   "title": "The captain's last page",
+   "category": "clue",
+   "text": "\"The compass will not settle and the hands will not sleep. Ferreira has taken the discs in the tender. I have put the large piece over the side where the water is warm, south-west, where nothing living should be. God keep it there.\""
+  },
+  {
+   "id": "vent-record",
+   "title": "Warm water, a mile down",
+   "category": "landmark",
+   "text": "Chimneys boil black water into the dark, and things live on it that have never needed the sun."
+  },
+  {
+   "id": "keystone",
+   "title": "The keystone",
+   "category": "revelation",
+   "text": "A stone ring taller than you, broken in five places like the rings on the disc, lies between the chimneys. It is not resting on the bottom. It is aimed: the breaks line up on a bearing east, to the deepest water on your chart."
+  },
+  {
+   "id": "circle",
+   "title": "A circle, far too regular",
+   "category": "landmark",
+   "text": "East along the keystone's bearing, three thousand four hundred metres down: a ring sixty feet across, level, and warm."
+  },
+  {
+   "id": "sockets",
+   "title": "Four empty places",
+   "category": "clue",
+   "text": "The great ring has a socket at each quarter, each shaped like a wedge of the same stone as the discs. The wedges lie scattered around it, too heavy for any hand or light arm."
+  },
+  {
+   "id": "sounding",
+   "title": "The Sounding",
+   "category": "revelation",
+   "text": "With the fourth wedge home the ring sings, and the sonar draws what the song returns: streets, stairs and halls under the sediment, for miles. The discs were soundings after all. Someone built here when this was dry land, and left a way to be found. The Halcyon Star heard it first. Her captain was afraid. The Institute will not be."
   }
  ],
  "mysteries": [
@@ -71,6 +144,48 @@
     "entry": "heading"
    },
    "resolution": "heading"
+  },
+  {
+   "id": "halcyon",
+   "title": "Where is the Halcyon Star?",
+   "question": "The inquiry searched two hundred miles away. The tender says otherwise.",
+   "clues": [
+    "heading",
+    "soundings",
+    "return"
+   ],
+   "resolvedWhen": {
+    "entry": "return"
+   },
+   "resolution": "found"
+  },
+  {
+   "id": "cargo",
+   "title": "What did the captain throw overboard?",
+   "question": "Someone opened every hatch before she sank.",
+   "clues": [
+    "aboard",
+    "manifest",
+    "vent-record"
+   ],
+   "resolvedWhen": {
+    "entry": "keystone"
+   },
+   "resolution": "keystone"
+  },
+  {
+   "id": "sounding",
+   "title": "Where does the keystone point?",
+   "question": "Five breaks, one bearing, and the deepest water on the chart.",
+   "clues": [
+    "keystone",
+    "circle",
+    "sockets"
+   ],
+   "resolvedWhen": {
+    "entry": "sounding"
+   },
+   "resolution": "sounding"
   }
  ]
 }

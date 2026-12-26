@@ -27,6 +27,9 @@ export class Salvage {
     engine.events.on('expedition:mode', mode => { if (mode === 'deck') this.unload(); });
   }
 
+  // A find other systems place while the game runs (a survey contact). The same id always
+  // means the same find, so what has been taken stays taken across saves.
+  addFind(fixed) { if (!this.ids.some(d => d.id === fixed.id)) this.ids.push({ id: fixed.id, fixed }); }
   // where find number `index` of a field lies in its generation `gen`
   spot({ id, fixed, field, index }, gen) {
     const w = this.e.world;
@@ -68,9 +71,9 @@ export class Salvage {
   // the uncovered find within reach, nearest first
   target() {
     const x = this.e.systems.expedition;
-    if (!x || (x.mode !== 'swim' && x.mode !== 'walk')) return null;
+    if (!x || (x.mode !== 'swim' && x.mode !== 'walk' && x.mode !== 'sub')) return null;
     const p = this.e.player.position, d = it => Math.hypot(it.x - p[0], it.y - p[1], it.z - p[2]);
-    return this.near(this.e.stats.get('reach')).filter(it => this.uncovered(it)).sort((a, b) => d(a) - d(b))[0] || null;
+    return this.near(x.mode === 'sub' ? this.e.stats.get('armReach') || 6 : this.e.stats.get('reach')).filter(it => this.uncovered(it)).sort((a, b) => d(a) - d(b))[0] || null;
   }
   // something still under the sand close by (the diver sees disturbed ground)
   buriedNear(radius = 3.5) { return this.near(radius).find(it => !this.uncovered(it)) || null; }
@@ -79,7 +82,7 @@ export class Salvage {
   interact() {
     const it = this.target(); if (!it) return null;
     const e = this.e, bag = e.inventories.carried;
-    if (it.needs && !e.flags['ability:' + it.needs]) return { ok: false, reason: `Too heavy to raise: you need a ${it.needs === 'liftbag' ? 'lift bag' : it.needs}` };
+    if (it.needs && !this.canLift(it.needs)) return { ok: false, reason: it.needs === 'liftbag' ? 'Too heavy to raise: you need a lift bag' : 'Far too heavy: it needs the abyssal arm, or a heavy recovery robot' };
     if (it.load) {
       let left = 0;
       for (const [r, q] of Object.entries(it.load)) { const got = bag.add(r, q); it.load[r] = q - got; left += it.load[r]; }
@@ -89,10 +92,23 @@ export class Salvage {
     }
     if (bag.room(it.resource) < it.qty - 1e-9) return { ok: false, reason: 'Your bag is full: take it back to the boat' };
     bag.add(it.resource, it.qty);
-    this.state.set(it.id, { gen: this.state.get(it.id)?.gen || 0, gone: e.time });
-    e.count('salvaged', 1); e.count(`salvaged:${it.resource}`, it.qty);
+    this.take(it);
     e.events.emit('salvage:collected', { item: it, resource: it.resource, qty: it.qty });
     return { ok: true };
+  }
+  // Mark a find as lifted, by the player or by anyone working for them.
+  take(it) {
+    if (it.load || this.state.get(it.id)?.gone != null) return false;
+    const e = this.e;
+    this.state.set(it.id, { gen: this.state.get(it.id)?.gen || 0, gone: e.time });
+    e.count('salvaged', 1); e.count(`salvaged:${it.resource}`, it.qty);
+    return true;
+  }
+  // can the player, as equipped right now, lift something that needs `needs`?
+  canLift(needs) {
+    const x = this.e.systems.expedition, sub = x.mode === 'sub';
+    if (needs === 'deep') return sub && this.e.stats.get('subDepth') >= 4000;    // the heavy arm
+    return !!this.e.flags['ability:' + needs] || (needs === 'liftbag' && sub);
   }
 
   // Everything carried goes into one bag on the sea floor, to be fetched later.
@@ -118,9 +134,9 @@ export class Salvage {
     const e = this.e, x = e.systems.expedition, p = e.player.position, i = x.intent;
     const eye = [p[0], p[1] + 0.22, p[2]], cp = Math.cos(i.pitch);
     const dir = [-Math.sin(i.yaw) * cp, Math.sin(i.pitch), -Math.cos(i.yaw) * cp];
-    const hit = e.world.raycast(eye, dir, 3.5);
+    const sub = x.mode === 'sub', hit = e.world.raycast(eye, dir, sub ? 7 : 3.5);
     if (!hit) return null;
-    const radius = e.stats.get('fanRadius') || 1.2;
+    const radius = (e.stats.get('fanRadius') || 1.2) * (sub ? 1.6 : 1);
     const r = e.world.extract({ point: hit.point, radius, amount: (e.stats.get('fanRate') || 300) * dt, limit: {} });
     const amount = r.removed[e.world.resource] || 0;
     if (!(amount > 0)) return null;
@@ -130,7 +146,7 @@ export class Salvage {
   }
   update(dt) {
     const x = this.e.systems.expedition;
-    this.fanning = x.intent.dig && x.mode === 'swim' ? this.fan(dt) : null;
+    this.fanning = x.intent.dig && x.under ? this.fan(dt) : null;
     for (const d of this.ids) {
       const wait = d.field?.respawn; if (!wait) continue;
       const s = this.state.get(d.id);

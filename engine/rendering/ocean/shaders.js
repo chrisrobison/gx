@@ -35,6 +35,7 @@ uniform vec3 uEmis;
 uniform sampler2DArray u_deriv;
 uniform vec4 u_L;
 uniform vec3 u_torch, u_torchDir;
+uniform float u_torchReach;      // 1 for a hand lamp; floodlights throw further
 in vec3 vW, vN, vC;
 out vec4 o;
 // bright net of light on the sea floor: sunlight focused by the slopes of the surface above
@@ -77,7 +78,8 @@ void main() {
   // a lamp held at the eye
   if (u_torch.x + u_torch.y + u_torch.z > 0.0) {
     float spot = smoothstep(0.72, 0.94, dot(-V, u_torchDir));
-    light += u_torch * spot * max(dot(N, V), 0.15) / (1.0 + dist * dist * 0.025) * exp(-W_EXT * dist);
+    float far = dist / max(u_torchReach, 1.0);
+    light += u_torch * spot * max(dot(N, V), 0.15) / (1.0 + far * far * 0.025) * exp(-W_EXT * far);
   }
   vec3 col = alb * light + uEmis * (2.0 / max(u_exposure, 0.4));
   if (uMode > 2.5 && uMode < 3.5) col = alb * 1.2 + uEmis * 2.0;

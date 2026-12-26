@@ -73,6 +73,11 @@ export class Bathymetry {
       const t = 1 - smooth(0, f.radius, Math.hypot(x - f.x, z - f.z));
       return t > 0 && h < -8 ? Math.min(-8, h + f.height * t * t) : h;
     }
+    if (f.type === 'basin') {
+      const d = Math.hypot(x - f.x, z - f.z) * (1 + (fbm(x / 130, z / 130, 3, this.seed + 81) - 0.5) * 0.35);
+      const t = 1 - smooth(f.radius * 0.3, f.radius, d);
+      return t > 0 && h < -10 ? h + Math.min(0, -f.depth - h) * t : h;
+    }
     if (f.type === 'canyon') {
       const [ax, az] = f.from, [bx, bz] = f.to, vx = bx - ax, vz = bz - az, len2 = vx * vx + vz * vz || 1;
       const u = clamp(((x - ax) * vx + (z - az) * vz) / len2, 0, 1);

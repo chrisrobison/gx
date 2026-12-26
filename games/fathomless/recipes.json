@@ -10,7 +10,10 @@
     "copper-pipe",
     "ceramic-shard",
     "encrusted-lump",
-    "coin-concretion"
+    "coin-concretion",
+    "museum-crate",
+    "manganese-nodule",
+    "vent-sulphide"
    ],
    "queue": 8,
    "parallel": 2
@@ -84,6 +87,32 @@
     "conserved-ceramic": 1
    },
    "duration": 15
+  },
+  {
+   "id": "conserve-crate",
+   "name": "Conserve a collection crate",
+   "facility": "workbench",
+   "inputs": {
+    "museum-crate": 1
+   },
+   "outputs": {
+    "conserved-ceramic": 2,
+    "silver-coin": 6
+   },
+   "duration": 30
+  },
+  {
+   "id": "split-sulphide",
+   "name": "Break down vent sulphide",
+   "facility": "workbench",
+   "inputs": {
+    "vent-sulphide": 1
+   },
+   "outputs": {
+    "copper": 6,
+    "brass": 4
+   },
+   "duration": 14
   }
  ]
 }

@@ -9,6 +9,9 @@ import { OceanWorld } from '../world/OceanWorld.js';
 import { Sea } from '../simulation/Sea.js';
 import { Expedition } from '../simulation/Expedition.js';
 import { Water } from '../simulation/Water.js';
+import { Survey } from '../simulation/Survey.js';
+import { Marine } from '../simulation/Marine.js';
+import { Fleet } from '../simulation/Fleet.js';
 import { Salvage } from '../simulation/Salvage.js';
 import { Air } from '../simulation/Air.js';
 
@@ -41,6 +44,9 @@ export async function loadExtensions(bundle, importer, extra = {}) {
   registries.systems.register('salvage', Salvage);
   registries.systems.register('air', Air);
   registries.systems.register('water', Water);
+  registries.systems.register('chart', Survey);
+  registries.systems.register('life', Marine);
+  registries.systems.register('fleet', Fleet);
   const api = { registries, bundle, legacySaves: [], ...extra };
   for (const rel of bundle.game.extensions || []) {
     const mod = await importer(join(bundle.base, rel));

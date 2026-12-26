@@ -10,7 +10,7 @@ export class OceanController {
   constructor(game) {
     this.g = game; this.e = game.engine; this.x = this.e.systems.expedition; this.P = this.e.player;
     this.forward = [0, 0, -1]; this.speed = 0; this.step = 0; this.fov = game.renderer.env.fov;
-    this.eyePos = null; this.lastBoatYaw = this.x.boat.yaw; this.homing = false; this.lamp = false;
+    this.eyePos = null; this.lastBoatYaw = this.x.boat.yaw; this.homing = false; this.lamp = false; this.steering = false;
   }
   touchLabels() { return { jump: 'UP', down: 'DOWN', primary: !!this.e.systems.salvage }; }
   get salvage() { return this.e.systems.salvage; }
@@ -28,10 +28,21 @@ export class OceanController {
     if (input.down('KeyW')) f += 1; if (input.down('KeyS')) f -= 1; if (input.down('KeyD')) s += 1; if (input.down('KeyA')) s -= 1;
     f = clamp(f - input.stick.y, -1, 1); s = clamp(s + input.stick.x, -1, 1);
     const up = input.down('Space') || input.tbtn.jump, down = input.down('KeyC') || input.tbtn.down;
+    if (this.steering) {
+      const course = this.e.systems.chart?.course, b = x.boat;
+      if (f || s || x.mode !== 'helm' || !course) this.steering = false;
+      else {
+        const dx = course[0] - b.x, dz = course[1] - b.z, off = Math.atan2(-dx, -dz) - b.yaw, turn = Math.atan2(Math.sin(off), Math.cos(off));
+        if (Math.hypot(dx, dz) < 18 || b.aground) {
+          this.steering = false;
+          this.g.toast(b.aground ? 'Shoal water' : 'On station', b.aground ? 'The helm is yours.' : 'You have reached your mark.', '', '⚓');
+        } else { f = Math.abs(turn) > 1.2 ? 0.4 : 1; s = clamp(-turn * 2, -1, 1); }
+      }
+    }
     i.forward = f; i.strafe = s; i.vertical = (up ? 1 : 0) - (down ? 1 : 0);
     i.boost = input.any('ShiftLeft', 'ShiftRight') || (input.touch && Math.hypot(input.stick.x, input.stick.y) > 0.95);
     if (input.hit('KeyR')) this.setHoming(!this.homing);
-    if (this.homing && (f || s || up || down || x.mode !== 'swim')) this.homing = false;
+    if (this.homing && (f || s || up || down || !x.under)) this.homing = false;
     i.homing = this.homing; i.yaw = P.yaw; i.pitch = P.pitch; i.dig = !!input.primary;
     if (input.hit('KeyL')) this.lamp = !this.lamp;
     if (input.hit('Space') || input.hit('touch:jump')) x.jump();
@@ -54,15 +65,22 @@ export class OceanController {
       target = [p[0], p[1] + EYE, p[2]];
       this.speed = x.intent.forward || x.intent.strafe ? 3 : 0;
       this.step += dt * this.speed * 1.6;
-    } else target = [p[0], p[1] + 0.22, p[2]];
+    } else target = [p[0], p[1] + (x.mode === 'sub' ? 0.5 : 0.22), p[2]];
     if (!this.eyePos || Math.hypot(target[0] - this.eyePos[0], target[1] - this.eyePos[1], target[2] - this.eyePos[2]) > 4) this.eyePos = [...target];
     const k = Math.min(1, dt * 14);
     this.eyePos = this.eyePos.map((v, n) => v + (target[n] - v) * k);
     return this.eyePos;
   }
   setHoming(on) {
-    this.homing = on && this.x.mode === 'swim';
+    this.homing = on && this.x.under;
     if (this.homing) this.g.toast('Returning to the boat', 'Any movement key takes over again.', '', '⚓');
+  }
+  // hold the boat on the course marked on the chart until a movement key is touched
+  steer() {
+    if (this.x.mode !== 'helm') return this.g.toast('Take the helm first', '', '', '⚓');
+    if (!this.e.systems.chart?.course) return this.g.toast('No course marked', 'Open the chart and click where you want to go.', '', '⚓');
+    this.steering = !this.steering;
+    this.g.toast(this.steering ? 'Steering for your mark' : 'Helm is yours', '', '', '⚓');
   }
   toggle(kind) {
     const a = this.x.assist;

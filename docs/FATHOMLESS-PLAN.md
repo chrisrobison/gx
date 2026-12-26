@@ -52,5 +52,5 @@ All are opt-in; the other games take the same paths as before.
    economy to sell charts.
 4. **Expanded world**: biomes, marine life, scooters and submersibles, streaming of structures
    and points of interest. Needs the survey grid so larger regions are worth searching.
-5. **Automation and endgame**: agents that run the same survey and salvage actions as the player.
+5. **Automation and endgame** (done, as are 3 and 4): agents that run the same survey and salvage actions as the player.
    Needs 2 to 4.

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fathomless milestone 3: a chart that fills in as you survey, echo sounder to multibeam, sonar
+  contacts with their own finds, survey contracts and chart sheets to sell, a metal detector,
+  steering for a marked course, and the search that finds the Halcyon Star.
+- Fathomless milestone 4: a submersible with three hulls and ballast, deep basins with vents, a rock
+  arch, sixteen animals to photograph, and the trail from the Halcyon Star down to the keystone.
+- Fathomless milestone 5: hired divers, recovery robots, survey drones and a support ship, and the
+  ending at the Sounding, 3,400 m down.
 - Added (Gold Fever): water that flows. Dig a channel and it fills; dump spoil across a stream to
   dam it. Dumping now lands where you look.
 - Fixed (Gold Fever): camp buildings, creeks and bridges no longer hang in the air, unbuilt buildings
