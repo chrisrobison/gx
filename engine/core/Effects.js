@@ -49,7 +49,7 @@ export function scaled(x, e) {
 }
 
 function lookup(type, e) {
-  if (BUILTIN_EFFECTS[type]) return BUILTIN_EFFECTS[type];
+  if (Object.hasOwn(BUILTIN_EFFECTS, type)) return BUILTIN_EFFECTS[type];
   if (e.registries.effects.has(type)) return e.registries.effects.get(type);
   throw new Error(`Unknown effect type "${type}"`);
 }
@@ -67,4 +67,4 @@ export function applyEffects(list = [], e, source, { persistentOnly = false, nes
 export function describeEffects(list = [], e) {
   return list.map(x => { try { return lookup(x.type, e).describe?.(x, e) || ''; } catch { return ''; } }).filter(Boolean);
 }
-export const isKnownEffect = (type, registries) => !!BUILTIN_EFFECTS[type] || registries?.effects.has(type);
+export const isKnownEffect = (type, registries) => Object.hasOwn(BUILTIN_EFFECTS, type) || !!registries?.effects.has(type);

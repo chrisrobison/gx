@@ -15,13 +15,11 @@ import { STATE_INDEX } from '../simulation/Discovery.js';
 import { fmt } from './Quantity.js';
 
 const CMP = ['gte', 'gt', 'lte', 'lt', 'eq'];
+const TEST = { gte: (v, t) => v >= t, gt: (v, t) => v > t, lte: (v, t) => v <= t, lt: (v, t) => v < t, eq: (v, t) => v === t };
+// every bound given has to hold; with none, anything non-zero counts
 function compare(v, c) {
-  if ('gte' in c) return v >= c.gte;
-  if ('gt' in c) return v > c.gt;
-  if ('lte' in c) return v <= c.lte;
-  if ('lt' in c) return v < c.lt;
-  if ('eq' in c) return v === c.eq;
-  return !!v;
+  const bounds = CMP.filter(k => k in c);
+  return bounds.length ? bounds.every(k => TEST[k](v, c[k])) : !!v;
 }
 const target = c => { for (const k of CMP) if (k in c) return c[k]; return 1; };
 
@@ -63,7 +61,11 @@ export function progress(cond, e) {
     if ('all' in cond) return cond.all.length ? cond.all.reduce((s, c) => s + progress(c, e), 0) / cond.all.length : 1;
     if ('any' in cond) return Math.max(0, ...cond.any.map(c => progress(c, e)));
     for (const k of ['counter', 'resource', 'currency', 'stat', 'world', 'agents']) if (k in cond) {
-      const t = target(cond); return t > 0 ? Math.max(0, Math.min(1, valueOf(cond, e) / t)) : 1;
+      const v = valueOf(cond, e);
+      if (compare(v, cond)) return 1;
+      // only a lower bound can be part way there; past an upper bound or off an exact value is not progress
+      const t = cond.gte ?? cond.gt;
+      return t > 0 ? Math.max(0, Math.min(1, v / t)) * (v < t ? 1 : 0) : 0;
     }
   }
   return evaluate(cond, e) ? 1 : 0;

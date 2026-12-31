@@ -21,7 +21,10 @@
 // @property {string[]} depleted   entities now empty
 // @property {string[]} revealed   hidden entities/compartments that became visible
 // @property {{entityId:string, requires:Object<string,number>}} [blocked]  material that needs a better tool
-// @property {'empty'|'blocked'} [reason]
+// @property {'empty'|'blocked'|'full'} [reason]
+//
+// deposit() returns what was put down, { resourceId: quantity }. getDiscoverableEntities(region)
+// returns the discovery sites reaching into the region.
 
 export const WORLD_METHODS = [
   // required by the specification

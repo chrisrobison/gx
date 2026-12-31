@@ -62,7 +62,7 @@ export class EconomySimulator {
     this.avgTrip = 40; this.purchases = 0; this.stalled = new Map(); this.goal = null; this.goalSince = 0; this.lastSample = -Infinity; this.prev = { t: 0, earned: 0, extracted: 0 };
     this.missionTech = this.collectMissionTech();
     e.events.on('tech:acquired', ({ id, level }) => this.timeline.push({ t: e.time, id, name: e.tech.name(id), level }));
-    e.events.on('discovery:state', ({ id, state, cause }) => { if (cause !== 'initial' && ['investigated', 'understood'].includes(state) || state === 'exposed') this.milestones.push({ t: e.time, kind: 'discovery', id, state }); });
+    e.events.on('discovery:state', ({ id, state, cause }) => { if (cause !== 'initial' && ['investigated', 'understood', 'exposed'].includes(state)) this.milestones.push({ t: e.time, kind: 'discovery', id, state }); });
     e.events.on('objective:complete', ({ objective }) => this.milestones.push({ t: e.time, kind: objective.kind === 'victory' ? 'victory' : 'objective', id: objective.id, title: objective.title }));
     e.events.on('mystery:resolved', ({ mystery }) => this.milestones.push({ t: e.time, kind: 'mystery', id: mystery.id, title: mystery.title }));
     e.events.on('player:recalled', () => this.notes.push({ t: e.time, text: 'gauge ran out: emergency recall' }));
@@ -400,10 +400,8 @@ export class EconomySimulator {
       else if (x.type === 'unlock-recipe') recipes.add(x.id);
     }
     this.considering = node;
-    const r = this.rate(agents, recipes);
-    this.considering = null;
-    st.removeSource(src);
-    return r;
+    try { return this.rate(agents, recipes); }
+    finally { this.considering = null; st.removeSource(src); }
   }
   // technologies a found discovery is waiting on right now, with their prerequisites: a player
   // following the story saves for these (e.g. the tool that opens a chamber they have found)
@@ -444,7 +442,7 @@ export class EconomySimulator {
       const exploring = this.missionTech.has(n.id) || stats.some(s => EXPLORE_STATS.has(s)) || ['scanning', 'archaeology', 'analysis'].includes(n.track);
       // story weight: 2 = a found discovery waits on it; 1 = an instrument that detects a hidden one
       // (urgent only once it costs less than ~half an hour of income)
-      list.push({ id: n.id, cost, gain, roi: gain / cost, automation, exploring, income: stats.some(s => INCOME_STATS.has(s)), story: story.has(n.id) ? 1 : 0 });
+      list.push({ id: n.id, cost, gain, roi: gain / cost, automation, exploring, income: stats.some(s => INCOME_STATS.has(s)), story: story.get(n.id) || 0 });
     }
     // story goals come first for every strategy but "cheapest" (automation-first after its machines)
     if (story.size && list.some(c => c.story)) { const S0 = this.strategy; return list.sort((a, b) => (b.story - a.story) || (S0 === 'automation-first' ? b.automation - a.automation : 0) || (b.gain > 1e-12 ? b.roi : -1 / b.cost) - (a.gain > 1e-12 ? a.roi : -1 / a.cost)); }
@@ -469,7 +467,7 @@ export class EconomySimulator {
     for (let guard = 0; guard < 50; guard++) {
       const ranked = this.rankCandidates(); if (!ranked.length) { this.goal = null; return; }
       const g = ranked[0];
-      if (g.id !== this.goal) { this.closeWait(); this.goal = g.id; this.goalSince = e.time; }
+      if (g.id !== this.goal) { this.closeWait(); this.goal = g.id; this.goalSince = e.time; this.goalStock = null; }
       if (!e.tech.canBuy(g.id) && e.time - this.goalSince > 60 && this.buyMissing(g.id)) this.notes.push({ t: e.time, text: `bought missing materials for ${e.tech.name(g.id)}` });
       if (!e.tech.canBuy(g.id)) {
         // a goal held up for a long time by a resource whose stock is not growing is set aside for

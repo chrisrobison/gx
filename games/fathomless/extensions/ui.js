@@ -53,7 +53,7 @@ function install(game) {
     }
     const hit = x.under ? survey?.ping() : null;
     const seen = x.under ? life?.target() : null;
-    if (seen) lines.push(`<small>${life.documented.has(seen.species.id) ? seen.species.name : `Something new: ${game.touch ? 'tap PHOTO' : 'P'} to photograph it`}</small>`);
+    if (seen) lines.push(`<small>${life.documented.has(seen.species.id) ? esc(seen.species.name) : `Something new: ${game.touch ? 'tap PHOTO' : 'P'} to photograph it`}</small>`);
     if (hit) lines.push(`<small>Detector ${'▮'.repeat(1 + Math.round(hit.strength * 4))} ${hit.distance.toFixed(0)} m</small>`);
     if (salvage.buriedNear() && !salvage.target()) lines.push(`<small>Disturbed sand: ${game.touch ? 'hold FAN' : 'hold the mouse button'}, looking at it</small>`);
     return lines.join(' · ');

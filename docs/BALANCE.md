@@ -6,6 +6,10 @@ how its economy unfolds. It does not model the economy separately: it constructs
 `visitFacility`, `processing.enqueue`, `processing.sell`, `tech.buy`, `discoveries.interact`).
 Travel, collection, processing, machines, discoveries and narrative all take simulated time.
 
+The figures below and in `docs/sim-*.json` were measured before the fixes in
+`docs/REMEDIATION-PLAN.md`. Compare several seeds (`--seed`) before reading much into a change:
+completion time on one seed varies by around 15%.
+
 ```sh
 node tools/simulate.mjs games/orbital-janitor                      # balanced strategy, 6 hours
 node tools/simulate.mjs games/orbital-janitor --strategy all --hours 10 --json report.json

@@ -6,10 +6,11 @@ import { EconomySimulator, STRATEGIES, formatReport } from '../engine/tools/Econ
 import { fmtTime } from '../engine/core/Quantity.js';
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 
-const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
-const dir = args.find(a => !a.startsWith('--') && !args[args.indexOf(a) - 1]?.startsWith('--')) || 'games/trillion-grains';
-const which = opt('strategy', 'balanced'), hours = +opt('hours', 6), seed = opt('seed') ? +opt('seed') : undefined, out = opt('json'), quiet = args.includes('--quiet');
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { strategy: { type: 'string', default: 'balanced' }, hours: { type: 'string', default: '6' }, seed: { type: 'string' }, json: { type: 'string' }, quiet: { type: 'boolean', default: false } } });
+const dir = positionals[0] || 'games/trillion-grains';
+const which = values.strategy, hours = +values.hours, seed = values.seed ? +values.seed : undefined, out = values.json, quiet = values.quiet;
 const strategies = which === 'all' ? Object.keys(STRATEGIES) : which.split(',');
 const reports = [];
 for (const s of strategies) {

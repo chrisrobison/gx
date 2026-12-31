@@ -12,7 +12,7 @@ float shoreDist(vec2 xz) {
   for (int i = 0; i < 8; i++) {
     vec4 q = u_isl[i]; if (q.z <= 0.0) continue;
     vec2 r = xz - q.xy; float dl = length(r);
-    m = min(m, dl > q.z * 1.15 + 60.0 ? dl - q.z * 1.1 : dl - islRf(q, r));
+    m = min(m, dl - islRf(q, r));
   }
   return m;
 }

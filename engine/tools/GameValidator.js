@@ -10,18 +10,20 @@ import { STATE_INDEX } from '../simulation/Discovery.js';
 const T = { s: 'string', n: 'number', o: 'object', a: 'array', b: 'boolean', any: 'any' };
 const typeOf = v => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
 const SCHEMA = {
-  game: { '?modules': T.a, id: T.s, title: T.s, version: T.s, world: T.o, player: T.o, economy: T.o, '?description': T.s, '?seed': T.n, '?definitions': T.o, '?extensions': T.a, '?theme': T.o, '?terms': T.o, '?stats': T.o, '?presentation': T.o, '?ui': T.o, '?audio': T.o, '?buildings': T.a, '?controls': T.a, '?tagline': T.s, '?systems': T.o },
-  resource: { id: T.s, name: T.s, '?description': T.s, '?unit': T.s, '?contains': T.o, '?looksLike': T.s, '?keep': T.b, '?mass': T.n, '?volume': T.n, '?value': T.n, '?rarity': T.s, '?category': T.s, '?sellable': T.b, '?color': T.a, '?icon': T.s, '?requires': T.o },
+  game: { '?modules': T.a, id: T.s, title: T.s, version: T.s, world: T.o, player: T.o, economy: T.o, '?description': T.s, '?seed': T.n, '?definitions': T.o, '?extensions': T.a, '?theme': T.o, '?terms': T.o, '?stats': T.o, '?presentation': T.o, '?ui': T.o, '?audio': T.o, '?buildings': T.a, '?controls': T.a, '?tagline': T.s, '?systems': T.o, '?simulator': T.o },
+  resource: { id: T.s, name: T.s, '?description': T.s, '?unit': T.s, '?contains': T.o, '?looksLike': T.s, '?keep': T.b, '?mass': T.n, '?volume': T.n, '?value': T.n, '?rarity': T.s, '?category': T.s, '?sellable': T.b, '?color': T.a, '?icon': T.s, '?requires': T.o, '?asset': T.s },
   node: { id: T.s, name: T.s, '?description': T.s, '?track': T.s, '?tier': T.n, '?branch': T.s, '?requires': T.a, '?conditions': T.any, '?cost': T.o, '?costScale': T.n, '?repeatable': T.b, '?maxLevel': T.n, '?exclusiveGroup': T.s, '?locked': T.b, '?hidden': T.b, '?effects': T.a, '?icon': T.s },
   item: { id: T.s, name: T.s, slot: T.s, '?tier': T.n, '?description': T.s, '?stats': T.o, '?effects': T.a, '?visual': T.o },
   facility: { id: T.s, name: T.s, kind: T.s, '?position': T.a, '?dock': T.a, '?radius': T.n, '?locked': T.b, '?auto': T.b, '?accepts': T.a, '?autoDeposit': T.b, '?queue': T.n, '?parallel': T.n, '?speedStat': T.s, '?outputTo': T.s, '?sells': T.any, '?autoSell': T.any, '?priceMultiplier': T.n, '?opensPanel': T.s, '?description': T.s, '?autoSellPeriodic': T.b, '?label': T.s, '?capacity': T.n, '?parallelStat': T.s, '?buys': T.any, '?buyMarkup': T.n, '?drawFromStorage': T.b, '?autoFromStorage': T.b, '?sellFromHold': T.b, '?autoSellKeep': T.b, '?autoSellKeepInputs': T.b, '?site': T.s, '?offset': T.a },
   recipe: { id: T.s, name: T.s, facility: T.s, inputs: T.o, outputs: T.o, '?losses': T.o, '?duration': T.n, '?energy': T.n, '?cost': T.n, '?priority': T.n, '?locked': T.b, '?requires': T.any, '?description': T.s },
-  discovery: { id: T.s, name: T.s, type: T.s, '?unknownName': T.s, '?unique': T.b, '?identifyAt': T.s, '?initialState': T.s, '?finalState': T.s, '?placement': T.o, '?stages': T.o, '?rewards': T.o, '?description': T.s, '?hints': T.o, '?map': T.b, '?interactRange': T.n, '?asset': T.s, '?glyph': T.s },
+  discovery: { id: T.s, name: T.s, type: T.s, '?unknownName': T.s, '?unique': T.b, '?identifyAt': T.s, '?initialState': T.s, '?finalState': T.s, '?placement': T.o, '?stages': T.o, '?rewards': T.o, '?description': T.s, '?hints': T.o, '?map': T.b, '?interactRange': T.n, '?asset': T.s, '?glyph': T.s, '?labelHeight': T.n },
   entry: { id: T.s, title: T.s, category: T.s, text: T.s, '?glyph': T.s, '?when': T.any, '?rewards': T.a, '?image': T.s },
   mystery: { id: T.s, title: T.s, question: T.s, clues: T.a, resolvedWhen: T.any, '?resolution': T.s, '?rewards': T.a },
   set: { id: T.s, name: T.s, items: T.a, '?rewards': T.a, '?description': T.s },
-  objective: { id: T.s, title: T.s, when: T.any, '?kind': T.s, '?description': T.s, '?visibleWhen': T.any, '?rewards': T.a, '?hud': T.o },
-  agent: { id: T.s, name: T.s, home: T.s, '?movement': T.s, '?speed': T.n, '?capacity': T.n, '?capacityMass': T.n, '?extraction': T.o, '?energy': T.o, '?deliverTo': T.s, '?resources': T.a, '?range': T.n, '?cruise': T.n, '?capabilities': T.o, '?maxCount': T.n, '?asset': T.s, '?description': T.s, '?overburden': T.a, '?targeting': T.s, '?behavior': T.s, '?emissive': T.a },
+  objective: { id: T.s, title: T.s, when: T.any, '?kind': T.s, '?description': T.s, '?visibleWhen': T.any, '?rewards': T.a, '?hud': T.o, '?winTitle': T.s, '?winText': T.s },
+  agent: { id: T.s, name: T.s, home: T.s, '?movement': T.s, '?speed': T.n, '?capacity': T.n, '?capacityMass': T.n, '?extraction': T.o, '?energy': T.o, '?deliverTo': T.s, '?resources': T.a, '?range': T.n, '?cruise': T.n, '?capabilities': T.o, '?maxCount': T.n, '?asset': T.s, '?description': T.s, '?overburden': T.a, '?targeting': T.s, '?behavior': T.s, '?emissive': T.a,
+    // read by the games' own behaviours
+    '?plow': T.o, '?sander': T.o, '?survey': T.o, '?harvest': T.s, '?banks': T.b, '?waterOnly': T.b },
   collectible: { id: T.s, name: T.s, '?weight': T.n, '?value': T.o, '?need': T.n, '?asset': T.s, '?height': T.n, '?description': T.s, '?rewards': T.a, '?rarity': T.n },
 };
 const STAGE_TYPES = new Set(['visible', 'proximity', 'scan', 'material-removed', 'dig', 'when', 'interact', 'collect', 'reveal']);
@@ -33,6 +35,7 @@ export function validateBundle(b, registries = null) {
   const shape = (obj, kind, where) => {
     if (typeOf(obj) !== 'object') { err(where, `expected an object, got ${typeOf(obj)}`); return false; }
     const sch = SCHEMA[kind];
+    for (const k of Object.keys(obj)) if (!(k in sch) && !(`?${k}` in sch) && !k.startsWith('_')) warnings.push(`${where}: unknown key "${k}"`);
     for (const [k, t] of Object.entries(sch)) {
       const opt = k.startsWith('?'), key = opt ? k.slice(1) : k;
       if (!(key in obj)) { if (!opt) err(where, `missing required field "${key}" (${t})`); continue; }
@@ -56,6 +59,11 @@ export function validateBundle(b, registries = null) {
   const g = b.game || {};
   shape(g, 'game', 'game.json');
   if (g.world && typeof g.world.adapter !== 'string') err('game.json › world', 'missing "adapter"');
+  // the terrain mesh uses 16-bit indices and the shader has 16 material colours
+  if (g.world?.adapter === 'heightfield') {
+    if (g.world.size > 256) err('game.json › world.size', `${g.world.size} vertices a side: at most 256`);
+    if (g.world.materials?.length > 16) err('game.json › world.materials', `${g.world.materials.length} materials: at most 16`);
+  }
   // name the module to add when something a game asks for is not loaded
   const hint = (kind, id) => { const m = providerOf(kind, id); return m && !(g.modules || []).includes(m) ? `: add "${m}" to "modules"` : ''; };
   if (g.world && registries && !registries.worlds.has(g.world.adapter)) err('game.json › world.adapter', `no world adapter "${g.world.adapter}" is registered${hint('worlds', g.world.adapter) || ` (${registries.worlds.ids().join(', ')})`}`);
@@ -99,7 +107,16 @@ export function validateBundle(b, registries = null) {
   }
   const need = (kind, id, where) => { if (!kinds[kind].has(id)) err(where, `unknown ${kind} "${id}"`); };
   const resOrCurrency = (obj, where) => { for (const k of Object.keys(obj || {})) if (k !== currency) need('resource', k, where); };
+  // every object in a condition needs a key something will read
+  const KNOWN = ['all', 'any', 'not', 'tech', 'discovery', 'entry', 'mystery', 'set', 'objective', 'flag', 'counter', 'resource', 'currency', 'stat', 'world', 'agents'];
+  const keys = (c, where) => {
+    if (Array.isArray(c)) return c.forEach(x => keys(x, where));
+    if (!c || typeof c !== 'object') return;
+    for (const k of ['all', 'any', 'not']) if (k in c) keys(c[k], where);
+    if (!Object.keys(c).some(k => KNOWN.includes(k) || registries?.conditions.has(k)) && registries) err(where, `unknown condition ${JSON.stringify(c)}`);
+  };
   const cond = (c, where) => {
+    keys(c, where);
     let refs; try { refs = references(c); } catch (x) { err(where, x.message); return; }
     for (const r of refs) r.kind === 'state' ? err(where, `unknown discovery state "${r.id}" (use ${Object.keys(STATE_INDEX).join(', ')})`) : need(r.kind === 'agent' && r.id in (g.systems?.fleet?.types || {}) ? 'fleet' : r.kind, r.id, where);
   };
@@ -107,7 +124,7 @@ export function validateBundle(b, registries = null) {
     (list || []).forEach((x, i) => {
       const w = `${where}[${i}]`;
       if (!x || typeof x.type !== 'string') return err(w, 'effect needs a "type"');
-      if (!BUILTIN_EFFECTS[x.type] && !registries?.effects.has(x.type)) return err(w, `unknown effect type "${x.type}"`);
+      if (!Object.hasOwn(BUILTIN_EFFECTS, x.type) && !registries?.effects.has(x.type)) return err(w, `unknown effect type "${x.type}"`);
       const refMap = { 'equip': ['item', x.item], 'unlock-technology': ['tech', x.id], 'unlock-recipe': ['recipe', x.id], 'unlock-facility': ['facility', x.id], 'set-facility': ['facility', x.facility], 'add-agent': ['agent', x.agent], 'journal-entry': ['entry', x.id], 'reveal-location': ['discovery', x.id], 'advance-discovery': ['discovery', x.id], 'complete-objective': ['objective', x.id], 'grant-resource': ['resource', x.resource] };
       if (refMap[x.type]) need(refMap[x.type][0], refMap[x.type][1], w);
       if (x.type.endsWith('-stat') && (typeof x.stat !== 'string' || typeof x.value !== 'number')) err(w, `${x.type} needs "stat" (string) and "value" (number)`);
@@ -153,6 +170,25 @@ export function validateBundle(b, registries = null) {
   Object.keys(g.player?.startingAgents || {}).forEach(t => need('agent', t, 'game.json › player.startingAgents'));
   (g.player?.gauges || []).forEach((gd, i) => { effects(gd.onEmpty, `game.json › player.gauges[${i}].onEmpty`); if (gd.refill) need('facility', gd.refill.facility, `game.json › player.gauges[${i}].refill`); });
   (g.buildings || []).forEach((bd, i) => cond(bd.when, `game.json › buildings[${i}].when`));
+
+  // references the engine follows at run time
+  const hud = g.ui?.hud || {};
+  if (hud.home) need('facility', hud.home, 'game.json › ui.hud.home');
+  if (hud.goal) need('objective', hud.goal, 'game.json › ui.hud.goal');
+  (hud.storage || []).forEach((x, i) => need('resource', typeof x === 'string' ? x : x.resource, `game.json › ui.hud.storage[${i}]`));
+  if (g.audio?.ambient && !g.audio.loops?.[g.audio.ambient]) err('game.json › audio.ambient', `no loop "${g.audio.ambient}"`);
+  const tracks = new Set((tech.tracks || []).map(t => t.id));
+  for (const { x, where } of N.values()) if (x.track && tracks.size && !tracks.has(x.track)) err(where + ' › track', `unknown track "${x.track}"`);
+  for (const { x, where } of R.values()) if (x.looksLike) need('resource', x.looksLike, where + ' › looksLike');
+  for (const { x, where } of F.values()) if (x.outputTo && !['storage', 'carried'].includes(x.outputTo)) err(where + ' › outputTo', `unknown inventory "${x.outputTo}" (storage, carried)`);
+  const generator = g.world?.generator;
+  if (typeof generator === 'string' && registries?.generators && !registries.generators.has(generator)) err('game.json › world.generator', `no generator "${generator}" is registered`);
+  // a node that needs two rivals of an exclusive group, however indirectly, is out of reach
+  const needs = (id, seen = new Set()) => { if (!seen.has(id) && N.has(id)) { seen.add(id); for (const r of N.get(id).x.requires || []) needs(r, seen); } return seen; };
+  for (const [id, { where }] of N) {
+    const taken = new Map();
+    for (const r of needs(id)) { const group = N.get(r).x.exclusiveGroup; if (!group) continue; if (taken.has(group)) { err(where, `can never be bought: it needs both "${taken.get(group)}" and "${r}" of exclusive group "${group}"`); break; } taken.set(group, r); }
+  }
 
   // technology graph: cycles
   const color = new Map(), stack = [];

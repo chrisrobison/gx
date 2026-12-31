@@ -83,7 +83,7 @@ void main() {
     light += u_torch * spot * max(dot(N, V), 0.15) / (1.0 + far * far * 0.025) * exp(-W_EXT * far);
   }
   vec3 col = alb * light + uEmis * (2.0 / max(u_exposure, 0.4));
-  if (uMode > 2.5 && uMode < 3.5) col = alb * 1.2 + uEmis * 2.0;
+  if (uMode > 2.5 && uMode < 3.5) col = (alb * 1.2 + uEmis * 2.0) / max(u_exposure, 1.0);   // unlit: not brightened at night
   if (uMode > 3.5 && uMode < 4.5) col = mix(col, horizonSky(reflect(-V, N)), pow(1.0 - max(dot(N, V), 0.0), 3.0));
   vec3 dir = -V;
   float lens = lensDepth(dir);

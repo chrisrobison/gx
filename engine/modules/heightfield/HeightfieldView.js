@@ -142,8 +142,8 @@ export class HeightfieldView {
   // only when the ground under a chunk changes: a few draw calls instead of hundreds.
   buildDecor() {
     const w = this.w, S = 48, cpu = new Map(), chunks = new Map();
-    const parts = id => { if (!cpu.has(id)) cpu.set(id, this.g.assets.buildParts(id).filter(p => p.mb?.count && !p.kind).map(p => p.mb.data())); return cpu.get(id); };
-    for (const d of w.entities) { const k = Math.floor((d.x + w.HALF) / S) + ',' + Math.floor((d.z + w.HALF) / S); if (!chunks.has(k)) chunks.set(k, { items: [], mesh: null, x: 0, z: 0 }); chunks.get(k).items.push(d); }
+    const parts = id => { if (!cpu.has(id)) cpu.set(id, this.g.assets.buildParts(id).filter(p => p.mb?.count && !p.kind).map(p => ({ data: p.mb.data(), mode: p.mode ?? 0, emis: p.emis || [0, 0, 0], alpha: p.alpha ?? 1 }))); return cpu.get(id); };
+    for (const d of w.entities) { const k = Math.floor((d.x + w.HALF) / S) + ',' + Math.floor((d.z + w.HALF) / S); if (!chunks.has(k)) chunks.set(k, { items: [], meshes: new Map(), x: 0, z: 0 }); chunks.get(k).items.push(d); }
     // items anchored to the ground under the deposit (`onBed`, e.g. trees in falling snow) never
     // move, so their chunks are never rebuilt when the surface changes
     for (const c of chunks.values()) { c.x = c.items.reduce((a, d) => a + d.x, 0) / c.items.length; c.z = c.items.reduce((a, d) => a + d.z, 0) / c.items.length; c.fixed = c.items.every(d => d.onBed); }
@@ -151,10 +151,20 @@ export class HeightfieldView {
     for (const c of chunks.values()) this.buildDecorChunk(c);
   }
   buildDecorChunk(c) {
-    const w = this.w, arrays = [];
-    let n = 0;
-    for (const d of c.items) for (const a of this.decorParts(d.asset)) { arrays.push([d, a]); n += a.length; }
-    const out = new Float32Array(n); let o = 0;
+    // one mesh for each way of drawing: parts that glow or are see-through cannot be merged with the rest
+    const groups = new Map();
+    for (const d of c.items) for (const p of this.decorParts(d.asset)) {
+      const key = `${p.mode}|${p.emis}|${p.alpha}`;
+      if (!groups.has(key)) groups.set(key, { style: p, arrays: [], n: 0 });
+      const g = groups.get(key); g.arrays.push([d, p.data]); g.n += p.data.length;
+    }
+    for (const [key, g] of groups) {
+      const out = this.mergeDecor(g.arrays, g.n), have = c.meshes.get(key);
+      if (have) this.r.replaceMesh(have.mesh, out); else c.meshes.set(key, { mesh: this.r.mesh(out, null, true), style: g.style });
+    }
+  }
+  mergeDecor(arrays, n) {
+    const w = this.w, out = new Float32Array(n); let o = 0;
     for (const [d, a] of arrays) {
       const M = trs(d.x, (d.onBed ? w.bedFn(d.x, d.z) : w.surfaceHeight(d.x, d.z)) - (d.sink || 0) * (d.scale ?? 1), d.z, d.rotation ?? d.rot ?? 0, 0, 0, d.scale);
       for (let i = 0; i < a.length; i += 9, o += 9) {
@@ -165,7 +175,7 @@ export class HeightfieldView {
         out[o + 6] = a[i + 6]; out[o + 7] = a[i + 7]; out[o + 8] = a[i + 8];
       }
     }
-    if (c.mesh) this.r.replaceMesh(c.mesh, out); else c.mesh = this.r.mesh(out, null, true);
+    return out;
   }
   markDecor(i0, i1, j0, j1) {
     const w = this.w, S = this.decorSize, x0 = -w.HALF + i0 * w.CELL, x1 = -w.HALF + i1 * w.CELL, z0 = -w.HALF + j0 * w.CELL, z1 = -w.HALF + j1 * w.CELL;
@@ -176,7 +186,13 @@ export class HeightfieldView {
     for (const k of this.decorDirty) { const c = this.decorChunks.get(k); if (c && !c.fixed) this.buildDecorChunk(c); }
     this.decorDirty.clear();
     const I = M4.I(), far = (this.e.def.presentation?.decorDistance ?? 420) + this.decorSize;
-    for (const c of this.decorChunks.values()) if (Math.hypot(c.x - cam[0], c.z - cam[2]) < far) this.r.draw(c.mesh, I, 0);
+    const near = [...this.decorChunks.values()].filter(c => Math.hypot(c.x - cam[0], c.z - cam[2]) < far);
+    // solid parts first, then the see-through ones over them
+    for (const seeThrough of [false, true]) {
+      if (seeThrough) this.r.transparent?.(true);
+      for (const c of near) for (const { mesh, style } of c.meshes.values()) if ((style.alpha < 1) === seeThrough) this.r.draw(mesh, I, style.mode, style.emis, style.alpha);
+      if (seeThrough) this.r.transparent?.(false);
+    }
   }
   drawRing(target, ok) {
     const r = Math.max(0.22, this.e.stats.get('extractionRadius')), col = ok ? [1, 0.97, 0.85] : [1, 0.35, 0.25], d = this.ringData, w = this.w; let k = 0;

@@ -34,6 +34,7 @@ export class FreeSpaceView {
     this.common.drawBuildings(false);
     let np = 0;
     for (const e of this.w.entities) {
+      if (e.gone) this.offsets.delete(e.id);
       if (e.hidden || e.gone) continue;
       const dx = e.pos[0] - cam[0], dy = e.pos[1] - cam[1], dz = e.pos[2] - cam[2], d = Math.hypot(dx, dy, dz);
       if (d > FAR) continue;

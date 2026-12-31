@@ -6,12 +6,23 @@ export class EventBus {
     this.handlers.get(type).add(fn);
     return () => this.off(type, fn);
   }
-  once(type, fn) { const off = this.on(type, (d, t) => { off(); fn(d, t); }); return off; }
-  off(type, fn) { this.handlers.get(type)?.delete(fn); }
+  once(type, fn) {
+    const wrapper = (d, t) => { off(); fn(d, t); };
+    wrapper.wraps = fn;
+    const off = this.on(type, wrapper);
+    return off;
+  }
+  off(type, fn) {
+    const set = this.handlers.get(type); if (!set) return;
+    for (const h of set) if (h === fn || h.wraps === fn) set.delete(h);
+  }
+  // one listener failing does not stop the others hearing; the first error is thrown afterwards
   emit(type, data) {
-    for (const key of [type, '*']) {
+    let failed = null;
+    for (const key of type === '*' ? ['*'] : [type, '*']) {
       const set = this.handlers.get(key);
-      if (set) for (const fn of [...set]) fn(data, type);
+      if (set) for (const fn of [...set]) { try { fn(data, type); } catch (err) { failed ||= err; } }
     }
+    if (failed) throw failed;
   }
 }

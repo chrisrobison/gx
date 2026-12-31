@@ -84,8 +84,9 @@ export class Salvage {
     const e = this.e, bag = e.inventories.carried;
     if (it.needs && !this.canLift(it.needs)) return { ok: false, reason: it.needs === 'liftbag' ? 'Too heavy to raise: you need a lift bag' : 'Far too heavy: it needs the abyssal arm, or a heavy recovery robot' };
     if (it.load) {
-      let left = 0;
-      for (const [r, q] of Object.entries(it.load)) { const got = bag.add(r, q); it.load[r] = q - got; left += it.load[r]; }
+      let left = 0, taken = 0;
+      for (const [r, q] of Object.entries(it.load)) { const got = bag.add(r, q); taken += got; it.load[r] = q - got; left += it.load[r]; }
+      if (!(taken > 0)) return { ok: false, reason: 'Your bag is full: take it back to the boat' };
       if (left <= 1e-9) this.bags = this.bags.filter(b => b !== it);
       e.events.emit('salvage:collected', { item: it, resource: null });
       return { ok: true };
@@ -124,7 +125,7 @@ export class Salvage {
     const e = this.e, bag = e.inventories.carried;
     if (bag.isEmpty()) return;
     const moved = this.cfg.locker ? e.processing.deposit(this.cfg.locker, bag) : {};
-    Object.assign(moved, bag.transferAll(e.inventories.storage));
+    for (const [r, q] of Object.entries(bag.transferAll(e.inventories.storage))) moved[r] = (moved[r] || 0) + q;
     e.count('unloads', 1);
     e.events.emit('salvage:unloaded', { moved });
   }

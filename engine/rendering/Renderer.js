@@ -266,7 +266,7 @@ export class Renderer {
     const dpr = Math.min(globalThis.devicePixelRatio || 1, 1.75), c = this.canvas;
     const W = Math.max(1, Math.floor(c.clientWidth * dpr)), H = Math.max(1, Math.floor(c.clientHeight * dpr));
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
-    this.W = W; this.H = H;
+    this.W = W; this.H = H; this.cssW = c.clientWidth; this.cssH = c.clientHeight;
   }
   // camera: { pos, rot (4x4 rotation), fov }
   begin(cam, time) {
@@ -339,7 +339,7 @@ export class Renderer {
   project(p) {
     const m = this.PV, cx = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], cy = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], cw = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
     if (cw < 0.1) return null;
-    const r = this.canvas.getBoundingClientRect();
-    return [(cx / cw * 0.5 + 0.5) * r.width, (0.5 - cy / cw * 0.5) * r.height];
+    // sizes from resize(): asking the canvas here would force a layout for every label
+    return [(cx / cw * 0.5 + 0.5) * this.cssW, (0.5 - cy / cw * 0.5) * this.cssH];
   }
 }

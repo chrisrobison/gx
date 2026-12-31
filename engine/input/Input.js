@@ -52,22 +52,24 @@ export class Input {
     if (this.fails >= 2) { this.fallback = true; this.onNotice('Free mouse look', 'The mouse could not be captured here, so just move it to look around. Esc pauses.'); }
     else this.onLockLost('retry');
   }
-  unlock() { if (this.locked) document.exitPointerLock(); }
+  // a capture still on its way is dropped too: it arrives to find the game inactive and lets go
+  unlock() { this.pending = false; if (this.locked) document.exitPointerLock(); }
   down(code) { return this.keys.has(code); }
   any(...codes) { return codes.some(c => this.keys.has(c)); }
   hit(code) { return this.pressed.has(code); }
   look() { const o = { dx: this.dx, dy: this.dy }; this.dx = this.dy = 0; return o; }
   endFrame() { this.pressed.clear(); }
-  reset() { this.keys.clear(); this.primary = false; this.dx = this.dy = 0; this.stick.x = this.stick.y = 0; this.tbtn = {}; }
+  reset() { this.keys.clear(); this.primary = false; this.dx = this.dy = 0; this.stick.x = this.stick.y = 0; this.tbtn = {}; this.releaseTouch?.(); }
   // touch: stick element, look on the canvas, named hold buttons
   bindTouch(stick, buttons) {
     const knob = stick.firstElementChild; let sid = null, lookId = null, lx = 0, ly = 0;
     const move = e => { const r = stick.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } this.stick.x = x; this.stick.y = y; knob.style.transform = `translate(${x * 40}px,${y * 40}px)`; };
-    stick.addEventListener('pointerdown', e => { sid = e.pointerId; stick.setPointerCapture(sid); move(e); });
+    this.releaseTouch = () => { sid = lookId = null; knob.style.transform = ''; };
+    stick.addEventListener('pointerdown', e => { if (sid !== null) return; sid = e.pointerId; stick.setPointerCapture(sid); move(e); });
     stick.addEventListener('pointermove', e => { if (e.pointerId === sid) move(e); });
     const end = e => { if (e.pointerId === sid) { sid = null; this.stick.x = this.stick.y = 0; knob.style.transform = ''; } };
     stick.addEventListener('pointerup', end); stick.addEventListener('pointercancel', end);
-    this.canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || !this.active) return; lookId = e.pointerId; lx = e.clientX; ly = e.clientY; });
+    this.canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || !this.active || lookId !== null) return; lookId = e.pointerId; this.canvas.setPointerCapture?.(lookId); lx = e.clientX; ly = e.clientY; });
     this.canvas.addEventListener('pointermove', e => { if (e.pointerId !== lookId) return; this.dx += (e.clientX - lx) * 2.2; this.dy += (e.clientY - ly) * 2.2; lx = e.clientX; ly = e.clientY; });
     const le = e => { if (e.pointerId === lookId) lookId = null; };
     this.canvas.addEventListener('pointerup', le); this.canvas.addEventListener('pointercancel', le);

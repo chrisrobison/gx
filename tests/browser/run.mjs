@@ -178,8 +178,10 @@ try {
           }), true, 'failed import leaves current game intact');
         }
         // starting over must give back everything the last engine made
-        const reset = () => page.evaluate(() => { ENGINE.game.resetGame(); advanceTime(500); return { ...window.GX_LIVE }; });
-        await reset();
+        // (the title camera circles with the game's clock and meshes are made for what it sees, so
+        // wind the clock back to compare like with like)
+        const reset = () => page.evaluate(() => { ENGINE.game.time = 0; ENGINE.game.resetGame(); advanceTime(500); return { ...window.GX_LIVE }; });
+        await reset(); await reset();   // settle: the first fresh engine can differ by a mesh made once
         const once = await reset(); await reset(); const thrice = await reset();
         assert.deepEqual(thrice, once, `${name}: resources after repeated resets`);
         assert.equal(once.Shader ?? 0, 0, `${name}: shaders are deleted once linked`);

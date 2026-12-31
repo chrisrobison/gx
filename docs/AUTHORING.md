@@ -156,7 +156,9 @@ terrain functions, a new condition such as "is it night", a new effect such as "
   your extension code can test.
 
 The validator reports cycles, references to missing nodes, items, recipes or agents, and
-nodes nobody can ever unlock.
+nodes nobody can ever unlock. It also reports unknown condition keys and references the engine
+follows at run time (the HUD's facility, goal and resources, sounds, tracks, generators), and warns
+about keys nothing reads. A heightfield may have at most 256 vertices a side and 16 materials.
 
 ## 4. Discoveries and narratives
 

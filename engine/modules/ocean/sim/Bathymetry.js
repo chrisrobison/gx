@@ -30,7 +30,7 @@ export class Bathymetry {
     let m = 1e9;
     for (const I of this.islands) {
       const rx = x - I.x, rz = z - I.z, d = Math.hypot(rx, rz);
-      m = Math.min(m, d > I.R * 1.15 + 60 ? d - I.R * 1.1 : d - shoreRadius(I, Math.atan2(rz, rx)));
+      m = Math.min(m, d - shoreRadius(I, Math.atan2(rz, rx)));
     }
     return m;
   }
@@ -82,7 +82,10 @@ export class Bathymetry {
       const [ax, az] = f.from, [bx, bz] = f.to, vx = bx - ax, vz = bz - az, len2 = vx * vx + vz * vz || 1;
       const u = clamp(((x - ax) * vx + (z - az) * vz) / len2, 0, 1);
       const wobble = (fbm(u * 9, 0.5, 3, this.seed + 51) - 0.5) * f.width * 1.6;
-      const d = Math.abs(Math.hypot(x - ax - vx * u, z - az - vz * u) + wobble * 0.5);
+      // signed distance from the straight line, so the wobble bends the canyon instead of pinching it
+      const len = Math.sqrt(len2), side = ((x - ax) * vz - (z - az) * vx) / len;
+      const past = ((x - ax - vx * u) * vx + (z - az - vz * u) * vz) / len;
+      const d = Math.hypot(side + wobble * 0.5, past);
       const t = 1 - smooth(f.width * 0.25, f.width, d);
       return h - f.depth * t * smooth(0, 0.15, u) * (1 - smooth(0.9, 1, u));
     }

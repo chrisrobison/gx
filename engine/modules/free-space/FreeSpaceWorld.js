@@ -283,7 +283,7 @@ export class FreeSpaceWorld {
     if (s.cover && s.initial > 0) { let now = 0; for (const e of s.cover) now += e.mass; return 1 - now / s.initial; }
     return 1;
   }
-  getDiscoverableEntities(region) { return this.entities.filter(e => e.discovery && !e.hidden && dist(e.pos, region.center) <= region.radius); }
+  getDiscoverableEntities(region) { return [...this.ctx.engine.discoveries.sites.values()].filter(s => s && dist(this.sitePosition(s), region.center) <= region.radius + (s.radius || 0)); }
 
   // ---- automation & collectibles ----
   // Machines and the economy simulator ask for somewhere to work. Options:

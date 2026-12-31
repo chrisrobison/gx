@@ -45,7 +45,7 @@ export class Panel {
     const g = this.g, e = g.engine;
     this.root.querySelector('.gx-wallet .num').textContent = e.wallet.format(e.wallet.balance);
     const tabs = this.root.querySelector('.gx-tabs');
-    tabs.innerHTML = this.tabs.map(t => `<button class="gx-tab" role="tab" data-t="${t}" aria-selected="${t === this.tab}">${esc(this.tabDef(t).label(g))}${t === 'journal' && g.unread ? '<span class="dot"></span>' : ''}</button>`).join('');
+    tabs.innerHTML = this.tabs.map(t => `<button class="gx-tab" role="tab" data-t="${esc(t)}" aria-selected="${t === this.tab}">${esc(this.tabDef(t).label(g))}${t === 'journal' && g.unread ? '<span class="dot"></span>' : ''}</button>`).join('');
     tabs.querySelectorAll('.gx-tab').forEach(b => b.onclick = () => { this.tab = b.dataset.t; this.render(); });
     const body = this.root.querySelector('.gx-body'), y = body.scrollTop;
     this.tabDef(this.tab).render(g, body, this);
@@ -74,7 +74,7 @@ function renderUpgrades(g, body) {
     if (next) {
       const st = e.tech.status(next.id), item = next.effects.find(x => x.type === 'equip')?.item, miss = st === 'available' ? [] : e.tech.missing(next.id);
       nx = `<div class="next"><div class="nm">${esc(next.name)}</div><div class="ds">${esc(next.description)}</div><div class="st">${item ? itemStats(g, item) : esc(statLine(g, next))}</div>
-        <button class="gx-buy" data-id="${next.id}" ${e.tech.canBuy(next.id) ? '' : 'disabled'}>${miss.length ? 'Needs ' + esc(miss.join(', ')) : `<span class="key">${n + 1}</span> Buy · <span class="num">${esc(e.tech.costText(next.id))}</span>`}</button></div>`;
+        <button class="gx-buy" data-id="${esc(next.id)}" ${e.tech.canBuy(next.id) ? '' : 'disabled'}>${miss.length ? 'Needs ' + esc(miss.join(', ')) : `<span class="key">${n + 1}</span> Buy · <span class="num">${esc(e.tech.costText(next.id))}</span>`}</button></div>`;
     }
     return `<div class="gx-up"><div class="icon">${icon(t.icon)}</div><h3>${esc(t.name)}</h3><div class="cur">${esc(current?.name || '—')}${curItem ? ' · ' + itemStats(g, curItem) : ''}<div class="gx-pips">${pips}</div></div>${nx}</div>`;
   }).join('') + '</div>';
@@ -95,7 +95,7 @@ function renderResearch(g, body) {
     return `<section class="gx-branch"><h3>${esc(t.name)}</h3><div class="gx-cols">${cols.filter(Boolean).map(col => `<div class="gx-col">${col.map(n => {
       const st = e.tech.status(n.id), lvl = e.tech.level(n.id), max = e.tech.maxLevel(n), miss = e.tech.missing(n.id), ex = e.tech.excludedBy(n.id);
       const btn = st === 'owned' ? '<div class="fx">✓ Done</div>' : st === 'excluded' ? `<div class="req">You chose ${esc(e.tech.name(ex))} instead</div>` :
-        `<button class="gx-buy" data-id="${n.id}" ${e.tech.canBuy(n.id) ? '' : 'disabled'}>${st === 'available' ? `${n.repeatable && lvl ? 'Another' : 'Get it'} · <span class="num">${esc(e.tech.costText(n.id))}</span>` : 'Needs ' + esc(miss.join(', '))}</button>`;
+        `<button class="gx-buy" data-id="${esc(n.id)}" ${e.tech.canBuy(n.id) ? '' : 'disabled'}>${st === 'available' ? `${n.repeatable && lvl ? 'Another' : 'Get it'} · <span class="num">${esc(e.tech.costText(n.id))}</span>` : 'Needs ' + esc(miss.join(', '))}</button>`;
       return `<div class="gx-node ${st}">${n.repeatable ? `<span class="lvl">${lvl}${Number.isFinite(max) ? '/' + max : ''}</span>` : ''}<div class="nm">${esc(n.name)}</div><div class="ds">${esc(n.description)}</div><div class="fx">${esc(statLine(g, n))}</div>${n.exclusiveGroup && st !== 'owned' && !ex ? '<div class="req">Choose one: this excludes its rival</div>' : ''}${btn}</div>`;
     }).join('')}</div>`).join('')}</div></section>`;
   }).join('') || '<p>No research is available yet.</p>';
@@ -108,19 +108,17 @@ function renderProcessing(g, body) {
   let html = energyCap > 0 ? `<div class="gx-item" style="margin-bottom:10px"><b>Station power</b>${fmt(P.energy.stored)} / ${fmt(energyCap)} stored · +${fmt(e.stats.get('energyGeneration'))}/s<div class="gx-prog"><i style="width:${(P.energy.stored / energyCap * 100).toFixed(1)}%"></i></div></div>` : '';
   for (const f of P.facilities.values()) {
     if (f.def.kind !== 'processor' || !f.unlocked) continue;
-    const hold = f.input.entries().map(([r, q]) => `${fmt(q)} ${esc(e.catalog.name(r))}`).join(', ') || 'empty';
-    const job = f.queue[0];
+    const hold = f.input.entries().map(([r, q]) => `${fmt(q)} ${e.catalog.name(r)}`).join(', ') || 'empty';
     html += `<section class="gx-branch"><h3>${esc(f.def.name)} ${f.auto ? '<span class="gx-chip" aria-pressed="true">automatic</span>' : ''}</h3><p style="margin:0 0 8px">${esc(f.def.description || '')} <b>Hold:</b> ${esc(hold)}</p>`;
     if (f.queue.length) html += f.queue.map((j, i) => `<div class="gx-item">${i === 0 ? 'Working: ' : 'Queued: '}<b>${esc(P.recipeName(j.recipe))}</b> ${fmt(j.done)} / ${fmt(j.total)} batches${i === 0 ? `<div class="gx-prog"><i style="width:${(j.done / j.total * 100).toFixed(1)}%"></i></div>` : ''}</div>`).join('');
     html += '<div class="gx-grid" style="margin-top:8px">' + P.recipesFor(f.def.id).map(r => {
       const ok = P.recipeAvailable(r); if (!ok && r.locked) return '';
       const n = P.maxBatches(f.def.id, r), io = obj => Object.entries(obj).map(([k, v]) => `${fmt(v)} ${esc(e.catalog.name(k))}`).join(' + ');
       return `<div class="gx-item ${ok ? '' : 'no'}"><b>${esc(r.name)}</b>${io(r.inputs)} → ${io(r.outputs)}<br><small>${r.duration ? r.duration + ' s per batch' : 'instant'}${r.energy ? ` · ${r.energy} power` : ''}</small>
-        ${ok ? `<button class="gx-small-btn" style="margin-top:6px" data-f="${f.def.id}" data-r="${r.id}" ${n >= 1 ? '' : 'disabled'}>${n >= 1 ? `Process ${fmt(n)}` : f.auto ? 'Runs automatically' : 'Nothing to process'}</button>` : `<small>Needs ${esc(describe(r.requires, e))}</small>`}</div>`;
+        ${ok ? `<button class="gx-small-btn" style="margin-top:6px" data-f="${esc(f.def.id)}" data-r="${esc(r.id)}" ${n >= 1 ? '' : 'disabled'}>${n >= 1 ? `Process ${fmt(n)}` : f.auto ? 'Runs automatically' : 'Nothing to process'}</button>` : `<small>Needs ${esc(describe(r.requires, e))}</small>`}</div>`;
     }).join('') + '</div>';
-    if (P.availableRecipesFor(f.def.id).some(r => P.maxBatches(f.def.id, r) >= 1)) html += `<div class="gx-btns"><button class="gx-big" data-all="${f.def.id}">Process everything</button></div>`;
+    if (P.availableRecipesFor(f.def.id).some(r => P.maxBatches(f.def.id, r) >= 1)) html += `<div class="gx-btns"><button class="gx-big" data-all="${esc(f.def.id)}">Process everything</button></div>`;
     html += '</section>';
-    void job;
   }
   body.innerHTML = html || '<p>No processing facilities yet.</p>';
   body.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { e.processing.enqueue(b.dataset.f, b.dataset.r); g.audio.play('deposit'); g.panel.render(); });
@@ -135,7 +133,7 @@ function renderMarket(g, body) {
   const holds = [...P.facilities.values()].filter(f => f.unlocked && f.def.kind === 'processor' && f.def.sellFromHold !== false);
   const raw = [];
   for (const f of holds) for (const [r, q] of f.input.entries()) { const p = P.price(mk.def.id, r); if (p > 0 && q > 1e-9) raw.push({ r, q, p, src: f.def.id }); }
-  const row = x => `<tr><td>${esc(e.catalog.name(x.r))}</td><td class="n">${fmt(x.q)}</td><td class="n">${x.p > 0 ? esc(e.wallet.format(x.p)) : '—'}</td><td>${x.p > 0 ? `<button class="gx-small-btn" data-r="${x.r}" data-src="${x.src}">Sell all · ${esc(e.wallet.format(x.p * x.q))}</button>` : '<small>not for sale</small>'}</td></tr>`;
+  const row = x => `<tr><td>${esc(e.catalog.name(x.r))}</td><td class="n">${fmt(x.q)}</td><td class="n">${x.p > 0 ? esc(e.wallet.format(x.p)) : '—'}</td><td>${x.p > 0 ? `<button class="gx-small-btn" data-r="${esc(x.r)}" data-src="${esc(x.src)}">Sell all · ${esc(e.wallet.format(x.p * x.q))}</button>` : '<small>not for sale</small>'}</td></tr>`;
   body.innerHTML = `<p style="margin:0 0 8px">${esc(mk.def.description || '')} Some materials are worth keeping: research and construction use them.</p>
     <table class="gx-table"><thead><tr><th>Material</th><th class="n">In storage</th><th class="n">Price</th><th></th></tr></thead><tbody>${rows.map(row).join('') || '<tr><td colspan="4">Storage is empty. Process some salvage first.</td></tr>'}</tbody></table>
     <div class="gx-btns"><button class="gx-big" id="gx-sellsurplus" title="Keeps what available research and your recipes need">Sell surplus</button><button class="gx-big" id="gx-sellall" style="opacity:.9">Sell everything</button></div>
@@ -144,7 +142,7 @@ function renderMarket(g, body) {
     <div class="gx-btns"><button class="gx-big" id="gx-sellraw" style="opacity:.92">Sell the whole hold · ${esc(e.wallet.format(raw.reduce((s, x) => s + x.p * x.q, 0)))}</button></div>` : ''}`;
   // resources that available research or discoveries are waiting on, if the market sells them
   const need = P.researchReserve(), stock = e.stock(), short = Object.entries(need).map(([r, q]) => ({ r, n: q - stock.amount(r), p: P.buyPrice(mk.def.id, r) })).filter(x => x.n > 1e-9 && x.p > 0);
-  if (short.length) body.insertAdjacentHTML('beforeend', `<h3 style="margin:14px 0 6px">Buy what research is waiting on</h3><p style="margin:0 0 8px">The exchange sells materials at ${fmt(mk.def.buyMarkup ?? 3)}× their price.</p><div class="gx-grid">${short.map(x => `<div class="gx-item"><b>${esc(e.catalog.name(x.r))}</b>${fmt(x.n)} short<br><button class="gx-small-btn" data-buy="${x.r}" data-n="${x.n}" ${e.wallet.canAfford(x.n * x.p) ? '' : 'disabled'}>Buy ${fmt(Math.ceil(x.n))} · ${esc(e.wallet.format(Math.ceil(x.n) * x.p))}</button></div>`).join('')}</div>`);
+  if (short.length) body.insertAdjacentHTML('beforeend', `<h3 style="margin:14px 0 6px">Buy what research is waiting on</h3><p style="margin:0 0 8px">The exchange sells materials at ${fmt(mk.def.buyMarkup ?? 3)}× their price.</p><div class="gx-grid">${short.map(x => `<div class="gx-item"><b>${esc(e.catalog.name(x.r))}</b>${fmt(x.n)} short<br><button class="gx-small-btn" data-buy="${esc(x.r)}" data-n="${esc(x.n)}" ${e.wallet.canAfford(x.n * x.p) ? '' : 'disabled'}>Buy ${fmt(Math.ceil(x.n))} · ${esc(e.wallet.format(Math.ceil(x.n) * x.p))}</button></div>`).join('')}</div>`);
   body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { P.buy(mk.def.id, b.dataset.buy, Math.ceil(+b.dataset.n)); g.audio.play('buy'); g.panel.render(); });
   const inv = src => src === 'storage' ? e.inventories.storage : P.facility(src).input;
   body.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { P.sell(mk.def.id, b.dataset.r, Infinity, inv(b.dataset.src)); g.panel.render(); });
@@ -156,7 +154,7 @@ function renderMarket(g, body) {
 function renderJournal(g, body, panel) {
   const e = g.engine, N = e.narrative, sub = panel.sub.journal || 'records';
   const chips = [['records', 'Records'], ['finds', 'Discoveries'], ['mysteries', 'Mysteries'], ['map', 'Map'], ['sets', 'Collections']];
-  let html = `<div class="gx-sub">${chips.map(([k, l]) => `<button class="gx-chip" data-s="${k}" aria-pressed="${k === sub}">${l}</button>`).join('')}</div>`;
+  let html = `<div class="gx-sub">${chips.map(([k, l]) => `<button class="gx-chip" data-s="${esc(k)}" aria-pressed="${k === sub}">${l}</button>`).join('')}</div>`;
   if (sub === 'records') {
     const known = [...N.known.keys()].reverse();
     html += known.length ? known.map(id => { const x = N.entries.get(id); return `<div class="gx-entry ${esc(x.category)}">${glyphSvg(g, x.glyph)}<div><b>${esc(x.title)}</b><span class="cat">${esc(x.category)}</span><p>${esc(x.text)}</p></div></div>`; }).join('') : '<p>Nothing written down yet. Things worth noting turn up when you dig.</p>';

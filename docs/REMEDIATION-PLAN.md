@@ -140,6 +140,18 @@ Controller toggles, touch input, pointer lock, HUD layout thrashing, core utilit
 simulator fixes, validator strictness (unknown keys, missing references), world contract
 return shapes.
 
+Done; `tests/remaining.test.mjs` holds the checks. Not as the review described:
+
+- The Fathomless touch buttons do not overlap the joystick. They grazed the LOG button by 4 px.
+- Forked random streams now differ, so seeded placement and loot changed. Simulator completion
+  times move by up to about 25% on a given seed; snowbound over six seeds averages the same before
+  and after (10652 s, 10557 s). Nothing was retuned, and the `docs/sim-*.json` reports are older.
+
+Left alone, as design rather than defects: the single `hooks.targetWeight` slot, properties hung on
+`world` and `game`, the `detector` stat meaning different things in different games, registries not
+frozen after boot, and `Renderer` calling overridable methods from its constructor. Merging Fleet
+into Automation is still undecided.
+
 ## Cautions about some proposed fixes
 
 - **`?v=` suffixes:** removed in phase 2. The site is on GitHub Pages, which cannot set headers and

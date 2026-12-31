@@ -223,7 +223,7 @@ export class HeightfieldWorld {
     const k = this.kernel(req.point[0], req.point[2], req.radius);
     if (k.avail < 1e-6) return { ...out, reason: 'empty' };
     const amt = Math.min(req.amount, cap, k.avail); let left = amt;
-    if (!(amt > 0)) return { ...out, reason: 'empty' };
+    if (!(amt > 0)) return { ...out, reason: cap > 0 ? 'empty' : 'full' };
     const { KI, KW, sand } = this;
     for (let pass = 0; pass < 5 && left > 1e-9; pass++) {
       let W = 0; for (let q = 0; q < k.n; q++) { const s = sand[KI[q]]; if (s > 0) W += KW[q] * s; }

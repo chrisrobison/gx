@@ -289,11 +289,12 @@ export class Ledger {
     const e = this.e, r = e.processing.recipes.get(recipe); if (!r) return;
     let rec = 0, fed = 0;
     for (const [k, q] of Object.entries(r.outputs)) if (this.isProduct(k)) rec += q * this.content(k);
-    for (const [k, q] of Object.entries(r.inputs)) { const c = q * this.content(k); if (this.isProduct(k)) rec -= c; else fed += c; }
+    // washing a byproduct again recovers more of what was already counted as fed
+    for (const [k, q] of Object.entries(r.inputs)) { const c = q * this.content(k); if (this.isProduct(k)) rec -= c; else if (e.catalog.get(k)?.category !== 'byproduct') fed += c; }
     rec *= batches; fed *= batches;
     if (rec) e.count('gold:recovered', rec);
-    if (fed > 0) {
-      e.count('gold:fed', fed);
+    if (fed > 0 || rec > 0) {
+      if (fed > 0) e.count('gold:fed', fed);
       const k = Math.exp(-fed / 1000); this.num = this.num * k + Math.max(0, rec); this.den = this.den * k + fed;
       if (this.den >= 1000 * (1 - 1 / Math.E) - 1e-9) e.counters['record:efficiency'] = Math.max(e.counters['record:efficiency'] || 0, this.num / this.den);
     }

@@ -33,6 +33,8 @@ export class Game {
     if (this.touch) document.body.classList.add('touch');
     this.settings = { sens: 1, vol: 0.7, invert: false, mute: false };
     try { Object.assign(this.settings, JSON.parse(localStorage.getItem('gx-settings') || '{}')); } catch { /* defaults */ }
+    // stored values go back into the page, so keep them to numbers in range
+    for (const [k, lo, hi, d] of [['sens', 0.3, 3, 1], ['vol', 0, 1, 0.7]]) { const v = Number(this.settings[k]); this.settings[k] = Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
     this.applyTheme(this.def.ui?.theme || {});
     this.buildDom();
     // a game may name its own renderer (presentation.renderer); everyone else gets the WebGL1 one
@@ -96,6 +98,7 @@ export class Game {
   setEngine(engine) {
     this.engine = engine; const e = engine;
     this.renderer.release();
+    this.hud?.querySelector('.gx-toasts')?.replaceChildren();   // news from the old engine
     // nothing gathered from the last engine may show up in this one
     Object.assign(this, { acc: 0, unread: 0, actTimer: 0, grainAcc: 0, grainT: 0, msg: '', msgT: 0, bonk: 0, beepT: 0, sellAcc: 0, depAcc: null, depT: 0, prodShown: false, frameInfo: null, cam: null, nearGlints: false });
     this.assets = new AssetLibrary(this.renderer, this.registries.assets, this.bundle.assets || {}, { world: e.world, engine: e });
@@ -158,7 +161,7 @@ export class Game {
     this.ext.actions.push(a);
     if (this.touch && a.touchLabel) {
       const b = document.createElement('button'), n = this.ext.actions.filter(x => x.touchLabel).length - 1;
-      b.className = 'gx-tb ext'; b.textContent = a.touchLabel; b.style.cssText = `right:${28 + n * 76}px;bottom:${232}px;width:64px;height:64px;font-size:13px`;
+      b.className = 'gx-tb ext'; b.textContent = a.touchLabel; b.style.cssText = `right:${28 + n * 76}px;bottom:${244}px;width:64px;height:64px;font-size:13px`;
       b.addEventListener('pointerdown', ev => { ev.preventDefault(); if (this.state === 'play') a.run(this); });
       this.$('.gx-touch').appendChild(b);
     }
@@ -177,7 +180,11 @@ export class Game {
     this.hud.hidden = s === 'title' || (s === 'confirm' && this.prevState === 'title');
     this.$('.gx-touch').hidden = !(this.touch && s === 'play');
     this.input.active = s === 'play';
-    if (s !== 'play') { this.input.reset(); this.input.unlock(); }
+    if (s !== 'play') {
+      this.input.reset(); this.input.unlock();
+      // only play updates the loops, so anything running would otherwise carry on behind the menu
+      for (const id of Object.keys(this.def.audio?.loops || {})) if (id !== this.def.audio.ambient) this.audio.set(id, 0);
+    }
     if (this.touch && s === 'play') this.input.fallback = true;
   }
   play() { this.audio.init(); this.$('.gx-pausenote').textContent = ''; this.setState('play'); this.input.lock(); }

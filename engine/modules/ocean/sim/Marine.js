@@ -16,6 +16,9 @@ export class Marine {
     this.byId = new Map(this.cfg.species.map(s => [s.id, s]));
     this.documented = new Map();        // id -> depth it was first photographed at
     this.groups = new Map();
+    // how far from its group's home any animal can be noticed from, beyond the range asked for
+    this.big = Math.max(0, ...this.cfg.species.map(s => s.size * 14));
+    this.stray = Math.max(0, ...this.cfg.species.map(s => (s.roam || 0) + s.size * 2));
   }
   // the groups that live in one cell
   cell(i, j) {
@@ -43,8 +46,8 @@ export class Marine {
   }
   // every animal within `range` of a point, where it is at time t
   near(x, y, z, range, t = this.e.time) {
-    const size = this.cfg.cell, out = [];
-    for (let j = Math.floor((z - range) / size) - 1; j <= Math.floor((z + range) / size) + 1; j++) for (let i = Math.floor((x - range) / size) - 1; i <= Math.floor((x + range) / size) + 1; i++) {
+    const size = this.cfg.cell, out = [], reach = Math.max(range, this.big) + this.stray;
+    for (let j = Math.floor((z - reach) / size); j <= Math.floor((z + reach) / size); j++) for (let i = Math.floor((x - reach) / size); i <= Math.floor((x + reach) / size); i++) {
       for (const g of this.cell(i, j)) {
         const s = g.species, big = Math.max(range, s.size * 14);
         if (Math.abs(g.x - x) > big + (s.roam || 0) || Math.abs(g.y - y) > big || Math.abs(g.z - z) > big + (s.roam || 0)) continue;

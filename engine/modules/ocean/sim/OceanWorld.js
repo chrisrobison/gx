@@ -121,9 +121,10 @@ export class OceanWorld {
     return out;
   }
   deposit(position, resources) {
-    const q = resources?.[this.resource]; if (!(q > 0)) return;
+    const q = resources?.[this.resource]; if (!(q > 0)) return {};
     const k = this.kernel(position[0], position[2], 2); let W = 0; for (const [, , w] of k) W += w;
     for (const [i, j, w] of k) this.addMod(i, j, q * w / W / (CELL * CELL * DENSITY));
+    return { [this.resource]: q };
   }
   findEntities(region, filter = null) {
     return this.structures.filter(s => Math.hypot(s.x - region.center[0], s.z - region.center[2]) <= region.radius && (!filter || filter(s)));

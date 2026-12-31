@@ -372,7 +372,8 @@ export const sanderBehavior = {
       switch (a.state) {
         case 'idle': {
           a.timer -= dt; if (a.timer > 0) return;
-          const due = C.list.filter(c => c.active && c.saltedUntil < e.time + 20 && e.wallet.balance > C.saltCost(c) * (t.sander?.reserve ?? 4)).sort((p, q) => p.saltedUntil - q.saltedUntil)[0];
+          const claimed = new Set(auto.agents.filter(o => o !== a).map(o => o.target?.contract));
+          const due = C.list.filter(c => c.active && !claimed.has(c.id) && c.saltedUntil < e.time + 20 && e.wallet.balance > C.saltCost(c) * (t.sander?.reserve ?? 4)).sort((p, q) => p.saltedUntil - q.saltedUntil)[0];
           if (!due) { a.timer = 4; return; }
           const [x, z] = pointAt(due.road.path, due.road.path.total / 2); a.target = { contract: due.id, point: [x, 0, z] }; a.state = 'travel'; break;
         }

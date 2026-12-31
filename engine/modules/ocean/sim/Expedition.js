@@ -107,7 +107,10 @@ export class Expedition {
     if (!way) return;
     const surf = this.sea.height(c.x, c.z), floor = this.world.surfaceHeight(c.x, c.z);
     const room = way < 0 ? Math.min(c.y - floor, c.y - (surf - rating)) - 20 : surf - c.y - 20;
-    if (room > 0) c.y += way * Math.min(45, room * 0.6) * dt;
+    if (!(room > 0)) return;
+    const pos = [c.x, c.y + way * Math.min(45, room * 0.6) * dt, c.z];
+    this.world.collideSphere?.(pos, null, 0.45);
+    [c.x, c.y, c.z] = pos;
   }
   // steering toward the boat's ladder from wherever `d` is
   homeward(d) {

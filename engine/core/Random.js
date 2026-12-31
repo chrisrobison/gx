@@ -50,7 +50,7 @@ export class Random {
   }
   get state() { return this.a >>> 0; }
   set state(v) { this.a = v | 0; }
-  fork(name) { return new Random((this.seed ^ hashString(String(name))) >>> 0); }
+  fork(name) { return new Random(hashString(`${this.seed}/${name}`)); }
   float() { return this.next(); }
   range(a, b) { return a + (b - a) * this.next(); }
   int(a, b) { return a + Math.floor(this.next() * (b - a + 1)); }
@@ -58,9 +58,9 @@ export class Random {
   chance(p) { return this.next() < p; }
   weighted(items, weightKey = 'weight') {
     let total = 0; for (const it of items) total += it[weightKey] ?? 1;
-    let r = this.next() * total;
-    for (const it of items) { r -= it[weightKey] ?? 1; if (r <= 0) return it; }
-    return items[items.length - 1];
+    let r = this.next() * total, last = items[items.length - 1];
+    for (const it of items) { const w = it[weightKey] ?? 1; if (!(w > 0)) continue; last = it; r -= w; if (r <= 0) return it; }
+    return last;
   }
   // point inside unit ball
   inSphere() { for (;;) { const x = this.range(-1, 1), y = this.range(-1, 1), z = this.range(-1, 1); if (x * x + y * y + z * z <= 1) return [x, y, z]; } }

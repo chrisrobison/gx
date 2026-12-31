@@ -5,7 +5,7 @@ const SHOW = 0.03; // metres
 
 export function waterMesh(w, W) {
   const { N, CELL, HALF, H } = w, d = W.d, out = [], flow = [0, 0];
-  const corner = [0, N, 1, 1, N, N + 1]; // the two triangles the terrain uses
+  const corner = [0, N + 1, 1, 0, N, N + 1]; // the two triangles the terrain uses
   for (let j = 1; j < N - 2; j++) for (let i = 1; i < N - 2; i++) {
     const a = j * N + i;
     let n = 0, level = 0;

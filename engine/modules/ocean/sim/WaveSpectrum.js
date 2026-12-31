@@ -57,8 +57,12 @@ export function generateCascade(sp, c, N = FFT_SIZE, buffers = null, seed = 9137
   const rnd = mulberry32(seed + c * 101);
   let varW = 0, varS = 0, vs = 0;
   re.fill(0); im.fill(0);
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const u1 = Math.max(rnd(), 1e-12), u2 = rnd();
+  // random numbers are drawn over the full grid whatever N is, so each wave gets the same ones and
+  // a coarse GPU sea (N = 128) matches the one the boat is riding (N = 256)
+  const G = Math.max(N, FFT_SIZE), skip = (G - N) / 2;
+  for (let gy = 0; gy < G; gy++) for (let gx = 0; gx < G; gx++) {
+    const u1 = Math.max(rnd(), 1e-12), u2 = rnd(), x = gx - skip, y = gy - skip;
+    if (x < 0 || y < 0 || x >= N || y >= N) continue;
     const kx = (x - N / 2) * dk, kz = (y - N / 2) * dk, k = Math.hypot(kx, kz);
     if (k < lo || k >= hi || k === 0) continue;
     const w = Math.sqrt(GRAVITY * k), jac = GRAVITY / (2 * w) / k * dk * dk, th = Math.atan2(kz, kx);

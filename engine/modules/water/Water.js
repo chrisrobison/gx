@@ -83,7 +83,8 @@ export class Water {
   // current at a grid point, metres a second
   flow(c, out = [0, 0]) {
     const { f, w } = this, N = w.N, q = c * 4, d = this.d[c];
-    if (d < WET) { out[0] = out[1] = 0; return out; }
+    const i = c % N, j = (c / N) | 0;
+    if (d < WET || i === 0 || j === 0 || i === N - 1 || j === N - 1) { out[0] = out[1] = 0; return out; }
     const k = 0.5 / (w.CELL * d);
     out[0] = (f[q + 1] - f[q] + f[(c - 1) * 4 + 1] - f[(c + 1) * 4]) * k;
     out[1] = (f[q + 3] - f[q + 2] + f[(c - N) * 4 + 3] - f[(c + N) * 4 + 2]) * k;
