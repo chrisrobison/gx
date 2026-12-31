@@ -45,7 +45,7 @@ export class Game {
     this.input = new Input(this.canvas, { touch: this.touch, onLockLost: why => { if (this.state === 'play') { this.setState('pause'); if (why === 'retry') this.$('.gx-pausenote').textContent = 'Click the button again to grab the mouse.'; } }, onNotice: (t, s) => this.toast(t, s, '', '↔') });
     this.input.onKey(ev => this.onKey(ev));
     this.saves = new SaveManager({ gameId: this.def.id, contentVersion: this.def.version, seed: this.def.seed, legacy: legacySaves });
-    this.time = 0; this.acc = 0; this.state = 'title'; this.unread = 0; this.actTimer = 0; this.grainAcc = 0; this.grainT = 0; this.msg = ''; this.msgT = 0; this.bonk = 0; this.saveT = 15; this.beepT = 0; this.sellAcc = 0;
+    this.time = 0; this.state = 'title'; this.saveT = 15;
     const loaded = this.saves.loadEngine(state => this.makeEngine(state));
     this.hasSave = loaded.hasSave;
     this.recovery = loaded.recovery;
@@ -97,6 +97,9 @@ export class Game {
   // ---------------------------------------------------------------- engine wiring
   setEngine(engine) {
     this.engine = engine; const e = engine;
+    this.renderer.release();
+    // nothing gathered from the last engine may show up in this one
+    Object.assign(this, { acc: 0, unread: 0, actTimer: 0, grainAcc: 0, grainT: 0, msg: '', msgT: 0, bonk: 0, beepT: 0, sellAcc: 0, depAcc: null, depT: 0, prodShown: false, frameInfo: null, cam: null, nearGlints: false });
     this.assets = new AssetLibrary(this.renderer, this.registries.assets, this.bundle.assets || {}, { world: e.world, engine: e });
     this.particles = new Particles(2500, { gravity: e.def.world.gravity ?? 9, ground: e.world.surfaceHeight ? (x, z) => e.world.surfaceHeight(x, z) : null });
     this.view = new (this.registries.views.get(e.def.world.adapter))(this);
@@ -136,7 +139,7 @@ export class Game {
     ev.on('journal:entry', ({ entry }) => { this.unread++; this.toast('Journal: ' + entry.title, this.touch ? 'Tap LOG to read it.' : 'Press J to read it.', 'story', glyphSvg(this, entry.glyph)); this.audio.play('journal'); });
     ev.on('mystery:resolved', ({ mystery }) => { this.toast('Solved: ' + mystery.title, 'A question answered. See your journal.', 'story', '✓'); });
     ev.on('set:complete', ({ set }) => this.toast('Collection complete: ' + set.name, '', 'rare', '★'));
-    ev.on('objective:complete', ({ objective }) => { if (objective.kind === 'victory') { this.won = objective; setTimeout(() => this.showWin(objective), 1200); } else this.toast('Goal: ' + objective.title, 'Done.', '', '✓'); });
+    ev.on('objective:complete', ({ objective }) => { if (objective.kind === 'victory') { this.won = objective; setTimeout(() => { if (this.engine === e) this.showWin(objective); }, 1200); } else this.toast('Goal: ' + objective.title, 'Done.', '', '✓'); });
     ev.on('notify', ({ title, text, kind }) => this.toast(title, text || '', kind === 'warn' ? 'warn' : '', kind === 'warn' ? '!' : 'i'));
     ev.on('player:recalled', ({ message }) => { this.toast(message || 'Emergency recall', 'You were towed home. Some cargo was lost and left drifting.', 'warn', '!'); this.controller = this.makeController(); });
     ev.on('world:revealed', () => this.toast(this.term('revealed', 'Something was hidden in there'), this.term('revealedSub', 'Take a closer look.'), 'story', '?'));

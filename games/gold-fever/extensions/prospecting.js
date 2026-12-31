@@ -404,7 +404,10 @@ function installUi(game) {
     game.gf.card.className = 'gf-card'; game.root.appendChild(game.gf.card);
     const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   }
-  const gf = game.gf; gf.mapVersion = -1;
+  const gf = game.gf;
+  // per-engine state: a sample in progress belongs to the game it was taken in
+  Object.assign(gf, { mapVersion: -1, pendingSample: null, panning: 0, detT: 0, tinkT: 0, lastDig: 0, cardUntil: 0 });
+  gf.card.classList.remove('on');
   const say = (m, t) => game.setMsg(m, t);
   // ---- actions
   game.addAction({ id: 'sample', key: 'KeyQ', label: 'Sample the ground', touchLabel: 'TEST', run: g => {

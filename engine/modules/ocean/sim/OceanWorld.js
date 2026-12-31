@@ -21,7 +21,7 @@ export class OceanWorld {
     this.resource = def.resource || 'sediment';
     this.bathymetry = new Bathymetry({ seed, islands: def.islands || [], features: def.features || [] });
     this.mods = new Map();          // "cx,cz" -> Map(vertex index -> metres added, negative = dug)
-    this.version = 0; this.dirtyChunks = new Set();
+    this.version = 0; this.changed = new Map();   // chunk key -> version it last changed
     this.structures = (def.structures || []).map(s => this.placeStructure(s));
   }
   placeStructure(s) {
@@ -51,8 +51,10 @@ export class OceanWorld {
     const v = (m.get(idx) || 0) + dh;
     if (Math.abs(v) < 1e-9) m.delete(idx); else m.set(idx, v);
     if (!m.size) this.mods.delete(key);
-    this.dirtyChunks.add(key); this.version++;
+    this.changed.set(key, ++this.version);
   }
+  // chunk keys changed after version `since`
+  changedSince(since) { return [...this.changed].filter(([, v]) => v > since).map(([key]) => key); }
   raycast(o, d, maxD) {
     let prev = 0;
     for (let t = 0.2; t <= maxD; t += Math.max(0.2, t * 0.02)) {
@@ -158,11 +160,13 @@ export class OceanWorld {
   restore(s) {
     if (!s) return;
     if (s.kind !== 'ocean' || !s.chunks || typeof s.chunks !== 'object') throw new Error('Saved world does not match this ocean');
+    const before = [...this.mods.keys()];     // ground that goes back to how it was changes too
     this.mods.clear();
     for (const [key, list] of Object.entries(s.chunks)) {
       if (!Array.isArray(list) || list.some(([i, v]) => !Number.isInteger(i) || i < 0 || i >= PER * PER || !Number.isFinite(v))) throw new Error('Saved sea floor is damaged');
-      this.mods.set(key, new Map(list)); this.dirtyChunks.add(key);
+      this.mods.set(key, new Map(list));
     }
     this.version++;
+    for (const key of [...before, ...this.mods.keys()]) this.changed.set(key, this.version);
   }
 }

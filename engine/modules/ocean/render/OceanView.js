@@ -5,6 +5,7 @@
 import { M4, basis } from '../../../rendering/Geometry.js';
 import { SceneCommon } from '../../../rendering/SceneCommon.js';
 import { OceanTerrain } from './OceanTerrain.js';
+import { CHUNK } from '../sim/OceanWorld.js';
 import { hash2 } from '../../../core/Random.js';
 import { daylight } from './WaterOptics.js';
 import { drawChart } from '../Chart.js';
@@ -17,7 +18,7 @@ export class OceanView {
     this.pres = this.e.def.presentation || {};
     this.common = new SceneCommon(game, { anchor: b => [b.position[0], b.position[1] ?? this.e.world.surfaceHeight(b.position[0], b.position[2]), b.position[2]] });
     this.terrain = new OceanTerrain(this.r, this.e.world);
-    this.scatter = new Map();
+    this.scatter = new Map(); this.scatterVersion = this.e.world.version;
     this.ptBuf = this.r.buffer(); this.pts = new Float32Array((SNOW + BUBBLES + GLOW) * 8);
     this.bubbles = []; this.boat = null; this.time = 0; this.rippleT = 0; this.lastMode = null; this.breathT = 0;
     this.chart = null;
@@ -108,7 +109,19 @@ export class OceanView {
     if (this.scatter.size > 400) this.scatter.delete(this.scatter.keys().next().value);
     return list;
   }
+  // plants standing on dug or piled ground are placed again
+  refreshScatter() {
+    const w = this.e.world;
+    if (w.version === this.scatterVersion) return;
+    for (const key of w.changedSince(this.scatterVersion)) {
+      const [cx, cz] = key.split(',').map(n => Number(n) * CHUNK);
+      for (let i = Math.floor((cx - 1) / 32); i <= Math.floor((cx + CHUNK + 1) / 32); i++)
+        for (let j = Math.floor((cz - 1) / 32); j <= Math.floor((cz + CHUNK + 1) / 32); j++) this.scatter.delete(i + ',' + j);
+    }
+    this.scatterVersion = w.version;
+  }
   drawScatter(eye, fwd) {
+    this.refreshScatter();
     const under = this.r.camDepth > 0, range = this.r.tier === 'lite' ? 55 : under ? 75 : 130, n = Math.ceil(range / 32);
     const ox = Math.floor(eye[0] / 32), oz = Math.floor(eye[2] / 32);
     for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) for (const p of this.cell(ox + i, oz + j)) {

@@ -91,6 +91,17 @@ what it lists. To add one, make the folder and add its entry to the table in `in
 Events, inventories, money, processing, technology, discovery, narrative, objectives, automation
 and collectibles stay in the core; automation and collectibles do nothing when a game defines none.
 
+## Starting over and importing
+
+The renderer, input and audio last as long as the page; the engine, views, models and extension
+interface are replaced. `Game.setEngine()` calls `renderer.release()`, which frees every mesh and
+buffer handed out since the last one, so a view needs no teardown of its own as long as it gets
+them from `renderer.mesh()` and `renderer.buffer()`. A UI plugin's `install()` runs again for each
+engine and must reset anything it keeps on `game`.
+
+A world records changes by version (`changedSince(version)`) and never has its record emptied by a
+reader, so the terrain, the minimap and scattered plants can each follow it.
+
 ## World adapters
 
 Everything the economy needs from a world goes through one contract

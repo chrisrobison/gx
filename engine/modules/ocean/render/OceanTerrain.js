@@ -62,12 +62,12 @@ export class OceanTerrain {
   }
   invalidate() {
     if (this.world.version === this.version) return;
+    const changed = this.world.changedSince(this.version);
     this.version = this.world.version;
-    for (const t of this.tiles.values()) for (const c of this.world.dirtyChunks) {
+    for (const t of this.tiles.values()) for (const c of changed) {
       const [cx, cz] = c.split(',').map(Number);
       if (cx * CHUNK <= t.x + t.size && (cx + 1) * CHUNK >= t.x && cz * CHUNK <= t.z + t.size && (cz + 1) * CHUNK >= t.z) { t.dirty = true; break; }
     }
-    this.world.dirtyChunks.clear();
   }
   draw(eye, forward, mode) {
     this.frame++; this.invalidate();

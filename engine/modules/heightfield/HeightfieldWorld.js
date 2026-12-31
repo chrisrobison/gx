@@ -34,7 +34,7 @@ export class HeightfieldWorld {
     for (const d of ctx.discoveries || []) if (d.placement?.mound) { const [x, z] = this.placementXZ(d.placement); this.mounds.push({ x, z, h: d.placement.mound.height, r: d.placement.mound.radius, material: d.placement.mound.material, id: d.id }); }
     for (const m of def.mounds || []) this.mounds.push(m);
     this.generate(this.mounds);
-    this.dirty = []; this.version = 0;
+    this.version = 0; this.changes = [];   // [version, [i0, i1, j0, j1]], newest last
     this.nc = Math.ceil(this.N / CH); this.chunks = new Float64Array(this.nc * this.nc);
     this.rebuildChunks();
     this.entities = []; this.index = new SpatialHash(24, { dims: 2, getPos: e => [e.x, 0, e.z] });
@@ -250,7 +250,15 @@ export class HeightfieldWorld {
     const { N, H, bed, sand, K } = this;
     i0 = Math.max(0, i0); j0 = Math.max(0, j0); i1 = Math.min(N - 1, i1); j1 = Math.min(N - 1, j1);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const idx = j * N + i; H[idx] = bed[idx] + sand[idx] / K; }
-    this.dirty.push([i0, i1, j0, j1]); this.version++;
+    this.markChanged([i0, i1, j0, j1]);
+  }
+  markChanged(region) { this.changes.push([++this.version, region]); if (this.changes.length > 256) this.changes.shift(); }
+  // Vertex regions changed after version `since`. Every consumer keeps its own `since`, so any
+  // number of them can follow the world; one too far behind is given the whole grid.
+  changedSince(since) {
+    if (since >= this.version) return [];
+    if (!this.changes.length || this.changes[0][0] > since + 1) return [[0, this.N - 1, 0, this.N - 1]];
+    return this.changes.filter(([v]) => v > since).map(([, region]) => region);
   }
   // Put material back (used when cargo is dropped). Only this world's resource is accepted.
   deposit(pos, resources) {
@@ -438,13 +446,13 @@ export class HeightfieldWorld {
       if (!s.strata) throw new Error('Saved world has no geology for this layered world');
       this.strata.restore(s.strata, unb64);
       for (let i = 0; i < this.NV; i++) this.H[i] = this.bed[i] + this.sand[i] / this.K;
-      this.rebuildChunks(); this.dirty.push([0, this.N - 1, 0, this.N - 1]); this.version++;
+      this.rebuildChunks(); this.markChanged([0, this.N - 1, 0, this.N - 1]);
       return;
     }
     this.sand.set(this.sand0);
     const idx = new Uint32Array(unb64(s.indices)), val = new Float64Array(unb64(s.removed));
     for (let k = 0; k < idx.length; k++) this.sand[idx[k]] = Math.max(0, this.sand0[idx[k]] - val[k]);
     for (let i = 0; i < this.NV; i++) this.H[i] = this.bed[i] + this.sand[i] / this.K;
-    this.rebuildChunks(); this.dirty.push([0, this.N - 1, 0, this.N - 1]); this.version++;
+    this.rebuildChunks(); this.markChanged([0, this.N - 1, 0, this.N - 1]);
   }
 }

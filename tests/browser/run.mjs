@@ -33,6 +33,22 @@ try {
     executablePath: process.env.GX_CHROME_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'],
   });
+  // runs in the page: live GPU objects and listeners on things that outlast an engine
+  function countResources() {
+    const live = window.GX_LIVE = {};
+    for (const proto of [window.WebGLRenderingContext?.prototype, window.WebGL2RenderingContext?.prototype].filter(Boolean)) {
+      for (const kind of ['Buffer', 'Texture', 'Framebuffer', 'Renderbuffer', 'VertexArray', 'Shader', 'Program']) {
+        const make = proto['create' + kind], drop = proto['delete' + kind]; if (!make) continue;
+        proto['create' + kind] = function (...a) { live[kind] = (live[kind] || 0) + 1; return make.apply(this, a); };
+        proto['delete' + kind] = function (o) { if (o) live[kind]--; return drop.call(this, o); };
+      }
+    }
+    const add = EventTarget.prototype.addEventListener;
+    EventTarget.prototype.addEventListener = function (...a) {
+      if (this === window || this === document || this instanceof HTMLCanvasElement) live.listeners = (live.listeners || 0) + 1;
+      return add.apply(this, a);
+    };
+  }
   async function session(mobile = false) {
     const context = await browser.newContext({
       viewport: mobile ? { width: 390, height: 780 } : { width: 1280, height: 760 },
@@ -41,6 +57,7 @@ try {
     // Fonts must not make local/CI regression tests depend on an external service.
     await context.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.fulfill({ contentType: 'text/css', body: '' }));
     await context.addInitScript(() => { window.GX_TEST = true; });
+    await context.addInitScript(countResources);
     const page = await context.newPage();
     page.on('pageerror', error => failures.push(`pageerror: ${error.message}`));
     page.on('console', msg => { if (msg.type() === 'error') failures.push(`console: ${msg.text()}`); });
@@ -160,6 +177,13 @@ try {
             try { ENGINE.load(JSON.stringify(save)); return false; } catch { return ENGINE.engine === original; }
           }), true, 'failed import leaves current game intact');
         }
+        // starting over must give back everything the last engine made
+        const reset = () => page.evaluate(() => { ENGINE.game.resetGame(); advanceTime(500); return { ...window.GX_LIVE }; });
+        await reset();
+        const once = await reset(); await reset(); const thrice = await reset();
+        assert.deepEqual(thrice, once, `${name}: resources after repeated resets`);
+        assert.equal(once.Shader ?? 0, 0, `${name}: shaders are deleted once linked`);
+        await resumePlay(page);
         await page.evaluate(() => { advanceTime(100); ENGINE.save(); });
         await screenshot(page, `${name}-play.png`);
         const time = await page.evaluate(() => ENGINE.engine.time);

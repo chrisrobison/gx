@@ -24,14 +24,14 @@ export class HeightfieldView {
     const ix = new Uint16Array((N - 1) * (N - 1) * 6); let k = 0;
     for (let j = 0; j < N - 1; j++) for (let i = 0; i < N - 1; i++) { const a = j * N + i; ix[k++] = a; ix[k++] = a + 1; ix[k++] = a + N + 1; ix[k++] = a; ix[k++] = a + N + 1; ix[k++] = a + N; }
     this.terrain = this.r.mesh(this.TV, ix, true);
-    this.w.dirty.length = 0;
+    this.seen = this.w.version;
     if (this.e.def.presentation?.terrain?.outerRing !== false) this.outer = this.buildOuter();
     this.ringBuf = this.r.mesh(new Float32Array(48 * 6 * 9), null, true);
     this.ringData = new Float32Array(48 * 6 * 9);
     // minimap layer
     this.mapCanvas = typeof document !== 'undefined' ? document.createElement('canvas') : null;
     if (this.mapCanvas) { this.mapCanvas.width = this.mapCanvas.height = N; this.mapCtx = this.mapCanvas.getContext('2d'); this.mapImg = this.mapCtx.createImageData(N, N); }
-    this.mapDirty = true; this.w.ctx.events.on('world:extracted', () => { this.mapDirty = true; });
+    this.mapSeen = -1; this.mapAt = 0;
   }
   ground(x, z) { return this.w.surfaceHeight(x, z); }
   anchor(b) {
@@ -77,15 +77,16 @@ export class HeightfieldView {
   }
   syncTerrain() {
     const w = this.w, N = w.N;
-    if (!w.dirty.length) return;
+    const changed = w.changedSince(this.seen);
+    if (!changed.length) return;
+    this.seen = w.version;
     let J0 = N, J1 = -1;
-    for (const [i0, i1, j0, j1] of w.dirty) {
+    for (const [i0, i1, j0, j1] of changed) {
       if (this.decorChunks) this.markDecor(i0, i1, j0, j1);
       const a0 = Math.max(0, i0 - 1), a1 = Math.min(N - 1, i1 + 1), b0 = Math.max(0, j0 - 1), b1 = Math.min(N - 1, j1 + 1);
       for (let j = b0; j <= b1; j++) for (let i = a0; i <= a1; i++) this.fill(j * N + i);
       J0 = Math.min(J0, b0); J1 = Math.max(J1, b1);
     }
-    w.dirty.length = 0;
     this.common.groundChanged();
     this.r.updateMesh(this.terrain, this.TV.subarray(J0 * N * 9, (J1 + 1) * N * 9), J0 * N * 9);
   }
@@ -190,8 +191,9 @@ export class HeightfieldView {
   agentWorkFx(a) { this.g.particles.burst(0, [a.pos[0], this.w.surfaceHeight(a.pos[0], a.pos[2]) + 0.1, a.pos[2] - 0.6], 3, { speed: 2, up: 2.5, life: 0.8, size: 0.08, col: [0.93, 0.78, 0.5], spread: 1 }); }
   // minimap: one pixel per vertex
   mapLayer() {
-    if (this.mapDirty && this.mapCtx) {
-      this.mapDirty = false; const w = this.w, d = this.mapImg.data, P = this.e.def.presentation?.terrain || {}, gc = P.grassCenter || [1e9, 1e9];
+    // redrawn whenever the ground has changed, but not more than twice a second
+    if (this.mapCtx && this.mapSeen !== this.w.version && performance.now() - this.mapAt >= 500) {
+      this.mapSeen = this.w.version; this.mapAt = performance.now(); const w = this.w, d = this.mapImg.data, P = this.e.def.presentation?.terrain || {}, gc = P.grassCenter || [1e9, 1e9];
       // map colours (0-255), overridable with presentation.map
       const MC = { material: [246, 214, 150], deep: [196, 144, 80], bare: [150, 96, 70], center: [150, 140, 80], centerRadius: 34, water: [60, 150, 165], ...(this.e.def.presentation?.map || {}) };
       for (let i = 0; i < w.NV; i++) {

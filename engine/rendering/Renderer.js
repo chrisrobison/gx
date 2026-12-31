@@ -159,6 +159,7 @@ export class Renderer {
     const gl = this.gl = this.createContext(canvas);
     this.createPrograms();
     this.cur = null;
+    this.live = { meshes: new Set(), buffers: new Set() };   // what release() frees
     this.skyBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.skyBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     this.setPresentation(pres);
     this.W = 1; this.H = 1; this.time = 0; this.PV = M4.I();
@@ -225,6 +226,7 @@ export class Renderer {
       const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
       if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
       gl.attachShader(p, sh);
+      gl.deleteShader(sh);          // freed with the program
     }
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
@@ -246,11 +248,19 @@ export class Renderer {
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, data, dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
     const m = { vbo, n: data.length / 9 };
     if (indices) { m.ibo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW); m.ni = indices.length; }
+    this.live.meshes.add(m);
     return m;
   }
   updateMesh(m, data, offsetFloats = 0) { const gl = this.gl; gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, offsetFloats * 4, data); }
   replaceMesh(m, data) { const gl = this.gl; gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); m.n = data.length / 9; }
-  deleteMesh(m) { if (!m) return; this.gl.deleteBuffer(m.vbo); if (m.ibo) this.gl.deleteBuffer(m.ibo); }
+  deleteMesh(m) { if (!m || !this.live.meshes.delete(m)) return; this.gl.deleteBuffer(m.vbo); if (m.ibo) this.gl.deleteBuffer(m.ibo); }
+  // Frees every mesh and buffer handed out since the last call: all the views, models and effects
+  // of one engine. Programs, textures and render targets belong to the renderer and stay.
+  release() {
+    for (const m of this.live.meshes) this.deleteMesh(m);
+    for (const b of this.live.buffers) this.gl.deleteBuffer(b);
+    this.live.buffers.clear(); this.cur = null;
+  }
 
   resize() {
     const dpr = Math.min(globalThis.devicePixelRatio || 1, 1.75), c = this.canvas;
@@ -324,7 +334,7 @@ export class Renderer {
     gl.drawArrays(gl.POINTS, 0, n);
     gl.depthMask(true); gl.disable(gl.BLEND);
   }
-  buffer() { return this.gl.createBuffer(); }
+  buffer() { const b = this.gl.createBuffer(); this.live.buffers.add(b); return b; }
   clearDepth() { this.gl.clear(this.gl.DEPTH_BUFFER_BIT); }
   project(p) {
     const m = this.PV, cx = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], cy = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], cw = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];

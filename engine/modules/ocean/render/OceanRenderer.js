@@ -65,6 +65,7 @@ export class OceanRenderer extends Renderer2 {
     this.islands.fill(0); (s.islands || []).slice(0, 8).forEach((I, i) => this.islands.set([I.x, I.z, I.R, I.seed ?? 3], i * 4));
     if (first || s.weatherKey !== this.weatherKey) { if (first) this.ocean.set(s.spectrum); else this.ocean.queue(s.spectrum); this.weatherKey = s.weatherKey; }
   }
+  release() { super.release(); this.sea = null; this.clock = null; this.celKey = null; }
   splash(x, z, amp, r) { this.ripples.add(x, z, amp, r); }
 
   // --- render targets ---

@@ -98,8 +98,9 @@ and reaches nothing under `engine/modules/<id>/`; each game loads only its liste
 
 ### 3. Lifecycle
 
-- `dispose()` on views, controllers, renderers, assets, particles, `Input`, `AudioEngine` and
-  extension UI, called by `setEngine()`. It is part of the module contract.
+- `renderer.release()` frees every mesh and buffer of the old engine, called by `setEngine()`.
+  This replaces a `dispose()` on each view and model class: controllers and extensions turned out
+  to hold no listeners, and input and audio live as long as the page.
 - Delete shaders after linking; reset per-engine HUD state and `game.gf.pendingSample`.
 - Views stop clearing world dirty queues; worlds keep a version each consumer compares.
 

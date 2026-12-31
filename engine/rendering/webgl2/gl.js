@@ -18,6 +18,7 @@ export function createKit(gl) {
   function program(vs, fs, attribs = []) {
     const p = gl.createProgram();
     gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    for (const s of gl.getAttachedShaders(p)) gl.deleteShader(s);   // freed with the program
     attribs.forEach((a, i) => gl.bindAttribLocation(p, i, a));
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('A shader failed to link: ' + gl.getProgramInfoLog(p));
