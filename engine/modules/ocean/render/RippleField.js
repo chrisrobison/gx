@@ -3,14 +3,10 @@
 
 import { V300, VS_FULL } from '../../../rendering/webgl2/gl.js';
 
+import { CPLX_GLSL } from '../../../rendering/webgl2/FFT.js';
 export const RIPPLE_N = 512, RIPPLE_L = 256;
 const TEXEL = RIPPLE_L / RIPPLE_N;
-const CPLX = `
-const float PI = 3.141592653589793;
-vec2 cmul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
-vec2 imul(vec2 a) { return vec2(-a.y, a.x); }
-`;
-const FS_EVOLVE = V300 + CPLX + `
+const FS_EVOLVE = V300 + CPLX_GLSL + `
 uniform sampler2D u_state;
 uniform float u_L, u_N, u_dt, u_damp, u_visc;
 uniform vec2 u_shift;
@@ -42,7 +38,7 @@ void main() {
   }
   o = vec4(h, v);
 }`;
-const FS_BUILD = V300 + CPLX + `
+const FS_BUILD = V300 + CPLX_GLSL + `
 uniform sampler2D u_state;
 uniform float u_L, u_N;
 out vec4 o;

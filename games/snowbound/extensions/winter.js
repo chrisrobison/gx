@@ -17,6 +17,7 @@
 // interface lives in ui.js.
 
 import { fbm } from '../../../engine/core/Random.js';
+import { ContractBook } from '../../../engine/modules/contracts/ContractBook.js';
 import { onPath, pointAt, roadAt } from './town.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -63,7 +64,7 @@ export class Weather {
     this.acc += dt; const tick = this.cfg.tick ?? 1; if (this.acc < tick) return; const T = this.acc; this.acc = 0;
     const cm = this.rate(); if (cm > 0) {
       const per = cm / 100 / 60 * T * w.K, f = this.f, salt = C ? C.saltFactorAt.bind(C) : null;
-      const put = w.accrete(this.cfg.material || 'fresh-snow', (idx) => per * f[idx] * (salt ? salt(idx) : 1), C ? (idx, a) => C.fell(idx, a) : null);
+      const put = w.accrete(this.cfg.material || 'fresh-snow', (idx) => per * f[idx] * (salt ? salt(idx) : 1), C ? (idx, a) => C.addedAt(idx, a) : null);
       this.total += put; e.count('snowfall', put);
     }
     if (C) C.pack(T, this.now);
@@ -75,59 +76,41 @@ export class Weather {
 }
 
 // ---------------------------------------------------------------- contracts
-export class Contracts {
+export class Contracts extends ContractBook {
   constructor(e, cfg) {
-    this.e = e; this.cfg = cfg; this.mode = 'throw'; this.acc = 0;
-    const w = e.world, N = w.N, town = w.town;
-    this.of = new Int16Array(w.NV).fill(-1);
-    this.list = cfg.contracts.map((d, ci) => {
+    super(e, cfg); this.mode = 'throw';
+    const w = e.world, town = w.town;
+    this.saved.push('ice', 'saltedUntil');
+    for (const d of cfg.contracts) {
       const road = town.roads.find(r => r.id === d.road); if (!road) throw new Error(`Contract road "${d.road}" is not in the town layout`);
-      const verts = [];
-      for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) {
-        const idx = j * N + i; if (this.of[idx] >= 0) continue;
-        const x = -w.HALF + i * w.CELL, z = -w.HALF + j * w.CELL, o = onPath(road.path, x, z);
-        if (o.d <= road.width / 2 + 0.3) { verts.push(idx); this.of[idx] = ci; }
-      }
-      return { id: d.id, def: d, road, verts: Int32Array.from(verts), active: false, mass: 0, fallen: 0, owed: 0, debt: 0, paid: 0, removed: 0, bonusPaid: 0, open: 0, clear: 0, ice: 0, saltedUntil: -1, everOpen: false };
-    });
-    this.byId = new Map(this.list.map(c => [c.id, c]));
+      this.claim(d, (x, z) => onPath(road.path, x, z).d <= road.width / 2 + 0.3, { road, ice: 0, saltedUntil: -1 });
+    }
     this.M = Object.fromEntries(SNOW.map(r => [r, w.strata.index.get(r)]));
     // throwing: tools with a throw distance put what they clear beside the road
     e.events.on('world:extracted', ev => { if (ev.actor === 'player') this.onPlayerDig(ev); });
     // machines and the bot prefer snow where it pays (see automation.json "banks")
     e.hooks.targetWeight = (x, z, t) => this.weight(x, z, t);
   }
-  isActive(c) { const d = c.def; return !!(d.start || (d.tech && this.e.tech.has(d.tech)) || (d.flag && this.e.flags[d.flag])); }
-  massOf(c) { const s = this.e.world.sand; let m = 0; for (const i of c.verts) m += s[i]; return m; }
   depth(idx) { return this.e.world.sand[idx] / this.e.world.K; }
   topIs(idx, r) { const t = this.e.world.strata.top(idx); return t && t.resource === r; }
   isClear(idx) { return this.depth(idx) < this.cfg.clearDepth && !this.topIs(idx, 'road-ice'); }
   salted(c) { return c.saltedUntil > this.e.time; }
   saltFactorAt(idx) { const ci = this.of[idx]; return ci >= 0 && this.salted(this.list[ci]) ? (this.cfg.salt?.factor ?? 0.35) : 1; }
-  fell(idx, a) { const ci = this.of[idx]; if (ci >= 0) this.list[ci].fallen += a; }
-  pay() { return this.e.stats.get('contractPay') || 1; }
   newGame() { for (const c of this.list) { c.active = false; } }
   update(dt) {
     const e = this.e; this.acc += dt; if (this.acc < 0.25) return; const T = this.acc; this.acc = 0;
-    const storm = (this.cfg.stormPhases || []).includes(e.systems.weather?.now.id);
-    let townOpen = true, anyTown = false;
-    for (const c of this.list) {
-      if (!c.active) { if (this.isActive(c)) { c.active = true; c.mass = this.massOf(c); c.fallen = 0; e.events.emit('contract:signed', c); } if (c.def.town) { townOpen = false; anyTown = true; } continue; }
-      const m = this.massOf(c), removed = c.mass + c.fallen - m; c.mass = m; c.fallen = 0;
-      if (removed > 0) {
-        // snow thrown back on a road is owed first
-        const net = Math.max(0, removed - c.debt); c.debt = c.debt - removed > 1e-6 ? c.debt - removed : 0;   // no debt of rounding dust
-        if (net > 0) { c.removed += net; c.owed += net * c.def.rate * this.pay(); e.count('snow:cleared', net); e.count(`cleared:${c.id}`, net); }
-      } else if (removed < -1e-6) c.debt += -removed;
-      let clear = 0, ice = 0; for (const i of c.verts) { if (this.isClear(i)) clear++; if (this.topIs(i, 'road-ice')) ice++; }
-      c.clear = clear / c.verts.length; c.ice = ice / c.verts.length;
-      const open = c.clear >= this.cfg.openFraction;
-      if (open) { c.open += T; c.owed += (c.def.bonus || 0) / 60 * T * this.pay(); c.bonusPaid += (c.def.bonus || 0) / 60 * T * this.pay(); e.count(`open:${c.id}`, T); if (!c.everOpen) { c.everOpen = true; e.count('roads:opened', 1); e.events.emit('contract:open', c); } }
-      if (c.def.town) { anyTown = true; if (!open) townOpen = false; }
-      if (c.owed >= 0.01) { e.wallet.earn(c.owed, 'contracts'); e.count('contracts:earned', c.owed); c.paid += c.owed; c.owed = 0; }
+    this.settle(T);
+    const town = this.list.filter(c => c.def.town);
+    if (town.length && town.every(c => this.isOpen(c))) {
+      e.count('town:open', T);
+      if ((this.cfg.stormPhases || []).includes(e.systems.weather?.now.id)) e.count('town:open-in-storm', T);
     }
-    if (anyTown && townOpen) { e.count('town:open', T); if (storm) e.count('town:open-in-storm', T); }
   }
+  onSigned(c) { this.e.events.emit('contract:signed', c); }
+  onCleared(c, kg) { this.e.count('snow:cleared', kg); this.e.count(`cleared:${c.id}`, kg); }
+  whileOpen(c, seconds) { this.e.count(`open:${c.id}`, seconds); }
+  onOpened(c) { this.e.count('roads:opened', 1); this.e.events.emit('contract:open', c); }
+  measured(c) { let ice = 0; for (const i of c.verts) if (this.topIs(i, 'road-ice')) ice++; c.ice = ice / c.verts.length; }
   // traffic packs unsalted road snow; deep snow packs from the bottom
   pack(T, phase) {
     const st = this.e.world.strata, K = this.e.world.K, P = this.cfg.pack || {}, th = (P.threshold ?? 0.08) * K, rate = (P.rate ?? 0.003) * T;
@@ -162,7 +145,6 @@ export class Contracts {
     return { cost, contract: c };
   }
   nearestContract(x, z, within = Infinity) { let best = null, bd = within; for (const c of this.list) { const o = onPath(c.road.path, x, z); if (o.d - c.road.width / 2 < bd) { bd = o.d - c.road.width / 2; best = c; } } return best; }
-  contractAt(x, z) { const ci = this.of[this.e.world.vertexAt(x, z)]; return ci >= 0 ? this.list[ci] : null; }
 
   // ---- throwing
   onPlayerDig(ev) {
@@ -322,14 +304,8 @@ export class Contracts {
       report() { return { contracts: self.list.map(c => ({ id: c.id, active: c.active, paid: Math.round(c.paid), cleared: Math.round(c.removed), openMinutes: Math.round(c.open / 60) })) }; },
     };
   }
-  serialize() { return { mode: this.mode, c: this.list.map(c => [c.id, c.active ? 1 : 0, c.mass, c.fallen, c.owed, c.debt, c.paid, c.removed, c.open, c.saltedUntil, c.everOpen ? 1 : 0, c.bonusPaid]) }; }
-  restore(s) {
-    if (!s) return; this.mode = s.mode || 'throw';
-    for (const [id, act, mass, fallen, owed, debt, paid, removed, open, salt, ever, bonus] of s.c || []) {
-      const c = this.byId.get(id); if (!c) continue;
-      Object.assign(c, { active: !!act, mass, fallen, owed, debt, paid, removed, open, saltedUntil: salt, everOpen: !!ever, bonusPaid: bonus || 0 });
-    }
-  }
+  serialize() { return { mode: this.mode, ...super.serialize() }; }
+  restore(s) { if (!s) return; this.mode = s.mode || 'throw'; super.restore(s); }
 }
 
 // ---------------------------------------------------------------- machines

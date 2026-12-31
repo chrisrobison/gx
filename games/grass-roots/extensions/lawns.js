@@ -1,105 +1,42 @@
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-export class LawnCare {
+import { ContractBook } from '../../../engine/modules/contracts/ContractBook.js';
+import { esc } from '../../../engine/core/esc.js';
+
+export class LawnCare extends ContractBook {
   constructor(engine, config) {
-    this.e = engine;
-    this.cfg = config;
-    this.acc = 0;
-    this.of = new Int16Array(engine.world.NV).fill(-1);
-    this.list = config.contracts.map((def, ci) => {
+    super(engine, config);
+    for (const def of config.contracts) {
       const lawn = engine.world.lawns.find(l => l.id === def.lawn);
       if (!lawn) throw new Error(`Contract lawn "${def.lawn}" is not in the neighborhood layout`);
-      const verts = [];
-      const w = engine.world;
-      for (let j = 1; j < w.N - 1; j++) for (let i = 1; i < w.N - 1; i++) {
-        const x = -w.HALF + i * w.CELL, z = -w.HALF + j * w.CELL;
-        if (Math.abs(x - lawn.x) <= lawn.w / 2 && Math.abs(z - lawn.z) <= lawn.d / 2) {
-          const idx = j * w.N + i;
-          if (this.of[idx] < 0) this.of[idx] = ci;
-          verts.push(idx);
-        }
-      }
-      return { def, lawn, verts: Int32Array.from(verts), active: false, mass: 0, grown: 0, clear: 0, paid: 0, removed: 0, open: 0, everOpen: false };
-    });
-    this.byId = new Map(this.list.map(c => [c.def.id, c]));
+      this.claim(def, (x, z) => Math.abs(x - lawn.x) <= lawn.w / 2 && Math.abs(z - lawn.z) <= lawn.d / 2, { lawn });
+    }
     engine.hooks.targetWeight = (x, z) => this.targetWeight(x, z);
-  }
-
-  isActive(c) {
-    return !!(c.def.start || (c.def.tech && this.e.tech.has(c.def.tech)) || (c.def.flag && this.e.flags[c.def.flag]));
-  }
-
-  massOf(c) {
-    let total = 0;
-    for (const idx of c.verts) total += this.e.world.sand[idx];
-    return total;
   }
 
   newGame() {
     for (const c of this.list) {
       c.active = this.isActive(c);
       c.mass = this.massOf(c);
-      c.grown = c.paid = c.removed = c.open = 0;
+      c.added = c.owed = c.debt = c.paid = c.removed = c.bonusPaid = c.open = 0;
       c.everOpen = false;
     }
   }
 
   update(dt) {
     this.acc += dt;
-    const tick = this.cfg.tick ?? 0.5;
-    if (this.acc < tick) return;
+    if (this.acc < (this.cfg.tick ?? 0.5)) return;
     const T = this.acc;
     this.acc = 0;
     this.grow(T);
-
-    let allOpen = true, activeCount = 0;
-    for (const c of this.list) {
-      const active = this.isActive(c);
-      if (!c.active && active) {
-        c.active = true;
-        c.mass = this.massOf(c);
-        c.grown = 0;
-        this.e.events.emit('lawn:signed', c);
-      }
-      if (!c.active) continue;
-      activeCount++;
-      const mass = this.massOf(c);
-      const removed = c.mass + c.grown - mass;
-      c.mass = mass;
-      c.grown = 0;
-      if (removed > 1e-6) {
-        const pay = removed * c.def.rate * this.payMultiplier();
-        c.removed += removed;
-        c.paid += pay;
-        this.e.wallet.earn(pay, 'contracts');
-        this.e.count('grass:mowed', removed);
-        this.e.count(`grass:mowed:${c.def.id}`, removed);
-        this.e.count('contracts:earned', pay);
-      }
-      let cut = 0;
-      for (const idx of c.verts) if (this.e.world.sand[idx] / this.e.world.K <= (this.cfg.cutDepth ?? 0.055)) cut++;
-      c.clear = c.verts.length ? cut / c.verts.length : 0;
-      const open = c.clear >= (this.cfg.openFraction ?? 0.9);
-      if (open) {
-        c.open += T;
-        const bonus = (c.def.bonus || 0) / 60 * T * this.payMultiplier();
-        if (bonus > 0) {
-          c.paid += bonus;
-          this.e.wallet.earn(bonus, 'contracts');
-          this.e.count('contracts:earned', bonus);
-        }
-        if (!c.everOpen) {
-          c.everOpen = true;
-          this.e.count(`lawn:opened:${c.def.id}`, 1);
-          this.e.events.emit('lawn:open', c);
-        }
-      } else allOpen = false;
-    }
-    if (activeCount && allOpen && !this.routePerfect) {
-      this.routePerfect = true;
-      this.e.count('route:perfect', 1);
-    } else if (!allOpen) this.routePerfect = false;
+    this.settle(T);
+    const active = this.list.filter(c => c.active), perfect = active.length > 0 && active.every(c => this.isOpen(c));
+    if (perfect && !this.routePerfect) this.e.count('route:perfect', 1);
+    this.routePerfect = perfect;
   }
+  isClear(idx) { return this.e.world.sand[idx] / this.e.world.K <= (this.cfg.cutDepth ?? 0.055); }
+  onSigned(c) { this.e.events.emit('lawn:signed', c); }
+  onCleared(c, kg) { this.e.count('grass:mowed', kg); this.e.count(`grass:mowed:${c.id}`, kg); }
+  onOpened(c) { this.e.count(`lawn:opened:${c.id}`, 1); this.e.events.emit('lawn:open', c); }
 
   grow(T) {
     const w = this.e.world;
@@ -111,14 +48,9 @@ export class LawnCare {
       const c = this.list[ci];
       const max = (c.lawn.depth || this.cfg.maxDepth || 0.24) * w.K;
       return Math.max(0, Math.min(per, max - w.sand[idx]));
-    }, (idx, amount) => {
-      const ci = this.of[idx];
-      if (ci >= 0) this.list[ci].grown += amount;
-    });
+    }, (idx, amount) => this.addedAt(idx, amount));
   }
 
-  payMultiplier() { return this.e.stats.get('contractPay') || 1; }
-  contractAt(x, z) { const ci = this.of[this.e.world.vertexAt(x, z)]; return ci >= 0 ? this.list[ci] : null; }
   targetWeight(x, z) {
     const idx = this.e.world.vertexAt(x, z), ci = this.of[idx];
     if (ci < 0 || !this.list[ci].active) return 0.001;
@@ -173,31 +105,16 @@ export class LawnCare {
           const supply = c.verts.length * self.cfg.growthMetersPerMinute / 60 * e.world.K + self.massOf(c) / 900;
           const take = Math.min(throughput, supply);
           throughput -= take;
-          income += take * c.def.rate * self.payMultiplier();
-          if (take >= supply * 0.95) income += (c.def.bonus || 0) / 60 * self.payMultiplier();
+          income += take * c.def.rate * self.pay();
+          if (take >= supply * 0.95) income += (c.def.bonus || 0) / 60 * self.pay();
         }
         return income;
       },
       report() { return { contracts: self.list.map(c => ({ id: c.def.id, active: c.active, paid: Math.round(c.paid), openMinutes: Math.round(c.open / 60) })) }; },
     };
   }
-  serialize() {
-    return {
-      acc: this.acc,
-      routePerfect: !!this.routePerfect,
-      contracts: Object.fromEntries(this.list.map(c => [c.def.id, {
-        active: c.active, mass: c.mass, grown: c.grown, clear: c.clear,
-        paid: c.paid, removed: c.removed, open: c.open, everOpen: c.everOpen
-      }]))
-    };
-  }
-
-  restore(state) {
-    if (!state) return;
-    this.acc = state.acc || 0;
-    this.routePerfect = !!state.routePerfect;
-    for (const c of this.list) Object.assign(c, state.contracts?.[c.def.id] || {});
-  }
+  serialize() { return { routePerfect: !!this.routePerfect, ...super.serialize() }; }
+  restore(s) { if (!s) return; this.routePerfect = !!s.routePerfect; super.restore(s); }
 }
 
 const CSS = `
@@ -237,7 +154,7 @@ function installUi(game) {
     const rows = L.list.map(c => {
       const tech = c.def.tech ? e.tech.node(c.def.tech) : null;
       const state = c.active ? `${Math.round(c.clear * 100)}% cut<div class="gr-bar"><i style="width:${Math.round(c.clear * 100)}%"></i></div>` : tech ? `Sign in Upgrades (${e.wallet.format(tech.cost?.dollars || 0)})` : 'Not available';
-      return `<tr class="${c.active ? '' : 'gr-off'}"><td><b>${esc(c.def.name)}</b><br><small>${esc(c.def.description || '')}</small></td><td>${e.wallet.format(c.def.rate * L.payMultiplier())}/kg<br><small>+${e.wallet.format((c.def.bonus || 0) * L.payMultiplier())}/min</small></td><td>${state}</td><td>${e.wallet.format(c.paid)}</td></tr>`;
+      return `<tr class="${c.active ? '' : 'gr-off'}"><td><b>${esc(c.def.name)}</b><br><small>${esc(c.def.description || '')}</small></td><td>${e.wallet.format(c.def.rate * L.pay())}/kg<br><small>+${e.wallet.format((c.def.bonus || 0) * L.pay())}/min</small></td><td>${state}</td><td>${e.wallet.format(c.paid)}</td></tr>`;
     }).join('');
     body.innerHTML = `<p>Mow active lawns below the marked cut height. Grass grows back, so a finished lawn becomes recurring work. Bagged clippings can be composted at the yard.</p><table class="gr-table"><tr><th>Lawn</th><th>Pays</th><th>Now</th><th>Earned</th></tr>${rows}</table>`;
   });

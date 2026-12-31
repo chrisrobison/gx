@@ -7,7 +7,8 @@ import { describe, progress } from '../core/Conditions.js';
 import { STATES } from '../simulation/Discovery.js';
 import { drawMap } from './Minimap.js';
 
-export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+import { esc } from '../core/esc.js';
+export { esc };
 const ICON = {
   carry: '<path d="M10 5h12l-2.5 5c5 2.5 7.5 7 7.5 11.5 0 5.5-4.5 7.5-11 7.5S5 27 5 21.5C5 17 7.5 12.5 12.5 10z"/>',
   tool: '<path d="M24 2l6 6-2.2 2.2-1.8-1.8-8.6 8.6 1.9 1.9c1 1 1 2.6 0 3.6l-5 5c-2.2 2.2-6.6 2.2-8.8 0s-2.2-6.6 0-8.8l5-5c1-1 2.6-1 3.6 0l1.9 1.9 8.6-8.6-1.8-1.8z"/>',

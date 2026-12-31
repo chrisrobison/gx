@@ -21,6 +21,9 @@ export class Fleet {
   }
   newGame() {}
   owned(type) { return Math.floor(this.e.stats.get(this.cfg.types[type].stat) || 0); }
+  // what `automation.count()` and `{ agents }` conditions see: every unit owned, at sea or aboard
+  agentCount(type) { return (type ? [type] : Object.keys(this.cfg.types)).reduce((n, t) => n + (this.cfg.types[t] ? this.owned(t) : 0), 0); }
+  agentName(type) { return this.cfg.types[type]?.name; }
   working(type) { return this.agents.filter(a => a.type === type); }
 
   // send every one of a type to work around (x, z); returns false if there are none to send

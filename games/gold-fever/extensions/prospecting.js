@@ -11,11 +11,11 @@
 //                    survey, machines, inventory and statistics panels; the panning animation;
 //                    sounds for gold in the pan, nuggets, birds, the river and the falls.
 
+import { esc } from '../../../engine/core/esc.js';
 import { mulberry32, hashString } from '../../../engine/core/Random.js';
 import { evaluate } from '../../../engine/core/Conditions.js';
 import { fmt, fmtUnit, fmtTime } from '../../../engine/core/Quantity.js';
 // (no imports from engine/ui: this module also loads in Node for tests and the simulator)
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 import { nearWater, nearestOnPath } from './geology.js';
 
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);

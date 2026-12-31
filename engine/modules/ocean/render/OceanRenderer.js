@@ -7,6 +7,7 @@
 //   shafts()         light shafts, after everything else
 //   floats           want(id, x, z, span, tilt) / get(id): where the drawn surface is
 //   splash(x, z, amplitude, radius)
+//   celestial, camDepth, detail: what a view may read
 
 import { Renderer2, invert4 } from '../../../rendering/webgl2/Renderer.js';
 import { VS_FULL } from '../../../rendering/webgl2/gl.js';
@@ -35,6 +36,8 @@ export class OceanRenderer extends Renderer2 {
     const gl = this.gl, kit = this.kit;
     this.quality = { fft: 256, meshSegments: 232, samples: 4, shafts: true, ...quality };
     this.tier = 'full';
+    // how much of the world a view should draw for this renderer
+    this.detail = { props: under => under ? 75 : 130, sway: true, life: 55, terrain: 1 };
     this.fftPass = new FFT(kit);
     this.ocean = new SpectralOcean(kit, this.fftPass, { size: this.quality.fft, segments: this.quality.meshSegments });
     this.ripples = new RippleField(kit, this.fftPass);

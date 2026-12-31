@@ -11,6 +11,7 @@ export const MODULES = {
   ground: { provides: { controllers: ['ground'] }, load: () => import('./ground/module.js') },
   flight: { provides: { controllers: ['flight'] }, load: () => import('./flight/module.js') },
   water: { requires: ['heightfield'], provides: { systems: ['water'] }, load: () => import('./water/module.js') },
+  contracts: { requires: ['heightfield'], provides: {}, load: () => import('./contracts/module.js') },
   ocean: { provides: { worlds: ['ocean'], controllers: ['ocean'], renderers: ['ocean'], systems: ['sea', 'expedition', 'salvage', 'air', 'chart', 'life', 'fleet'] }, load: () => import('./ocean/module.js') },
 };
 

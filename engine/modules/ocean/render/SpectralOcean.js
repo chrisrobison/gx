@@ -5,13 +5,10 @@
 
 import { V300, VS_FULL } from '../../../rendering/webgl2/gl.js';
 import { CASCADES, LOOP, specParams, generateCascade, finishStats } from '../sim/WaveSpectrum.js';
+import { SHORE_GLSL, RIPPLE_WIN_GLSL } from './glsl.js';
+import { CPLX_GLSL } from '../../../rendering/webgl2/FFT.js';
 
-const CPLX = `
-const float PI = 3.141592653589793;
-vec2 cmul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
-vec2 imul(vec2 a) { return vec2(-a.y, a.x); }
-`;
-const FS_SPEC = V300 + CPLX + `
+const FS_SPEC = V300 + CPLX_GLSL + `
 uniform sampler2D u_h0, u_h1;
 uniform float u_L, u_N, u_tf, u_w0, u_mix;
 layout(location = 0) out vec4 oA;
@@ -56,21 +53,7 @@ void main() {
 }`;
 
 // shoreline damping and the displacement of a point on the sea, shared with the probes
-export const DISP_GLSL = `
-uniform vec4 u_isl[8];          // x, z, shore radius, seed (radius 0 = unused)
-float islRf(vec4 q, vec2 rel) {
-  float th = atan(rel.y, rel.x);
-  return q.z * (1.0 + 0.05 * sin(th * 3.0 + q.w) + 0.03 * sin(th * 5.0 + q.w * 2.1) + 0.02 * sin(th * 9.0 + q.w));
-}
-float shoreDist(vec2 xz) {
-  float m = 1e9;
-  for (int i = 0; i < 8; i++) {
-    vec4 q = u_isl[i]; if (q.z <= 0.0) continue;
-    vec2 r = xz - q.xy; float dl = length(r);
-    m = min(m, dl > q.z * 1.15 + 60.0 ? dl - q.z * 1.1 : dl - islRf(q, r));
-  }
-  return m;
-}
+export const DISP_GLSL = SHORE_GLSL + RIPPLE_WIN_GLSL + `
 float shallow(vec2 xz) { return 1.0 - smoothstep(-6.0, 45.0, shoreDist(xz)); }
 uniform sampler2DArray u_disp;
 uniform sampler2D u_ripple;
@@ -78,7 +61,6 @@ uniform vec4 u_L;
 uniform float u_texN;
 uniform vec2 u_rO;
 uniform float u_rL, u_rN;
-float rWin(vec2 uv) { vec2 a = smoothstep(vec2(0.0), vec2(0.12), uv) * (1.0 - smoothstep(vec2(0.88), vec2(1.0), uv)); return a.x * a.y; }
 vec3 oceanDisp(vec2 xz, float sp) {
   vec3 d = vec3(0.0);
   for (int c = 0; c < 4; c++) d += textureLod(u_disp, vec3(xz / u_L[c], float(c)), max(log2(sp * u_texN / u_L[c]), 0.0)).xyz;

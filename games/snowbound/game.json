@@ -4,7 +4,7 @@
  "title": "Snowbound: The Long Winter",
  "tagline": "A shovel, a bucket and a contract to keep Main Street open. It has been snowing in Harrow since 1958.",
  "description": "A first-person snow-clearing game in a mountain town that is losing its long fight with winter.",
- "modules": ["heightfield", "ground"],
+ "modules": ["heightfield", "ground", "contracts"],
  "seed": 1958,
  "extensions": [
   "./extensions/town.js",

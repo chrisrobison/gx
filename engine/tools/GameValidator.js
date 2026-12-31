@@ -77,7 +77,7 @@ export function validateBundle(b, registries = null) {
   const S = list(b.narrative?.sets, 'set', 'narrative.json › sets');
   const O = list(b.objectives, 'objective', 'objectives.json');
   const A = list(b.automation?.agents, 'agent', 'automation.json › agents');
-  const kinds = { resource: R, tech: N, discovery: D, entry: E, mystery: M, set: S, objective: O, agent: A, item: I, facility: F, recipe: RC, collectible: CT };
+  const kinds = { resource: R, tech: N, discovery: D, entry: E, mystery: M, set: S, objective: O, agent: A, item: I, facility: F, recipe: RC, collectible: CT, fleet: new Map(Object.keys(g.systems?.fleet?.types || {}).map(id => [id, true])) };
   const currency = g.economy?.currency;
   for (const id of Object.keys(g.systems || {})) if (registries && !registries.systems.has(id)) err('game.json › systems', `no system "${id}" is registered${hint('systems', id) || " by the game's modules or extensions"}`);
   // content accounting: resources may declare what they contain (e.g. { "gold": 0.3 } grams per
@@ -101,7 +101,7 @@ export function validateBundle(b, registries = null) {
   const resOrCurrency = (obj, where) => { for (const k of Object.keys(obj || {})) if (k !== currency) need('resource', k, where); };
   const cond = (c, where) => {
     let refs; try { refs = references(c); } catch (x) { err(where, x.message); return; }
-    for (const r of refs) r.kind === 'state' ? err(where, `unknown discovery state "${r.id}" (use ${Object.keys(STATE_INDEX).join(', ')})`) : need(r.kind, r.id, where);
+    for (const r of refs) r.kind === 'state' ? err(where, `unknown discovery state "${r.id}" (use ${Object.keys(STATE_INDEX).join(', ')})`) : need(r.kind === 'agent' && r.id in (g.systems?.fleet?.types || {}) ? 'fleet' : r.kind, r.id, where);
   };
   const effects = (list, where) => {
     (list || []).forEach((x, i) => {

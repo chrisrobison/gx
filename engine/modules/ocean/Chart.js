@@ -1,3 +1,5 @@
+import { esc } from '../../core/esc.js';
+export { esc };
 // The nautical chart: what the survey has drawn so far, the contacts it turned up, contract
 // areas and the course line. Used by the ocean view's minimap and by the chart panel tab.
 // Presentation only; the one thing it writes is the course the player marks.
@@ -91,7 +93,6 @@ export function drawChart(ctx, size, engine, { cx, cz, span, full = false }) {
 const SPANS = [['Near', 700], ['Region', 1800], ['Wide', 6000]];
 
 // Adds the "Chart" tab to a game that has the chart system.
-export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export function installChartTab(game) {
   const e = game.engine, survey = e.systems.chart;
   game.addTab('chart', 'Chart', (g, body, panel) => {

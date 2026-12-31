@@ -41,8 +41,14 @@ export class Automation {
   }
   digList(t) { return t.resources && t.overburden ? [...t.resources, ...t.overburden] : t.resources; }
   type(id) { const t = this.types.get(id); if (!t) throw new Error(`Unknown agent type "${id}"`); return t; }
-  name(id) { return this.types.get(id)?.name || id; }
-  count(type = null) { return type ? this.agents.filter(a => a.type === type).length : this.agents.length; }
+  name(id) { return this.types.get(id)?.name || this.crews().find(s => s.agentName(id))?.agentName(id) || id; }
+  // systems that employ machines of their own (the ocean fleet) count and name them here
+  crews() { return Object.values(this.e.systems || {}).filter(s => s.agentCount); }
+  count(type = null) {
+    let n = type ? this.agents.filter(a => a.type === type).length : this.agents.length;
+    for (const s of this.crews()) n += s.agentCount(type);
+    return n;
+  }
   makeCargo(t) {
     const rules = [];
     if (t.capacity) rules.push({ type: 'quantity', limit: t.capacity });

@@ -129,6 +129,11 @@ whole inventory full. Buying now costs at least what any market pays.
   guaranteed.
 - Uniform state on both ocean renderers, shared shader constants, one `esc()`.
 
+Done, apart from the undecided merge. The shared contract code is `ContractBook` in the
+`contracts` module; Grass Roots gained snow's debt rule. Fleet units count as machines through
+`agentCount()`, which any system can provide. Both ocean renderers expose `celestial`, `camDepth`
+and `detail`. `tests/consolidation.test.mjs` holds the checks.
+
 ### 6. Remaining review items
 
 Controller toggles, touch input, pointer lock, HUD layout thrashing, core utility edge cases,

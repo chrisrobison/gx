@@ -81,6 +81,7 @@ A game's `game.json` names the parts of the engine it uses:
 | `free-space` | free-space worlds and their view | |
 | `ground`, `flight` | the matching controller | |
 | `water` | the `water` system and its surface | `heightfield` |
+| `contracts` | `ContractBook`, a base class for contracts paid by the kilogram; a game's extension subclasses it | `heightfield` |
 | `ocean` | ocean world, sea and vehicle systems, ocean renderers, view and controller | |
 
 `engine/modules/index.js` is the only thing the core knows about them. Each has a `module.js`

@@ -1,10 +1,10 @@
 // Snowbound interface: weather and contract readouts, the throw/load switch, salt, dumping,
 // the contracts and weather panels, the road map layer, falling snow and the wind.
 
+import { esc } from '../../../engine/core/esc.js';
 import { onPath, pointAt } from './town.js';
 import { fmtUnit } from '../../../engine/core/Quantity.js';
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const mmss = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const ICON = { clear: '☀', flurries: '❄', snow: '❄❄', heavy: '❄❄❄', storm: '⚠', thaw: '💧' };
 const CSS = `

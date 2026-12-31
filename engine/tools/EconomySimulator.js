@@ -557,7 +557,7 @@ export class EconomySimulator {
       timeline: this.timeline.map(x => ({ ...x, t: Math.round(x.t) })), firstBought: first,
       milestones: this.milestones.map(m => ({ ...m, t: Math.round(m.t) })),
       samples: this.samples, revenue: { ...e.wallet.ledger.earned }, expenditure: { ...e.wallet.ledger.spent },
-      totals: { earned: e.wallet.totalEarned, spent: e.wallet.totalSpent, balance: e.wallet.balance, extracted: e.counters.extracted || 0, agents: e.automation.agents.length, worldMetric: this.metric() },
+      totals: { earned: e.wallet.totalEarned, spent: e.wallet.totalSpent, balance: e.wallet.balance, extracted: e.counters.extracted || 0, agents: e.automation.count(), worldMetric: this.metric() },
       facilities: fac, bottlenecks, neverBought: never, notes: this.notes.slice(0, 20),
       systems: Object.fromEntries(Object.entries(e.systems).filter(([, x]) => x.simulator?.report).map(([id, x]) => [id, x.simulator.report(this)])),
     };

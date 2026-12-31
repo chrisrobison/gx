@@ -27,6 +27,8 @@ export class LiteOceanRenderer extends Renderer {
     this.tier = 'lite';
     this.surf = this.program(VS, FS);
     this.grid = this.buildGrid(96, 40);
+    this.detail = { props: () => 55, sway: false, life: 34, terrain: 0 };
+    this.celestial = skyState(9);
     this.sea = null; this.camDepth = -1; this.results = new Map(); this.requests = [];
     this.floats = {
       want: (id, x, z) => { const s = this.sea; if (s) this.results.set(id, { height: s.heightAt(x, z), up: s.upAt(x, z) }); },
@@ -53,7 +55,7 @@ export class LiteOceanRenderer extends Renderer {
     return { vbo, ibo, n: idx.length };
   }
   begin(cam, time) {
-    const s = this.sea, c = skyState(s.hour), e = this.env;
+    const s = this.sea, c = this.celestial = skyState(s.hour), e = this.env;
     this.camDepth = s.heightAt(cam.pos[0], cam.pos[2]) - cam.pos[1];
     const under = this.camDepth > 0, day = Math.max(0.06, Math.min(1, c.sun[1] * 2.5 + 0.12)) * (1 - 0.35 * s.cloud);
     const lum = daylight(Math.max(0, this.camDepth)), lamp = s.lamp?.[1] || 0;

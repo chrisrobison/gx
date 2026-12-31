@@ -122,13 +122,13 @@ export class OceanView {
   }
   drawScatter(eye, fwd) {
     this.refreshScatter();
-    const under = this.r.camDepth > 0, range = this.r.tier === 'lite' ? 55 : under ? 75 : 130, n = Math.ceil(range / 32);
+    const under = this.r.camDepth > 0, range = this.r.detail.props(under), n = Math.ceil(range / 32);
     const ox = Math.floor(eye[0] / 32), oz = Math.floor(eye[2] / 32);
     for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) for (const p of this.cell(ox + i, oz + j)) {
       const dx = p.x - eye[0], dz = p.z - eye[2], d2 = dx * dx + dz * dz;
       const far = p.y > 0 ? range * 2 : p.id === 'seagrass' ? 40 : range;
       if (d2 > far * far || (d2 > 100 && dx * fwd[0] + dz * fwd[2] < -4)) continue;
-      this.assets.draw(p.id, p.m, { mode: p.sway && this.r.tier === 'full' ? 6 : 0 });
+      this.assets.draw(p.id, p.m, { mode: p.sway && this.r.detail.sway ? 6 : 0 });
     }
   }
   drawFish(eye) {
@@ -148,7 +148,7 @@ export class OceanView {
   drawLife(eye) {
     const life = this.e.systems.life; if (!life || this.r.camDepth < -1) return;
     const out = [], t = this.time;
-    for (const a of life.near(eye[0], eye[1], eye[2], this.r.tier === 'lite' ? 34 : 55)) {
+    for (const a of life.near(eye[0], eye[1], eye[2], this.r.detail.life)) {
       const s = a.species;
       if (this.assets.has(s.asset)) {
         const flap = s.fixed ? 0 : Math.sin(t * (2 + (s.speed || 1) * 3) / Math.max(0.6, s.size) + a.seed * 20) * 0.1;
@@ -235,7 +235,7 @@ export class OceanView {
   drawBoat() {
     const m = this.boatMatrix();
     this.assets.draw(this.x.spec.asset || 'boat', m);
-    this.assets.draw('boat-lamp', m, { emis: this.r.tier === 'full' && this.r.celestial.night > 0.3 ? [1.2, 0.9, 0.5] : [0, 0, 0] });
+    this.assets.draw('boat-lamp', m, { emis: this.r.celestial.night > 0.3 ? [1.2, 0.9, 0.5] : [0, 0, 0] });
   }
   // marine snow, bubbles and, in the dark, living light
   drawSuspended(eye) {
@@ -257,7 +257,7 @@ export class OceanView {
     this.drawVents(eye);
     // bioluminescence shows where daylight does not
     n = 0;
-    const night = this.r.tier === 'full' ? this.r.celestial.night : 0, dark = Math.max(night, 1 - Math.min(1, daylight(Math.max(0, this.r.camDepth)) * 4));
+    const night = this.r.celestial.night, dark = Math.max(night, 1 - Math.min(1, daylight(Math.max(0, this.r.camDepth)) * 4));
     if (this.r.camDepth > 1 && dark > 0.05) {
       const R = 18;
       for (let i = 0; i < GLOW; i++) {
@@ -277,7 +277,7 @@ export class OceanView {
   }
   draw() {
     const r = this.r, eye = r.cam.pos, rot = r.cam.rot, fwd = [-rot[8], -rot[9], -rot[10]];
-    this.terrain.draw(eye, fwd, r.tier === 'full' ? 1 : 0);
+    this.terrain.draw(eye, fwd, r.detail.terrain);
     this.drawScatter(eye, fwd);
     this.drawStructures();
     this.drawContacts(eye);

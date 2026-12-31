@@ -1,5 +1,6 @@
 // Scene, surface and post shaders of the full-quality ocean renderer.
 
+import { SHORE_GLSL, RIPPLE_WIN_GLSL } from './glsl.js';
 import { V300 } from '../../../rendering/webgl2/gl.js';
 import { SKY_GLSL } from './Atmosphere.js';
 import { OPTICS_GLSL, TONEMAP_GLSL } from './WaterOptics.js';
@@ -152,21 +153,7 @@ void main() {
 
 // Adrift's surface shading, with the sea floor seen through it from above, and Snell's window
 // and total internal reflection seen from below.
-export const OCEAN_FS = V300 + SKY_GLSL + OPTICS_GLSL + TONEMAP_GLSL + LIGHT + `
-uniform vec4 u_isl[8];
-float islRf(vec4 q, vec2 rel) {
-  float th = atan(rel.y, rel.x);
-  return q.z * (1.0 + 0.05 * sin(th * 3.0 + q.w) + 0.03 * sin(th * 5.0 + q.w * 2.1) + 0.02 * sin(th * 9.0 + q.w));
-}
-float shoreDist(vec2 xz) {
-  float m = 1e9;
-  for (int i = 0; i < 8; i++) {
-    vec4 q = u_isl[i]; if (q.z <= 0.0) continue;
-    vec2 r = xz - q.xy; float dl = length(r);
-    m = min(m, dl > q.z * 1.15 + 60.0 ? dl - q.z * 1.1 : dl - islRf(q, r));
-  }
-  return m;
-}
+export const OCEAN_FS = V300 + SKY_GLSL + OPTICS_GLSL + TONEMAP_GLSL + LIGHT + SHORE_GLSL + RIPPLE_WIN_GLSL + `
 uniform sampler2DArray u_deriv, u_var, u_turb;
 uniform sampler2D u_ripple, u_scene, u_sceneDepth;
 uniform vec4 u_L;
@@ -179,7 +166,6 @@ in vec2 v_xz;
 in float v_h;
 out vec4 o;
 const float PI = 3.141592653589793;
-float rWin(vec2 uv) { vec2 a = smoothstep(vec2(0.0), vec2(0.12), uv) * (1.0 - smoothstep(vec2(0.88), vec2(1.0), uv)); return a.x * a.y; }
 float Lambda(float c, float s2) { float v = c / sqrt(max(1.0 - c * c, 1e-6) * 2.0 * s2); return exp(-v * v) / (2.0 * v * 1.7724539); }
 float sunSpec(vec3 L, vec3 V, vec3 N, float s2) {
   vec3 H = normalize(L + V);

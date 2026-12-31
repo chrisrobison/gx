@@ -3,9 +3,14 @@
 
 import { V300, VS_FULL } from './gl.js';
 
-const BODY = two => V300 + (two ? '#define TWO\n' : '') + `
+// complex arithmetic on vec2, for any shader working with the spectrum
+export const CPLX_GLSL = `
 const float PI = 3.141592653589793;
 vec2 cmul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
+vec2 imul(vec2 a) { return vec2(-a.y, a.x); }
+`;
+
+const BODY = two => V300 + (two ? '#define TWO\n' : '') + CPLX_GLSL + `
 uniform sampler2D u_in0;
 #ifdef TWO
 uniform sampler2D u_in1;
