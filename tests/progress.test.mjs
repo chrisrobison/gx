@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { validateBundle } from '../engine/tools/GameValidator.js';
 import { Engine, DefinitionError } from '../engine/core/Engine.js';
 import { SaveManager, SaveError } from '../engine/core/SaveManager.js';
-import { b64, unb64 } from '../engine/core/base64.js';
 import { STATES } from '../engine/simulation/Discovery.js';
 import { engine, game, clone, sink, step } from './helpers.mjs';
 
@@ -82,26 +81,6 @@ test('saves are validated: wrong game, bad format and corrupt state are rejected
   assert.throws(() => sm.parse(JSON.stringify({ ...good, format: 'other' })), SaveError);
   assert.throws(() => sm.parse(JSON.stringify({ ...good, state: { wallet: 5 } })), SaveError);
   assert.ok(sm.parse(JSON.stringify(good)));
-});
-
-test('an original One Trillion Grains save converts into the new engine', async () => {
-  const g = await game('trillion-grains'), legacy = g.legacySaves.find(l => l.key === 'one-trillion-grains-v1');
-  const make = () => new Engine(g.bundle, { registries: g.registries });
-  const ref = make(), w = ref.world, { depth, K } = w.depthField(w.mounds.filter(m => m.id !== 'great-furnace'));
-  const sand = new Float64Array(depth.length); for (let i = 0; i < sand.length; i++) sand[i] = depth[i] * K;
-  const dug = [3000, 3001, 3162, 9000]; for (const i of dug) sand[i] *= 0.25;
-  const raw = JSON.stringify({ v: 1, sand: b64(sand.buffer), P: { x: 4, z: 9, yaw: 1 }, G: { money: 1234, earned: 5000, carried: 7, panes: 3, hopper: 2, delivered: 4000, tier: { bag: 3, tool: 2, glove: 1, feet: 1, eye: 1 }, stats: { trips: 50, dug: 4100, finds: 2, time: 900 }, found: { coin: 2 }, ruins: { obelisk: true } } });
-  const save = legacy.convert(raw, { makeEngine: make, unb64 });
-  const e = new Engine(g.bundle, { registries: g.registries, state: save.state });
-  assert.equal(e.wallet.balance, 1234);
-  assert.equal(e.inventories.carried.amount('sand'), 7);
-  assert.equal(e.inventories.storage.amount('glass-pane'), 3);
-  assert.equal(e.tech.ladder('carry').filter(n => e.tech.has(n.id)).length, 4);   // starting tier + 3
-  assert.equal(e.tech.ladderPosition('tool').current.id, e.tech.ladder('tool')[2].id);
-  assert.equal(e.counters['delivered:sand'], 4000);
-  assert.ok(e.discoveries.stateIndex('sunken-obelisk') >= 2);
-  for (const i of dug) assert.ok(Math.abs(e.world.sand[i] - (e.world.sand0[i] - depth[i] * K * 0.75)) < 1e-3);
-  assert.throws(() => legacy.convert('{"v":2}', { makeEngine: make, unb64 }), /v1/);
 });
 
 test('invalid game definitions are rejected with meaningful errors', async () => {

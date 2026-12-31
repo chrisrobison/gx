@@ -231,7 +231,9 @@ export class HeightfieldWorld {
       for (let q = 0; q < k.n; q++) {
         const id = KI[q], s = sand[id]; if (s <= 0) continue;
         let take = L * KW[q] * s / W; if (take > s) take = s;
-        const nv = s - take < 1e-7 ? 0 : s - take; const actual = s - nv;
+        // take the dust left behind too, but only if what is still wanted covers it
+        if (s - take < 1e-7 && s <= left) take = s;
+        const nv = s - take, actual = take;
         sand[id] = nv; left -= actual; this.chunks[this.chunkOf(id)] -= actual;
       }
     }
@@ -451,6 +453,7 @@ export class HeightfieldWorld {
     }
     this.sand.set(this.sand0);
     const idx = new Uint32Array(unb64(s.indices)), val = new Float64Array(unb64(s.removed));
+    if (idx.length !== val.length || idx.some(i => i >= this.NV) || val.some(v => !Number.isFinite(v))) throw new Error('Saved terrain is damaged');
     for (let k = 0; k < idx.length; k++) this.sand[idx[k]] = Math.max(0, this.sand0[idx[k]] - val[k]);
     for (let i = 0; i < this.NV; i++) this.H[i] = this.bed[i] + this.sand[i] / this.K;
     this.rebuildChunks(); this.markChanged([0, this.N - 1, 0, this.N - 1]);

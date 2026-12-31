@@ -116,9 +116,9 @@ export class Contracts {
       const m = this.massOf(c), removed = c.mass + c.fallen - m; c.mass = m; c.fallen = 0;
       if (removed > 0) {
         // snow thrown back on a road is owed first
-        const net = Math.max(0, removed - c.debt); c.debt = Math.max(0, c.debt - removed);
+        const net = Math.max(0, removed - c.debt); c.debt = c.debt - removed > 1e-6 ? c.debt - removed : 0;   // no debt of rounding dust
         if (net > 0) { c.removed += net; c.owed += net * c.def.rate * this.pay(); e.count('snow:cleared', net); e.count(`cleared:${c.id}`, net); }
-      } else if (removed < 0) c.debt += -removed;
+      } else if (removed < -1e-6) c.debt += -removed;
       let clear = 0, ice = 0; for (const i of c.verts) { if (this.isClear(i)) clear++; if (this.topIs(i, 'road-ice')) ice++; }
       c.clear = clear / c.verts.length; c.ice = ice / c.verts.length;
       const open = c.clear >= this.cfg.openFraction;

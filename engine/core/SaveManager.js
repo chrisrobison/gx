@@ -5,8 +5,6 @@
 // `state` is Engine.serialize(): systems serialise themselves; the world stores only a sparse
 // diff against the deterministic initial world (typed arrays in base64).
 // Each game uses its own localStorage namespace: gx:<gameId>:<slot>.
-// Games can declare legacy formats (e.g. the original One Trillion Grains key) by pushing
-// { key, convert(raw, engineFactory) } into api.legacySaves from their extension.
 
 import { SAVE_FORMAT, SAVE_FORMAT_VERSION } from './Engine.js';
 
@@ -16,9 +14,9 @@ export class SaveError extends Error {}
 export const MIGRATIONS = {};
 
 export class SaveManager {
-  constructor({ gameId, contentVersion, seed, storage = globalThis.localStorage, legacy = [] }) {
+  constructor({ gameId, contentVersion, seed, storage = globalThis.localStorage }) {
     this.gameId = gameId; this.contentVersion = contentVersion; this.seed = seed;
-    this.storage = storage; this.legacy = legacy;
+    this.storage = storage;
   }
   key(slot = 'auto') { return `gx:${this.gameId}:${slot}`; }
   write(engine, slot = 'auto') {
@@ -71,21 +69,18 @@ export class SaveManager {
     if (!s || typeof s !== 'object') bad.push('state missing');
     else {
       if (!Number.isFinite(s.time) || s.time < 0) bad.push('time');
-      if (!s.wallet || typeof s.wallet.balance !== 'number' || !Number.isFinite(s.wallet.balance)) bad.push('wallet');
-      if (!s.inventories || typeof s.inventories !== 'object') bad.push('inventories');
-      if (!s.tech || !s.tech.levels || Array.isArray(s.tech.levels) || typeof s.tech.levels !== 'object' || Object.values(s.tech.levels).some(n => !Number.isInteger(n) || n < 0)) bad.push('tech');
+      const object = v => !!v && typeof v === 'object' && !Array.isArray(v), amounts = v => object(v) && Object.values(v).every(q => Number.isFinite(q) && q >= 0);
+      if (!s.wallet || !Number.isFinite(s.wallet.balance) || s.wallet.balance < 0) bad.push('wallet');
+      if (!s.inventories || !amounts(s.inventories.carried) || !amounts(s.inventories.storage)) bad.push('inventories');
+      if (!s.tech || !object(s.tech.levels) || !Object.values(s.tech.levels).every(n => Number.isInteger(n) && n >= 0)) bad.push('tech');
+      // every level owned must appear in the purchase history
+      else if (!Array.isArray(s.tech.history) || Object.entries(s.tech.levels).some(([id, n]) => s.tech.history.filter(h => h?.id === id).length !== n)) bad.push('tech history');
+      if (!Array.isArray(s.effects) || !s.effects.every(x => typeof x === 'string')) bad.push('effects');
       if (!s.world || typeof s.world.kind !== 'string') bad.push('world');
-      if (!s.player || !Array.isArray(s.player.position) || s.player.position.length !== 3 || s.player.position.some(v => !Number.isFinite(v))) bad.push('player');
+      const p = s.player, vector = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+      if (!p || !vector(p.position) || !vector(p.velocity) || !Number.isFinite(p.yaw) || !Number.isFinite(p.pitch)) bad.push('player');
     }
     if (bad.length) throw new SaveError('Save file is damaged: ' + bad.join(', '));
     return o;
-  }
-  // Look for a save from an older, standalone version of the game.
-  findLegacy() {
-    for (const l of this.legacy) {
-      let raw = null; try { raw = this.storage?.getItem(l.key); } catch { /* storage unavailable */ }
-      if (raw) return { ...l, raw };
-    }
-    return null;
   }
 }

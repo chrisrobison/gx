@@ -16,7 +16,7 @@ import { Automation } from '../simulation/Automation.js';
 import { validateBundle } from '../tools/GameValidator.js';
 
 export const SAVE_FORMAT = 'gx-save';
-export const SAVE_FORMAT_VERSION = 1;
+export const SAVE_FORMAT_VERSION = 2;
 
 // Stats the engine itself reads. Games override any of them in player.stats.
 export const DEFAULT_STATS = {
@@ -40,7 +40,7 @@ export class Engine {
     this.bundle = bundle; this.def = g; this.registries = registries;
     this.id = g.id; this.seed = seed ?? g.seed ?? 1;
     this.events = new EventBus(); this.rng = new Random(this.seed);
-    this.time = 0; this.counters = {}; this.flags = {};
+    this.time = 0; this.counters = {}; this.flags = {}; this.effects = [];
     this.catalog = new ResourceCatalog(bundle.resources || []);
     this.stats = new StatBlock({ ...DEFAULT_STATS, ...g.player.stats }, g.stats || {});
     this.wallet = new Wallet(g.economy, this.events);
@@ -140,7 +140,9 @@ export class Engine {
   // Shared extraction path for the player and for machines. The world never removes more than
   // `limit` allows, so everything removed lands in `inv` (conservation).
   extractInto(inv, { point, entityId = null, amount, radius, capabilities, actor = 'player', resources = null }) {
-    const limit = inv.freeCapacity();
+    // with limits on particular resources, ask the world only for ones that still fit
+    if (inv.rules?.some(r => inv.scoped(r))) resources = (resources || this.catalog.ids()).filter(id => inv.room(id) > 0);
+    const limit = inv.freeCapacity(resources);
     if (!(Math.min(limit.quantity, limit.mass, limit.volume) > 1e-12)) return { removed: {}, total: 0, reason: 'full' };
     const caps = typeof capabilities === 'function' ? capabilities : (k => capabilities?.[k] ?? 0);
     const res = this.world.extract({ point, entityId, amount, radius, limit, capabilities: caps, actor, resources });
@@ -192,7 +194,7 @@ export class Engine {
 
   serialize() {
     return {
-      time: this.time, seed: this.seed, counters: this.counters, flags: this.flags, gauges: this.gauges,
+      time: this.time, seed: this.seed, counters: this.counters, flags: this.flags, gauges: this.gauges, effects: this.effects,
       player: { position: this.player.position.map(v => Math.round(v * 1000) / 1000), velocity: this.player.velocity, yaw: this.player.yaw, pitch: this.player.pitch },
       wallet: this.wallet.serialize(),
       inventories: { carried: this.inventories.carried.serialize(), storage: this.inventories.storage.serialize() },
@@ -204,18 +206,34 @@ export class Engine {
       ...(Object.keys(this.systems).length ? { systems: Object.fromEntries(Object.entries(this.systems).map(([id, sys]) => [id, sys.serialize ? sys.serialize() : null])) } : {}),
     };
   }
+  // the definition's effect list behind a source recorded by applyEffects
+  effectsOf(source) {
+    const [kind, rest] = [source.slice(0, source.indexOf(':')), source.slice(source.indexOf(':') + 1)];
+    if (kind === 'tech') return this.tech.nodes.get(rest.slice(0, rest.lastIndexOf('#')))?.effects;
+    if (kind === 'discovery') { const i = rest.lastIndexOf(':'); return this.discoveries.defs.get(rest.slice(0, i))?.rewards?.[rest.slice(i + 1)]; }
+    if (kind === 'entry') return this.narrative.entries.get(rest)?.rewards;
+    if (kind === 'set') return this.narrative.sets.get(rest)?.rewards;
+    if (kind === 'mystery') return this.narrative.mysteries.get(rest)?.rewards;
+    if (kind === 'objective') return this.objectives.byId.get(rest)?.rewards;
+    if (kind === 'collectible') return this.collectibles.types.get(rest)?.rewards;
+    if (kind === 'gauge') return this.gaugeDefs.find(g => g.id === rest)?.onEmpty;
+  }
   restore(s) {
-    this.time = s.time || 0; this.counters = { ...(s.counters || {}) }; this.flags = { ...(s.flags || {}) };
+    this.time = s.time || 0; this.counters = { ...(s.counters || {}) }; this.effects = [...(s.effects || [])];
     this.wallet.restore(s.wallet || {});
     this.inventories.storage.restore(s.inventories?.storage);
     this.world.restore(s.world);
-    this.processing.restore(s.processing);
-    this.tech.restore(s.tech);            // re-derives stat modifiers and equipment
-    this.inventories.carried.restore(s.inventories?.carried);
+    this.tech.restore(s.tech);
     this.discoveries.restore(s.discoveries);
     this.narrative.restore(s.narrative);
     this.objectives.restore(s.objectives);
     this.collectibles.restore(s.collectibles);
+    // stat modifiers, equipment and unlocks, in the order they first happened
+    for (const source of this.effects) applyEffects(this.effectsOf(source), this, source, { persistentOnly: true });
+    // saved facility state and flags come last: they hold what was changed since
+    this.processing.restore(s.processing);
+    this.flags = { ...(s.flags || {}) };
+    this.inventories.carried.restore(s.inventories?.carried);
     this.automation.restore(s.automation);
     for (const [id, sys] of Object.entries(this.systems)) sys.restore?.(s.systems?.[id] ?? null);
     if (s.rng) { this.rng.state = s.rng.engine; this.automation.rng.state = s.rng.automation; if (this.collectibles.rng && s.rng.collectibles != null) this.collectibles.rng.state = s.rng.collectibles; }

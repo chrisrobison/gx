@@ -107,8 +107,7 @@ keep working on top of it.
   "ui": { "theme": { colours, "font", "display", "fontsUrl", ... }, "title", "terms", "hud",
           "itemStats", "tabs", "glyphs", "tutorial", "pauseText" },
   "audio"?: { "sounds": { id: [layers] }, "loops": { id: {...} }, "ambient"? },
-  "controls"?: [["W A S D", "fly"], ...],
-  "legacySaves"?: [...]                            // filled by extensions
+  "controls"?: [["W A S D", "fly"], ...]
 }
 ```
 

@@ -17,7 +17,7 @@ export class Wallet {
   }
   canAfford(amount) { return this.balance >= amount - 1e-9; }
   spend(amount, reason = 'other') {
-    if (!this.canAfford(amount)) return false;
+    if (!(amount >= 0) || !this.canAfford(amount)) return false;
     this.balance = Math.max(0, this.balance - amount); this.totalSpent += amount;
     const k = String(reason).split(':')[0]; this.ledger.spent[k] = (this.ledger.spent[k] || 0) + amount;
     this.events?.emit('wallet:changed', { delta: -amount, reason });

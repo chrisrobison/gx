@@ -62,9 +62,6 @@ export class Narrative {
   restore(o = {}) {
     this.known = new Map((o.known || []).filter(([id]) => this.entries.has(id)));
     this.resolved = new Set(o.resolved || []); this.setsDone = new Set(o.sets || []);
-    for (const id of this.setsDone) applyEffects(this.sets.get(id)?.rewards, this.e, 'set:' + id, { persistentOnly: true });
-    for (const id of this.resolved) applyEffects(this.mysteries.get(id)?.rewards, this.e, 'mystery:' + id, { persistentOnly: true });
-    for (const [id] of this.known) applyEffects(this.entries.get(id)?.rewards, this.e, 'entry:' + id, { persistentOnly: true });
   }
 }
 
@@ -89,5 +86,5 @@ export class Objectives {
     for (const o of this.list) if (!this.done.has(o.id) && evaluate(o.when, this.e)) this.complete(o.id);
   }
   serialize() { return [...this.done]; }
-  restore(o = []) { this.done = new Map(o.filter(([id]) => this.byId.has(id))); for (const [id] of this.done) applyEffects(this.byId.get(id).rewards, this.e, 'objective:' + id, { persistentOnly: true }); }
+  restore(o = []) { this.done = new Map(o.filter(([id]) => this.byId.has(id))); }
 }

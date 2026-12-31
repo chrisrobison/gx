@@ -125,8 +125,7 @@ the player's inventory is, so a wheelbarrow visibly fills. A part with `mode: 5`
 **flowing water** shader: its vertex colour is (flow x, flow z, depth 0–1) and the surface moves
 along the flow, darkens with depth, catches the sun and foams where it is shallow or falls. The same registry takes terrain generators
 (`registries.generators`), world adapters (`registries.worlds`), extra condition keys
-(`registries.conditions`) and extra effect types (`registries.effects`). Extensions can also add
-converters for old save formats (`api.legacySaves`), as One Trillion Grains does.
+(`registries.conditions`) and extra effect types (`registries.effects`).
 
 Keep game rules in JSON and use JavaScript for things that are genuinely code: geometry,
 terrain functions, a new condition such as "is it night", a new effect such as "spawn a storm".

@@ -116,6 +116,10 @@ Done when: resetting and importing repeatedly leaves listener, buffer and textur
 
 Done when: property tests show mass is conserved, and save → load → save is identical.
 
+Done. Save format is now 2 with no migration, and the save lists applied effect sources in order.
+`tests/conservation.test.mjs` holds the checks. A limit on only some resources no longer marks a
+whole inventory full. Buying now costs at least what any market pays.
+
 ### 5. Consolidation
 
 - **`contracts` module** from Snowbound and Grass Roots.

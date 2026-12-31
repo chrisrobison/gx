@@ -15,7 +15,6 @@ import { M4 } from './rendering/Geometry.js';
 import { Input } from './input/Input.js';
 import { AudioEngine } from './audio/AudioEngine.js';
 import { Panel, esc, glyphSvg } from './ui/Panels.js';
-import { unb64 } from './core/base64.js';
 import './ui/Hud.js';
 
 const STEP = 1 / 30;
@@ -28,7 +27,7 @@ export async function bootGame(base, root) {
 }
 
 export class Game {
-  constructor({ bundle, registries, legacySaves }, root) {
+  constructor({ bundle, registries }, root) {
     this.bundle = bundle; this.registries = registries; this.def = bundle.game; this.root = root;
     this.touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
     if (this.touch) document.body.classList.add('touch');
@@ -44,13 +43,12 @@ export class Game {
     this.audio = new AudioEngine(this.def.audio, this.settings);
     this.input = new Input(this.canvas, { touch: this.touch, onLockLost: why => { if (this.state === 'play') { this.setState('pause'); if (why === 'retry') this.$('.gx-pausenote').textContent = 'Click the button again to grab the mouse.'; } }, onNotice: (t, s) => this.toast(t, s, '', '↔') });
     this.input.onKey(ev => this.onKey(ev));
-    this.saves = new SaveManager({ gameId: this.def.id, contentVersion: this.def.version, seed: this.def.seed, legacy: legacySaves });
+    this.saves = new SaveManager({ gameId: this.def.id, contentVersion: this.def.version, seed: this.def.seed });
     this.time = 0; this.state = 'title'; this.saveT = 15;
     const loaded = this.saves.loadEngine(state => this.makeEngine(state));
     this.hasSave = loaded.hasSave;
     this.recovery = loaded.recovery;
     this.setEngine(loaded.engine);
-    this.legacy = !this.hasSave && !this.recovery ? this.saves.findLegacy() : null;
   }
   makeEngine(state = null) { return new Engine(this.bundle, { registries: this.registries, state }); }
   $(s) { return this.root.querySelector(s); }
@@ -189,19 +187,14 @@ export class Game {
       this.recoverySaveBlocked = !this.saves.preserveRecovery(this.recovery.text);
       if (this.recoverySaveBlocked) this.toast('Automatic saving paused', 'Download your original save from the title screen before freeing browser storage.', '', '★');
     }
-    if (!this.hasSave && this.legacy) {
-      try { this.setEngine(this.makeEngine(this.legacy.convert(this.legacy.raw, { makeEngine: () => this.makeEngine(), unb64 }).state)); this.toast('Welcome back', 'Your desert from the original version was carried over.', 'rare', '★'); }
-      catch (err) { console.warn('Legacy save not converted:', err); }
-      this.legacy = null; this.hasSave = true; this.saveNow();
-    }
     this.play();
   }
   updateTitle() {
     const e = this.engine, t = this.def.ui?.title || {};
-    this.$('.gx-start').textContent = this.recovery ? 'Start fresh' : this.hasSave ? t.continue || 'Continue' : this.legacy ? 'Continue your original game' : t.button || 'Start';
+    this.$('.gx-start').textContent = this.recovery ? 'Start fresh' : this.hasSave ? t.continue || 'Continue' : t.button || 'Start';
     this.$('.gx-new').hidden = !this.hasSave;
     this.$('.gx-recover').hidden = !this.recovery;
-    this.$('.gx-title .info').textContent = this.recovery ? `Your saved game could not be restored: ${this.recovery.message}. Download the original save for recovery, or start fresh. The original is kept in this browser.` : this.hasSave ? `Saved: ${e.wallet.format(e.wallet.balance)}, ${fmt(e.time / 60)} minutes played, ${e.narrative.known.size} journal entries.` : this.legacy ? 'A save from the original single-file version was found. It will be converted.' : '';
+    this.$('.gx-title .info').textContent = this.recovery ? `Your saved game could not be restored: ${this.recovery.message}. Download the original save for recovery, or start fresh. The original is kept in this browser.` : this.hasSave ? `Saved: ${e.wallet.format(e.wallet.balance)}, ${fmt(e.time / 60)} minutes played, ${e.narrative.known.size} journal entries.` : '';
   }
   openPanel(tab) { this.setState('panel'); this.panel.open(tab); }
   confirmReset() { this.setState('confirm'); }
@@ -211,7 +204,7 @@ export class Game {
       return;
     }
     this.saves.clear(); this.recovery = null; this.recoverySaveBlocked = false;
-    this.hasSave = false; this.legacy = null; this.won = null;
+    this.hasSave = false; this.won = null;
     this.setEngine(this.makeEngine()); this.saveNow(); this.play();
   }
   importSave(text) {

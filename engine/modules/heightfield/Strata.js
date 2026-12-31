@@ -69,10 +69,15 @@ export class Strata {
   compact(idx, eps = 1e-6) {
     const L = this.L, b = idx * L; let w = 0;
     for (let k = 0; k < L; k++) {
-      const a = this.amt[b + k], m = this.mat[b + k]; if (!m) continue; if (!(a > eps)) { this.remaining[m - 1] -= a; continue; }
+      const a = this.amt[b + k], m = this.mat[b + k]; if (!m) continue; if (!(a > eps)) { this.drop(idx, m - 1, a); continue; }
       if (w > 0 && this.mat[b + w - 1] === m) this.amt[b + w - 1] += a; else { this.amt[b + w] = a; this.mat[b + w] = m; w++; }
     }
     for (let k = w; k < L; k++) { this.amt[b + k] = 0; this.mat[b + k] = 0; }
+  }
+  // a sliver leaves every total that counted it
+  drop(idx, m, a) {
+    const w = this.w; if (!w.isEdge(idx)) this.remaining[m] -= a;
+    w.sand[idx] -= a; if (w.chunks) w.chunks[w.chunkOf(idx)] -= a;
   }
   // turn some of one material into another in place (snow packing into ice, sediment
   // compacting): the mass stays, only what it is changes; returns the amount converted
@@ -132,7 +137,8 @@ export class Strata {
       const a = this.amt[b + k]; if (a <= 0) continue;
       const m = this.mat[b + k] - 1;
       if (!this.meets(this.req[m], caps) || (filter && !filter.includes(this.materials[m]))) break;
-      let t = Math.min(a, left); const nv = a - t < 1e-7 ? 0 : a - t; t = a - nv;
+      let t = Math.min(a, left); if (a - t < 1e-7 && a <= left) t = a;     // as in the plain heightfield: dust only within the request
+      const nv = a - t;
       this.amt[b + k] = nv; if (nv === 0) this.mat[b + k] = 0;
       left -= t; this.remaining[m] -= t;
       const rid = this.materials[m]; removed[rid] = (removed[rid] || 0) + t;
@@ -165,10 +171,19 @@ export class Strata {
   }
   restore(s, unpack) {
     if (!s) return;
+    const damaged = () => { throw new Error('Saved geology is damaged'); };
     if (s.slots !== this.L || s.materials !== this.materials.length) throw new Error('Saved geology does not match this world');
+    const check = (am, mt) => { if (am.some(v => !(v >= 0) || v === Infinity) || mt.some(v => v > this.materials.length)) damaged(); };
+    const read = (Type, text) => { try { return new Type(unpack(text)); } catch { return damaged(); } };
     this.amt.set(this.amt0); this.mat.set(this.mat0);
-    if (s.dense) { this.amt.set(new Float64Array(unpack(s.am))); this.mat.set(new Uint8Array(unpack(s.mt))); this.recount(); return; }
-    const ix = new Uint32Array(unpack(s.ix)), am = new Float64Array(unpack(s.am)), mt = new Uint8Array(unpack(s.mt));
+    if (s.dense) {
+      const am = read(Float64Array, s.am), mt = read(Uint8Array, s.mt);
+      if (am.length !== this.amt.length || mt.length !== this.mat.length) damaged();
+      check(am, mt); this.amt.set(am); this.mat.set(mt); this.recount(); return;
+    }
+    const ix = read(Uint32Array, s.ix), am = read(Float64Array, s.am), mt = read(Uint8Array, s.mt);
+    if (am.length !== ix.length || mt.length !== ix.length || ix.some(i => i >= this.amt.length)) damaged();
+    check(am, mt);
     for (let k = 0; k < ix.length; k++) { this.amt[ix[k]] = am[k]; this.mat[ix[k]] = mt[k]; }
     this.recount();
   }

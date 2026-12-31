@@ -1,5 +1,5 @@
-// One Trillion Grains extension module: the dune generator, every procedural model, and the
-// converter for saves from the original single-file game. Registered through register(api).
+// One Trillion Grains extension module: the dune generator, every procedural model and the
+// test hooks of the original single-file game. Registered through register(api).
 // The terrain functions are numerically identical to the original so seed 1337 reproduces it.
 
 import { M4, trs, tp, MB, basis } from '../../../engine/rendering/Geometry.js';
@@ -371,35 +371,6 @@ const ride = f => (m) => {
 };
 ['sand-skis', 'camel', 'dune-buggy', 'sand-rail', 'hoverboard'].forEach((n, i) => { A['ride-' + n] = ride(i + 4); });
 
-// ---------------------------------------------------------------- legacy save converter
-const TRACK_OF = { bag: 'carry', tool: 'tool', glove: 'gloves', feet: 'feet', eye: 'sight' };
-const RUIN_OF = { obelisk: 'sunken-obelisk', temple: 'buried-colonnade', head: 'stone-giant', ship: 'desert-ship', pyramid: 'golden-pyramid' };
-const COLLECTIBLES = ['coin', 'bone', 'bottle', 'pot', 'skull', 'fossil', 'ring', 'scarab', 'gem', 'chest', 'meteor', 'idol', 'mask'];
-function convertLegacy(raw, { makeEngine, unb64 }) {
-  const o = JSON.parse(raw);
-  if (!o || o.v !== 1 || !o.G || !o.sand) throw new Error('Not a One Trillion Grains v1 save');
-  const e = makeEngine(), G = o.G, w = e.world;
-  for (const [k, track] of Object.entries(TRACK_OF)) { const ladder = e.tech.ladder(track); for (let i = 1; i <= (G.tier?.[k] | 0) && i < ladder.length; i++) e.tech.buy(ladder[i].id, { free: true }); }
-  e.wallet.balance = G.money || 0; e.wallet.totalEarned = G.earned || 0;
-  e.inventories.carried.add('sand', G.carried || 0, { force: true });
-  e.inventories.storage.add('glass-pane', G.panes || 0, { force: true });
-  e.processing.facility('kiln').input.add('sand', G.hopper || 0, { force: true });
-  Object.assign(e.counters, { 'delivered:sand': G.delivered || 0, 'produced:glass-pane': Math.floor((G.delivered || 0) / 5), trips: G.stats?.trips || 0, extracted: G.stats?.dug || 0, 'extracted:sand': G.stats?.dug || 0, finds: G.stats?.finds || 0, 'sold:glass-pane': Math.max(0, Math.floor((G.delivered || 0) / 5) - (G.panes || 0)), 'tech:bought': 6 });
-  e.time = G.stats?.time || 0;
-  for (const [id, n] of Object.entries(G.found || {})) e.collectibles.found[id] = n;
-  e.collectibles.active = (G.treasures || []).filter(t => COLLECTIBLES[t.t]).map((t, i) => ({ id: i + 1, type: COLLECTIBLES[t.t], pos: [t.x, 0, t.z], progress: t.p || 0, age: t.age || 0, spin: t.ry || 0 }));
-  e.collectibles.nextId = e.collectibles.active.length + 1;
-  for (const [ruin, id] of Object.entries(RUIN_OF)) if (G.ruins?.[ruin]) { const st = e.discoveries.state.get(id); st.rewarded.push(2); e.discoveries.setState(id, 2, 'legacy'); }
-  // terrain: what the player removed relative to the ORIGINAL world (which lacked the furnace mound)
-  const legacy = new Float64Array(unb64(o.sand));
-  if (legacy.length !== w.NV) throw new Error('Saved desert has the wrong size');
-  const { depth, K } = w.depthField(w.mounds.filter(m => m.id !== 'great-furnace'));
-  for (let i = 0; i < w.NV; i++) { const removed = depth[i] * K - legacy[i]; if (removed !== 0) w.sand[i] = Math.max(0, w.sand0[i] - removed); }
-  w.touch(0, w.N - 1, 0, w.N - 1); w.rebuildChunks();
-  if (o.P) Object.assign(e.player, { position: [o.P.x, w.surfaceHeight(o.P.x, o.P.z), o.P.z], yaw: o.P.yaw || 0, pitch: o.P.pitch || 0 });
-  return e.makeSave();
-}
-
 // compatibility with the original window.OTG test hooks
 function installTestHooks(g) {
   const track = { bag: 'carry', tool: 'tool', glove: 'gloves', feet: 'feet', eye: 'sight' };
@@ -418,5 +389,4 @@ export function register(api) {
   registries.generators.register('sand-dunes', sandDunes);
   for (const [id, fn] of Object.entries(A)) registries.assets.register(id, fn);
   registries.ui.register('otg-hooks', { install: installTestHooks });
-  api.legacySaves.push({ key: 'one-trillion-grains-v1', label: 'One Trillion Grains (original version)', convert: convertLegacy });
 }

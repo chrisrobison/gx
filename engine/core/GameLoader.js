@@ -22,17 +22,17 @@ export async function loadBundle(base, readJSON) {
 }
 
 // Registries filled by the modules the game names, then by each game extension's register().
-// An extension module exports `register(api)`; api = { registries, saves, bundle }.
+// An extension module exports `register(api)`; api = { registries, bundle }.
 export async function loadExtensions(bundle, importer, extra = {}, { browser = false } = {}) {
   const registries = createRegistries();
   await loadModules(bundle.game.modules || [], registries, { browser });
-  const api = { registries, bundle, legacySaves: [], ...extra };
+  const api = { registries, bundle, ...extra };
   for (const rel of bundle.game.extensions || []) {
     const mod = await importer(join(bundle.base, rel));
     if (typeof mod.register !== 'function') throw new Error(`${rel} does not export register(api)`);
     await mod.register(api);
   }
-  return { registries, legacySaves: api.legacySaves };
+  return { registries };
 }
 
 export async function loadGameNode(dir) {

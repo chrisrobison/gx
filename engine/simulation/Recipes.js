@@ -106,7 +106,7 @@ export class Processing {
       if (f.queue.length > slots) f.queue.sort((a, b) => (this.recipes.get(b.recipe).priority ?? 0) - (this.recipes.get(a.recipe).priority ?? 0));
       for (const job of f.queue.slice(0, slots)) {
         const r = this.recipes.get(job.recipe);
-        let batches = dt / r.duration * speed;
+        let batches = Math.min(dt / r.duration * speed, Math.max(0, job.total - job.done - job.progress));
         if (r.energy > 0) {
           const need = batches * r.energy, got = Math.min(need, this.energy.stored);
           this.energy.stored -= got;
@@ -122,7 +122,7 @@ export class Processing {
   }
   price(fid, rid) {
     const f = this.facility(fid), res = this.e.catalog.get(rid);
-    if (!res.sellable) return 0;
+    if (!f.unlocked || !res.sellable) return 0;
     if (f.def.sells && f.def.sells !== 'all' && !f.def.sells.includes(rid)) return 0;
     return res.value * (f.def.priceMultiplier ?? 1) * this.e.stats.get('sellPrice');
   }
@@ -136,8 +136,11 @@ export class Processing {
   // so a resource sold too eagerly never blocks progress for good.
   buyPrice(fid, rid) {
     const f = this.facility(fid), b = f.def.buys, res = this.e.catalog.get(rid);
-    if (!b || !(b === 'all' || b.includes(rid)) || !(res?.value > 0)) return 0;
-    return res.value * (f.def.priceMultiplier ?? 1) * (f.def.buyMarkup ?? 3);
+    if (!f.unlocked || !b || !(b === 'all' || b.includes(rid)) || !(res?.value > 0)) return 0;
+    // never below what any market would pay for it, whatever research does to selling prices
+    let price = res.value * (f.def.priceMultiplier ?? 1) * (f.def.buyMarkup ?? 3);
+    for (const id of this.facilities.keys()) price = Math.max(price, this.price(id, rid));
+    return price;
   }
   buy(fid, rid, q) {
     const p = this.buyPrice(fid, rid); if (!(p > 0) || !(q > 0)) return 0;

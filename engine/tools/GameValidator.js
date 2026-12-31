@@ -10,7 +10,7 @@ import { STATE_INDEX } from '../simulation/Discovery.js';
 const T = { s: 'string', n: 'number', o: 'object', a: 'array', b: 'boolean', any: 'any' };
 const typeOf = v => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
 const SCHEMA = {
-  game: { '?modules': T.a, id: T.s, title: T.s, version: T.s, world: T.o, player: T.o, economy: T.o, '?description': T.s, '?seed': T.n, '?definitions': T.o, '?extensions': T.a, '?theme': T.o, '?terms': T.o, '?stats': T.o, '?presentation': T.o, '?ui': T.o, '?audio': T.o, '?buildings': T.a, '?controls': T.a, '?legacySaves': T.a, '?tagline': T.s, '?systems': T.o },
+  game: { '?modules': T.a, id: T.s, title: T.s, version: T.s, world: T.o, player: T.o, economy: T.o, '?description': T.s, '?seed': T.n, '?definitions': T.o, '?extensions': T.a, '?theme': T.o, '?terms': T.o, '?stats': T.o, '?presentation': T.o, '?ui': T.o, '?audio': T.o, '?buildings': T.a, '?controls': T.a, '?tagline': T.s, '?systems': T.o },
   resource: { id: T.s, name: T.s, '?description': T.s, '?unit': T.s, '?contains': T.o, '?looksLike': T.s, '?keep': T.b, '?mass': T.n, '?volume': T.n, '?value': T.n, '?rarity': T.s, '?category': T.s, '?sellable': T.b, '?color': T.a, '?icon': T.s, '?requires': T.o },
   node: { id: T.s, name: T.s, '?description': T.s, '?track': T.s, '?tier': T.n, '?branch': T.s, '?requires': T.a, '?conditions': T.any, '?cost': T.o, '?costScale': T.n, '?repeatable': T.b, '?maxLevel': T.n, '?exclusiveGroup': T.s, '?locked': T.b, '?hidden': T.b, '?effects': T.a, '?icon': T.s },
   item: { id: T.s, name: T.s, slot: T.s, '?tier': T.n, '?description': T.s, '?stats': T.o, '?effects': T.a, '?visual': T.o },

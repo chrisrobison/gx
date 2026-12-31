@@ -16,7 +16,8 @@ export class Fleet {
     this.e = engine; this.cfg = { types: {}, ...config };
     this.agents = [];                   // { type, n, x, y, z, task, load: {}, count, leg }
     this.stations = {};                 // type -> [x, z]; a type with no station stays aboard
-    this.tenderTimer = 0; this.scan = 0;
+    this.tenderTimer = 0;
+    this.strips = {};                   // type -> strips handed out since it was deployed
   }
   newGame() {}
   owned(type) { return Math.floor(this.e.stats.get(this.cfg.types[type].stat) || 0); }
@@ -26,7 +27,8 @@ export class Fleet {
   deploy(type, x, z) {
     if (!this.cfg.types[type] || !this.owned(type)) return false;
     this.stations[type] = [Math.round(x), Math.round(z)];
-    for (const a of this.working(type)) { a.task = null; a.leg = 0; }
+    for (const a of this.working(type)) { a.task = null; a.leg = 0; a.strip = null; }
+    this.strips[type] = 0;
     this.sync();
     this.e.events.emit('fleet:deployed', { type });
     return true;
@@ -65,12 +67,21 @@ export class Fleet {
     }
     return best && { id: best.id, x: best.x, y: best.y, z: best.z };
   }
-  // move toward a point, never through the sea floor; true when there
+  // move toward a point, round any land in the way; true when there
   go(a, p, speed, dt) {
-    const dx = p.x - a.x, dy = p.y - a.y, dz = p.z - a.z, d = Math.hypot(dx, dy, dz), step = speed * dt;
-    if (d <= step + 0.6) { a.x = p.x; a.y = p.y; a.z = p.z; return true; }
-    a.x += dx / d * step; a.y += dy / d * step; a.z += dz / d * step;
-    a.y = Math.min(-0.5, Math.max(a.y, this.e.world.surfaceHeight(a.x, a.z) + 0.5));
+    const w = this.e.world, dx = p.x - a.x, dy = p.y - a.y, dz = p.z - a.z, d = Math.hypot(dx, dy, dz), step = speed * dt;
+    if (d <= step + 0.6) { a.x = p.x; a.y = p.y; a.z = p.z; a.side = 0; return true; }
+    const flat = Math.hypot(dx, dz), run = Math.min(step, d) * (flat / d), heading = Math.atan2(dz, dx);
+    const at = turn => [a.x + Math.cos(heading + turn) * run, a.z + Math.sin(heading + turn) * run];
+    const wet = ([x, z]) => w.surfaceHeight(x, z) < -1;
+    let next = at(0);
+    if (run > 0 && !wet(next) && wet([p.x, p.z])) {
+      // keep turning the same way until past it, so it cannot dither on a headland
+      a.side ||= wet(at(0.8)) ? 1 : -1;
+      for (const turn of [0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8]) if (wet(next = at(turn * a.side))) break;
+    }
+    a.x = next[0]; a.z = next[1]; a.y += dy / d * step;
+    a.y = Math.max(Math.min(a.y, -0.5), w.surfaceHeight(a.x, a.z) + 0.5);
     return false;
   }
   unload(a) {
@@ -96,23 +107,26 @@ export class Fleet {
     if (!this.go(a, { x: a.task.x, y: a.task.y + 0.6, z: a.task.z }, T.speed, dt)) return;
     const it = items.find(i => i.id === a.task.id);
     if (!salvage.uncovered(it)) {                 // waft the sand off it first, as the player would
-      e.world.extract({ point: [it.x, it.y, it.z], radius: 1.5, amount: 300 * dt, limit: {} });
+      const r = e.world.extract({ point: [it.x, it.y, it.z], radius: 1.5, amount: 300 * dt, limit: {} });
+      // it settles a few metres off, as when the player fans
+      const lifted = r.removed[e.world.resource] || 0;
+      if (lifted > 0) e.world.deposit([it.x + 4.5, it.y, it.z], { [e.world.resource]: lifted });
       return;
     }
     if (salvage.take(it)) { a.load[it.resource] = (a.load[it.resource] || 0) + it.qty; a.count++; }
     a.task = null;
   }
-  // mow the area round the station, one strip at a time
+  // mow the area round the station, one strip at a time: each craft takes the next unswept one
   surveyStep(a, T, dt) {
-    const at = this.stations[a.type], R = T.range, gap = (T.sonar || 60) * 1.5, strips = Math.ceil(2 * R / gap) + 1, mine = this.owned(a.type);
-    const strip = a.n + Math.floor(a.leg / 2) * mine;
-    if (strip >= strips) { this.go(a, { x: at[0], y: -3, z: at[1] }, T.speed, dt); return; }
-    const x = at[0] - R + strip * gap, end = (a.leg % 2 === 0) === (Math.floor(a.leg / 2) % 2 === 0) ? -R : R;
-    const target = { x, y: -3, z: at[1] + end };
-    const there = this.go(a, target, T.speed, dt);
-    if (there) a.leg++;
+    const at = this.stations[a.type], R = T.range, gap = (T.sonar || 60) * 1.5, strips = this.stripCount(T);
+    if (a.strip == null) { a.strip = this.strips[a.type] || 0; this.strips[a.type] = a.strip + 1; }
+    if (a.strip >= strips) { this.go(a, { x: at[0], y: -3, z: at[1] }, T.speed, dt); return; }
+    // even legs cross to the start of the strip, odd legs sweep it, back and forth by turns
+    const x = at[0] - R + a.strip * gap, end = (a.leg % 2 === 0) === (Math.floor(a.leg / 2) % 2 === 0) ? -R : R;
+    if (this.go(a, { x, y: -3, z: at[1] + end }, T.speed, dt)) { a.leg++; if (a.leg % 2 === 0) a.strip = null; }
     if (a.leg % 2 === 1) { a.mapT = (a.mapT || 0) - dt; if (a.mapT <= 0) { a.mapT = 1; this.e.systems.chart?.map(a.x, a.z, T.sonar || 60, 2); } }
   }
+  stripCount(T) { return Math.ceil(2 * T.range / ((T.sonar || 60) * 1.5)) + 1; }
   // the support ship keeps the workbench busy and the radio open
   tender(dt) {
     const c = this.cfg.tender; if (!c || !(this.e.stats.get(c.stat) > 0)) return;
@@ -134,19 +148,18 @@ export class Fleet {
   status(type) {
     const list = this.working(type), T = this.cfg.types[type];
     if (!this.stations[type]) return 'aboard';
-    const strips = Math.ceil(2 * T.range / ((T.sonar || 60) * 1.5)) + 1;
-    if (T.work === 'survey') return list.every(a => a.n + Math.floor(a.leg / 2) * list.length >= strips) ? 'survey finished' : 'surveying';
+    if (T.work === 'survey') return list.every(a => a.strip >= this.stripCount(T)) ? 'survey finished' : 'surveying';
     return list.every(a => !a.task && !a.count) ? 'nothing left within reach' : 'working';
   }
 
   serialize() {
-    return { stations: { ...this.stations }, tender: round(this.tenderTimer), agents: this.agents.map(a => ({ type: a.type, n: a.n, x: round(a.x), y: round(a.y), z: round(a.z), task: a.task ? { ...a.task } : null, load: { ...a.load }, count: a.count, leg: a.leg })) };
+    return { stations: { ...this.stations }, strips: { ...this.strips }, tender: round(this.tenderTimer), agents: this.agents.map(a => ({ type: a.type, n: a.n, x: round(a.x), y: round(a.y), z: round(a.z), task: a.task ? { ...a.task } : null, load: { ...a.load }, count: a.count, leg: a.leg, strip: a.strip ?? null, side: a.side || 0, mapT: round(a.mapT || 0) })) };
   }
   restore(s) {
     if (!s) return;
     if (!Array.isArray(s.agents) || !s.stations) throw new Error('Saved fleet is damaged');
     this.stations = Object.fromEntries(Object.entries(s.stations).filter(([t]) => this.cfg.types[t]));
     this.agents = s.agents.filter(a => this.cfg.types[a.type]).map(a => ({ ...a, load: { ...a.load } }));
-    this.tenderTimer = s.tender || 0;
+    this.tenderTimer = s.tender || 0; this.strips = { ...s.strips };
   }
 }

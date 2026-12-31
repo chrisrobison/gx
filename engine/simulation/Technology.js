@@ -76,11 +76,9 @@ export class TechTree {
   describeEffects(id) { return describeEffects(this.node(id).effects, this.e); }
   costText(id) { return formatCost(this.cost(id), this.e.wallet, this.e.catalog); }
   serialize() { return { levels: Object.fromEntries(this.levels), unlocked: [...this.unlocked], history: this.history }; }
-  // Persistent effects are re-derived from purchase history in order.
   restore(o = {}) {
     this.levels = new Map(Object.entries(o.levels || {}).filter(([id]) => this.nodes.has(id)));
     this.unlocked = new Set(o.unlocked || []); this.history = (o.history || []).filter(h => this.nodes.has(h.id));
-    for (const h of this.history) applyEffects(this.node(h.id).effects, this.e, `tech:${h.id}#${h.level}`, { persistentOnly: true });
   }
 }
 
@@ -97,7 +95,7 @@ export class Equipment {
     const it = this.item(id), src = 'equip:' + it.slot;
     this.e.stats.removeSource(src);
     for (const [stat, value] of Object.entries(it.stats || {})) this.e.stats.addModifier({ stat, op: 'set', value, source: src, priority: it.tier ?? 0 });
-    applyEffects((it.effects || []).filter(x => x.type.endsWith('-stat')), this.e, src);
+    applyEffects((it.effects || []).filter(x => x.type.endsWith('-stat')), this.e, src, { nested: true });
     this.slots[it.slot] = id;
     this.e.events.emit('equipment:changed', { slot: it.slot, item: it });
   }

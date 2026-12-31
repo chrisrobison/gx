@@ -255,24 +255,26 @@ second.
 ## Saves
 
 ```json
-{ "format": "gx-save", "formatVersion": 1, "gameId": "orbital-janitor", "contentVersion": "1.0.0",
+{ "format": "gx-save", "formatVersion": 2, "gameId": "orbital-janitor", "contentVersion": "1.0.0",
   "seed": 2077, "savedAt": "2026-12-15T18:00:00.000Z",
   "state": { "time", "seed", "counters", "flags", "gauges", "player", "wallet", "inventories",
              "tech", "processing", "discoveries", "narrative", "objectives", "collectibles",
              "automation", "world" } }
 ```
 
-Two optional sections were added without changing the format version: `systems` (each extension
-system's own `serialize()`) and `rng` (the state of the engine, automation and collectible random
-streams, so a restored game continues exactly as the original would). Saves without them still
-load: systems restore from `null`, and the random streams start from the seed as before.
+`state` also holds `effects`, `systems` (each extension system's own `serialize()`) and `rng` (the
+state of the engine, automation and collectible random streams, so a restored game continues exactly
+as the original would). Saving, loading and saving again gives the same save.
 
 Each game saves under its own `localStorage` key (`gx:<gameId>:<slot>`). The Settings panel
 exports a save as text and imports one back. `SaveManager.parse` checks the format, game, version
-(with a migration table for future versions), seed and the shape of every section before
-anything is applied, and reports what is wrong. Derived state (stats, unlocked recipes and
-facilities, flags, equipment) is not saved; it is rebuilt by replaying the technology and
-discovery history, so a save cannot disagree with the rules.
+(with a migration table for future versions), seed, the player, money, inventories and research
+history before anything is applied; the world adapters check their own data as they read it. There is
+no migration from format 1, so such a save goes to the recovery screen.
+
+Derived state (stats, equipment, unlocks) is not saved. `effects` lists, in order, every source whose
+persistent effects were applied (`tech:x#1`, `discovery:y:studied`, ...), and loading replays that
+list. Saved facility settings and flags are applied afterwards, so a player's own choices win.
 
 ### Startup recovery
 
@@ -282,16 +284,6 @@ the original autosave remains untouched and can be downloaded verbatim. Choosing
 first copies it to `gx:<gameId>:recovery`. If that copy fails (for example, storage is full),
 automatic writes are blocked so the original remains available on reload. Imports also build
 a replacement engine before changing the current game.
-
-### Saves from the original One Trillion Grains
-
-The original game saved under `one-trillion-grains-v1`. On the title screen the new version finds
-it and converts it: money, lifetime earnings, carried sand, panes, kiln hopper, every upgrade
-tier, statistics, treasure counts, treasures waiting in the sand, the player's position, and the
-exact terrain (the removed sand is computed against the original world and applied to the new
-one). Limitations: ruins the old game had uncovered become "exposed" (their one-time cash bonus
-is not paid twice, and their new journal entries are earned by visiting them); the new Great
-Furnace mound starts untouched; the original save is left in place.
 
 ## Performance
 

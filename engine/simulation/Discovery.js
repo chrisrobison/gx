@@ -131,8 +131,6 @@ export class Discoveries {
   serialize() { const o = {}; for (const [id, st] of this.state) if (st.s > 0 || st.hits) o[id] = st; return o; }
   restore(o = {}) {
     for (const [id, st] of Object.entries(o)) if (this.state.has(id)) this.state.set(id, { s: st.s | 0, t: st.t || {}, rewarded: st.rewarded || [], hits: st.hits || 0 });
-    // re-derive persistent effects of rewards already granted
-    for (const [id, st] of this.state) for (const k of st.rewarded) applyEffects(this.def(id).rewards[STATES[k]], this.e, `discovery:${id}:${STATES[k]}`, { persistentOnly: true });
   }
 }
 

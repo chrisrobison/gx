@@ -335,12 +335,19 @@ export class FreeSpaceWorld {
       const dirty = e.layers ? e.layers.some(l => l.mass !== l.mass0) : e.mass !== e.mass0;
       if (dirty || (e.revealAt !== undefined && !e.hidden)) changed[e.id] = { m: state, h: e.hidden ? 1 : 0 };
     }
-    return { kind: 'free-space', time: this.time, entities: this.entities.length - dyn.length, changed, dynamic: dyn, dynamicCount: this.dynamicCount, influxT: this.influxT };
+    return { kind: 'free-space', time: this.time, entities: this.entities.filter(e => !e.dynamic).length, changed, dynamic: dyn, dynamicCount: this.dynamicCount, influxT: this.influxT, influxRng: this.influxRng?.state ?? null };
   }
   restore(s) {
     if (!s) return;
     if (s.kind !== 'free-space') throw new Error('Saved world is not a free-space world');
     this.time = s.time || 0;
+    // start from the world as generated, so restoring twice is restoring once
+    for (const e of this.entities) if (e.dynamic) this.byId.delete(e.id);
+    this.entities = this.entities.filter(e => !e.dynamic);
+    for (const e of this.entities) {
+      e.gone = false; e.hidden = e.revealAt !== undefined;
+      if (e.layers) { for (const l of e.layers) l.mass = l.mass0; e.mass = e.layers.reduce((a, l) => a + l.mass, 0); } else e.mass = e.mass0;
+    }
     for (const [id, st] of Object.entries(s.changed || {})) {
       const e = this.byId.get(id); if (!e) continue;
       if (e.layers && Array.isArray(st.m)) { e.layers.forEach((l, i) => { l.mass = st.m[i] ?? l.mass; }); e.mass = e.layers.reduce((a, l) => a + l.mass, 0); }
@@ -350,6 +357,8 @@ export class FreeSpaceWorld {
     }
     for (const d of s.dynamic || []) this.addDynamic(d);
     this.dynamicCount = s.dynamicCount || 0; this.influxT = s.influxT;
+    this.influxRng = null;
+    if (s.influxRng != null) (this.influxRng = this.ctx.rng.fork('influx')).state = s.influxRng;
     this.updatePositions(this.time); this.index.rebuild(this.visible());
   }
 }

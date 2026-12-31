@@ -51,17 +51,20 @@ export class Inventory {
     return r;
   }
   // Free capacity per measure, used to bound extraction requests: { quantity, mass, volume }.
-  freeCapacity() {
+  // A limit scoped to some resources counts when `ids` (what is about to come in) include one.
+  freeCapacity(ids = null) {
     const out = { quantity: Infinity, mass: Infinity, volume: Infinity };
-    for (const rule of this.rules) if (!rule.resources && !rule.category) out[rule.type] = Math.min(out[rule.type], Math.max(0, this.limit(rule) - this.used(rule)));
+    for (const rule of this.rules) if (!this.scoped(rule) || ids?.some(id => this.applies(rule, id))) out[rule.type] = Math.min(out[rule.type], Math.max(0, this.limit(rule) - this.used(rule)));
     return out;
   }
+  scoped(rule) { return !!(rule.resources || rule.category); }
   fillFraction() {
     let f = 0;
     for (const rule of this.rules) { const L = this.limit(rule); if (Number.isFinite(L) && L > 0) f = Math.max(f, this.used(rule) / L); }
     return Math.min(1, f);
   }
-  isFull(eps = 1e-9) { return this.rules.some(rule => { const L = this.limit(rule); return Number.isFinite(L) && this.used(rule) >= L * (1 - eps) - 1e-9; }); }
+  // full means nothing more fits at all, so a limit on only some resources does not count
+  isFull(eps = 1e-9) { return this.rules.some(rule => { const L = this.limit(rule); return !this.scoped(rule) && Number.isFinite(L) && this.used(rule) >= L * (1 - eps) - 1e-9; }); }
   // Returns the quantity actually added. force ignores capacity (used for explicit grants).
   add(id, q, { force = false } = {}) {
     if (!(q > 0)) return 0;
@@ -98,5 +101,5 @@ export class Inventory {
   }
   has(cost) { return Object.entries(cost).every(([id, q]) => this.amount(id) >= q - 1e-9); }
   serialize() { return Object.fromEntries(this.entries()); }
-  restore(o = {}) { this.amounts.clear(); for (const [id, q] of Object.entries(o)) if (this.catalog.has(id) && q > 0) this.amounts.set(id, q); }
+  restore(o = {}) { this.amounts.clear(); for (const [id, q] of Object.entries(o)) if (this.catalog.has(id) && q > 0 && q < Infinity) this.amounts.set(id, q); }
 }

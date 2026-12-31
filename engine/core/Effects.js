@@ -54,7 +54,10 @@ function lookup(type, e) {
   throw new Error(`Unknown effect type "${type}"`);
 }
 
-export function applyEffects(list = [], e, source, { persistentOnly = false } = {}) {
+// e.effects records, in order, the sources whose persistent effects have been applied; a restored
+// game replays exactly that list. `nested` effects (an equipped item's) belong to their parent.
+export function applyEffects(list = [], e, source, { persistentOnly = false, nested = false } = {}) {
+  if (!persistentOnly && !nested && list.some(x => lookup(x.type, e).persistent)) e.effects.push(source);
   for (const x of list) {
     const h = lookup(x.type, e);
     if (persistentOnly && !h.persistent) continue;
