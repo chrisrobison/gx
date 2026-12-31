@@ -66,7 +66,8 @@ export class Engine {
     });
     this.discoveries.place(this.world);
     // hooks systems may fill: targetWeight(x, z, agentType) -> preference for machines and the simulator
-    this.hooks = { targetWeight: null };
+    // primary(target): a system may answer the player's main action itself (return null to dig)
+    this.hooks = { targetWeight: null, primary: null };
     // extension simulation systems named in game.json "systems": { id: config }
     this.systems = {};
     for (const [id, cfg] of Object.entries(g.systems || {})) { const S = registries.systems.get(id); this.systems[id] = new S(this, cfg || {}); }
@@ -140,8 +141,8 @@ export class Engine {
   // Shared extraction path for the player and for machines. The world never removes more than
   // `limit` allows, so everything removed lands in `inv` (conservation).
   extractInto(inv, { point, entityId = null, amount, radius, capabilities, actor = 'player', resources = null }) {
-    // with limits on particular resources, ask the world only for ones that still fit
-    if (inv.rules?.some(r => inv.scoped(r))) resources = (resources || this.catalog.ids()).filter(id => inv.room(id) > 0);
+    // with limits on particular resources, ask the world only for ones it can yield that still fit
+    if (inv.rules?.some(r => inv.scoped(r))) resources = (resources || Object.keys(this.world.getRemainingResources())).filter(id => inv.room(id) > 0);
     const limit = inv.freeCapacity(resources);
     if (!(Math.min(limit.quantity, limit.mass, limit.volume) > 1e-12)) return { removed: {}, total: 0, reason: 'full' };
     const caps = typeof capabilities === 'function' ? capabilities : (k => capabilities?.[k] ?? 0);
@@ -162,6 +163,7 @@ export class Engine {
   }
   actionInterval() { return this.stats.get('extractionInterval') / this.stats.get('extractionSpeed'); }
   playerExtract(target) {
+    const own = this.hooks.primary?.(target); if (own) return own;
     if (this.inventories.carried.isFull()) return { removed: {}, total: 0, reason: 'full' };
     const s = this.stats;
     return this.extractInto(this.inventories.carried, { point: target.point, entityId: target.entityId ?? null, amount: s.get('extractionAmount'), radius: s.get('extractionRadius'), capabilities: this.playerCapabilities(), actor: 'player' });

@@ -3,7 +3,7 @@
 A game about draining a drowned valley. You start with a bucket, buy a shovel, and end up moving
 whole lakes. What comes up out of the water tells you why it was put there.
 
-Status: agreed. Milestones 0 and 1 are being built.
+Status: milestones 0 and 1 are built and playable (`games/lowmere/`).
 
 ## The loop
 

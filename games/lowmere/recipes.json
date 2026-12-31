@@ -1,0 +1,33 @@
+{
+ "facilities": [
+  {
+   "id": "pump-house",
+   "name": "Old pump house",
+   "kind": "market",
+   "position": [
+    13,
+    0,
+    17
+   ],
+   "radius": 4.2,
+   "sells": [
+    "water"
+   ],
+   "description": "A slot in the wall, and a tin tray for the coins."
+  },
+  {
+   "id": "shed",
+   "name": "The shed",
+   "kind": "market",
+   "position": [
+    -12,
+    0,
+    14
+   ],
+   "radius": 4.6,
+   "sells": [],
+   "opensPanel": "shop"
+  }
+ ],
+ "recipes": []
+}

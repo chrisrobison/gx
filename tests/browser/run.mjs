@@ -177,6 +177,24 @@ try {
             try { ENGINE.load(JSON.stringify(save)); return false; } catch { return ENGINE.engine === original; }
           }), true, 'failed import leaves current game intact');
         }
+        if (id === 'lowmere' && !mobile) {
+          const stand = (x, z, yaw, pitch) => page.evaluate(p => { const e = ENGINE.engine; e.player.position = [p.x, e.world.surfaceHeight(p.x, p.z), p.z]; e.player.yaw = p.yaw; e.player.pitch = p.pitch; advanceTime(100); }, { x, z, yaw, pitch });
+          const hold = async ms => { await page.mouse.down(); await page.evaluate(t => advanceTime(t), ms); await page.mouse.up(); await page.evaluate(() => advanceTime(100)); };
+          await stand(0, 16.5, Math.PI, -0.5); await hold(400);
+          assert.ok(await page.evaluate(() => ENGINE.engine.inventories.carried.amount('water') > 9), 'holding the button fills the bucket');
+          await stand(13, 14, Math.PI, 0); await page.evaluate(() => advanceTime(300));
+          assert.ok(await page.evaluate(() => ENGINE.engine.wallet.balance > 0.9 && ENGINE.engine.inventories.carried.amount('water') === 0), 'the pump house pays');
+          await stand(-12, 17.5, 0, 0); await page.keyboard.press('e');
+          assert.equal(await page.evaluate(() => ENGINE.game.state), 'panel', 'the shed opens the shop');
+          await page.evaluate(() => { ENGINE.engine.wallet.earn(20, 'test'); ENGINE.game.buyTech('spade-shovel'); });
+          await page.keyboard.press('Escape'); await resumePlay(page);
+          assert.equal(await page.evaluate(() => ENGINE.engine.systems.hands.tool), 'spade', 'a new shovel is in hand');
+          await stand(0, 29, Math.PI, -0.6); await hold(1500);
+          assert.ok(await page.evaluate(() => ENGINE.engine.counters['extracted:soil'] > 0), 'the shovel digs');
+          await screenshot(page, 'lowmere-digging.png');
+          await page.keyboard.press('q');
+          assert.equal(await page.evaluate(() => ENGINE.engine.systems.hands.tool), 'pail', 'Q swaps tools');
+        }
         // starting over must give back everything the last engine made
         // (the title camera circles with the game's clock and meshes are made for what it sees, so
         // wind the clock back to compare like with like)

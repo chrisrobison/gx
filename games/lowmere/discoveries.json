@@ -1,0 +1,91 @@
+{
+ "discoveries": [
+  {
+   "id": "boundary-post",
+   "name": "The boundary post",
+   "unknownName": "A post in the puddle",
+   "type": "artifact",
+   "identifyAt": "investigated",
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     1.5,
+     0,
+     21
+    ],
+    "radius": 1.2
+   },
+   "stages": {
+    "detect": {
+     "type": "scan"
+    },
+    "expose": {
+     "type": "when",
+     "when": {
+      "flag": "drained:home"
+     }
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Wipe off the silt",
+     "range": 2.5
+    }
+   },
+   "hints": {
+    "exposed": "There is something scratched into it."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "post"
+     }
+    ]
+   }
+  },
+  {
+   "id": "child-slate",
+   "name": "A child's slate",
+   "unknownName": "Something flat in the mud",
+   "type": "artifact",
+   "identifyAt": "investigated",
+   "placement": {
+    "strategy": "fixed",
+    "position": [
+     -44,
+     0,
+     5
+    ],
+    "radius": 0.8
+   },
+   "stages": {
+    "detect": {
+     "type": "proximity",
+     "range": 14
+    },
+    "expose": {
+     "type": "when",
+     "when": {
+      "flag": "drained:meadow"
+     }
+    },
+    "investigate": {
+     "type": "interact",
+     "verb": "Pick up the slate",
+     "range": 2.5
+    }
+   },
+   "hints": {
+    "exposed": "The last of the water has left a slate lying in the grass."
+   },
+   "rewards": {
+    "investigated": [
+     {
+      "type": "journal-entry",
+      "id": "slate"
+     }
+    ]
+   }
+  }
+ ]
+}

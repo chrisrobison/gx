@@ -150,6 +150,7 @@ Add `materials` and the world holds a stack of layers per vertex instead of one 
 { "adapter": "heightfield", "generator": "alder-valley", "size": 201, "cell": 3.25,
   "materials": ["topsoil", "river-sand", "gravel-low", "clay", "quartz-ore", "rock"],  // resource ids
   "layers"?: 6,              // slots per vertex, 1..12
+  "dig"?: "level",           // a scoop brings the highest ground in reach down to a common level
   "amountPerMeter"?: 1000,   // resource units in one metre of depth (100 kg per vertex-metre in Gold Fever)
   "edgeMargin"?: 2, "colliders"?: [...] }
 ```
@@ -198,7 +199,8 @@ over discoveries take a `material`. Worlds without `materials` behave exactly as
 
 An unbounded sea with islands, a seeded seabed and wrecks. Fields, and the `sea` and
 `expedition` systems that go with it, are described in [OCEAN.md](OCEAN.md). Set
-`presentation.renderer` to `"ocean"` to draw it, and `systems.water` (`{ settle? }`, heightfield worlds whose generator has `water(world)`; see
+`presentation.renderer` to `"ocean"` to draw it, and `systems.water` (`{ settle?, soak?, flow? }`, heightfield worlds whose generator has `water(world)`;
+`presentation.water.foam` scales the foam; see
 `engine/modules/water/Water.js`) makes surface water flow over the terrain. A building with
 `onSurface` stands on the ground and falls as it is dug away; `followGround` rebuilds an asset
 shaped from the ground; a collider may have a `when` condition. `ui.hud.hideCargo` to hide the carry bar, or `ui.hud.hideTool` to hide only the tool line.

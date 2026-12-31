@@ -156,6 +156,9 @@ export class Game {
   addLoopGain(fn) { this.ext.loopGains.push(fn); }
   // fn(dt) every frame, in every state (overlays, timers)
   addFrame(fn) { this.ext.frames.push(fn); }
+  // which equipment slot is in the player's hands, for games where they switch tools
+  setToolSlot(fn) { this.ext.toolSlot = fn; }
+  toolSlot() { return this.ext?.toolSlot?.() ?? this.def.ui?.hud?.toolSlot; }
   // { id, key: 'KeyQ', label, touchLabel?, run(game), hint? } — runs in play state on its key or touch button
   addAction(a) {
     this.ext.actions.push(a);
@@ -304,7 +307,7 @@ export class Game {
     const avail = target ? Object.values(e.world.queryResources({ center: target.point, radius: Math.max(R, target.entityId ? 2 : 0) })).reduce((a, b) => a + b, 0) : 0;
     this.frameInfo = { target, targetOk: !!target && avail > 0 && !carried.isFull(), prompt: '', warn: false };
     this.bonk -= dt; this.msgT -= dt; this.actTimer -= dt;
-    const tool = this.equipped(this.def.ui?.hud?.toolSlot)?.visual || {};
+    const tool = this.equipped(this.toolSlot())?.visual || {};
     let working = false;
     if (inp.primary && !this.controller.handlesPrimary) {    // vehicles with their own tools say so
       if (this.actTimer <= 0) {
@@ -390,7 +393,7 @@ export class Game {
     const fi = this.state === 'play' ? this.frameInfo || {} : {};
     this.nearGlints = this.view.draw(dt, fi.target, fi.targetOk);
     if (this.state !== 'title') {
-      const camW = M4.mul(M4.T(...this.cam.pos), this.cam.rot), eq = this.equipped(this.def.ui?.hud?.toolSlot), glove = this.equipped('gloves');
+      const camW = M4.mul(M4.T(...this.cam.pos), this.cam.rot), eq = this.equipped(this.toolSlot()), glove = this.equipped('gloves');
       const cockpit = this.equipped('transport')?.visual?.cockpit;
       if (cockpit) { r.clearDepth(); this.assets.draw(cockpit, camW); }
       if (eq?.visual?.viewmodel) this.viewmodel.set(eq.visual.viewmodel, { tool: eq.visual.tool ?? eq.tier, gloveColor: glove?.visual?.color });

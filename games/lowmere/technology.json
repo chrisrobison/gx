@@ -1,0 +1,185 @@
+{
+ "tracks": [
+  {
+   "id": "pail",
+   "name": "Bucket",
+   "ladder": true
+  },
+  {
+   "id": "spade",
+   "name": "Shovel",
+   "ladder": true
+  },
+  {
+   "id": "research",
+   "name": "Kit"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pail-tin",
+   "name": "Tin bucket",
+   "track": "pail",
+   "tier": 0,
+   "cost": {},
+   "effects": [
+    {
+     "type": "equip",
+     "item": "tin-bucket"
+    }
+   ]
+  },
+  {
+   "id": "pail-coal",
+   "name": "Coal scuttle",
+   "track": "pail",
+   "tier": 1,
+   "requires": [
+    "pail-tin"
+   ],
+   "cost": {
+    "dollars": 14
+   },
+   "effects": [
+    {
+     "type": "equip",
+     "item": "coal-scuttle"
+    }
+   ]
+  },
+  {
+   "id": "spade-shovel",
+   "name": "Shovel",
+   "track": "spade",
+   "tier": 1,
+   "cost": {
+    "dollars": 15
+   },
+   "description": "Dig a channel and let the water carry itself.",
+   "effects": [
+    {
+     "type": "equip",
+     "item": "shovel"
+    }
+   ]
+  },
+  {
+   "id": "spade-drainer",
+   "name": "Drainer's spade",
+   "track": "spade",
+   "tier": 2,
+   "requires": [
+    "spade-shovel"
+   ],
+   "cost": {
+    "dollars": 45
+   },
+   "effects": [
+    {
+     "type": "equip",
+     "item": "drainer-spade"
+    }
+   ]
+  },
+  {
+   "id": "level",
+   "name": "Surveyor's level",
+   "track": "research",
+   "description": "Shows how high the ground you look at stands above the drain.",
+   "cost": {
+    "dollars": 20
+   },
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "level",
+     "label": "Ground heights"
+    }
+   ]
+  },
+  {
+   "id": "waders",
+   "name": "Waders",
+   "track": "research",
+   "description": "Get about faster.",
+   "cost": {
+    "dollars": 30
+   },
+   "effects": [
+    {
+     "type": "add-stat",
+     "stat": "movementSpeed",
+     "value": 1.2
+    }
+   ]
+  }
+ ],
+ "equipment": [
+  {
+   "id": "tin-bucket",
+   "name": "Tin bucket",
+   "slot": "pail",
+   "tier": 0,
+   "stats": {
+    "capacity": 10
+   },
+   "visual": {
+    "viewmodel": "vm-bucket",
+    "sound": "splash",
+    "noAmount": true,
+    "color": [
+     0.45,
+     0.65,
+     0.75
+    ]
+   }
+  },
+  {
+   "id": "coal-scuttle",
+   "name": "Coal scuttle",
+   "slot": "pail",
+   "tier": 1,
+   "stats": {
+    "capacity": 22
+   },
+   "visual": {
+    "viewmodel": "vm-scuttle",
+    "sound": "splash",
+    "noAmount": true,
+    "color": [
+     0.45,
+     0.65,
+     0.75
+    ]
+   }
+  },
+  {
+   "id": "shovel",
+   "name": "Shovel",
+   "slot": "spade",
+   "tier": 1,
+   "stats": {
+    "extractionAmount": 220,
+    "extractionInterval": 0.5
+   },
+   "visual": {
+    "viewmodel": "vm-shovel",
+    "sound": "spade"
+   }
+  },
+  {
+   "id": "drainer-spade",
+   "name": "Drainer's spade",
+   "slot": "spade",
+   "tier": 2,
+   "stats": {
+    "extractionAmount": 440,
+    "extractionInterval": 0.45
+   },
+   "visual": {
+    "viewmodel": "vm-drainer",
+    "sound": "spade"
+   }
+  }
+ ]
+}

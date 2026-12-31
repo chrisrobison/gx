@@ -137,7 +137,7 @@ test('a second survey craft bought mid-mission does not leave strips unmapped', 
   }
 });
 
-const GAMES = ['trillion-grains', 'orbital-janitor', 'gold-fever', 'snowbound', 'grass-roots', 'fathomless', 'example-snowfield'];
+const GAMES = ['trillion-grains', 'orbital-janitor', 'gold-fever', 'snowbound', 'grass-roots', 'fathomless', 'lowmere', 'example-snowfield'];
 const played = async id => {
   const e = await engine(id), d = e.dev();
   d.grant(1e9); for (const r of e.catalog.ids()) d.give(r, 100);

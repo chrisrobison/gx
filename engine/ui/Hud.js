@@ -27,12 +27,14 @@ export class HudElement extends (globalThis.HTMLElement || Object) {
     this.html('.gx-stock', (cfg.storage || []).map(x => (typeof x === 'string' ? { resource: x } : x)).map(x => [x, e.inventories.storage.amount(x.resource)]).filter(([, q], i) => q > 0 || i === 0).map(([x, q]) => `<div class="gx-row"><span>${esc(x.label || e.catalog.name(x.resource))}</span><b class="num">${esc(fmtUnit(q, e.catalog.get(x.resource).unit))}</b></div>`).join(''));
     for (const el of this.querySelectorAll('.gx-carry, .gx-carry-name, .gx-carry-txt, .gx-tool, .gx-cross')) this.css(el, 'display', cfg.hideCargo || (cfg.hideTool && el.classList.contains('gx-tool')) ? 'none' : '');
     const rule = carried.rules[0], cap = carried.limit(rule), used = carried.used(rule), unit = rule.type === 'mass' ? ' kg' : '';
+    // a limit on particular resources is counted in their unit (a bucket holds litres)
+    const held = (rule.resources && e.catalog.get(rule.resources[0]).unit) || 'kg';
     this.txt('.gx-carry-name', g.equipped(cfg.carrySlot)?.name || g.term('cargo', 'Cargo'));
-    this.txt('.gx-carry-txt', rule.type === 'mass' ? `${fmtUnit(used, 'kg')} / ${fmtUnit(cap, 'kg')}` : `${fmt(used)} / ${fmt(cap)}`);
+    this.txt('.gx-carry-txt', rule.type === 'mass' ? `${fmtUnit(used, held)} / ${fmtUnit(cap, held)}` : `${fmt(used)} / ${fmt(cap)}`);
     this.css(this.q('.gx-carry i'), 'width', (Math.min(1, used / cap) * 100).toFixed(1) + '%');
     this.q('.gx-carry').classList.toggle('full', carried.isFull());
-    const tool = g.equipped(cfg.toolSlot);
-    this.txt('.gx-tool', `${tool?.name || ''} · ${fmt(e.stats.get('extractionAmount'))}${unit} ${g.term('perAction', 'per scoop')}`);
+    const tool = g.equipped(g.toolSlot());
+    this.txt('.gx-tool', tool?.visual?.noAmount ? `${tool.name} in hand` : `${tool?.name || ''} · ${fmt(e.stats.get('extractionAmount'))}${unit} ${g.term('perAction', 'per scoop')}`);
     // what the crosshair is on (layered worlds name the surface material) plus extension lines
     const lines = [];
     if (frame.target && !frame.target.entityId && e.world.materialAt && e.world.strata) {

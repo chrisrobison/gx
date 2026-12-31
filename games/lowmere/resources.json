@@ -1,0 +1,30 @@
+[
+ {
+  "id": "water",
+  "name": "Water",
+  "unit": "L",
+  "mass": 1,
+  "value": 0.1,
+  "category": "raw",
+  "sellable": true,
+  "color": [
+   0.25,
+   0.45,
+   0.55
+  ]
+ },
+ {
+  "id": "soil",
+  "name": "Soil",
+  "unit": "kg",
+  "mass": 1,
+  "value": 0,
+  "category": "raw",
+  "sellable": false,
+  "color": [
+   0.33,
+   0.29,
+   0.19
+  ]
+ }
+]

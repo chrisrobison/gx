@@ -26,6 +26,10 @@
 
 ### Added
 
+- Lowmere, first playable slice: bail water by the bucket, buy a shovel, cut ditches to drain two
+  parcels and find what was under them.
+- Engine: water can be taken and put back, with adjustable soak, flow speed and foam; a
+  `world.dig: "level"` scoop for trenches; `engine.hooks.primary`; games can switch the tool in hand.
 - Fathomless milestone 3: a chart that fills in as you survey, echo sounder to multibeam, sonar
   contacts with their own finds, survey contracts and chart sheets to sell, a metal detector,
   steering for a marked course, and the search that finds the Halcyon Star.

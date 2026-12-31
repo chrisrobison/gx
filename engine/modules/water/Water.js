@@ -3,7 +3,7 @@
 // ground is the world's live heightfield, digging a channel leads water into it and piling spoil
 // across a stream dams it.
 //
-//   "systems": { "water": {} }
+//   "systems": { "water": {} }      // { settle?: steps run before a new game, soak?: m/s, flow?: speed-up }
 //
 // The world generator says where the water comes from:
 //   water(world) -> { fill(x, z) -> surface level or null,   // what is wet at the start
@@ -45,7 +45,7 @@ export class Water {
     while (this.acc >= DT) { this.acc -= DT; this.step(); }
   }
   step() {
-    const { w, d, f } = this, { N, CELL, H } = w, area = CELL * CELL, push = DT * G * CELL, off = [-1, 1, -N, N];
+    const { w, d, f } = this, { N, CELL, H } = w, area = CELL * CELL, push = DT * G * CELL * (this.cfg.flow ?? 1), off = [-1, 1, -N, N];
     for (const h of this.heads) d[h.i] = Math.max(0, h.level - H[h.i]);
     for (const s of this.springs) d[s.i] += s.rate * DT / area;
     // how much each wet point wants to send each way
@@ -67,9 +67,34 @@ export class Water {
       const q = c * 4;
       for (let k = 0; k < 4; k++) if (f[q + k] > 0) { const m = f[q + k] * DT / area; d[c] -= m; d[c + off[k]] += m; }
     }
-    const soak = SOAK * DT;
+    const soak = (this.cfg.soak ?? SOAK) * DT;
     for (let c = 0; c < d.length; c++) if (d[c] > 0 && d[c] < 0.12) d[c] = Math.max(0, d[c] - soak);
     this.version++;
+  }
+  // ---- taking and putting water, in cubic metres (buckets, pumps, siphons) ----
+  cellsNear(x, z, radius) {
+    const { N, CELL, HALF } = this.w, r = Math.max(radius, CELL * 0.75), out = [];
+    for (let j = Math.max(1, Math.ceil((z - r + HALF) / CELL)); j <= Math.min(N - 2, Math.floor((z + r + HALF) / CELL)); j++)
+      for (let i = Math.max(1, Math.ceil((x - r + HALF) / CELL)); i <= Math.min(N - 2, Math.floor((x + r + HALF) / CELL)); i++)
+        if (Math.hypot(-HALF + i * CELL - x, -HALF + j * CELL - z) <= r) out.push(j * N + i);
+    return out;
+  }
+  // takes up to `volume` from the deepest water within `radius`; returns what came out
+  take(x, z, volume, radius = 1) {
+    const d = this.d, area = this.w.CELL * this.w.CELL;
+    let left = volume;
+    for (const c of this.cellsNear(x, z, radius).sort((a, b) => d[b] - d[a])) {
+      if (!(left > 0)) break;
+      const before = d[c]; d[c] = Math.max(0, before - left / area);
+      left -= (before - d[c]) * area;
+    }
+    if (left < volume) this.version++;
+    return volume - Math.max(0, left);
+  }
+  add(x, z, volume) {
+    if (!(volume > 0)) return 0;
+    this.d[this.w.vertexAt(x, z)] += volume / (this.w.CELL * this.w.CELL); this.version++;
+    return volume;
   }
   // ---- queries ----
   depthAt(x, z) { return this.d[this.w.vertexAt(x, z)]; }

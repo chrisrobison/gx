@@ -5,7 +5,7 @@ them, building machines that collect for you, and digging up secrets along the w
 JavaScript, native ES modules and raw WebGL. No runtime dependencies, no build step.
 Browser regression tests use Playwright as a development dependency.
 
-Six full games ship with it, plus a tiny example:
+Six full games ship with it, plus a seventh in early development and a tiny example:
 
 - **One Trillion Grains**: the original desert game, rebuilt on the engine. Scoop sand one grain
   at a time, turn it into glass at the kiln, buy bigger pockets and better tools, and keep going
@@ -32,13 +32,15 @@ Six full games ship with it, plus a tiny example:
 - **Fathomless: The Halcyon Expedition**: sail a research boat out to a wreck, dive, fan the sand
   off what lies there, restore and sell it, chart the sea floor, and go deeper by submersible with
   a hired crew, down to 3,400 m. See [games/fathomless/README.md](games/fathomless/README.md).
+- **Lowmere** (early development): drain a drowned valley, first by bucket and then by digging
+  channels, and find out why it was put under water. See [games/lowmere/README.md](games/lowmere/README.md).
 
 A game names the engine modules it needs (terrain, free space, ocean, water, contracts, walking or
 flight controls) and the browser downloads only those.
 
 ## Play online
 
-**https://chrisrobison.github.io/gx/**: all games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [Snowbound](https://chrisrobison.github.io/gx/#snowbound), [Grass Roots](https://chrisrobison.github.io/gx/#grass-roots), [Fathomless](https://chrisrobison.github.io/gx/#fathomless), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
+**https://chrisrobison.github.io/gx/**: all games run in the browser from GitHub Pages. Direct links: [One Trillion Grains](https://chrisrobison.github.io/gx/#trillion-grains), [Orbital Janitor](https://chrisrobison.github.io/gx/#orbital-janitor), [Gold Fever](https://chrisrobison.github.io/gx/#gold-fever), [Snowbound](https://chrisrobison.github.io/gx/#snowbound), [Grass Roots](https://chrisrobison.github.io/gx/#grass-roots), [Fathomless](https://chrisrobison.github.io/gx/#fathomless), [Lowmere](https://chrisrobison.github.io/gx/#lowmere), [First Snow](https://chrisrobison.github.io/gx/#example-snowfield).
 
 <table>
   <tr>
@@ -66,7 +68,7 @@ python3 -m http.server 8765        # or: npm start
 ```
 
 The launcher lists the games. `#trillion-grains`, `#orbital-janitor`, `#gold-fever`,
-`#snowbound`, `#grass-roots` and `#fathomless` open one directly.
+`#snowbound`, `#grass-roots`, `#fathomless` and `#lowmere` open one directly.
 `#example-snowfield` opens **First Snow**, a tiny example game made only from definition files
 (no JavaScript): it is the starting point for [docs/AUTHORING.md](docs/AUTHORING.md).
 

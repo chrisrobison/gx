@@ -1,0 +1,38 @@
+[
+ {
+  "id": "first-coins",
+  "title": "Sell a bucket of water",
+  "kind": "goal",
+  "when": {
+   "counter": "sold:water",
+   "gte": 1
+  }
+ },
+ {
+  "id": "buy-shovel",
+  "title": "Buy a shovel",
+  "kind": "goal",
+  "when": "spade-shovel"
+ },
+ {
+  "id": "drain-home",
+  "title": "Drain the home puddle",
+  "kind": "goal",
+  "when": {
+   "flag": "drained:home"
+  }
+ },
+ {
+  "id": "drain-meadow",
+  "title": "Drain the sheep meadow",
+  "kind": "goal",
+  "when": {
+   "flag": "drained:meadow"
+  },
+  "hud": {
+   "counter": "parcels:drained",
+   "target": 2,
+   "label": "Parcels drained"
+  }
+ }
+]

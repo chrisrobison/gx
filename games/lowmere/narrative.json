@@ -1,0 +1,69 @@
+{
+ "entries": [
+  {
+   "id": "job",
+   "title": "The job",
+   "category": "record",
+   "when": {
+    "counter": "bailed",
+    "gte": 1
+   },
+   "text": "The estate wants its land back. The Water Board flooded Lowmere in 1931 for a reservoir it never used. The estate pays by the parcel. Until then, there is a slot in the wall of the old pump house with a card above it: WATER BOUGHT."
+  },
+  {
+   "id": "coins",
+   "title": "Coins in the tray",
+   "category": "clue",
+   "when": {
+    "counter": "sold:water",
+    "gte": 1
+   },
+   "text": "I poured the bucket into the funnel. Coins dropped into the tray. Nobody answered when I knocked, and the door has not been opened in years. The coins are wet."
+  },
+  {
+   "id": "post",
+   "title": "Scratched on the post",
+   "category": "clue",
+   "text": "A boundary post stamped 1924, seven years before the reservoir was proposed. Under the stamp, cut with a knife: DO NOT LET IT GO DOWN."
+  },
+  {
+   "id": "slate",
+   "title": "The slate",
+   "category": "clue",
+   "text": "A school slate. In a child's hand: WHEN THE BELL RINGS WE GO UP THE HILL. WE DO NOT GO BACK FOR ANYTHING. Then the date, and twenty tally marks. They practised."
+  }
+ ],
+ "connections": [
+  {
+   "a": "post",
+   "b": "slate",
+   "text": "Someone was warned not to drain it, and children rehearsed leaving. The water did not take these people by surprise."
+  }
+ ],
+ "mysteries": [
+  {
+   "id": "buyer",
+   "title": "Who is buying the water?",
+   "question": "Somebody pays well for something the valley is full of.",
+   "clues": [
+    "coins"
+   ],
+   "resolvedWhen": {
+    "flag": "church-opened"
+   }
+  },
+  {
+   "id": "drowning",
+   "title": "Why was Lowmere drowned?",
+   "question": "The Board's story and the ground do not agree.",
+   "clues": [
+    "post",
+    "slate"
+   ],
+   "resolvedWhen": {
+    "flag": "church-opened"
+   }
+  }
+ ],
+ "sets": []
+}

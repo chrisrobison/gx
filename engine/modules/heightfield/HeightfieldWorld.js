@@ -183,6 +183,32 @@ export class HeightfieldWorld {
     out.column = st.column(this.vertexAt(point[0], point[2]));
     return out;
   }
+  // Spade work (world.dig: "level"): the vertices within reach come down from the highest first
+  // to a common level, so a trench gets a flat floor and advances at the depth it has.
+  extractLevel(req) {
+    const out = { removed: {}, affected: [], depleted: [], revealed: [] }, st = this.strata, caps = Strata.caps(req.capabilities), filter = req.resources || null;
+    const { N, CELL, HALF, K } = this, [x, , z] = req.point, r = req.radius, at = [];
+    for (let j = Math.max(1, Math.ceil((z - r + HALF) / CELL)); j <= Math.min(N - 2, Math.floor((z + r + HALF) / CELL)); j++)
+      for (let i = Math.max(1, Math.ceil((x - r + HALF) / CELL)); i <= Math.min(N - 2, Math.floor((x + r + HALF) / CELL)); i++)
+        if (Math.hypot(-HALF + i * CELL - x, -HALF + j * CELL - z) <= r) at.push([i, j]);
+    if (!at.length) { const v = this.vertexAt(x, z); if (!this.isEdge(v)) at.push([v % N, (v / N) | 0]); }
+    let blocked = null, avail = 0;
+    const cells = at.map(([i, j]) => { const idx = j * N + i, a = st.accessible(idx, caps, filter); avail += a.amount; if (!a.amount && a.blocked) blocked ||= a.blocked; return { i, j, idx, a: a.amount, h: this.H[idx] }; });
+    if (avail < Math.max(1e-9, (req.amount || 0) * 1e-6)) return blocked ? { ...out, reason: 'blocked', blocked: { requires: blocked } } : { ...out, reason: 'empty' };
+    const amt = Math.min(req.amount, req.limit?.quantity ?? Infinity, req.limit?.mass ?? Infinity, avail); if (!(amt > 0)) return { ...out, reason: 'full' };
+    const above = level => cells.reduce((s, c) => s + Math.min(c.a, Math.max(0, (c.h - level) * K)), 0);
+    let lo = Math.min(...cells.map(c => c.h - c.a / K)), hi = Math.max(...cells.map(c => c.h));
+    for (let n = 0; n < 50; n++) { const mid = (lo + hi) / 2; if (above(mid) > amt) lo = mid; else hi = mid; }
+    let i0 = N, i1 = 0, j0 = N, j1 = 0;
+    for (const c of cells) {
+      const want = Math.min(c.a, Math.max(0, (c.h - hi) * K)); if (!(want > 0)) continue;
+      const got = st.take(c.idx, want, caps, filter, out.removed);
+      this.sand[c.idx] -= got; this.chunks[this.chunkOf(c.idx)] -= got; if (this.sand[c.idx] < 1e-9) this.sand[c.idx] = st.total(c.idx);
+      i0 = Math.min(i0, c.i); i1 = Math.max(i1, c.i); j0 = Math.min(j0, c.j); j1 = Math.max(j1, c.j);
+    }
+    if (i1 >= i0) { this.touch(i0, i1, j0, j1); out.affected.push({ kind: 'region', bounds: [i0, i1, j0, j1] }); }
+    return out;
+  }
   extractStrata(req) {
     const out = { removed: {}, affected: [], depleted: [], revealed: [] }, st = this.strata, caps = Strata.caps(req.capabilities), filter = req.resources || null;
     const cat = this.ctx.catalog, lim = req.limit || {};
@@ -214,7 +240,7 @@ export class HeightfieldWorld {
     return out;
   }
   extract(req) {
-    if (this.strata) return this.extractStrata(req);
+    if (this.strata) return this.def.dig === 'level' ? this.extractLevel(req) : this.extractStrata(req);
     const out = { removed: {}, affected: [], depleted: [], revealed: [] };
     if (req.resources && !req.resources.includes(this.resource)) return { ...out, reason: 'empty' };
     const cat = this.ctx.catalog, res = this.resource;

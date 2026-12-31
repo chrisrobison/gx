@@ -80,7 +80,7 @@ A game's `game.json` names the parts of the engine it uses:
 | `heightfield` | heightfield worlds, `noise-field` generator, terrain view | |
 | `free-space` | free-space worlds and their view | |
 | `ground`, `flight` | the matching controller | |
-| `water` | the `water` system and its surface | `heightfield` |
+| `water` | the `water` system and its surface; `take()` and `add()` move water by hand | `heightfield` |
 | `contracts` | `ContractBook`, a base class for contracts paid by the kilogram; a game's extension subclasses it | `heightfield` |
 | `ocean` | ocean world, sea and vehicle systems, ocean renderers, view and controller | |
 
