@@ -17,7 +17,8 @@ export const WEATHER = {                 // Adrift's presets
   squall: { name: 'Squall', wind: 13, swellH: 1.4, swellT: 12, chop: 1.1, foam: 1.2, cloud: 0.9, next: [['breezy', 0.6], ['fair', 0.4]] },
   storm: { name: 'Storm', wind: 21, swellH: 2.4, swellT: 13, chop: 1.25, foam: 1.6, cloud: 1.0, next: [['squall', 1]] },
 };
-// compass bearing (0 = north, 90 = east) -> direction angle in the x/z plane
+// compass bearing (0 = north, 90 = east) -> direction angle in the x/z plane.
+// Wind and swell bearings are where they come from, so their waves travel the opposite way.
 export const angleOfBearing = b => { const r = b * Math.PI / 180; return Math.atan2(-Math.cos(r), Math.sin(r)); };
 
 export class Sea {
@@ -31,7 +32,7 @@ export class Sea {
     this.apply({ cur: this.cfg.weather, prev: null, mix: 1, until: this.cfg.hold[0], windB: this.cfg.windBearing });
   }
   preset(id) { const p = this.presets[id]; if (!p) throw new Error(`Unknown weather "${id}"`); return p; }
-  spectrum(id, windB) { const p = this.preset(id); return { wind: p.wind, windTh: angleOfBearing(windB), swellH: p.swellH, swellT: p.swellT, swellTh: angleOfBearing(this.cfg.swellBearing) }; }
+  spectrum(id, windB) { const p = this.preset(id); return { wind: p.wind, windTh: angleOfBearing(windB + 180), swellH: p.swellH, swellT: p.swellT, swellTh: angleOfBearing(this.cfg.swellBearing + 180) }; }
   apply(s) {
     this.state = { ...s }; this.job = null;
     if (s.prev && s.mix < 1) { this.waves.set(this.spectrum(s.prev, s.prevB ?? s.windB)); this.waves.blendTo(this.spectrum(s.cur, s.windB)); this.waves.setMix(s.mix); }

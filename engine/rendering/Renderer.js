@@ -309,7 +309,7 @@ export class Renderer {
   }
   transparent(on) {
     const gl = this.gl;
-    if (on) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+    if (on) { gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
     else { gl.depthMask(true); gl.disable(gl.BLEND); }
   }
   // points: Float32Array of [x,y,z,size,r,g,b,a] * n
@@ -320,7 +320,7 @@ export class Renderer {
     gl.uniform1f(this.u(p, 'uFogD'), e.fogD); gl.uniform1f(this.u(p, 'uH'), this.H / 2 / Math.tan(this.fy / 2)); gl.uniform1f(this.u(p, 'uStar'), star ? 1 : 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n * 8), gl.DYNAMIC_DRAW);
     gl.vertexAttribPointer(p.a.aP, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(p.a.aS, 1, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(p.a.aC, 4, gl.FLOAT, false, 32, 16);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA, additive ? gl.ZERO : gl.ONE, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     gl.drawArrays(gl.POINTS, 0, n);
     gl.depthMask(true); gl.disable(gl.BLEND);
   }

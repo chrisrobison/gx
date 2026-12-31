@@ -83,6 +83,8 @@ export class Survey {
   // one reading of one cell; precision scales with `weight` (neighbour cells learn less)
   read(c, { sigma, depth, weight = 1, salt = 'p' }) {
     const t = this.probe(c, depth), g = t.best ? t.best.grade : 0, truth = Math.log(Math.max(g, 0.002));
+    // a shallower look than before says nothing about the layer already found
+    if (this.count[c] > 0 && depth < this.depth[c] - 0.2) { this.count[c] = Math.min(65535, this.count[c] + 1); this.mins[c] |= t.mins; return t; }
     const obs = truth + this.noise(c, salt) * sigma, p = weight / (sigma * sigma);
     // a deeper look than before starts over (it can see a different layer)
     if (depth > this.depth[c] + 0.2 || this.count[c] === 0) { this.mu[c] = PRIOR_MU; this.prec[c] = PRIOR_P; }
@@ -347,9 +349,9 @@ export const surveyBehavior = {
         }
         case 'travel': { const m = auto.moveTo(a, t, a.target.point, dt); dt -= m.used; if (m.arrived) { a.state = 'collect'; a.timer = 0; } else return; break; }
         case 'collect': {
+          if (t.energy) a.energy = Math.max(0, a.energy - t.energy.drain * dt);
           a.timer += dt; dt = 0;
           if (a.timer >= (cfg.time ?? 4)) { S.sample(a.target.point, { sigma: cfg.accuracy ?? 0.4, radius: cfg.radius ?? 0, depth: cfg.depth ?? 1, report: 3 }, 'crew'); a.delivered += 1; a.target = null; a.state = 'idle'; a.timer = 0.3; }
-          if (t.energy) a.energy = Math.max(0, a.energy - t.energy.drain * 0.2);
           return;
         }
         case 'return': { const m = auto.moveTo(a, t, home, dt); dt -= m.used; if (m.arrived) a.state = t.energy ? 'recharge' : 'idle'; else return; break; }

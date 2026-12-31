@@ -90,8 +90,8 @@ export class Automation {
     if (d <= s) { a.pos[0] = dest[0]; a.pos[2] = dest[2]; if (t.movement === 'space') a.pos[1] = dest[1]; }
     else { a.pos[0] += dx / d * s; a.pos[2] += dz / d * s; if (t.movement === 'space') a.pos[1] += dy / d * s; }
     const gy = this.groundY(t, a.pos[0], a.pos[2]); if (gy !== null) a.pos[1] = gy;
-    if (t.energy) a.energy = Math.max(0, a.energy - t.energy.drain * dt);
     const used = d <= s ? d / sp : dt;
+    if (t.energy) a.energy = Math.max(0, a.energy - t.energy.drain * used);
     return { arrived: d <= s, used };
   }
   step(a, dt) {

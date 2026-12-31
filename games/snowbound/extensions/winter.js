@@ -349,10 +349,10 @@ export const plowBehavior = {
           if (!a.target) { a.timer = 3; return; }
           a.state = 'travel'; break;
         }
-        case 'travel': { const m = auto.moveTo(a, t, a.target.point, dt); dt -= m.used; if (t.energy) a.energy = Math.max(0, a.energy - t.energy.drain * m.used * 0.5); if (m.arrived) { a.state = 'collect'; a.timer = 0; } else return; break; }
+        case 'travel': { const m = auto.moveTo(a, t, a.target.point, dt); dt -= m.used; if (m.arrived) { a.state = 'collect'; a.timer = 0; } else return; break; }
         case 'collect': {
+          if (t.energy) a.energy = Math.max(0, a.energy - t.energy.drain * dt);
           a.timer += dt * speedK; dt = 0;
-          if (t.energy) a.energy = Math.max(0, a.energy - t.energy.drain * 0.016);
           while (a.timer >= P.interval) {
             a.timer -= P.interval;
             const res = w.extract({ point: a.target.point, amount: P.amount * yieldK, radius: P.radius ?? 1.2, limit: { quantity: Infinity, mass: Infinity, volume: Infinity }, capabilities: caps, actor: 'agent' });

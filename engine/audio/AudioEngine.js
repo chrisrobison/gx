@@ -26,7 +26,7 @@ export class AudioEngine {
     for (const s of list) s.burst ? this.burst(s) : this.tone(s);
   }
   burst(s) {
-    const c = this.ctx, t = c.currentTime + (s.delay || 0), src = c.createBufferSource(); src.buffer = this.nb;
+    const c = this.ctx, t = c.currentTime + (s.delay || 0), src = c.createBufferSource(); src.buffer = this.nb; src.loop = true;
     const f = c.createBiquadFilter(); f.type = s.filter || 'bandpass'; f.frequency.setValueAtTime(s.burst + (s.jitter ? (Math.random() - 0.5) * 2 * s.jitter : 0), t);
     if (s.to) f.frequency.exponentialRampToValueAtTime(s.to, t + s.dur); f.Q.value = s.q ?? 1;
     const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(s.gain, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + s.dur);

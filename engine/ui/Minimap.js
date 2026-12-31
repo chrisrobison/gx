@@ -5,6 +5,9 @@
 
 import { evaluate } from '../core/Conditions.js';
 
+// a detected site marked "map" is charted at once; others wait until exposed, or the map sites upgrade
+export const siteShown = (d, stage, showSites) => stage >= 1 && (showSites || stage >= 2 || d.map === true);
+
 export function drawMap(ctx, size, game, { full = false } = {}) {
   const e = game.engine, view = game.view, L = view.mapLayer(full), P = e.player;
   ctx.clearRect(0, 0, size, size);
@@ -24,8 +27,7 @@ export function drawMap(ctx, size, game, { full = false } = {}) {
   const showSites = full || evaluate({ flag: 'map-sites' }, e);
   for (const d of e.discoveries.defs.values()) {
     const st = e.discoveries.stateIndex(d.id), site = e.discoveries.site(d.id);
-    if (!site || st < 1) continue;
-    if (!(showSites || st >= 2 || d.map === 'always')) continue;
+    if (!site || !siteShown(d, st, showSites)) continue;
     const p = e.world.sitePosition(site), [x, y] = X(p[0], p[2]);
     if (x < -10 || y < -10 || x > size + 10 || y > size + 10) continue;
     const art = d.type === 'artifact' || d.type === 'anomaly';
@@ -53,7 +55,8 @@ export function drawMap(ctx, size, game, { full = false } = {}) {
   ctx.beginPath(); ctx.moveTo(0, -14 * s); ctx.lineTo(9 * s, 10 * s); ctx.lineTo(0, 5 * s); ctx.lineTo(-9 * s, 10 * s); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore();
 }
 
-export class MinimapElement extends HTMLElement {
+// (no HTMLElement in Node, where the tests import this file)
+export class MinimapElement extends (globalThis.HTMLElement || Object) {
   connectedCallback() {
     if (this.canvas) return;
     this.canvas = document.createElement('canvas'); this.canvas.width = this.canvas.height = 352; this.canvas.setAttribute('aria-label', 'Map');

@@ -108,7 +108,7 @@ export class Game {
     this.assets = new AssetLibrary(this.renderer, this.registries.assets, this.bundle.assets || {}, { world: e.world, engine: e });
     this.particles = new Particles(2500, { gravity: e.def.world.gravity ?? 9, ground: e.world.surfaceHeight ? (x, z) => e.world.surfaceHeight(x, z) : null });
     this.view = new (VIEWS[e.def.world.adapter] || this.registries.views.get(e.def.world.adapter))(this);
-    this.controller = new (CONTROLLERS[e.def.player.controller] || this.registries.controllers.get(e.def.player.controller))(this);
+    this.controller = this.makeController();
     this.viewmodel = new Viewmodel(this.renderer, this.assets);
     // extension UI: games add panels, key actions, minimap layers and HUD lines through
     // registries.ui plugins ({ install(game) }), re-installed whenever a new engine is set
@@ -146,11 +146,12 @@ export class Game {
     ev.on('set:complete', ({ set }) => this.toast('Collection complete: ' + set.name, '', 'rare', '★'));
     ev.on('objective:complete', ({ objective }) => { if (objective.kind === 'victory') { this.won = objective; setTimeout(() => this.showWin(objective), 1200); } else this.toast('Goal: ' + objective.title, 'Done.', '', '✓'); });
     ev.on('notify', ({ title, text, kind }) => this.toast(title, text || '', kind === 'warn' ? 'warn' : '', kind === 'warn' ? '!' : 'i'));
-    ev.on('player:recalled', ({ message }) => { this.toast(message || 'Emergency recall', 'You were towed home. Some cargo was lost and left drifting.', 'warn', '!'); this.controller = new (CONTROLLERS[e.def.player.controller])(this); });
+    ev.on('player:recalled', ({ message }) => { this.toast(message || 'Emergency recall', 'You were towed home. Some cargo was lost and left drifting.', 'warn', '!'); this.controller = this.makeController(); });
     ev.on('world:revealed', () => this.toast(this.term('revealed', 'Something was hidden in there'), this.term('revealedSub', 'Take a closer look.'), 'story', '?'));
     ev.on('tech:unlocked', id => this.toast('New research: ' + e.tech.name(id), 'Something you found made this possible.', 'story', '★'));
     this.updateTitle();
   }
+  makeController() { const id = this.engine.def.player.controller; return new (CONTROLLERS[id] || this.registries.controllers.get(id))(this); }
   equipped(slot) { return slot ? this.engine.equipment.equipped(slot) : null; }
   addTab(id, label, render) { this.ext.tabs.set(id, { label: typeof label === 'function' ? label : () => label, render }); }
   addMapLayer(fn) { this.ext.mapLayers.push(fn); }
@@ -238,6 +239,8 @@ export class Game {
   // ---------------------------------------------------------------- input
   onKey(ev) {
     const c = ev.code;
+    // browser shortcuts and auto-repeat are not game input (Ctrl is also a flight key, so it still works in play)
+    if (ev.repeat || ev.metaKey || ev.altKey || (ev.ctrlKey && this.state !== 'play')) return;
     if (c === 'KeyM') { this.settings.mute = !this.settings.mute; this.audio.volume(); this.saveSettings(); this.toast(this.settings.mute ? 'Sound off' : 'Sound on', 'Press M to toggle', '', '♪'); return; }
     if (c === 'Backquote' && this.devEnabled()) { this.toggleDev(); return; }
     if (this.state === 'panel') {
@@ -249,10 +252,11 @@ export class Game {
       if (act) act.run(this);
       else if (c === 'KeyJ') this.openPanel('journal');
       else if (c === 'KeyE') this.interact();
-      else if ((c === 'KeyF' || c === 'KeyV') && this.controller.toggle) this.toast(this.controller.toggle(c === 'KeyF' ? 'assist' : 'stabilize'), '', '', '✈');
+      else if ((c === 'KeyF' || c === 'KeyV') && this.controller.toggle) this.toggleControl(c === 'KeyF' ? 'assist' : 'stabilize');
       else if (c === 'Escape' && this.input.fallback) this.setState('pause');
     } else if (this.state === 'pause' && c === 'Escape' && this.input.fallback) this.play();
   }
+  toggleControl(kind) { this.toast(this.controller.toggle(kind), '', '', this.controller.toggleIcon || '✈'); }
   interact() {
     const e = this.engine, pos = e.player.position;
     const f = e.facilitiesNear(pos).find(f => f.def.opensPanel);

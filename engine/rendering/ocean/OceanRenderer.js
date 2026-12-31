@@ -23,6 +23,12 @@ import { LIT_VS, LIT_FS, COMPOSITE_FS, OCEAN_VS, OCEAN_FS, POINTS_VS, POINTS_FS,
 
 const NEAR = 0.12, FAR = 60000;
 
+// samples usable for the float scene buffer: the general MAX_SAMPLES does not promise any for RGBA16F
+export function msaaSamples(gl, wanted) {
+  const most = format => gl.getInternalformatParameter(gl.RENDERBUFFER, format, gl.SAMPLES)?.[0] ?? 0;
+  return Math.min(wanted, most(gl.RGBA16F), most(gl.DEPTH_COMPONENT24));
+}
+
 export class OceanRenderer extends Renderer2 {
   constructor(canvas, pres, quality) {
     super(canvas, pres);
@@ -34,13 +40,15 @@ export class OceanRenderer extends Renderer2 {
     this.ripples = new RippleField(kit, this.fftPass);
     this.sky2 = new Atmosphere(kit);
     this.floats = new FloatingObjects(kit, p => this.setDisp(p));
-    this.quality.samples = Math.min(this.quality.samples, gl.getParameter(gl.MAX_SAMPLES));
+    this.quality.samples = msaaSamples(gl, this.quality.samples);
     this.sea = null; this.targets = null; this.out = 1; this.clock = null;
     this.islands = new Float32Array(32);
     this.celestial = skyState(9); this.celKey = null; this.exposure = 1;
     this.waterPlane = [0, 0, 0]; this.camDepth = -1; this.fwd = [0, 0, -1];
     this.cloudOff = [0, 0];
     this.stats = { passes: 0 };
+    // made now, not at the first frame, so a failure reaches install()'s fallback
+    this.resize(); this.ensureTargets();
   }
   createPrograms() {
     const { program } = this.kit;
@@ -61,24 +69,40 @@ export class OceanRenderer extends Renderer2 {
 
   // --- render targets ---
   ensureTargets() {
-    const gl = this.gl, W = this.W, H = this.H;
-    if (this.targets && this.targets.W === W && this.targets.H === H) return;
-    if (this.targets) { const t = this.targets; gl.deleteFramebuffer(t.fbo); gl.deleteFramebuffer(t.resolve); gl.deleteTexture(t.color); gl.deleteTexture(t.depth); if (t.msaa) for (const r of t.msaa) gl.deleteRenderbuffer(r); }
+    const W = this.W, H = this.H, old = this.targets;
+    if (old && old.W === W && old.H === H) return;
+    let next = this.makeTargets(W, H, this.quality.samples);
+    if (!next && this.quality.samples > 1) { this.quality.samples = 0; next = this.makeTargets(W, H, 0); }
+    if (!next) throw new Error('The ocean scene buffer could not be created');
+    if (old) this.freeTargets(old);
+    this.targets = next;
+  }
+  makeTargets(W, H, samples) {
+    const gl = this.gl;
     const color = this.kit.tex2D(W, H, gl.RGBA16F, { filter: gl.LINEAR }), depth = this.kit.tex2D(W, H, gl.DEPTH_COMPONENT24);
+    const complete = () => gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
     const resolve = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, resolve);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, color, 0);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth, 0);
-    let fbo = resolve, msaa = null;
-    if (this.quality.samples > 1) {
-      const rb = fmt => { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, this.quality.samples, fmt, W, H); return r; };
+    let ok = complete(), fbo = resolve, msaa = null;
+    if (ok && samples > 1) {
+      const rb = fmt => { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, fmt, W, H); return r; };
       msaa = [rb(gl.RGBA16F), rb(gl.DEPTH_COMPONENT24)];
       fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, msaa[0]);
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, msaa[1]);
+      ok = complete();
     }
-    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('The ocean scene buffer could not be created');
-    this.targets = { W, H, fbo, resolve, msaa, color, depth };
+    const t = { W, H, fbo, resolve, msaa, color, depth };
+    if (!ok) { this.freeTargets(t); return null; }
+    return t;
+  }
+  freeTargets(t) {
+    const gl = this.gl;
+    if (t.fbo !== t.resolve) gl.deleteFramebuffer(t.fbo);
+    gl.deleteFramebuffer(t.resolve); gl.deleteTexture(t.color); gl.deleteTexture(t.depth);
+    if (t.msaa) for (const r of t.msaa) gl.deleteRenderbuffer(r);
   }
 
   // --- uniforms ---
@@ -222,7 +246,7 @@ export class OceanRenderer extends Renderer2 {
     gl.uniformMatrix4fv(p.u.uPV, false, this.PV); gl.uniform1f(p.u.uH, this.H / 2 / Math.tan(this.fy / 2));
     gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n * 8), gl.DYNAMIC_DRAW);
     gl.vertexAttribPointer(p.a.aP, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(p.a.aS, 1, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(p.a.aC, 4, gl.FLOAT, false, 32, 16);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA, additive ? gl.ZERO : gl.ONE, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     gl.drawArrays(gl.POINTS, 0, n);
     gl.depthMask(true); gl.disable(gl.BLEND);
   }

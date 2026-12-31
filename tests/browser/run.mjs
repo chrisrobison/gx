@@ -108,6 +108,13 @@ try {
           await resumePlay(page);
           assert.equal(await page.evaluate(() => ENGINE.game.state), 'play', `${name}: ${JSON.stringify(failures)}`);
         } else assert.equal(await page.locator('.gx-touch').isVisible(), true);
+        if (id === 'fathomless') {
+          assert.equal(await page.evaluate(() => {
+            const g = ENGINE.game, kind = g.controller.constructor;
+            g.engine.recall(); advanceTime(34);
+            return g.controller.constructor === kind;
+          }), true, 'recall keeps the ocean controller');
+        }
         if (id === 'grass-roots') {
           for (const [text, x, z] of [["Mrs. Alvarez's lawn", -55, 79], ['The corner lot', 4, 76], ['Pleasant Acres estate', 58, 36]]) {
             await page.evaluate(({ x, z }) => {

@@ -200,12 +200,12 @@ function renderStats(g, body) {
 }
 
 function renderSettings(g, body) {
-  const S = g.settings, flight = !!g.controller.toggle;
+  const S = g.settings, toggles = g.controller.toggles?.() || [];
   body.innerHTML = `<div class="gx-set">
     <label for="gx-sens">Mouse sensitivity</label><input type="range" id="gx-sens" min="0.3" max="3" step="0.1" value="${S.sens}">
     <label for="gx-vol">Volume</label><input type="range" id="gx-vol" min="0" max="1" step="0.05" value="${S.vol}">
     <label for="gx-inv">Invert mouse Y</label><input type="checkbox" id="gx-inv" ${S.invert ? 'checked' : ''}>
-    ${flight ? `<label>Flight assist (F)</label><button class="gx-small-btn" id="gx-assist">${g.controller.assist ? 'On' : 'Off'}</button><label>View (V)</label><button class="gx-small-btn" id="gx-stab">${g.controller.stabilized ? 'Stabilised' : 'Free rotation'}</button>` : ''}
+    ${toggles.map(t => `<label>${esc(t.label)}</label><button class="gx-small-btn" data-toggle="${esc(t.kind)}">${esc(t.value)}</button>`).join('')}
     <h3 style="grid-column:1/-1;margin:10px 0 0">Saves</h3>
     <label>Export this game</label><button class="gx-small-btn" id="gx-export">Copy save to clipboard</button>
     <textarea id="gx-savetext" placeholder="Your save appears here, or paste one to import" aria-label="Save text"></textarea>
@@ -217,7 +217,7 @@ function renderSettings(g, body) {
   $('gx-sens').oninput = ev => { S.sens = +ev.target.value; g.saveSettings(); };
   $('gx-vol').oninput = ev => { S.vol = +ev.target.value; S.mute = false; g.audio.volume(); g.saveSettings(); };
   $('gx-inv').onchange = ev => { S.invert = ev.target.checked; g.saveSettings(); };
-  if (flight) { $('gx-assist').onclick = () => { g.toast(g.controller.toggle('assist'), '', '', '✈'); g.panel.render(); }; $('gx-stab').onclick = () => { g.toast(g.controller.toggle('stabilize'), '', '', '✈'); g.panel.render(); }; }
+  for (const b of body.querySelectorAll('[data-toggle]')) b.onclick = () => { g.toggleControl(b.dataset.toggle); g.panel.render(); };
   $('gx-export').onclick = async () => { const t = g.saves.exportText(g.engine); $('gx-savetext').value = t; try { await navigator.clipboard.writeText(t); msg('Copied. Keep it somewhere safe.'); } catch { msg('Copy the text in the box above.'); } };
   const imp = text => { try { g.importSave(text); msg('Save loaded.'); } catch (err) { msg(err.message); } };
   $('gx-import').onclick = () => imp($('gx-savetext').value.trim());

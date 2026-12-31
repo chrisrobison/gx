@@ -1,6 +1,9 @@
 // Keyboard, mouse (pointer lock with a free-look fallback) and touch, normalised into
 // held keys, edge-triggered presses, look deltas and a virtual stick.
 
+// keys typed into a text field belong to the field, not the game
+const typing = el => !!el && (el.isContentEditable || el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['range', 'checkbox', 'radio', 'button', 'file'].includes(el.type)));
+
 export class Input {
   constructor(canvas, { touch = false, onLockLost = () => {}, onNotice = () => {} } = {}) {
     this.canvas = canvas; this.touch = touch; this.onLockLost = onLockLost; this.onNotice = onNotice;
@@ -8,6 +11,7 @@ export class Input {
     this.locked = false; this.fallback = false; this.pending = false; this.fails = 0; this.active = false;
     this.stick = { x: 0, y: 0 }; this.tbtn = {}; this.listeners = new Set();
     addEventListener('keydown', e => {
+      if (e.code !== 'Escape' && typing(e.target)) return;
       if (this.active && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
       if (!this.keys.has(e.code)) this.pressed.add(e.code);
       this.keys.add(e.code); for (const fn of this.listeners) fn(e);

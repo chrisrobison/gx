@@ -16,6 +16,7 @@ export class FlightController {
     this.thrusting = 0;
   }
   touchLabels() { return { jump: 'UP', down: 'DOWN' }; }
+  toggles() { return [{ kind: 'assist', label: 'Flight assist (F)', value: this.assist ? 'On' : 'Off' }, { kind: 'stabilize', label: 'View (V)', value: this.stabilized ? 'Stabilised' : 'Free rotation' }]; }
   toggle(kind) {
     if (kind === 'assist') { this.assist = !this.assist; return this.assist ? 'Flight assist on' : 'Flight assist off: pure inertia'; }
     this.stabilized = !this.stabilized;

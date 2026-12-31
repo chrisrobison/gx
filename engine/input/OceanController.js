@@ -82,6 +82,8 @@ export class OceanController {
     this.steering = !this.steering;
     this.g.toast(this.steering ? 'Steering for your mark' : 'Helm is yours', '', '', '⚓');
   }
+  get toggleIcon() { return '⚓'; }
+  toggles() { const a = this.x.assist; return [{ kind: 'assist', label: 'Depth hold (F)', value: a.depthHold ? 'On' : 'Off' }, { kind: 'stabilize', label: 'Current compensation (V)', value: a.currentAssist ? 'On' : 'Off' }]; }
   toggle(kind) {
     const a = this.x.assist;
     if (kind === 'assist') { a.depthHold = !a.depthHold; return `Depth hold ${a.depthHold ? 'on' : 'off'}`; }
