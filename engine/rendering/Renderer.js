@@ -166,7 +166,7 @@ export class Renderer {
     this.matSlots = new Float32Array(48);
     this.ground = [0, 1, 2].map(unit => ({ tex: this.texture(unit, new Uint8Array([128, 128, 128, 255])), avg: [0.5, 0.5, 0.5], tile: 3, on: 0 }));
   }
-  // Other renderers (see rendering/ocean/) extend this class and override these two.
+  // Other renderers (see modules/ocean/render/) extend this class and override these two.
   createContext(canvas) {
     const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
     if (!gl) throw new Error('WebGL is not available');

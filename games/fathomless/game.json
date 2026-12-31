@@ -4,6 +4,7 @@
  "title": "Fathomless: The Halcyon Expedition",
  "tagline": "Take a small research boat out over the wreck of the MV Halcyon Star, and find out what she was carrying.",
  "description": "Underwater exploration and archaeology: dive, salvage what lies on the sand, restore it, sell it and go deeper.",
+ "modules": ["ocean"],
  "seed": 1961,
  "economy": {
   "currency": "credits",

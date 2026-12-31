@@ -2,13 +2,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { engine, game } from './helpers.mjs';
-import { stepVessel, toWorld } from '../engine/simulation/Vessel.js';
+import { stepVessel, toWorld } from '../engine/modules/ocean/sim/Vessel.js';
 import { AudioEngine } from '../engine/audio/AudioEngine.js';
 import { Input } from '../engine/input/Input.js';
-import { FlightController } from '../engine/input/FlightController.js';
-import { OceanController } from '../engine/input/OceanController.js';
+import { FlightController } from '../engine/modules/flight/FlightController.js';
+import { OceanController } from '../engine/modules/ocean/OceanController.js';
 import { siteShown } from '../engine/ui/Minimap.js';
-import { msaaSamples } from '../engine/rendering/ocean/OceanRenderer.js';
+import { msaaSamples } from '../engine/modules/ocean/render/OceanRenderer.js';
 
 test('an unanchored boat drifts the way the wind waves travel', async () => {
   const e = await engine('fathomless'), sea = e.systems.sea;

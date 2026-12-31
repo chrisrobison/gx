@@ -55,7 +55,7 @@ optional would touch saves, conditions and the simulator for little gain.
 
 | Module | Contents |
 |---|---|
-| `heightfield` | `HeightfieldWorld`, `Strata`, `generators`, `HeightfieldView`, ground textures |
+| `heightfield` | `HeightfieldWorld`, `Strata`, `generators`, `HeightfieldView` |
 | `free-space` | `FreeSpaceWorld`, `FreeSpaceView` |
 | `ground`, `flight` | their controllers |
 | `water` | `Water`, `WaterSurface` |
@@ -132,8 +132,9 @@ return shapes.
 
 ## Cautions about some proposed fixes
 
-- **`?v=` suffixes:** set `Cache-Control: no-cache` on the host first, then delete them (phase 2).
-  Browsers that cached files before the header change may need one hard reload.
+- **`?v=` suffixes:** removed in phase 2. The site is on GitHub Pages, which cannot set headers and
+  caches for 10 minutes, so for that long after a deploy a returning browser may mix old and new
+  files; a hard reload clears it. Moving to a host with `Cache-Control: no-cache` would close this.
 - **`Random.fork`:** fixing it regenerates worlds, Orbital Janitor's in particular. Acceptable
   now that old saves can break, but re-run the simulator reports afterwards (phase 6).
 - **Terrain fixtures:** the extraction rounding fix may break the bit-identical One Trillion

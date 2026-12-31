@@ -4,12 +4,13 @@
 
 import { references } from '../core/Conditions.js';
 import { BUILTIN_EFFECTS } from '../core/Effects.js';
+import { MODULES, providerOf } from '../modules/index.js';
 import { STATE_INDEX } from '../simulation/Discovery.js';
 
 const T = { s: 'string', n: 'number', o: 'object', a: 'array', b: 'boolean', any: 'any' };
 const typeOf = v => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
 const SCHEMA = {
-  game: { id: T.s, title: T.s, version: T.s, world: T.o, player: T.o, economy: T.o, '?description': T.s, '?seed': T.n, '?definitions': T.o, '?extensions': T.a, '?theme': T.o, '?terms': T.o, '?stats': T.o, '?presentation': T.o, '?ui': T.o, '?audio': T.o, '?buildings': T.a, '?controls': T.a, '?legacySaves': T.a, '?tagline': T.s, '?systems': T.o },
+  game: { '?modules': T.a, id: T.s, title: T.s, version: T.s, world: T.o, player: T.o, economy: T.o, '?description': T.s, '?seed': T.n, '?definitions': T.o, '?extensions': T.a, '?theme': T.o, '?terms': T.o, '?stats': T.o, '?presentation': T.o, '?ui': T.o, '?audio': T.o, '?buildings': T.a, '?controls': T.a, '?legacySaves': T.a, '?tagline': T.s, '?systems': T.o },
   resource: { id: T.s, name: T.s, '?description': T.s, '?unit': T.s, '?contains': T.o, '?looksLike': T.s, '?keep': T.b, '?mass': T.n, '?volume': T.n, '?value': T.n, '?rarity': T.s, '?category': T.s, '?sellable': T.b, '?color': T.a, '?icon': T.s, '?requires': T.o },
   node: { id: T.s, name: T.s, '?description': T.s, '?track': T.s, '?tier': T.n, '?branch': T.s, '?requires': T.a, '?conditions': T.any, '?cost': T.o, '?costScale': T.n, '?repeatable': T.b, '?maxLevel': T.n, '?exclusiveGroup': T.s, '?locked': T.b, '?hidden': T.b, '?effects': T.a, '?icon': T.s },
   item: { id: T.s, name: T.s, slot: T.s, '?tier': T.n, '?description': T.s, '?stats': T.o, '?effects': T.a, '?visual': T.o },
@@ -55,7 +56,12 @@ export function validateBundle(b, registries = null) {
   const g = b.game || {};
   shape(g, 'game', 'game.json');
   if (g.world && typeof g.world.adapter !== 'string') err('game.json › world', 'missing "adapter"');
-  if (g.world && registries && !registries.worlds.has(g.world.adapter)) err('game.json › world.adapter', `no world adapter "${g.world.adapter}" is registered (${registries.worlds.ids().join(', ')})`);
+  // name the module to add when something a game asks for is not loaded
+  const hint = (kind, id) => { const m = providerOf(kind, id); return m && !(g.modules || []).includes(m) ? `: add "${m}" to "modules"` : ''; };
+  if (g.world && registries && !registries.worlds.has(g.world.adapter)) err('game.json › world.adapter', `no world adapter "${g.world.adapter}" is registered${hint('worlds', g.world.adapter) || ` (${registries.worlds.ids().join(', ')})`}`);
+  // controllers from modules are browser code, so headless the module list is what vouches for them
+  const controller = g.player?.controller;
+  if (controller && registries && !registries.controllers.has(controller) && !(g.modules || []).some(m => MODULES[m]?.provides.controllers?.includes(controller))) err('game.json › player.controller', `no controller "${controller}" is registered${hint('controllers', controller)}`);
   if (g.id && !/^[a-z0-9-]+$/.test(g.id)) err('game.json › id', 'use lowercase letters, digits and hyphens');
 
   const R = list(b.resources, 'resource', 'resources.json');
@@ -73,7 +79,7 @@ export function validateBundle(b, registries = null) {
   const A = list(b.automation?.agents, 'agent', 'automation.json › agents');
   const kinds = { resource: R, tech: N, discovery: D, entry: E, mystery: M, set: S, objective: O, agent: A, item: I, facility: F, recipe: RC, collectible: CT };
   const currency = g.economy?.currency;
-  for (const id of Object.keys(g.systems || {})) if (registries && !registries.systems.has(id)) err('game.json › systems', `no system "${id}" is registered by the game's extensions`);
+  for (const id of Object.keys(g.systems || {})) if (registries && !registries.systems.has(id)) err('game.json › systems', `no system "${id}" is registered${hint('systems', id) || " by the game's modules or extensions"}`);
   // content accounting: resources may declare what they contain (e.g. { "gold": 0.3 } grams per
   // unit). No recipe may put out more of an element than its inputs hold; anything it does not
   // put out must be declared in "losses", so nothing valuable appears or vanishes silently.

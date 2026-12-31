@@ -249,7 +249,7 @@ strategy the simulator knows finishes on every seed it was run on.
 
 - **Geology lives in the engine, the valley lives in the game.** A layered heightfield was the
   one thing the engine could not express. It is now an optional part of `HeightfieldWorld`
-  (`engine/world/Strata.js`, enabled by `world.materials`), so any heightfield game can use
+  (`engine/modules/heightfield/Strata.js`, enabled by `world.materials`), so any heightfield game can use
   it; One Trillion Grains does not, and is unchanged bit for bit. The river, the bends, the
   geology rules and the story-site benches are a generator in `extensions/geology.js`.
 - **Grades are resources.** Low, medium and high gravel are separate resources with their own
@@ -323,7 +323,7 @@ extensions/geology.js, prospecting.js, assets.js
 
 ## Water
 
-The river and creeks are simulated (`systems.water`, `engine/simulation/Water.js`). Water runs
+The river and creeks are simulated (`systems.water`, `engine/modules/water/Water.js`). Water runs
 into anything you dig below its level, and spoil dumped with **G** (**DUMP** on touch) lands where
 you are looking, so you can raise a bank or close a dam. You can pan at any water, including your
 own channel. A sack holds 8 kg and raising one grid point by a metre takes 100 kg, so earthworks

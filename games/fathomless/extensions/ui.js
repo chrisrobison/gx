@@ -1,6 +1,6 @@
 // Fathomless interface: the gear key and chart, what the diver is standing over, and news.
 
-import { installChartTab, installFleetTab, esc } from '../../../engine/ui/Chart.js';
+import { installChartTab, installFleetTab, esc } from '../../../engine/modules/ocean/Chart.js';
 
 const zone = d => (d < 30 ? 'sunlit water' : d < 200 ? 'dim shelf water' : d < 1000 ? 'twilight zone' : d < 3000 ? 'midnight zone' : 'abyss');
 

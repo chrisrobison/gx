@@ -4,6 +4,7 @@
  "title": "One Trillion Grains",
  "tagline": "Clear the desert, one grain at a time. Five grains make a pane of glass, a pane sells for $5, and every dollar buys you a bigger way to dig.",
  "description": "A first-person desert digging game. Haul sand to a kiln, sell glass, buy bigger tools, and uncover the buried city of the Sandwrights.",
+ "modules": ["heightfield", "ground"],
  "seed": 1337,
  "extensions": [
   "./extensions/desert.js"

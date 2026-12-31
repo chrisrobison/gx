@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { engine, game, step, clone } from './helpers.mjs';
 import { Engine } from '../engine/core/Engine.js';
-import { SurveyGrid } from '../engine/world/SurveyGrid.js';
+import { SurveyGrid } from '../engine/modules/ocean/sim/SurveyGrid.js';
 
 const fresh = () => engine('fathomless');
 const fit = (e, ...ids) => { for (const id of ids) assert.ok(e.tech.buy(id, { free: true }), id); };

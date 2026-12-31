@@ -67,6 +67,30 @@ state and calls public methods; it never edits internal state.
 | `tools/GameValidator` | schema, reference and graph checks |
 | `tools/EconomySimulator` | headless bot that plays a game and reports on its economy |
 
+## Modules
+
+A game's `game.json` names the parts of the engine it uses:
+
+```json
+"modules": ["heightfield", "ground", "water"]
+```
+
+| Module | Provides | Needs |
+|---|---|---|
+| `heightfield` | heightfield worlds, `noise-field` generator, terrain view | |
+| `free-space` | free-space worlds and their view | |
+| `ground`, `flight` | the matching controller | |
+| `water` | the `water` system and its surface | `heightfield` |
+| `ocean` | ocean world, sea and vehicle systems, ocean renderers, view and controller | |
+
+`engine/modules/index.js` is the only thing the core knows about them. Each has a `module.js`
+(headless, so Node can run it) and usually a `browser.js` (views, controllers, renderers). Nothing
+in the core imports a module statically (`tests/modules.test.mjs` checks), so a game downloads only
+what it lists. To add one, make the folder and add its entry to the table in `index.js`.
+
+Events, inventories, money, processing, technology, discovery, narrative, objectives, automation
+and collectibles stay in the core; automation and collectibles do nothing when a game defines none.
+
 ## World adapters
 
 Everything the economy needs from a world goes through one contract

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { validateBundle } from '../engine/tools/GameValidator.js';
 import { Engine, DefinitionError } from '../engine/core/Engine.js';
 import { SaveManager, SaveError } from '../engine/core/SaveManager.js';
-import { b64, unb64 } from '../engine/world/HeightfieldWorld.js';
+import { b64, unb64 } from '../engine/core/base64.js';
 import { STATES } from '../engine/simulation/Discovery.js';
 import { engine, game, clone, sink, step } from './helpers.mjs';
 

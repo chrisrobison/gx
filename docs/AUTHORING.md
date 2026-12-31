@@ -19,6 +19,9 @@ games/my-game/
   assets.json        models built from primitives
 ```
 
+`game.json` names the engine modules the game uses, for a walking game on terrain
+`"modules": ["heightfield", "ground"]` (the table is in ARCHITECTURE.md).
+
 Add an entry to `games/index.json` and open `index.html#my-game`. While you work:
 
 ```sh

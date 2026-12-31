@@ -4,6 +4,7 @@
  "title": "First Snow",
  "tagline": "A small example game made only from definition files: no JavaScript.",
  "description": "Shovel a snowfield into bricks, sell them, buy a better shovel, and find out what is frozen under the drifts.",
+ "modules": ["heightfield", "ground"],
  "seed": 42,
  "economy": {
   "currency": "coins",

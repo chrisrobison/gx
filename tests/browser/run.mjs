@@ -91,7 +91,12 @@ try {
       await launcher.context.close();
       for (const { id } of games.filter(g => !option('--game') || g.id === option('--game'))) {
         const { context, page } = await session(mobile), name = `${id}-${mobile ? 'mobile' : 'desktop'}`;
+        const used = new Set(), note = request => { const m = new URL(request.url()).pathname.match(/\/engine\/modules\/([^/]+)\//); if (m) used.add(m[1]); };
+        page.on('request', note);
         await ready(page, base.split('#')[0] + '#' + id);
+        const listed = JSON.parse(await fs.readFile(path.join(root, 'games', id, 'game.json'), 'utf8')).modules;
+        assert.deepEqual([...used].filter(m => m !== 'index.js').sort(), [...listed].sort(), `${name}: loads exactly its modules`);
+        page.off('request', note);
         await screenshot(page, `${name}-title.png`);
         await page.locator('.gx-start').click();
         await resumePlay(page);

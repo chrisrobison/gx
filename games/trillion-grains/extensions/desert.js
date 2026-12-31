@@ -400,9 +400,23 @@ function convertLegacy(raw, { makeEngine, unb64 }) {
   return e.makeSave();
 }
 
+// compatibility with the original window.OTG test hooks
+function installTestHooks(g) {
+  const track = { bag: 'carry', tool: 'tool', glove: 'gloves', feet: 'feet', eye: 'sight' };
+  globalThis.OTG = {
+    G: () => { const e = g.engine; return { money: e.wallet.balance, panes: e.inventories.storage.amount('glass-pane'), carried: e.inventories.carried.amount('sand'), delivered: e.counters['delivered:sand'] || 0, tier: Object.fromEntries(Object.entries(track).map(([k, t]) => [k, Math.max(0, e.tech.ladder(t).filter(n => e.tech.has(n.id)).length - 1)])), stats: { trips: e.counters.trips || 0, finds: e.counters.finds || 0 } }; },
+    P: () => g.engine.player, update: dt => g.step(dt), render: () => g.render(0.016), setState: s => g.setState(s === 'shop' ? 'panel' : s), startPlay: () => g.play(),
+    deposit: () => g.engine.visitFacility('kiln'), sell: () => g.engine.visitFacility('glass-gear'),
+    buy: k => { const nx = g.engine.tech.ladderPosition(track[k] || k).next; return nx ? g.engine.tech.buy(nx.id) : false; },
+    attemptDig: () => { const t = g.frameInfo?.target; return t ? g.engine.playerExtract(t) : null; },
+    get target() { return g.frameInfo?.target; }, set digHeld(v) { g.input.primary = v; }, save: () => g.saveNow(),
+  };
+}
+
 export function register(api) {
   const { registries } = api;
   registries.generators.register('sand-dunes', sandDunes);
   for (const [id, fn] of Object.entries(A)) registries.assets.register(id, fn);
+  registries.ui.register('otg-hooks', { install: installTestHooks });
   api.legacySaves.push({ key: 'one-trillion-grains-v1', label: 'One Trillion Grains (original version)', convert: convertLegacy });
 }

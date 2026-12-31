@@ -18,16 +18,16 @@ Reusable parts of the engine for any game with water. `games/fathomless` uses al
 
 | Module | What it does |
 |---|---|
-| `math/WaveSpectrum.js` | The sea's spectrum, and `WaveModel`: surface height and orbital velocity at depth, `A(d) = A0 exp(-kd)`. Usable alone |
-| `math/Celestial.js` | Sun, moon and stars for an hour of the day |
-| `world/Bathymetry.js` | Seeded, unbounded seabed: islands continuing into shelf and deep, plus declared features |
-| `world/CurrentField.js` | Persistent currents (separate from wave motion) |
-| `world/OceanWorld.js` | The `ocean` world adapter |
-| `simulation/Sea.js` | System `sea`: clock, weather and its transitions, `height()`, `flow()` |
-| `simulation/Salvage.js` | System `salvage`: finds placed by hand or scattered by seed, fanning sediment off them, a limited bag, stowing aboard, dropped loads |
-| `simulation/Air.js` | System `air`: gas supply in the `air` gauge; needs `expedition` |
-| `simulation/Vessel.js`, `Diver.js` | Pure step functions for a surface boat and a swimmer |
-| `simulation/Expedition.js` | System `expedition`: helm, deck, swim, walk and the moves between them |
+| `modules/ocean/sim/WaveSpectrum.js` | The sea's spectrum, and `WaveModel`: surface height and orbital velocity at depth, `A(d) = A0 exp(-kd)`. Usable alone |
+| `modules/ocean/sim/Celestial.js` | Sun, moon and stars for an hour of the day |
+| `modules/ocean/sim/Bathymetry.js` | Seeded, unbounded seabed: islands continuing into shelf and deep, plus declared features |
+| `modules/ocean/sim/CurrentField.js` | Persistent currents (separate from wave motion) |
+| `modules/ocean/sim/OceanWorld.js` | The `ocean` world adapter |
+| `modules/ocean/sim/Sea.js` | System `sea`: clock, weather and its transitions, `height()`, `flow()` |
+| `modules/ocean/sim/Salvage.js` | System `salvage`: finds placed by hand or scattered by seed, fanning sediment off them, a limited bag, stowing aboard, dropped loads |
+| `modules/ocean/sim/Air.js` | System `air`: gas supply in the `air` gauge; needs `expedition` |
+| `modules/ocean/sim/Vessel.js`, `Diver.js` | Pure step functions for a surface boat and a swimmer |
+| `modules/ocean/sim/Expedition.js` | System `expedition`: helm, deck, swim, walk and the moves between them |
 
 ### World definition
 
@@ -52,16 +52,16 @@ is satisfied by the `ability` effect of that name.
 
 ## Survey
 
-`world/SurveyGrid.js` is a sparse fog-of-discovery grid (level and depth per cell). The `chart`
-system (`simulation/Survey.js`) reveals it from the boat and the diver, places seeded anomalies
+`modules/ocean/sim/SurveyGrid.js` is a sparse fog-of-discovery grid (level and depth per cell). The `chart`
+system (`modules/ocean/sim/Survey.js`) reveals it from the boat and the diver, places seeded anomalies
 and fixed sites as contacts, stocks them with salvage, pays contracts and draws chart sheets.
-Its stats are `sounder`, `surveyLevel` and `detector`. `ui/Chart.js` draws it.
+Its stats are `sounder`, `surveyLevel` and `detector`. `modules/ocean/Chart.js` draws it.
 
 ## Life, submersible and fleet
 
-`simulation/Marine.js` (`life`) places animal groups from the seed and moves them by the clock;
+`modules/ocean/sim/Marine.js` (`life`) places animal groups from the seed and moves them by the clock;
 only the field guide is saved. The `expedition` system's submersible appears when the `subDepth`
-stat is above zero. `simulation/Fleet.js` (`fleet`) runs hired divers and robots through the same
+stat is above zero. `modules/ocean/sim/Fleet.js` (`fleet`) runs hired divers and robots through the same
 `salvage.take` and `chart.map` calls the player uses. Bathymetry has a `basin` feature for deep
 water near a shore.
 
@@ -70,10 +70,10 @@ water near a shore.
 | Module | What it does |
 |---|---|
 | `rendering/webgl2/` | WebGL 2 context, kit and FFT |
-| `rendering/ocean/OceanRenderer.js` | Full tier: FFT sea, ripples, sky, both sides of the surface, absorption, caustics, shafts |
-| `rendering/ocean/LiteOceanRenderer.js` | Fallback with the same interface on WebGL 1 |
-| `rendering/ocean/OceanView.js`, `OceanTerrain.js` | Terrain quadtree, scattered life, boat, wrecks, suspended matter |
-| `input/OceanController.js` | Keyboard, mouse and touch for all four ways of moving |
+| `modules/ocean/render/OceanRenderer.js` | Full tier: FFT sea, ripples, sky, both sides of the surface, absorption, caustics, shafts |
+| `modules/ocean/render/LiteOceanRenderer.js` | Fallback with the same interface on WebGL 1 |
+| `modules/ocean/render/OceanView.js`, `OceanTerrain.js` | Terrain quadtree, scattered life, boat, wrecks, suspended matter |
+| `modules/ocean/OceanController.js` | Keyboard, mouse and touch for all four ways of moving |
 
 The renderer interface is described at the top of `OceanRenderer.js`. The view expects the asset
 ids it draws (`boat`, `tender-wreck`, plants and fish) from the game's asset extension; see

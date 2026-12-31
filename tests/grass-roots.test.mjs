@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { game, engine, step, clone } from './helpers.mjs';
 import { Engine } from '../engine/core/Engine.js';
-import { HeightfieldView } from '../engine/rendering/HeightfieldView.js';
+import { HeightfieldView } from '../engine/modules/heightfield/HeightfieldView.js';
 import { EconomySimulator } from '../engine/tools/EconomySimulator.js';
 import { validateBundle } from '../engine/tools/GameValidator.js';
 

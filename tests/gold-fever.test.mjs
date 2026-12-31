@@ -319,7 +319,7 @@ test('camp buildings stand on the ground, and unbuilt buildings do not block the
 });
 
 test('what stands on the ground falls as it is dug away', async () => {
-  const e = await engine(GF), w = e.world, { AssetLibrary } = await import('../engine/rendering/Assets.js'), { HeightfieldView } = await import('../engine/rendering/HeightfieldView.js');
+  const e = await engine(GF), w = e.world, { AssetLibrary } = await import('../engine/rendering/Assets.js'), { HeightfieldView } = await import('../engine/modules/heightfield/HeightfieldView.js');
   const assets = new AssetLibrary(null, e.registries.assets, (await game(GF)).bundle.assets || {}, { world: w, engine: e });
   const view = Object.assign(Object.create(HeightfieldView.prototype), { w, e, g: { assets } });
   const dig = (x, z) => { const before = w.surfaceHeight(x, z); for (let i = 0; i < 40; i++) w.extract({ point: [x, before, z], radius: 4, amount: 400, capabilities: { hardness: 99, tools: ['pick', 'shovel', 'drill', 'blast'] } }); return before - w.surfaceHeight(x, z); };

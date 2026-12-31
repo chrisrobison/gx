@@ -4,6 +4,7 @@
  "title": "Orbital Janitor",
  "tagline": "Clean up a crowded orbit, one bolt at a time. Process the scrap, sell the metal, build a fleet, and find out why some of the junk is older than spaceflight.",
  "description": "A first-person orbital salvage game: fly, grab, process and automate, and investigate an ancient installation hidden in the debris.",
+ "modules": ["free-space", "flight"],
  "seed": 2077,
  "extensions": [
   "./extensions/orbital.js"

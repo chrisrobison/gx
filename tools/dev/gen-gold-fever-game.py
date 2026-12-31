@@ -97,6 +97,7 @@ game = {
  'id': 'gold-fever', 'version': '1.0.0', 'title': 'Gold Fever: The Mother Lode',
  'tagline': 'A gold pan, a small sack, and a rumour about Alder Creek. Read the river, find the pay dirt, build a mining empire, and learn why the miners of 1854 vanished.',
  'description': 'A first-person gold-rush prospecting game in a Sierra Nevada river valley.',
+ 'modules': ['heightfield', 'ground', 'water'],
  'seed': 1849,
  'extensions': ['./extensions/geology.js', './extensions/prospecting.js', './extensions/assets.js'],
  'definitions': {k: f'./{k}.json' for k in ['resources', 'technology', 'recipes', 'discoveries', 'narrative', 'objectives', 'automation', 'assets']},

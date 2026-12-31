@@ -2,8 +2,8 @@
 // game-specific arrives through the bundle (definitions + extension registries).
 
 import { Engine } from './core/Engine.js';
-import { SaveManager } from './core/SaveManager.js?v=save-recovery-1';
-import { loadGameBrowser } from './core/GameLoader.js?v=loader-retry-1';
+import { SaveManager } from './core/SaveManager.js';
+import { loadGameBrowser } from './core/GameLoader.js';
 import { fmt } from './core/Quantity.js';
 import { evaluate, describe } from './core/Conditions.js';
 import { STATES } from './simulation/Discovery.js';
@@ -11,25 +11,17 @@ import { Renderer } from './rendering/Renderer.js';
 import { AssetLibrary } from './rendering/Assets.js';
 import { Particles } from './rendering/Particles.js';
 import { Viewmodel } from './rendering/Viewmodel.js';
-import { HeightfieldView } from './rendering/HeightfieldView.js?v=decor-defaults-1';
-import { FreeSpaceView } from './rendering/FreeSpaceView.js';
 import { M4 } from './rendering/Geometry.js';
 import { Input } from './input/Input.js';
-import { GroundController } from './input/GroundController.js';
-import { FlightController } from './input/FlightController.js';
 import { AudioEngine } from './audio/AudioEngine.js';
 import { Panel, esc, glyphSvg } from './ui/Panels.js';
-import { unb64 } from './world/HeightfieldWorld.js';
-import './ui/Hud.js?v=landmark-labels-1';
+import { unb64 } from './core/base64.js';
+import './ui/Hud.js';
 
 const STEP = 1 / 30;
-const VIEWS = { heightfield: HeightfieldView, 'free-space': FreeSpaceView };
-const CONTROLLERS = { ground: GroundController, flight: FlightController };
 
 export async function bootGame(base, root) {
   const loaded = await loadGameBrowser(base);
-  // ocean rendering is large and WebGL2: only the games that ask for it pay for it
-  if (loaded.bundle.game.presentation?.renderer === 'ocean') (await import('./rendering/ocean/install.js')).install(loaded.registries);
   const game = new Game(loaded, root);
   game.start();
   return game;
@@ -107,7 +99,7 @@ export class Game {
     this.engine = engine; const e = engine;
     this.assets = new AssetLibrary(this.renderer, this.registries.assets, this.bundle.assets || {}, { world: e.world, engine: e });
     this.particles = new Particles(2500, { gravity: e.def.world.gravity ?? 9, ground: e.world.surfaceHeight ? (x, z) => e.world.surfaceHeight(x, z) : null });
-    this.view = new (VIEWS[e.def.world.adapter] || this.registries.views.get(e.def.world.adapter))(this);
+    this.view = new (this.registries.views.get(e.def.world.adapter))(this);
     this.controller = this.makeController();
     this.viewmodel = new Viewmodel(this.renderer, this.assets);
     // extension UI: games add panels, key actions, minimap layers and HUD lines through
@@ -151,7 +143,7 @@ export class Game {
     ev.on('tech:unlocked', id => this.toast('New research: ' + e.tech.name(id), 'Something you found made this possible.', 'story', '★'));
     this.updateTitle();
   }
-  makeController() { const id = this.engine.def.player.controller; return new (CONTROLLERS[id] || this.registries.controllers.get(id))(this); }
+  makeController() { const id = this.engine.def.player.controller; return new (this.registries.controllers.get(id))(this); }
   equipped(slot) { return slot ? this.engine.equipment.equipped(slot) : null; }
   addTab(id, label, render) { this.ext.tabs.set(id, { label: typeof label === 'function' ? label : () => label, render }); }
   addMapLayer(fn) { this.ext.mapLayers.push(fn); }
@@ -433,17 +425,5 @@ export class Game {
       carried: g.engine.inventories.carried.serialize(), target: g.frameInfo?.target || null,
       recovery: !!g.recovery, savingBlocked: !!g.recoverySaveBlocked,
     });
-    if (this.def.id === 'trillion-grains') {
-      // compatibility with the original window.OTG test hooks
-      const track = { bag: 'carry', tool: 'tool', glove: 'gloves', feet: 'feet', eye: 'sight' };
-      globalThis.OTG = {
-        G: () => { const e = g.engine; return { money: e.wallet.balance, panes: e.inventories.storage.amount('glass-pane'), carried: e.inventories.carried.amount('sand'), delivered: e.counters['delivered:sand'] || 0, tier: Object.fromEntries(Object.entries(track).map(([k, t]) => [k, Math.max(0, e.tech.ladder(t).filter(n => e.tech.has(n.id)).length - 1)])), stats: { trips: e.counters.trips || 0, finds: e.counters.finds || 0 } }; },
-        P: () => g.engine.player, update: dt => g.step(dt), render: () => g.render(0.016), setState: s => g.setState(s === 'shop' ? 'panel' : s), startPlay: () => g.play(),
-        deposit: () => g.engine.visitFacility('kiln'), sell: () => g.engine.visitFacility('glass-gear'),
-        buy: k => { const nx = g.engine.tech.ladderPosition(track[k] || k).next; return nx ? g.engine.tech.buy(nx.id) : false; },
-        attemptDig: () => { const t = g.frameInfo?.target; return t ? g.engine.playerExtract(t) : null; },
-        get target() { return g.frameInfo?.target; }, set digHeld(v) { g.input.primary = v; }, save: () => g.saveNow(),
-      };
-    }
   }
 }

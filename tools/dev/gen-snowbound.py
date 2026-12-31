@@ -389,6 +389,7 @@ game = {
  'id': 'snowbound', 'version': '1.0.0', 'title': 'Snowbound: The Long Winter',
  'tagline': 'A shovel, a bucket and a contract to keep Main Street open. It has been snowing in Harrow since 1958.',
  'description': 'A first-person snow-clearing game in a mountain town that is losing its long fight with winter.',
+ 'modules': ['heightfield', 'ground'],
  'seed': 1958,
  'extensions': ['./extensions/town.js', './extensions/winter.js', './extensions/ui.js', './extensions/assets.js'],
  'definitions': {k: f'./{k}.json' for k in ['resources', 'technology', 'recipes', 'discoveries', 'narrative', 'objectives', 'automation']},

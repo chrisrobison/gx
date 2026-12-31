@@ -4,6 +4,7 @@
   "title": "Grass Roots: A Lawn Care Empire",
   "tagline": "Start with a rusty reel mower. End with an autonomous fleet and dominion over every blade in town.",
   "description": "A first-person incremental lawn-mowing game about satisfying stripes, recurring contracts and turning clippings into an empire.",
+  "modules": ["heightfield", "ground"],
   "seed": 1970,
   "extensions": [
     "./extensions/neighborhood.js",
