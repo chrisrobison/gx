@@ -1,5 +1,9 @@
 # Engine changes made for Gold Fever and Snowbound
 
+A historical record. Since it was written, world types, controllers, water, contracts and the ocean
+became opt-in modules (see [ARCHITECTURE.md](ARCHITECTURE.md#modules)), and the save format became
+2 without a migration.
+
 Gold Fever needed a world with layered geology, a game rule that is neither a resource nor a
 recipe (the survey), machines that choose ground by what the player knows, and an interface with
 its own panels and keys. Everything below is generic: it is switched on by data or by an

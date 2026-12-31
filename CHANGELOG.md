@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+### Changes that may affect you
+
+- **Old saves no longer load.** The save format is now 2, with no migration; an older save goes to
+  the recovery screen. The converter for the original One Trillion Grains save is gone.
+- **Seeded worlds differ**: forked random streams were corrected, which moves loot and placement.
+- Buying a material costs at least what any market pays for it.
+- Games must list the engine modules they use in `game.json` `"modules"`.
+- The validator is stricter: unknown condition keys and broken run-time references are errors, and
+  keys nothing reads are warnings.
+
+### Engine and fixes
+
+- Each game loads only the engine modules it names (terrain, free space, ocean, water, contracts,
+  walking and flight controls).
+- Starting over or importing a save frees the previous engine's GPU objects and listeners.
+- Material and money are conserved through digging, hauling, fleets and processing; saving,
+  loading and saving again gives the same save.
+- Road and lawn contracts share one base; robots and drones count as machines everywhere.
+- Fixed crashes, wind drift, boat grounding, energy drain, survey data loss, audio cut-offs and
+  many smaller problems found in a project review (see `docs/REMEDIATION-PLAN.md`).
+- Simulator: command line flags work in any order (`--seed=7` too), and several estimate bugs are fixed.
+
+### Added
+
 - Fathomless milestone 3: a chart that fills in as you survey, echo sounder to multibeam, sonar
   contacts with their own finds, survey contracts and chart sheets to sell, a metal detector,
   steering for a marked course, and the search that finds the Halcyon Star.

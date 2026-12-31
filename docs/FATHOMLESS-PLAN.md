@@ -14,11 +14,13 @@ generation. It is written for WebGL 2 as one application, not as modules.
 
 ## Reused
 
+Paths are where the code lives now; the ocean code has since moved into `engine/modules/ocean/`.
+
 | From | What | Where it lives now |
 |---|---|---|
-| Adrift | Spectrum, directional spreading, swell, cascades | `engine/math/WaveSpectrum.js`, shared by the renderer and the simulation |
-| Adrift | FFT ocean, radial mesh, foam, ripples, sky, sun and moon, tonemap | `engine/rendering/ocean/`, `engine/rendering/webgl2/`, `engine/math/Celestial.js` |
-| Adrift | Weather presets and blending, boat movement, island shore shape and hill profile | `simulation/Sea.js`, `simulation/Vessel.js`, `world/Bathymetry.js` |
+| Adrift | Spectrum, directional spreading, swell, cascades | `engine/modules/ocean/sim/WaveSpectrum.js`, shared by the renderer and the simulation |
+| Adrift | FFT ocean, radial mesh, foam, ripples, sky, sun and moon, tonemap | `engine/modules/ocean/render/`, `engine/rendering/webgl2/`, `engine/modules/ocean/sim/Celestial.js` |
+| Adrift | Weather presets and blending, boat movement, island shore shape and hill profile | `modules/ocean/sim/Sea.js`, `Vessel.js`, `Bathymetry.js` |
 | GX | World contract, systems, discovery, journal, objectives, buildings, saves, HUD, touch controls | unchanged interfaces |
 
 ## Engine changes
@@ -27,7 +29,7 @@ All are opt-in; the other games take the same paths as before.
 
 - `Renderer` creates its context and programs in overridable methods.
 - A `renderers` registry; `presentation.renderer` picks one. The ocean code is imported only then.
-- A world adapter (`ocean`) and two systems (`sea`, `expedition`) registered in `GameLoader`.
+- A world adapter (`ocean`) and two systems (`sea`, `expedition`) registered by the `ocean` module.
 - Controllers may supply `prompt()`, `interact()` and `homeTarget()`; `ui.hud.hideCargo`.
 
 ## Risks and how they are handled
@@ -48,7 +50,7 @@ All are opt-in; the other games take the same paths as before.
 2. **Core gameplay** (done): resources, salvage, selling, upgrades, oxygen, excavation. Needs the
    discovery sites and `OceanWorld.extract` from milestone 1. Gear is technology that sets stats;
    excavation moves sediment rather than destroying it.
-3. **Exploration**: `world/SurveyGrid.js`, fog-of-discovery chart, sonar. Needs milestone 2's
+3. **Exploration**: `modules/ocean/sim/SurveyGrid.js`, fog-of-discovery chart, sonar. Needs milestone 2's
    economy to sell charts.
 4. **Expanded world**: biomes, marine life, scooters and submersibles, streaming of structures
    and points of interest. Needs the survey grid so larger regions are worth searching.

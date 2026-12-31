@@ -222,7 +222,7 @@ Three optional fields make them smarter without code: `overburden` lets a machin
 worthless cover to what it wants and pile the cover beside the hole; `targeting: "richest"`
 sends it where a game system says the ground is best (`engine.hooks.targetWeight`), and
 `"area"` keeps it inside a work area the player draws. For a machine that does something else
-entirely, register a behaviour and name it in `behavior` (see §8).
+entirely, register a behaviour and name it in `behavior` (see §7).
 
 ## 6. A new kind of world
 
@@ -237,14 +237,15 @@ export class AsteroidWorld {
   raycast(origin, dir, maxDist) { /* -> { point, normal, distance, entityId? } */ }
   queryResources({ center, radius }) { return { ore: 0 }; }
   extract(req) { return { removed: {}, affected: [], depleted: [], revealed: [] }; }
-  deposit(position, resources) {}
+  deposit(position, resources) { return {}; }   // what was put down
   findEntities({ center, radius }, filter) { return []; }
   getRemainingResources() { return { ore: 0 }; }
-  getDiscoverableEntities(region) { return []; }
+  getDiscoverableEntities(region) { return []; }   // discovery sites reaching into the region
   serialize() { return {}; }      // only what changed since initialize()
   restore(state) {}
   dispose() {}
-  // optional: placeDiscovery, sitePosition, siteExposure, findExtractionTarget, metric
+  // optional: placeDiscovery, sitePosition, siteExposure, findExtractionTarget, metric,
+  // changedSince(version) for views that follow changes
 }
 export function register(api) { api.registries.worlds.register('asteroid', AsteroidWorld); }
 ```
@@ -269,10 +270,11 @@ api.registries.generators.register('valley', valley);
 Rules the engine relies on: `extract` never removes more than `req.limit` allows and reports
 exactly what it removed; `serialize`/`restore` round-trip; the same seed builds the same world.
 Run `assertWorldAdapter(world)` and the adapter checks in `tests/world.test.mjs` against it.
-For rendering, add a view next to `HeightfieldView`/`FreeSpaceView` and select it in `Game.js`;
+For rendering, register a view under the adapter's name with `api.registries.views` (see
+`engine/modules/heightfield/browser.js`);
 nothing in the economy, research, discovery or automation code changes.
 
-## 8. Game systems and interface plugins
+## 7. Game systems and interface plugins
 
 Some games need rules that are not resources, recipes or technology: Gold Fever's survey keeps
 what the player knows about the ground, and its ledger keeps records. Write them as a **system**
@@ -319,7 +321,7 @@ engine knows about snow; `games/snowbound/extensions/winter.js` is the worked ex
 `simulator` getter shows how to teach the bot a loop the default trip cannot play (`trip`) and
 income the estimate cannot see (`income`).
 
-## 9. Balancing
+## 8. Balancing
 
 See [BALANCE.md](BALANCE.md). The short version: run every strategy, look at the time to the
 first upgrade, the longest gap between new capabilities, the bottleneck list and whether every

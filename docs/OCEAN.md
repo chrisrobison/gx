@@ -29,6 +29,12 @@ Reusable parts of the engine for any game with water. `games/fathomless` uses al
 | `modules/ocean/sim/Vessel.js`, `Diver.js` | Pure step functions for a surface boat and a swimmer |
 | `modules/ocean/sim/Expedition.js` | System `expedition`: helm, deck, swim, walk and the moves between them |
 
+### Bearings
+
+`windBearing` and `swellBearing` in `systems.sea` are compass bearings (0 north, 90 east) of where
+the wind or swell comes **from**, as a weather report gives them. A boat drifts the opposite way: a
+bearing of 180 pushes it north.
+
 ### World definition
 
 - `islands`: `{ id, name, x, z, R, H, seed }` (metres; `R` shore radius, `H` summit height).

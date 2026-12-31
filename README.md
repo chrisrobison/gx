@@ -5,7 +5,7 @@ them, building machines that collect for you, and digging up secrets along the w
 JavaScript, native ES modules and raw WebGL. No runtime dependencies, no build step.
 Browser regression tests use Playwright as a development dependency.
 
-Five full games ship with it:
+Six full games ship with it, plus a tiny example:
 
 - **One Trillion Grains**: the original desert game, rebuilt on the engine. Scoop sand one grain
   at a time, turn it into glass at the kiln, buy bigger pockets and better tools, and keep going
@@ -29,6 +29,12 @@ Five full games ship with it:
   properties and grow from a hand-pushed reel mower to crews and autonomous machines. Grass
   regrows and finished lawns pay maintenance bonuses, making the route a renewable incremental
   economy. See [games/grass-roots/README.md](games/grass-roots/README.md).
+- **Fathomless: The Halcyon Expedition**: sail a research boat out to a wreck, dive, fan the sand
+  off what lies there, restore and sell it, chart the sea floor, and go deeper by submersible with
+  a hired crew, down to 3,400 m. See [games/fathomless/README.md](games/fathomless/README.md).
+
+A game names the engine modules it needs (terrain, free space, ocean, water, contracts, walking or
+flight controls) and the browser downloads only those.
 
 ## Play online
 
@@ -44,7 +50,8 @@ Five full games ship with it:
     <td><a href="https://chrisrobison.github.io/gx/#snowbound"><img src="docs/screenshots/snowbound.jpeg" alt="Snowbound: a snowed-in mountain town" width="100%"></a><br><sub><b>Snowbound: The Long Winter</b></sub></td>
   </tr>
   <tr>
-    <td colspan="2"><a href="https://chrisrobison.github.io/gx/#grass-roots"><img src="docs/screenshots/grass-roots.png" alt="Grass Roots: the yard, compost bays and garden center greenhouse" width="100%"></a><br><sub><b>Grass Roots: A Lawn Care Empire</b></sub></td>
+    <td><a href="https://chrisrobison.github.io/gx/#grass-roots"><img src="docs/screenshots/grass-roots.png" alt="Grass Roots: the yard, compost bays and garden center greenhouse" width="100%"></a><br><sub><b>Grass Roots: A Lawn Care Empire</b></sub></td>
+    <td><a href="https://chrisrobison.github.io/gx/#fathomless"><img src="docs/screenshots/fathomless.jpeg" alt="Fathomless: the helm of a research boat facing a palm island" width="100%"></a><br><sub><b>Fathomless: The Halcyon Expedition</b></sub></td>
   </tr>
 </table>
 
@@ -59,7 +66,7 @@ python3 -m http.server 8765        # or: npm start
 ```
 
 The launcher lists the games. `#trillion-grains`, `#orbital-janitor`, `#gold-fever`,
-`#snowbound` and `#grass-roots` open one directly.
+`#snowbound`, `#grass-roots` and `#fathomless` open one directly.
 `#example-snowfield` opens **First Snow**, a tiny example game made only from definition files
 (no JavaScript): it is the starting point for [docs/AUTHORING.md](docs/AUTHORING.md).
 
@@ -68,16 +75,17 @@ mouse button to dig or grab, E to use the kiln or station, J for the journal. Or
 Space and C for up and down, X to brake, F to toggle flight assist and V for free rotation. Gold
 Fever adds Q to sample the ground, R to pan at the water, G to dump a load and H for the survey
 heatmap. Snowbound adds F to switch between throwing snow aside and loading it to sell, T to
-salt the road you are on and G to tip out a load. Touch devices get a stick and buttons.
+salt the road you are on and G to tip out a load. Fathomless's keys are listed in
+[its README](games/fathomless/README.md#controls). Touch devices get a stick and buttons.
 
 ## Tests, validation and balancing
 
 Node 20 or later. Headless simulation tests need no packages; browser checks use the pinned development tools:
 
 ```sh
-npm test                                     # node --test tests/*.test.mjs (122 tests)
-node tools/validate.mjs games/gold-fever
-node tools/simulate.mjs games/gold-fever --strategy all --hours 6
+npm test                                     # node --test tests/*.test.mjs
+npm run validate                             # every game; or: node tools/validate.mjs games/<id>
+node tools/simulate.mjs games/gold-fever --strategy all --hours 6 --seed 7
 npm ci                                       # install browser development tools
 npx playwright install chromium              # once; add --with-deps on Linux CI
 npm run test:browser                         # all games, desktop + touch, saves + recovery
@@ -104,32 +112,30 @@ engine/
   simulation/             Stats, Inventory, Economy (wallet), Recipes (processing + markets),
                           Technology (+ equipment), Discovery (+ collectibles), Narrative
                           (+ objectives), Automation
-  world/                  WorldContract, HeightfieldWorld (+ Strata: geological layers),
-                          FreeSpaceWorld, SpatialHash
-  rendering/              Renderer, Geometry, Assets, Particles, Viewmodel,
-                          HeightfieldView, FreeSpaceView, SceneCommon
-  input/                  Input, GroundController, FlightController, OceanController
-  math/                   WaveSpectrum, Celestial
+  world/                  WorldContract, SpatialHash
+  modules/                what a game opts into; index.js is the table
+    heightfield/          terrain world (+ Strata: geological layers), generators, view
+    free-space/           orbit world and view
+    ground/, flight/      walking and flight controllers
+    water/                flowing surface water
+    contracts/            ContractBook: contracts paid by the kilogram
+    ocean/                ocean world, sea and vehicle simulation, renderers, view, controller
+  rendering/              Renderer, Geometry, Assets, Particles, Viewmodel, SceneCommon, webgl2/
+  input/                  Input
   audio/                  AudioEngine
   ui/                     <gx-hud>, <gx-minimap>, panels (upgrades, research, processing,
                           market, journal, goals, stats, settings), ui.css
   tools/                  GameValidator, EconomySimulator
   Game.js                 browser shell: wires the engine to rendering, input, audio and UI
 games/
-  trillion-grains/        game.json + resources, technology, recipes, discoveries, narrative,
-                          objectives, automation (.json) + extensions/desert.js
-  orbital-janitor/        same files + extensions/orbital.js
-  gold-fever/             same files + assets.json + extensions/geology.js, prospecting.js,
-                          assets.js, and its own README
-  snowbound/              same files + extensions/town.js, winter.js, assets.js, ui.js, and its
-                          own README
-  grass-roots/            renewable lawns, mowing contracts, crews and equipment + README
-  fathomless/             ocean exploration and archaeology + extensions/models.js, README
-  example-snowfield/      definitions and assets.json only
+  index.json              the launcher's list
+  <id>/                   game.json, definition files (resources, technology, recipes,
+                          discoveries, narrative, objectives, automation, assets),
+                          extensions/*.js where the game needs code, and usually a README
 reference/                the original One Trillion Grains, unmodified
 tests/                    node:test suites, terrain fixture, browser runner
 tools/                    simulate.mjs, validate.mjs; dev/ holds the scripts that write
-                          Gold Fever's and Snowbound's definition files
+                          some games' definition files
 docs/                     architecture, schemas, authoring guide, balancing notes
 ```
 
@@ -147,6 +153,9 @@ docs/                     architecture, schemas, authoring guide, balancing note
 - [docs/OCEAN.md](docs/OCEAN.md): the reusable ocean, underwater and boat modules.
 - [docs/FATHOMLESS-PLAN.md](docs/FATHOMLESS-PLAN.md): Fathomless's audit, risks and milestones.
 - [docs/BASELINE.md](docs/BASELINE.md): the original game's structure and where each part went.
+- [docs/REMEDIATION-PLAN.md](docs/REMEDIATION-PLAN.md): the project review, what was fixed and
+  what was deliberately left.
+- [CHANGELOG.md](CHANGELOG.md): what changed, release by release.
 
 ## Debugging and development mode
 
@@ -157,7 +166,7 @@ call `ENGINE.dev()` from the browser console. See ARCHITECTURE.md for the full l
 
 ## Contributing
 
-Run `npm test` and `node tools/validate.mjs games/<id>` before opening a pull request. New games
+Run `npm test` and `npm run validate` before opening a pull request. New games
 should follow [docs/AUTHORING.md](docs/AUTHORING.md).
 
 ## License

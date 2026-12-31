@@ -36,6 +36,8 @@ stages, journal entries, mysteries, objectives, buildings, tutorial hints.
 | `{ "agents": id \| "*", "gte": n }` | machine count |
 | `{ "all": [...] }`, `{ "any": [...] }`, `{ "not": c }` | logic |
 
+A comparison may give more than one bound (`{ "gte": 2, "lt": 5 }`), and all must hold.
+
 Any condition can carry `"label"`, which the interface shows instead of a generated description
 ("Needs a cutting laser").
 
@@ -285,6 +287,12 @@ else appears in the research tree grouped by track. Statuses: `owned`, `availabl
 }
 ```
 
+A market that `buys` charges `value × priceMultiplier × buyMarkup`, and never less than what any
+market would pay for the resource. A locked market neither buys nor sells.
+
+An inventory rule with `resources` or `category` limits only those: it does not make the whole
+inventory count as full.
+
 Energy comes from the stats `energyCapacity` and `energyGeneration`; short of power, work slows
 rather than failing. Jobs of the same recipe merge; up to `parallel` (+ the `parallelStat`) jobs
 run at once and jobs take turns. Inputs come from the facility's hold first, then from storage.
@@ -418,8 +426,15 @@ an extension registered with `api.registries.systems.register(id, Class)`, passi
 
 Systems reach everything through the engine (events, world, stats, counters, flags,
 `engine.hooks`). They must not touch the DOM; their interface belongs in a UI plugin
-(AUTHORING.md §8). The validator reports a system named in `game.json` that no extension
+(AUTHORING.md §7). The validator reports a system named in `game.json` that no extension
 registers.
+
+## What the validator checks beyond fields
+
+Unknown condition keys and references followed at run time (controller, generator, HUD facility,
+goal and resources, ambient loop, technology track, `looksLike`, `outputTo`) are errors, as is a
+node that needs two members of one `exclusiveGroup`. A key nothing reads is a warning; prefix it
+with `_` to keep it as a note. A heightfield has at most 256 vertices a side and 16 materials.
 
 ## Saves
 

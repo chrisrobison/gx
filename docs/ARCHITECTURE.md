@@ -5,14 +5,14 @@
 ```text
             game definitions (JSON)            extension module (JS)
                      │                                │ assets, generators, systems,
-                     ▼                                ▼ behaviours, UI plugins, save converters
+                     ▼                                ▼ behaviours, UI plugins
    GameLoader ──► bundle ──► GameValidator      Registries
                      │                                │
                      ▼                                ▼
    ┌──────────────────────────── Engine ────────────────────────────┐
    │ EventBus · Random · Stats · Wallet · Inventories · Processing  │
    │ TechTree + Equipment · Discoveries + Collectibles · Narrative  │
-   │ Objectives · Automation · World adapter (heightfield | space)  │
+   │ Objectives · Automation · World adapter (from a module)        │
    │ Extension systems (game.json "systems")                        │
    └────────────────────────────────────────────────────────────────┘
           ▲ public methods                       │ events
@@ -63,7 +63,7 @@ state and calls public methods; it never edits internal state.
 | `simulation/Discovery` | discovery state machines, sites, interactions, collectibles |
 | `simulation/Narrative` | journal entries, connections, mysteries, collection sets, objectives |
 | `simulation/Automation` | agents that use the same extraction, inventories and processing as the player |
-| `world/*` | world adapters, the spatial hash, and `Strata` (optional geological layers for the heightfield) |
+| `world/*` | the world adapter contract and the spatial hash (the adapters live in modules) |
 | `tools/GameValidator` | schema, reference and graph checks |
 | `tools/EconomySimulator` | headless bot that plays a game and reports on its economy |
 
@@ -114,10 +114,10 @@ world.update(dt)
 world.raycast(origin, dir, maxDist)         // -> { point, normal, distance, entityId?, resources? } | null
 world.queryResources({ center, radius })    // -> { resourceId: amount }
 world.extract(request)                      // -> ExtractionResponse (below)
-world.deposit(position, { resourceId: amount })
+world.deposit(position, { resourceId: amount }) // -> { resourceId: amount } put down
 world.findEntities({ center, radius }, filter)
 world.getRemainingResources()               // -> { resourceId: amount }
-world.getDiscoverableEntities({ center, radius })
+world.getDiscoverableEntities({ center, radius }) // -> discovery sites reaching into it
 world.serialize() / world.restore(state)    // changes relative to the initial world
 world.dispose()
 ```
@@ -144,7 +144,7 @@ simulator), `randomSpawnPoint` (collectibles), `metric(name)` (for objectives an
   affected: [entityId | vertexIndex],    // what changed shape
   depleted: [entityId],                  // objects that are now gone
   revealed: [entityId],                  // hidden things that became visible
-  reason: 'full' | 'empty' | 'blocked' | undefined,
+  reason: 'full' | 'empty' | 'blocked' | undefined,   // 'full': no room in the request's limit
   blocked: { requires: { cuttingPower: 1 } } }
 ```
 
@@ -222,7 +222,8 @@ export function register(api) { api.registries.worlds.register('voxel', VoxelWor
 ```
 
 Implement the contract; the economy, technology, discovery and automation systems do not change.
-A view (`rendering/*View.js`) renders it, chosen by adapter name in `Game.js`.
+A view renders it: register one under the adapter's name in `registries.views` (a module does this
+in its `browser.js`).
 
 ## Numbers
 
