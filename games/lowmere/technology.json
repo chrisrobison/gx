@@ -38,7 +38,7 @@
     "pail-tin"
    ],
    "cost": {
-    "dollars": 14
+    "dollars": 10
    },
    "effects": [
     {
@@ -53,7 +53,7 @@
    "track": "spade",
    "tier": 1,
    "cost": {
-    "dollars": 15
+    "dollars": 12
    },
    "description": "Dig a channel and let the water carry itself.",
    "effects": [
@@ -72,12 +72,32 @@
     "spade-shovel"
    ],
    "cost": {
-    "dollars": 45
+    "dollars": 35
    },
    "effects": [
     {
      "type": "equip",
      "item": "drainer-spade"
+    }
+   ],
+   "description": "A narrow steel blade. Twice the bite."
+  },
+  {
+   "id": "spade-navvy",
+   "name": "Navvy's shovel",
+   "track": "spade",
+   "tier": 3,
+   "requires": [
+    "spade-drainer"
+   ],
+   "cost": {
+    "dollars": 70
+   },
+   "description": "Wide, heavy and made for canals.",
+   "effects": [
+    {
+     "type": "equip",
+     "item": "navvy-shovel"
     }
    ]
   },
@@ -110,6 +130,45 @@
      "type": "add-stat",
      "stat": "movementSpeed",
      "value": 1.2
+    }
+   ]
+  },
+  {
+   "id": "cap-home",
+   "name": "Spring cap",
+   "track": "research",
+   "requires": [
+    "spade-drainer"
+   ],
+   "cost": {
+    "dollars": 25
+   },
+   "description": "Dressed stone and puddled clay. Dig the spring head out and it sits in the hole.",
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "cap:home",
+     "label": "Spring cap"
+    }
+   ]
+  },
+  {
+   "id": "cap-meadow",
+   "name": "Meadow spring cap",
+   "track": "research",
+   "requires": [
+    "spade-drainer",
+    "cap-home"
+   ],
+   "cost": {
+    "dollars": 60
+   },
+   "description": "Dressed stone and puddled clay. Dig the spring head out and it sits in the hole.",
+   "effects": [
+    {
+     "type": "set-flag",
+     "flag": "cap:meadow",
+     "label": "Meadow spring cap"
     }
    ]
   }
@@ -159,8 +218,9 @@
    "slot": "spade",
    "tier": 1,
    "stats": {
-    "extractionAmount": 220,
-    "extractionInterval": 0.5
+    "extractionAmount": 120,
+    "extractionInterval": 0.5,
+    "extractionRadius": 0.65
    },
    "visual": {
     "viewmodel": "vm-shovel",
@@ -173,11 +233,27 @@
    "slot": "spade",
    "tier": 2,
    "stats": {
-    "extractionAmount": 440,
-    "extractionInterval": 0.45
+    "extractionAmount": 240,
+    "extractionInterval": 0.5,
+    "extractionRadius": 0.85
    },
    "visual": {
     "viewmodel": "vm-drainer",
+    "sound": "spade"
+   }
+  },
+  {
+   "id": "navvy-shovel",
+   "name": "Navvy's shovel",
+   "slot": "spade",
+   "tier": 3,
+   "stats": {
+    "extractionAmount": 450,
+    "extractionInterval": 0.5,
+    "extractionRadius": 1.15
+   },
+   "visual": {
+    "viewmodel": "vm-navvy",
     "sound": "spade"
    }
   }

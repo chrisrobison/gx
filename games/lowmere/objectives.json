@@ -15,8 +15,16 @@
   "when": "spade-shovel"
  },
  {
+  "id": "hold-home",
+  "title": "Get the home puddle's water down",
+  "kind": "goal",
+  "when": {
+   "flag": "held:home"
+  }
+ },
+ {
   "id": "drain-home",
-  "title": "Drain the home puddle",
+  "title": "Cap the spring under the home puddle",
   "kind": "goal",
   "when": {
    "flag": "drained:home"
@@ -24,7 +32,7 @@
  },
  {
   "id": "drain-meadow",
-  "title": "Drain the sheep meadow",
+  "title": "Drain the sheep meadow for good",
   "kind": "goal",
   "when": {
    "flag": "drained:meadow"

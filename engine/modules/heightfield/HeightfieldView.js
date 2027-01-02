@@ -19,6 +19,8 @@ export class HeightfieldView {
     this.outerMat = this.w.strata && T.outerMaterial ? this.w.strata.index.get(T.outerMaterial) + 1 : 0;
     this.decorChunks = null; this.decorDirty = new Set();
     this.layers = [];          // extra things to draw with the terrain ({ draw(model) }), added by modules
+    // a game that shades dug and heaped ground (presentation.terrain.dug) gets the change in height
+    this.dug = !!T.dug;
     this.TV = new Float32Array(NV * 9);
     for (let i = 0; i < NV; i++) this.fill(i);
     const ix = new Uint16Array((N - 1) * (N - 1) * 6); let k = 0;
@@ -73,7 +75,7 @@ export class HeightfieldView {
     const nx = (hl - hr) / sx, nz = (hd - hu) / sz, l = Math.hypot(nx, 1, nz);
     TV[o] = -HALF + i * CELL; TV[o + 1] = H[idx]; TV[o + 2] = -HALF + j * CELL;
     TV[o + 3] = nx / l; TV[o + 4] = 1 / l; TV[o + 5] = nz / l;
-    TV[o + 6] = w.sand[idx] / w.K; TV[o + 7] = w.bedN[idx]; TV[o + 8] = w.strata ? (w.strata.top(idx)?.material ?? -1) + 1 : 0;
+    TV[o + 6] = w.sand[idx] / w.K; TV[o + 7] = this.dug ? w.originalHeight(TV[o], TV[o + 2]) - H[idx] : w.bedN[idx]; TV[o + 8] = w.strata ? (w.strata.top(idx)?.material ?? -1) + 1 : 0;
   }
   syncTerrain() {
     const w = this.w, N = w.N;
@@ -115,7 +117,7 @@ export class HeightfieldView {
       for (const q of [a, b, c]) { nor[q] += nx; nor[q + 1] += ny; nor[q + 2] += nz; }
     }
     const v = new Float32Array(P * R * 9);
-    for (let q = 0; q < P * R; q++) { const l = Math.hypot(nor[q * 3], nor[q * 3 + 1], nor[q * 3 + 2]) || 1; v.set([pos[q * 3], pos[q * 3 + 1], pos[q * 3 + 2], nor[q * 3] / l, nor[q * 3 + 1] / l, nor[q * 3 + 2] / l, 6, 0.5, this.outerMat || 0], q * 9); }
+    for (let q = 0; q < P * R; q++) { const l = Math.hypot(nor[q * 3], nor[q * 3 + 1], nor[q * 3 + 2]) || 1; v.set([pos[q * 3], pos[q * 3 + 1], pos[q * 3 + 2], nor[q * 3] / l, nor[q * 3 + 1] / l, nor[q * 3 + 2] / l, 6, this.dug ? 0 : 0.5, this.outerMat || 0], q * 9); }
     return this.r.mesh(v, new Uint16Array(ix));
   }
   update(dt) { this.common.update(dt); }

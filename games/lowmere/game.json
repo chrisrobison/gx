@@ -1,6 +1,6 @@
 {
  "id": "lowmere",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "Lowmere",
  "tagline": "The village of Lowmere was drowned in 1931. You have a bucket, and someone who pays for what you carry away.",
  "description": "Drain a drowned valley by bucket, then by shovel, and find out why it was put under water.",
@@ -18,7 +18,7 @@
  "systems": {
   "water": {
    "soak": 2e-05,
-   "flow": 3
+   "flow": 2.4
   },
   "hands": {
    "buyer": "pump-house",
@@ -33,7 +33,7 @@
      "description": "Standing water by the shed.",
      "start": true,
      "rate": 0.0015,
-     "prize": 20,
+     "prize": 30,
      "ditch": [
       [
        0,
@@ -49,9 +49,9 @@
      "id": "meadow",
      "name": "Sheep meadow",
      "description": "A bank lies between it and the drain.",
-     "flag": "drained:home",
+     "flag": "held:home",
      "rate": 0.0006,
-     "prize": 80,
+     "prize": 100,
      "ditch": [
       [
        -42,
@@ -63,7 +63,9 @@
       ]
      ]
     }
-   ]
+   ],
+   "heldFraction": 0.85,
+   "capDepth": 0.4
   }
  },
  "definitions": {
@@ -83,14 +85,14 @@
  "world": {
   "adapter": "heightfield",
   "generator": "lowmere-valley",
-  "size": 161,
-  "cell": 1.5,
+  "size": 193,
+  "cell": 0.75,
   "edgeMargin": 6,
   "materials": [
    "soil"
   ],
   "layers": 4,
-  "amountPerMeter": 3600,
+  "amountPerMeter": 900,
   "dig": "level",
   "colliders": [
    {
@@ -124,7 +126,7 @@
    "capacity": 10,
    "extractionAmount": 10,
    "extractionInterval": 0.9,
-   "extractionRadius": 1.3,
+   "extractionRadius": 0.8,
    "reach": 4.5,
    "movementSpeed": 5,
    "scanRange": 22,
@@ -161,6 +163,10 @@
   "movementSpeed": {
    "label": "Speed",
    "unit": "m/s"
+  },
+  "extractionRadius": {
+   "label": "Bite width",
+   "unit": "m"
   }
  },
  "presentation": {
@@ -243,7 +249,17 @@
     9999
    ],
    "grassRadius": 0,
-   "outerRing": true
+   "outerRing": true,
+   "dug": [
+    0.15,
+    0.105,
+    0.065
+   ],
+   "spoil": [
+    0.47,
+    0.39,
+    0.25
+   ]
   },
   "particles": {
    "sand": [
@@ -326,6 +342,24 @@
    "asset": "child-slate",
    "discovery": "child-slate",
    "onSurface": true
+  },
+  {
+   "asset": "spring-head",
+   "position": [
+    -1.5,
+    0,
+    20.25
+   ],
+   "onSurface": true
+  },
+  {
+   "asset": "spring-head",
+   "position": [
+    -46.5,
+    0,
+    3
+   ],
+   "onSurface": true
   }
  ],
  "ui": {
@@ -386,7 +420,8 @@
     "capacity"
    ],
    "spade": [
-    "extractionAmount"
+    "extractionAmount",
+    "extractionRadius"
    ]
   },
   "tabs": [
@@ -423,7 +458,7 @@
      "all": [
       {
        "currency": true,
-       "gte": 15
+       "gte": 12
       },
       {
        "not": "spade-shovel"
@@ -446,6 +481,46 @@
     },
     "text": "Water runs downhill. Dig a ditch from the puddle to the drain to the south (Q swaps tools, F the spoil side)",
     "textTouch": "Water runs downhill. Dig a ditch from the puddle to the drain to the south"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "flag": "held:home"
+      },
+      {
+       "not": "spade-drainer"
+      }
+     ]
+    },
+    "text": "The water is down, but a spring still feeds it. Capping it needs a drainer's spade and a cap from the shed"
+   },
+   {
+    "when": {
+     "all": [
+      "spade-drainer",
+      {
+       "flag": "held:home"
+      },
+      {
+       "not": "cap-home"
+      }
+     ]
+    },
+    "text": "Buy the spring cap for the home puddle at the shed"
+   },
+   {
+    "when": {
+     "all": [
+      "cap-home",
+      {
+       "not": {
+        "flag": "drained:home"
+       }
+      }
+     ]
+    },
+    "text": "Dig out the bubbling spring head until the cap sits"
    }
   ]
  },
@@ -537,6 +612,22 @@
      "wave": "sine",
      "gain": 0.08,
      "delay": 0.3
+    }
+   ],
+   "cap": [
+    {
+     "tone": 150,
+     "dur": 0.35,
+     "wave": "triangle",
+     "gain": 0.14
+    },
+    {
+     "burst": 250,
+     "q": 1,
+     "dur": 0.3,
+     "gain": 0.14,
+     "jitter": 40,
+     "delay": 0.1
     }
    ]
   },

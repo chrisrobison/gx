@@ -27,6 +27,15 @@
    "text": "A boundary post stamped 1924, seven years before the reservoir was proposed. Under the stamp, cut with a knife: DO NOT LET IT GO DOWN."
   },
   {
+   "id": "spring",
+   "title": "The spring",
+   "category": "clue",
+   "when": {
+    "flag": "held:home"
+   },
+   "text": "The water went down and came back. A spring, ringed with dressed stone. The ring has grooves for a cap, and the chisel marks where somebody broke the old one off. From above."
+  },
+  {
    "id": "slate",
    "title": "The slate",
    "category": "clue",
@@ -58,7 +67,8 @@
    "question": "The Board's story and the ground do not agree.",
    "clues": [
     "post",
-    "slate"
+    "slate",
+    "spring"
    ],
    "resolvedWhen": {
     "flag": "church-opened"

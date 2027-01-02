@@ -22,7 +22,7 @@
     "expose": {
      "type": "when",
      "when": {
-      "flag": "drained:home"
+      "flag": "held:home"
      }
     },
     "investigate": {

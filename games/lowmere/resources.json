@@ -4,7 +4,7 @@
   "name": "Water",
   "unit": "L",
   "mass": 1,
-  "value": 0.1,
+  "value": 0.25,
   "category": "raw",
   "sellable": true,
   "color": [

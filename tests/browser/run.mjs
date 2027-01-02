@@ -180,7 +180,7 @@ try {
         if (id === 'lowmere' && !mobile) {
           const stand = (x, z, yaw, pitch) => page.evaluate(p => { const e = ENGINE.engine; e.player.position = [p.x, e.world.surfaceHeight(p.x, p.z), p.z]; e.player.yaw = p.yaw; e.player.pitch = p.pitch; advanceTime(100); }, { x, z, yaw, pitch });
           const hold = async ms => { await page.mouse.down(); await page.evaluate(t => advanceTime(t), ms); await page.mouse.up(); await page.evaluate(() => advanceTime(100)); };
-          await stand(0, 16.5, Math.PI, -0.5); await hold(400);
+          await stand(0, 16.5, Math.PI, -0.65); await hold(400);
           assert.ok(await page.evaluate(() => ENGINE.engine.inventories.carried.amount('water') > 9), 'holding the button fills the bucket');
           await stand(13, 14, Math.PI, 0); await page.evaluate(() => advanceTime(300));
           assert.ok(await page.evaluate(() => ENGINE.engine.wallet.balance > 0.9 && ENGINE.engine.inventories.carried.amount('water') === 0), 'the pump house pays');

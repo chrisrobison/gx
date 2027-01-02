@@ -20,7 +20,7 @@ void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=(uM*vec4(aN,0.)).xyz;vC=aC;
 const LIT_FS = `precision highp float;
 varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec3 vMat;varying vec3 vSlot;
 uniform sampler2D uTexA,uTexB,uTexC;uniform vec3 uAvgA,uAvgB,uAvgC,uTile,uTexOn;
-uniform float uFoam;
+uniform float uFoam,uDugK;uniform vec3 uDug,uSpoil;
 uniform vec3 uSun,uSunCol,uCam,uFog,uEmis,uAmbSky,uAmbGnd,uSand,uRock,uRock2,uGrass,uPond,uWater1,uWater2,uZenith,uTex;
 uniform float uMode,uAlpha,uFogD,uTime,uAmbK;
 ${NOISE}
@@ -53,6 +53,11 @@ void main(){
   float dp=length(vW.xz-uPond.xy);
   rk=mix(rk,uGrass*(.85+.3*vn(vW.xz*1.3)),smoothstep(uPond.z+7.,uPond.z+1.,dp)*.85);
   base=mix(rk,sd,smoothstep(.02,uTex.z,depth));spec=.04*fade;
+  // freshly dug earth is darker the deeper it goes; heaped spoil is paler. vC.y is metres below
+  // (or, negative, above) the ground as it was
+  if(uDugK>0.){float cut=vC.y,grit=.8+.4*vn(vW.xz*6.);
+   base=mix(base,uDug*grit*(1.-.35*smoothstep(.25,1.3,cut)),smoothstep(.015,.07,cut)*.9);
+   base=mix(base,uSpoil*grit,smoothstep(.015,.07,-cut)*.85);}
  }
  float dif=max(dot(n,uSun),0.);
  vec3 amb=mix(uAmbGnd,uAmbSky,n.y*.5+.5);
@@ -215,7 +220,7 @@ export class Renderer {
       pond: [...(t.grassCenter || [1e6, 1e6]), t.grassRadius ?? 0],
       // surface texture: ripple strength, crack darkness, depth at which material fully covers rock
       tex: [t.ripple ?? 0.055, t.cracks ?? 0.22, t.coverDepth ?? 0.3], fov: p.fov || 72, clear: p.clear || p.fog || [0, 0, 0],
-      water1: p.water?.shallow || [0.3, 0.6, 0.62], water2: p.water?.deep || [0.05, 0.22, 0.3], foam: p.water?.foam ?? 1,
+      water1: p.water?.shallow || [0.3, 0.6, 0.62], water2: p.water?.deep || [0.05, 0.22, 0.3], foam: p.water?.foam ?? 1, dugK: p.terrain?.dug ? 1 : 0, dug: p.terrain?.dug || [0, 0, 0], spoil: p.terrain?.spoil || p.terrain?.sand || [0, 0, 0],
     };
     this.matPalette = this.matPalette || new Float32Array(48);
   }
@@ -299,7 +304,7 @@ export class Renderer {
     gl.uniformMatrix4fv(this.u(l, 'uPV'), false, this.PV);
     for (const [k, v] of [['uSun', e.sun], ['uSunCol', e.sunColor], ['uCam', this.cam.pos], ['uFog', e.fog], ['uAmbSky', e.ambSky], ['uAmbGnd', e.ambGnd], ['uSand', e.sand], ['uRock', e.rock], ['uRock2', e.rock2], ['uGrass', e.grass], ['uPond', e.pond], ['uTex', e.tex]]) gl.uniform3fv(this.u(l, k), v);
     gl.uniform1f(this.u(l, 'uFogD'), e.fogD); gl.uniform1f(this.u(l, 'uTime'), this.time); gl.uniform1f(this.u(l, 'uAmbK'), e.ambK);
-    gl.uniform3fv(this.u(l, 'uWater1'), e.water1); gl.uniform3fv(this.u(l, 'uWater2'), e.water2); gl.uniform1f(this.u(l, 'uFoam'), e.foam); gl.uniform3fv(this.u(l, 'uZenith'), e.zenith);
+    gl.uniform3fv(this.u(l, 'uWater1'), e.water1); gl.uniform3fv(this.u(l, 'uWater2'), e.water2); gl.uniform1f(this.u(l, 'uFoam'), e.foam); gl.uniform1f(this.u(l, 'uDugK'), e.dugK); gl.uniform3fv(this.u(l, 'uDug'), e.dug); gl.uniform3fv(this.u(l, 'uSpoil'), e.spoil); gl.uniform3fv(this.u(l, 'uZenith'), e.zenith);
     const um = this.u(l, 'uMat[0]') || this.u(l, 'uMat'); if (um) gl.uniform3fv(um, this.matPalette);
     gl.uniform3fv(this.u(l, 'uSlot[0]'), this.matSlots);
     const [a, b, c] = this.ground;

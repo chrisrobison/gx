@@ -8,7 +8,7 @@
 // The world generator says where the water comes from:
 //   water(world) -> { fill(x, z) -> surface level or null,   // what is wet at the start
 //                     heads:   [{ x, z, level }],            // held at a level (river in and out)
-//                     springs: [{ x, z, rate }] }            // cubic metres a second
+//                     springs: [{ x, z, rate, id? }] }        // cubic metres a second; spring(id).off stops one
 // Water is not mass-conserving at heads (they are the rest of the river); everywhere else it is,
 // apart from a slow soak that dries up stray films.
 
@@ -28,7 +28,7 @@ export class Water {
     this.fillAt = src.fill;
     const at = p => w.vertexAt(p.x, p.z);
     this.heads = (src.heads || []).map(p => ({ i: at(p), level: p.level }));
-    this.springs = (src.springs || []).map(p => ({ i: at(p), rate: p.rate }));
+    this.springs = (src.springs || []).map(p => ({ i: at(p), rate: p.rate, id: p.id, off: false }));
     w.water = this;
   }
   newGame() {
@@ -47,7 +47,7 @@ export class Water {
   step() {
     const { w, d, f } = this, { N, CELL, H } = w, area = CELL * CELL, push = DT * G * CELL * (this.cfg.flow ?? 1), off = [-1, 1, -N, N];
     for (const h of this.heads) d[h.i] = Math.max(0, h.level - H[h.i]);
-    for (const s of this.springs) d[s.i] += s.rate * DT / area;
+    for (const s of this.springs) if (!s.off) d[s.i] += s.rate * DT / area;
     // how much each wet point wants to send each way
     for (let j = 1; j < N - 1; j++) for (let i = 1, c = j * N + 1; i < N - 1; i++, c++) {
       const q = c * 4;
@@ -97,6 +97,7 @@ export class Water {
     return volume;
   }
   // ---- queries ----
+  spring(id) { return this.springs.find(s => s.id === id); }
   depthAt(x, z) { return this.d[this.w.vertexAt(x, z)]; }
   near(x, z, within) {
     const { N, CELL, HALF } = this.w, r = Math.max(within, CELL * 0.75);
