@@ -125,3 +125,9 @@ Needed:
 - Rain and seasons refill drained land wherever its ditches have silted up or no longer carry
   water away. A ditch that still runs keeps its parcel dry, so upkeep is part of the game.
 - Desktop first. Controls and interface are built so that touch can follow without rework.
+- Springs (from playing the first slice): each parcel is fed from below. A ditch holds the water
+  down, and a cap, set with better tools, finishes the parcel. The spring basin stays a place to
+  fill the bucket until then.
+- The ground grid is 0.75 m, not 1.5 m, so a hand shovel takes a small bite. The terrain mesh
+  indexes at most 65,536 points, about 190 m square at that spacing; the full map needs that limit
+  lifted first.
